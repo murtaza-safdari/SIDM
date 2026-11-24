@@ -12,6 +12,7 @@ Kinds:
   data_aod, data_mini   the same on data
   data_lean  standard NANO plus the DSA and PF muon tables only (add_lean_tables)
   data_std   standard NANO alone (for the cost increment of our tables)
+  mc_lean_diag, data_lean_diag   lean configuration with the auxiliary table and the diagnostic columns
 """
 import os
 import subprocess
@@ -27,6 +28,7 @@ S2A_MINI = MC_MINI.format(s=S2A, f="c36e07e4-6f6c-4061-b319-ecee54fd1166")
 S2B_AOD = MC_AOD.format(s=S2B, f="9cacf281-9cb2-416e-ad37-6e636b974eac")
 S2B_MINI = MC_MINI.format(s=S2B, f="86c23577-85f4-463a-9b2f-72ef4e56e7e6")
 S3_AOD = "/store/data/Run2024D/Muon0/AOD/2024CDEReprocessing-v1/2560000/00a7b7bb-821b-4f23-8fc1-464457b94371.root"
+S1_MINI = "/uscms_data/d3/murtazas/miniaod_probe/C1/out/miniv6.root"
 S3_MINI = "/store/data/Run2024D/Muon0/MINIAOD/MINIv6NANOv15-v1/110000/14ce4c53-f40a-4415-b2a2-185d7d417a76.root"
 
 # job: (kind, input, run, lumis or None, skipEvents, maxEvents, threads)
@@ -46,6 +48,11 @@ JOBS = {
     # the same events in standard NANO alone, for the increment of our tables
     "s3_std_long": ("data_std", S3_MINI, None, None, 0, 10000, 1),
     "s3_std_short": ("data_std", S3_MINI, None, None, 60000, 2000, 1),
+    # diagnostic build (writeDiagnosticsV2), MiniAOD route, lean configuration with the auxiliary table
+    "s1_diag": ("mc_lean_diag", "file:" + S1_MINI, None, None, 0, -1, 1),
+    "s2a_diag": ("mc_lean_diag", S2A_MINI, 1, [838, 843, 844, 846], 0, -1, 1),
+    "s2b_diag": ("mc_lean_diag", S2B_MINI, 1, [539, 555, 589, 625], 0, -1, 1),
+    "s3_diag": ("data_lean_diag", S3_MINI, 380624, [616, 617], 0, -1, 1),
 }
 
 DRIVER = {
@@ -55,6 +62,8 @@ DRIVER = {
     "data_mini": "--step NANO:@EXO --data --conditions 150X_dataRun3_v2 --datatier NANOAOD --eventcontent NANOAOD",
     "data_lean": "--step NANO --data --conditions 150X_dataRun3_v2 --datatier NANOAOD --eventcontent NANOAOD",
     "data_std": "--step NANO --data --conditions 150X_dataRun3_v2 --datatier NANOAOD --eventcontent NANOAOD",
+    "mc_lean_diag": "--step NANO --mc --conditions 150X_mcRun3_2024_realistic_v2 --datatier NANOAODSIM --eventcontent NANOAODSIM",
+    "data_lean_diag": "--step NANO --data --conditions 150X_dataRun3_v2 --datatier NANOAOD --eventcontent NANOAOD",
 }
 CUSTOM = {
     "mc_aod": ["add_miniaod_dsa_tables"],
@@ -63,6 +72,8 @@ CUSTOM = {
     "data_mini": ["add_miniaod_dsa_tables", "remove_aod_only_tables"],
     "data_lean": ["add_lean_tables"],
     "data_std": [],
+    "mc_lean_diag": ["add_lean_diag_tables"],
+    "data_lean_diag": ["add_lean_diag_tables"],
 }
 
 
@@ -93,7 +104,7 @@ def main(out_dir, names):
         tail = [
             "",
             "# ---- job settings ----",
-            f"process.source.fileNames = cms.untracked.vstring('{XRD}{inp}')",
+            f"process.source.fileNames = cms.untracked.vstring('{inp if inp.startswith('file:') else XRD + inp}')",
             f"process.maxEvents.input = {nmax}",
             f"process.options.numberOfThreads = {threads}",
             "process.options.numberOfStreams = 0",

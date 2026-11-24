@@ -160,6 +160,7 @@ void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent
   std::vector<int> gOuterSubdet(nMuons, 0);
   // diagnostics v2: outer-direction candidates
   std::vector<int> s1Sub(nMuons, 0), s1St(nMuons, 0), s2Sub(nMuons, 0), s2St(nMuons, 0), dStatus(nMuons, 0);
+  std::vector<int> s1PosFrom(nMuons, 0), s2PosFrom(nMuons, 0);
   std::vector<float> s1X(nMuons, 0), s1Y(nMuons, 0), s1Z(nMuons, 0), s2X(nMuons, 0), s2Y(nMuons, 0), s2Z(nMuons, 0);
   std::vector<float> segAEta(nMuons, -5), segAPhi(nMuons, -5), segBEta(nMuons, -5), segBPhi(nMuons, -5);
   std::vector<float> prop1Eta(nMuons, -5), prop1Phi(nMuons, -5), saEta(nMuons, -5), saPhi(nMuons, -5);
@@ -247,16 +248,22 @@ void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent
         auto const& a = stations[0];
         s1Sub[i] = a.subdet;
         s1St[i] = a.station;
-        s1X[i] = a.pos.x();
-        s1Y[i] = a.pos.y();
-        s1Z[i] = a.pos.z();
+        int flag1 = 0;
+        GlobalPoint p1 = sidmnano::measuredPosition(a, trackFts, *propagator, geometry, flag1);
+        s1X[i] = p1.x();
+        s1Y[i] = p1.y();
+        s1Z[i] = p1.z();
+        s1PosFrom[i] = flag1;
         if (stations.size() > 1) {
           auto const& b = stations[1];
           s2Sub[i] = b.subdet;
           s2St[i] = b.station;
-          s2X[i] = b.pos.x();
-          s2Y[i] = b.pos.y();
-          s2Z[i] = b.pos.z();
+          int flag2 = 0;
+          GlobalPoint p2 = sidmnano::measuredPosition(b, trackFts, *propagator, geometry, flag2);
+          s2X[i] = p2.x();
+          s2Y[i] = p2.y();
+          s2Z[i] = p2.z();
+          s2PosFrom[i] = flag2;
         } else
           status |= 2;
         const GeomDet* det = geometry.idToDet(a.chamber->id);
@@ -356,14 +363,19 @@ void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent
     const std::string arb = "station holding an arbitrated (BestInStationByDR and BelongsToTrackByDR) segment match";
     tab->addColumn<int>("seg1_subdet", s1Sub, "outermost " + arb + ": subdetector (1 DT, 2 CSC; 0 none)");
     tab->addColumn<int>("seg1_station", s1St, "its station");
-    tab->addColumn<float>("seg1_x", s1X, "global x of the segment (cm)");
+    tab->addColumn<float>("seg1_x", s1X, "global x of the segment (cm), measured coordinates only (seg1_posFrom)");
     tab->addColumn<float>("seg1_y", s1Y, "global y of the segment (cm)");
     tab->addColumn<float>("seg1_z", s1Z, "global z of the segment (cm)");
+    tab->addColumn<int>("seg1_posFrom",
+                        s1PosFrom,
+                        "bits: 1 local x, 2 local y taken from the propagated track (DT segment without that "
+                        "projection); 4 needed but propagation failed");
     tab->addColumn<int>("seg2_subdet", s2Sub, "next " + arb + " (another station): subdetector (0 none)");
     tab->addColumn<int>("seg2_station", s2St, "its station");
     tab->addColumn<float>("seg2_x", s2X, "global x of the segment (cm)");
     tab->addColumn<float>("seg2_y", s2Y, "global y of the segment (cm)");
     tab->addColumn<float>("seg2_z", s2Z, "global z of the segment (cm)");
+    tab->addColumn<int>("seg2_posFrom", s2PosFrom, "as seg1_posFrom");
     tab->addColumn<float>("segA_eta",
                           segAEta,
                           "direction at seg1: segment dX/dZ; dY/dZ from the segment (DT with z projection) or from "

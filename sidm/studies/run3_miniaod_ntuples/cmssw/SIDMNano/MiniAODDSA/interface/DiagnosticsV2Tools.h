@@ -62,6 +62,32 @@ namespace sidmnano {
     return out;
   }
 
+  // Global position of a station's segment with only measured coordinates from the segment: a DT segment without a
+  // z (phi) projection has no measured local y (x); that coordinate is taken from the track propagated to the
+  // chamber. flag bits: 1 x from the propagation, 2 y from the propagation, 4 needed but the propagation failed
+  // (the segment's unmeasured value is kept).
+  inline GlobalPoint measuredPosition(const StationSegment& s,
+                                      const FreeTrajectoryState& fts,
+                                      const Propagator& propagator,
+                                      const GlobalTrackingGeometry& geometry,
+                                      int& flag) {
+    flag = 0;
+    bool needX = s.subdet == MuonSubdetId::DT && !s.segment->hasPhi();
+    bool needY = s.subdet == MuonSubdetId::DT && !s.segment->hasZed();
+    if (!needX && !needY)
+      return s.pos;
+    const GeomDet* det = geometry.idToDet(s.chamber->id);
+    TrajectoryStateOnSurface tsos = det ? propagator.propagate(fts, det->surface()) : TrajectoryStateOnSurface();
+    if (!tsos.isValid()) {
+      flag = 4;
+      return s.pos;
+    }
+    LocalPoint lp = tsos.localPosition();
+    float x = needX ? lp.x() : s.segment->x, y = needY ? lp.y() : s.segment->y;
+    flag = (needX ? 1 : 0) | (needY ? 2 : 0);
+    return det->surface().toGlobal(LocalPoint(x, y, 0.));
+  }
+
   // global direction from local slopes in a chamber, oriented away from the origin
   inline GlobalVector localSlopesToGlobal(const GeomDet& det, float dXdZ, float dYdZ, const GlobalPoint& at) {
     GlobalVector v = det.surface().toGlobal(LocalVector(dXdZ, dYdZ, 1.)).unit();
