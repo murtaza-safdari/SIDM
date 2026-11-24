@@ -25,6 +25,7 @@ miniAODDSAMuonTable = cms.EDProducer("MiniAODDSAMuonTableProducer",
     requireHitStation = cms.bool(True),
     cscCount = cms.string("ceil6"),
     writeAux = cms.bool(True),
+    writeDiagnosticsV2 = cms.bool(False),
 )
 
 miniAODMuonExtendedTable = cms.EDProducer("MiniAODMuonExtendedTableProducer",
@@ -38,6 +39,7 @@ miniAODMuonExtendedTable = cms.EDProducer("MiniAODMuonExtendedTableProducer",
     jetsFat = cms.InputTag("slimmedJetsAK8"),
     jetsSub = cms.InputTag("slimmedJetsAK8PFPuppiSoftDropPacked", "SubJets"),
     propagator = cms.string("SteppingHelixPropagatorAlong"),
+    writeDiagnosticsV2 = cms.bool(False),
 )
 
 
@@ -76,6 +78,22 @@ def add_lean_tables(process):
     process = add_miniaod_dsa_tables(process, replace=True)
     process.miniAODDSAMuonTable.writeAux = False
     process.miniAODDSATask.add(process.DSAmuonsSimpleTable)
+    return process
+
+
+def add_lean_diag_tables(process):
+    """The lean configuration with the auxiliary table and the diagnostic columns for a successor of G."""
+    process = add_lean_tables(process)
+    process.miniAODDSAMuonTable.writeAux = True
+    process.miniAODDSAMuonTable.writeDiagnosticsV2 = True
+    process.miniAODMuonExtendedTable.writeDiagnosticsV2 = True
+    return process
+
+
+def add_diag_columns(process):
+    """Switch the diagnostic columns on in tables already added (side-by-side configuration)."""
+    process.miniAODDSAMuonTable.writeDiagnosticsV2 = True
+    process.miniAODMuonExtendedTable.writeDiagnosticsV2 = True
     return process
 
 

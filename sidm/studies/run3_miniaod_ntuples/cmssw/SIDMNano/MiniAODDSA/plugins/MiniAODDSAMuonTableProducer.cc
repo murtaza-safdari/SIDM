@@ -48,6 +48,7 @@
 
 #include "SIDMNano/MiniAODDSA/interface/MuonSegmentTools.h"
 #include "SIDMNano/MiniAODDSA/interface/GeometricMatchTools.h"
+#include "SIDMNano/MiniAODDSA/interface/DiagnosticsV2Tools.h"
 
 namespace {
   // one set of segment columns: counts, five best PAT-muon matches, outer direction
@@ -149,7 +150,8 @@ public:
                 float(iConfig.getParameter<double>("windowCSCy")),
                 iConfig.getParameter<bool>("requireHitStation")},
         cscCount_(iConfig.getParameter<std::string>("cscCount")),
-        writeAux_(iConfig.getParameter<bool>("writeAux")) {
+        writeAux_(iConfig.getParameter<bool>("writeAux")),
+        writeDiagnosticsV2_(iConfig.getParameter<bool>("writeDiagnosticsV2")) {
     if (cscCount_ != "stations" && cscCount_ != "stationRings" && cscCount_ != "ceil6")
       throw cms::Exception("Configuration") << "cscCount must be stations, stationRings or ceil6";
     produces<nanoaod::FlatTable>();
@@ -177,6 +179,9 @@ public:
     desc.add<bool>("requireHitStation", true)
         ->setComment("G: share only in stations where the DSA hit pattern has valid hits of that subdetector");
     desc.add<bool>("writeAux", true)->setComment("fill the auxiliary table (else it has no rows)");
+    desc.add<bool>("writeDiagnosticsV2", false)
+        ->setComment("add the diagnostic columns for a successor of G (station hits, failed propagations, fallback "
+                     "outer direction)");
     desc.add<std::string>("cscCount", "stations")->setComment("G: CSC segment count, stations | stationRings | ceil6");
     descriptions.add("MiniAODDSAMuonTable", desc);
   }
@@ -207,6 +212,7 @@ private:
   sidmnano::Window window_;
   std::string cscCount_;
   bool writeAux_;
+  bool writeDiagnosticsV2_;
 };
 
 void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, const edm::EventSetup& iSetup) const {
@@ -269,6 +275,9 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
 
   SegmentColumns refCols, exCols, rb3Cols, gCols;
   std::vector<int> gNCSCStations, gNCSCStationRings, gNCSCCeil6, gOuterSubdet, gOuterStation;
+  // diagnostics v2
+  std::vector<int> dDTStationMask, dCSCHits[4], dNPropFailHitSt, dOuterStatus, dG2Subdet, dG2Station;
+  std::vector<float> dG2Eta, dG2Phi;
   // auxiliary table
   std::vector<int> aDsa, aMu, aRawId, aSubdet, aStation, aSeg, aHasPhi, aHasZed, aMask, aHitStation, aIsRef, aPropOk,
       aShared;
@@ -521,6 +530,30 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
     auto gOuter = sidmnano::outerDirection(dsaMuon, fts, *propagator, muonLayers, trackerLayers);
     gCols.fillCounts(hpc.nDTStations, gCSC, &shared, gOuter.eta, gOuter.phi);
     gOuterSubdet.push_back(gOuter.subdet);
+    if (writeDiagnosticsV2_) {
+      auto sh = sidmnano::stationHits(dsaMuon.hitPattern());
+      dDTStationMask.push_back(sh.dtStationMask);
+      for (int st = 0; st < 4; st++)
+        dCSCHits[st].push_back(sh.cscHits[st]);
+      int nFail = 0;
+      for (auto const& [raw, st] : chamberCache) {
+        if (st.ok)
+          continue;
+        DetId id(raw);
+        int station = id.subdetId() == MuonSubdetId::DT ? DTChamberId(raw).station() : CSCDetId(raw).station();
+        if (hitStationsG.count({id.subdetId(), station}))
+          nFail++;
+      }
+      dNPropFailHitSt.push_back(nFail);
+      dOuterStatus.push_back(gOuter.subdet == 0 ? 1 : 0);
+      auto g2 = gOuter.subdet != 0
+                    ? gOuter
+                    : sidmnano::outerDirectionFallback(dsaMuon, fts, *propagator, muonLayers, trackerLayers);
+      dG2Eta.push_back(g2.eta);
+      dG2Phi.push_back(g2.phi);
+      dG2Subdet.push_back(g2.subdet);
+      dG2Station.push_back(g2.station);
+    }
     gOuterStation.push_back(gOuter.station);
   }
 
@@ -586,6 +619,22 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
   dsaMuonTab->addColumn<int>("G_nCSCCeil6", gNCSCCeil6, "sum over CSC stations of ceil(valid hits / 6)");
   dsaMuonTab->addColumn<int>("G_outerSubdet", gOuterSubdet, "subdetector of the outer surface (1 DT, 2 CSC, 10+n tracker)");
   dsaMuonTab->addColumn<int>("G_outerStation", gOuterStation, "station (layer) of the outer surface");
+  if (writeDiagnosticsV2_) {
+    dsaMuonTab->addColumn<int>("dtStationMask", dDTStationMask, "bit s-1: DT station s has valid hits (hit pattern)");
+    for (int st = 0; st < 4; st++)
+      dsaMuonTab->addColumn<int>(
+          "cscHitsSt" + std::to_string(st + 1), dCSCHits[st], "valid CSC hits in this station (hit pattern)");
+    dsaMuonTab->addColumn<int>("nPropFailHitSt",
+                               dNPropFailHitSt,
+                               "G: chambers (of the first five PF muons' segment matches) in stations with DSA hits "
+                               "whose propagation failed");
+    dsaMuonTab->addColumn<int>("outerStatus", dOuterStatus, "G_outer: 0 direction found, 1 failed");
+    dsaMuonTab->addColumn<float>(
+        "G2try_outerEta", dG2Eta, "G_outer, falling back to inner stations with hits when it fails; -999 if none");
+    dsaMuonTab->addColumn<float>("G2try_outerPhi", dG2Phi, "phi of the same");
+    dsaMuonTab->addColumn<int>("G2try_outerSubdet", dG2Subdet, "surface used (as G_outerSubdet)");
+    dsaMuonTab->addColumn<int>("G2try_outerStation", dG2Station, "station of the surface used");
+  }
   dsaMuonTab->addColumn<float>(
       "rb_outerEta", rbOuterEta, "eta of the propagated track at the matched chamber of the outermost station");
   dsaMuonTab->addColumn<float>(

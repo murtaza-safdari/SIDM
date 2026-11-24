@@ -38,12 +38,14 @@
 
 #include "SIDMNano/MiniAODDSA/interface/MuonSegmentTools.h"
 #include "SIDMNano/MiniAODDSA/interface/GeometricMatchTools.h"
+#include "SIDMNano/MiniAODDSA/interface/DiagnosticsV2Tools.h"
 
 class MiniAODMuonExtendedTableProducer : public edm::global::EDProducer<> {
 public:
   explicit MiniAODMuonExtendedTableProducer(const edm::ParameterSet& iConfig)
       : name_(iConfig.getParameter<std::string>("name")),
         extension_(iConfig.getParameter<bool>("extension")),
+        writeDiagnosticsV2_(iConfig.getParameter<bool>("writeDiagnosticsV2")),
         rhoTag_(consumes<double>(iConfig.getParameter<edm::InputTag>("rho"))),
         muonTag_(consumes<std::vector<pat::Muon>>(iConfig.getParameter<edm::InputTag>("muons"))),
         vtxTag_(consumes<reco::VertexCollection>(iConfig.getParameter<edm::InputTag>("primaryVertex"))),
@@ -74,6 +76,8 @@ public:
     desc.add<std::string>("name")->setComment("name of the muon nanoaod::FlatTable we are extending");
     desc.add<bool>("extension", true)->setComment("whether the table extends an existing one");
     desc.add<std::string>("propagator", "SteppingHelixPropagatorAlong")->setComment("propagator for gOuterEta/Phi");
+    desc.add<bool>("writeDiagnosticsV2", false)
+        ->setComment("add the candidates for a measured outer direction (seg1_*, seg2_*, segA_*, segB_*, prop1_*, sa_*)");
     descriptions.add("miniAODMuonExtendedTable", desc);
   }
 
@@ -94,6 +98,7 @@ private:
 
   std::string name_;
   bool extension_;
+  bool writeDiagnosticsV2_;
   edm::EDGetTokenT<double> rhoTag_;
   edm::EDGetTokenT<std::vector<pat::Muon>> muonTag_;
   edm::EDGetTokenT<reco::VertexCollection> vtxTag_;
@@ -153,6 +158,11 @@ void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent
   std::vector<float> rbOuterEta(nMuons, -5), rbOuterPhi(nMuons, -5);
   std::vector<float> gOuterEta(nMuons, -5), gOuterPhi(nMuons, -5);
   std::vector<int> gOuterSubdet(nMuons, 0);
+  // diagnostics v2: outer-direction candidates
+  std::vector<int> s1Sub(nMuons, 0), s1St(nMuons, 0), s2Sub(nMuons, 0), s2St(nMuons, 0), dStatus(nMuons, 0);
+  std::vector<float> s1X(nMuons, 0), s1Y(nMuons, 0), s1Z(nMuons, 0), s2X(nMuons, 0), s2Y(nMuons, 0), s2Z(nMuons, 0);
+  std::vector<float> segAEta(nMuons, -5), segAPhi(nMuons, -5), segBEta(nMuons, -5), segBPhi(nMuons, -5);
+  std::vector<float> prop1Eta(nMuons, -5), prop1Phi(nMuons, -5), saEta(nMuons, -5), saPhi(nMuons, -5);
 
   for (unsigned int i = 0; i < nMuons; i++) {
     const pat::Muon& muon = muons[i];
@@ -224,8 +234,71 @@ void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent
       rbOuterEta[i] = rb.eta;
       rbOuterPhi[i] = rb.phi;
     }
-    auto g = sidmnano::outerDirection(
-        *track, trajectoryStateTransform::initialFreeState(*track, field), *propagator, muonLayers, trackerLayers);
+    FreeTrajectoryState trackFts = trajectoryStateTransform::initialFreeState(*track, field);
+    auto g = sidmnano::outerDirection(*track, trackFts, *propagator, muonLayers, trackerLayers);
+    if (writeDiagnosticsV2_) {
+      // status bits: 1 no arbitrated segment, 2 one station only, 4 propagation to the seg1 chamber failed,
+      // 8 no standalone track, 16 standalone direction failed
+      int status = 0;
+      auto stations = sidmnano::arbitratedStations(muon, geometry);
+      if (stations.empty())
+        status |= 1;
+      else {
+        auto const& a = stations[0];
+        s1Sub[i] = a.subdet;
+        s1St[i] = a.station;
+        s1X[i] = a.pos.x();
+        s1Y[i] = a.pos.y();
+        s1Z[i] = a.pos.z();
+        if (stations.size() > 1) {
+          auto const& b = stations[1];
+          s2Sub[i] = b.subdet;
+          s2St[i] = b.station;
+          s2X[i] = b.pos.x();
+          s2Y[i] = b.pos.y();
+          s2Z[i] = b.pos.z();
+        } else
+          status |= 2;
+        const GeomDet* det = geometry.idToDet(a.chamber->id);
+        auto st = sidmnano::propagateToChamber(trackFts, a.chamber->id, *propagator, geometry);
+        if (st.ok) {
+          TrajectoryStateOnSurface tsos = propagator->propagate(trackFts, det->surface());
+          prop1Eta[i] = tsos.globalMomentum().eta();
+          prop1Phi[i] = tsos.globalMomentum().phi();
+        } else
+          status |= 4;
+        auto const& seg = *a.segment;
+        bool dtZed = a.subdet == MuonSubdetId::DT && seg.hasZed();
+        bool hasX = a.subdet == MuonSubdetId::CSC || seg.hasPhi();
+        // A: bending slope from the segment; second slope from the segment for DT with a z projection, otherwise
+        // from the propagated state at that chamber
+        if (hasX && (dtZed || st.ok)) {
+          GlobalVector v = sidmnano::localSlopesToGlobal(*det, seg.dXdZ, dtZed ? seg.dYdZ : st.dYdZ, a.pos);
+          segAEta[i] = v.eta();
+          segAPhi[i] = v.phi();
+        }
+        // B: both slopes from the segment where it has them
+        bool hasY = a.subdet == MuonSubdetId::CSC || seg.hasZed();
+        if (hasX && hasY) {
+          GlobalVector v = sidmnano::localSlopesToGlobal(*det, seg.dXdZ, seg.dYdZ, a.pos);
+          segBEta[i] = v.eta();
+          segBPhi[i] = v.phi();
+        }
+      }
+      reco::TrackRef sa = muon.standAloneMuon();
+      if (sa.isNull())
+        status |= 8;
+      else {
+        auto d = sidmnano::outerDirection(
+            *sa, trajectoryStateTransform::initialFreeState(*sa, field), *propagator, muonLayers, trackerLayers);
+        if (d.subdet != 0) {
+          saEta[i] = d.eta;
+          saPhi[i] = d.phi;
+        } else
+          status |= 16;
+      }
+      dStatus[i] = status;
+    }
     if (g.subdet != 0) {
       gOuterEta[i] = g.eta;
       gOuterPhi[i] = g.phi;
@@ -279,6 +352,34 @@ void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent
                         "valid hits; -5 if none");
   tab->addColumn<float>("gOuterPhi", gOuterPhi, "phi of the same momentum; -5 if none");
   tab->addColumn<int>("gOuterSubdet", gOuterSubdet, "surface used: 1 DT, 2 CSC, 10+n tracker substructure n");
+  if (writeDiagnosticsV2_) {
+    const std::string arb = "station holding an arbitrated (BestInStationByDR and BelongsToTrackByDR) segment match";
+    tab->addColumn<int>("seg1_subdet", s1Sub, "outermost " + arb + ": subdetector (1 DT, 2 CSC; 0 none)");
+    tab->addColumn<int>("seg1_station", s1St, "its station");
+    tab->addColumn<float>("seg1_x", s1X, "global x of the segment (cm)");
+    tab->addColumn<float>("seg1_y", s1Y, "global y of the segment (cm)");
+    tab->addColumn<float>("seg1_z", s1Z, "global z of the segment (cm)");
+    tab->addColumn<int>("seg2_subdet", s2Sub, "next " + arb + " (another station): subdetector (0 none)");
+    tab->addColumn<int>("seg2_station", s2St, "its station");
+    tab->addColumn<float>("seg2_x", s2X, "global x of the segment (cm)");
+    tab->addColumn<float>("seg2_y", s2Y, "global y of the segment (cm)");
+    tab->addColumn<float>("seg2_z", s2Z, "global z of the segment (cm)");
+    tab->addColumn<float>("segA_eta",
+                          segAEta,
+                          "direction at seg1: segment dX/dZ; dY/dZ from the segment (DT with z projection) or from "
+                          "the propagated track at that chamber; outward; -5 if not available");
+    tab->addColumn<float>("segA_phi", segAPhi, "phi of the same");
+    tab->addColumn<float>("segB_eta", segBEta, "direction at seg1 from both segment slopes; -5 if a projection is missing");
+    tab->addColumn<float>("segB_phi", segBPhi, "phi of the same");
+    tab->addColumn<float>("prop1_eta", prop1Eta, "momentum direction of the propagated track at the seg1 chamber; -5 if none");
+    tab->addColumn<float>("prop1_phi", prop1Phi, "phi of the same");
+    tab->addColumn<float>("sa_eta", saEta, "standalone track propagated to its outermost station; -5 if none");
+    tab->addColumn<float>("sa_phi", saPhi, "phi of the same");
+    tab->addColumn<int>("dirStatus",
+                        dStatus,
+                        "bits: 1 no arbitrated segment, 2 one station only, 4 propagation to seg1 failed, 8 no "
+                        "standalone track, 16 standalone direction failed");
+  }
 
   iEvent.put(std::move(tab));
 }
