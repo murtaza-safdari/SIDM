@@ -13,6 +13,18 @@ miniAODDSAMuonTable = cms.EDProducer("MiniAODDSAMuonTableProducer",
     displacedMuonTrackExtras = cms.InputTag("slimmedDisplacedMuonTrackExtras"),
     primaryVertex = cms.InputTag("offlineSlimmedPrimaryVertices"),
     beamspot = cms.InputTag("offlineBeamSpot"),
+    propagator = cms.string("SteppingHelixPropagatorAlong"),
+    # definition G, frozen on the AOD jobs of S1 and S2 (ctau 100 mm, lumis 838, 843): |segment - propagated DSA|
+    # local x, y window (cm), covering >= 99% of the DSA's own segments per station and pt bin; CSC segment count
+    # sum over stations of ceil(valid CSC hits / 6), equal to the count of the track's CSC segments for every DSA
+    # muon of those samples
+    windowDTx = cms.double(3.),
+    windowDTy = cms.double(5.),
+    windowCSCx = cms.double(3.),
+    windowCSCy = cms.double(5.),
+    requireHitStation = cms.bool(True),
+    cscCount = cms.string("ceil6"),
+    writeAux = cms.bool(True),
 )
 
 miniAODMuonExtendedTable = cms.EDProducer("MiniAODMuonExtendedTableProducer",
@@ -25,6 +37,7 @@ miniAODMuonExtendedTable = cms.EDProducer("MiniAODMuonExtendedTableProducer",
     jets = cms.InputTag("linkedObjects", "jets"),
     jetsFat = cms.InputTag("slimmedJetsAK8"),
     jetsSub = cms.InputTag("slimmedJetsAK8PFPuppiSoftDropPacked", "SubJets"),
+    propagator = cms.string("SteppingHelixPropagatorAlong"),
 )
 
 
@@ -37,6 +50,9 @@ def add_miniaod_dsa_tables(process, replace=False):
     """
     process.load("TrackingTools.TransientTrack.TransientTrackBuilder_cfi")
     process.load("TrackPropagation.SteppingHelixPropagator.SteppingHelixPropagatorAny_cfi")
+    process.load("TrackPropagation.SteppingHelixPropagator.SteppingHelixPropagatorAlong_cfi")
+    process.load("RecoMuon.DetLayers.muonDetLayerGeometry_cfi")
+    process.load("RecoTracker.TkDetLayers.trackerRecoGeometry_cfi")
     process.miniAODDSAMuonTable = miniAODDSAMuonTable.clone()
     process.miniAODMuonExtendedTable = miniAODMuonExtendedTable.clone()
     if replace:
@@ -49,6 +65,17 @@ def add_miniaod_dsa_tables(process, replace=False):
                 delattr(process, label)
     process.miniAODDSATask = cms.Task(process.miniAODDSAMuonTable, process.miniAODMuonExtendedTable)
     process.nanoTableTaskCommon.add(process.miniAODDSATask)
+    return process
+
+
+def add_lean_tables(process):
+    """Standard NANO plus the DSA muon kinematics (central simple table) and the two tables, as extensions of DSAMuon and
+    Muon, without the auxiliary rows: the content a MiniAOD-based production would add."""
+    from PhysicsTools.NanoAOD.custom_exo_cff import DSAmuonsSimpleTable
+    process.DSAmuonsSimpleTable = DSAmuonsSimpleTable.clone()
+    process = add_miniaod_dsa_tables(process, replace=True)
+    process.miniAODDSAMuonTable.writeAux = False
+    process.miniAODDSATask.add(process.DSAmuonsSimpleTable)
     return process
 
 

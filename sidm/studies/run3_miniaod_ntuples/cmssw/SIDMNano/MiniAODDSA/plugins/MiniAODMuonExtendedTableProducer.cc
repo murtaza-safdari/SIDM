@@ -1,6 +1,7 @@
 // Copy of PhysicsTools/NanoAOD/plugins/MuonExtendedTableProducer.cc (CMSSW_16_0_10) with the outer position
 // rebuilt from the chamber matches of the PAT muon (rbOuterEta, rbOuterPhi), which MiniAOD keeps, next to the
-// central outerEta/outerPhi that need the TrackExtra of the muon track.
+// central outerEta/outerPhi that need the TrackExtra of the muon track, and the momentum direction at the outermost
+// station (or tracker layer) with valid hits of that track found by propagation (gOuterEta, gOuterPhi).
 
 // system include files
 #include <memory>
@@ -29,7 +30,14 @@
 #include "DataFormats/VertexReco/interface/Vertex.h"
 #include "Geometry/Records/interface/GlobalTrackingGeometryRecord.h"
 
+#include "MagneticField/Records/interface/IdealMagneticFieldRecord.h"
+#include "RecoMuon/Records/interface/MuonRecoGeometryRecord.h"
+#include "RecoTracker/Record/interface/TrackerRecoGeometryRecord.h"
+#include "TrackingTools/Records/interface/TrackingComponentsRecord.h"
+#include "TrackingTools/TrajectoryState/interface/TrajectoryStateTransform.h"
+
 #include "SIDMNano/MiniAODDSA/interface/MuonSegmentTools.h"
+#include "SIDMNano/MiniAODDSA/interface/GeometricMatchTools.h"
 
 class MiniAODMuonExtendedTableProducer : public edm::global::EDProducer<> {
 public:
@@ -44,7 +52,11 @@ public:
         jetFatTag_(consumes<std::vector<pat::Jet>>(iConfig.getParameter<edm::InputTag>("jetsFat"))),
         jetSubTag_(consumes<std::vector<pat::Jet>>(iConfig.getParameter<edm::InputTag>("jetsSub"))),
         transientTrackBuilderToken_(esConsumes(edm::ESInputTag("", "TransientTrackBuilder"))),
-        geometryToken_(esConsumes()) {
+        geometryToken_(esConsumes()),
+        fieldToken_(esConsumes()),
+        propagatorToken_(esConsumes(edm::ESInputTag("", iConfig.getParameter<std::string>("propagator")))),
+        muonLayersToken_(esConsumes()),
+        trackerLayersToken_(esConsumes()) {
     produces<nanoaod::FlatTable>();
   }
 
@@ -61,6 +73,7 @@ public:
     desc.add<edm::InputTag>("jetsSub")->setComment("input sub jet collection");
     desc.add<std::string>("name")->setComment("name of the muon nanoaod::FlatTable we are extending");
     desc.add<bool>("extension", true)->setComment("whether the table extends an existing one");
+    desc.add<std::string>("propagator", "SteppingHelixPropagatorAlong")->setComment("propagator for gOuterEta/Phi");
     descriptions.add("miniAODMuonExtendedTable", desc);
   }
 
@@ -91,6 +104,10 @@ private:
   edm::EDGetTokenT<std::vector<pat::Jet>> jetSubTag_;
   edm::ESGetToken<TransientTrackBuilder, TransientTrackRecord> transientTrackBuilderToken_;
   edm::ESGetToken<GlobalTrackingGeometry, GlobalTrackingGeometryRecord> geometryToken_;
+  edm::ESGetToken<MagneticField, IdealMagneticFieldRecord> fieldToken_;
+  edm::ESGetToken<Propagator, TrackingComponentsRecord> propagatorToken_;
+  edm::ESGetToken<MuonDetLayerGeometry, MuonRecoGeometryRecord> muonLayersToken_;
+  edm::ESGetToken<GeometricSearchTracker, TrackerRecoGeometryRecord> trackerLayersToken_;
 };
 
 void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent, const edm::EventSetup& iSetup) const {
@@ -113,6 +130,10 @@ void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent
 
   const TransientTrackBuilder& builder = iSetup.getData(transientTrackBuilderToken_);
   const GlobalTrackingGeometry& geometry = iSetup.getData(geometryToken_);
+  const MagneticField* field = &iSetup.getData(fieldToken_);
+  std::unique_ptr<Propagator> propagator(iSetup.getData(propagatorToken_).clone());
+  const MuonDetLayerGeometry& muonLayers = iSetup.getData(muonLayersToken_);
+  const GeometricSearchTracker& trackerLayers = iSetup.getData(trackerLayersToken_);
 
   unsigned int nMuons = muons.size();
 
@@ -130,6 +151,8 @@ void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent
       trkNumTrkLayers(nMuons, -1), normChi2;
   std::vector<float> outerEta(nMuons, -5), outerPhi(nMuons, -5);
   std::vector<float> rbOuterEta(nMuons, -5), rbOuterPhi(nMuons, -5);
+  std::vector<float> gOuterEta(nMuons, -5), gOuterPhi(nMuons, -5);
+  std::vector<int> gOuterSubdet(nMuons, 0);
 
   for (unsigned int i = 0; i < nMuons; i++) {
     const pat::Muon& muon = muons[i];
@@ -201,6 +224,13 @@ void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent
       rbOuterEta[i] = rb.eta;
       rbOuterPhi[i] = rb.phi;
     }
+    auto g = sidmnano::outerDirection(
+        *track, trajectoryStateTransform::initialFreeState(*track, field), *propagator, muonLayers, trackerLayers);
+    if (g.subdet != 0) {
+      gOuterEta[i] = g.eta;
+      gOuterPhi[i] = g.phi;
+      gOuterSubdet[i] = g.subdet;
+    }
   }
 
   auto tab = std::make_unique<nanoaod::FlatTable>(nMuons, name_, false, extension_);
@@ -243,6 +273,12 @@ void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent
                         "eta of the propagated track at the matched chamber of the outermost station with valid "
                         "DT/CSC hits; -5 if none");
   tab->addColumn<float>("rbOuterPhi", rbOuterPhi, "phi of the same position; -5 if none");
+  tab->addColumn<float>("gOuterEta",
+                        gOuterEta,
+                        "eta of the momentum of the propagated track at the outermost station (tracker layer) with "
+                        "valid hits; -5 if none");
+  tab->addColumn<float>("gOuterPhi", gOuterPhi, "phi of the same momentum; -5 if none");
+  tab->addColumn<int>("gOuterSubdet", gOuterSubdet, "surface used: 1 DT, 2 CSC, 10+n tracker substructure n");
 
   iEvent.put(std::move(tab));
 }

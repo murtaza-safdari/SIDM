@@ -4,9 +4,14 @@
 //         available, i.e. on AOD), with the CSC segments counted correctly;
 //   ex_   the same algorithm on the hits reached through the displaced PAT muon of the track, accepting its extra
 //         only from slimmedDisplacedMuonTrackExtras (as on MiniAOD);
-//   rb1_, rb2_, rb3_  segments rebuilt from the segment matches of the displaced PAT muon (all matches; arbitrated
-//         ones; arbitrated ones in stations where the hit pattern has valid DT or CSC hits);
-//   rb_outerEta/Phi  global position of the propagated track at the matched chamber of the outermost station;
+//   rb3_  segments rebuilt from the arbitrated segment matches of the displaced PAT muon in stations where the hit
+//         pattern has valid DT or CSC hits (baseline of the displaced-muon proxy);
+//   rb_outerEta/Phi  global position of the displaced PAT muon's track at its matched chamber of the outermost station;
+//   G_    definition G, for every DSA track: segment counts from the hit pattern; a segment match of a PAT muon is
+//         shared when the DSA track, propagated from its reference point to that chamber, passes within a window of
+//         it, in a station where the DSA hit pattern has valid hits of that subdetector; G_outerEta/Phi: momentum
+//         direction of the propagated track at the outermost station with valid hits;
+//   and an auxiliary table <name>Seg with one row per (DSA track, PAT muon, chamber with segment matches, segment);
 //   the class of the track (1 = S: standalone-only displaced PAT muon with stored hits; 2 = T: global or
 //   tracker+standalone displaced PAT muon; 0 = N: anything else), the index and type of its displaced PAT muon,
 //   the kinematics of that muon's tracker track, and the DT and CSC station counts of the hit pattern.
@@ -35,8 +40,14 @@
 #include "DataFormats/VertexReco/interface/VertexFwd.h"
 #include "DataFormats/VertexReco/interface/Vertex.h"
 #include "Geometry/Records/interface/GlobalTrackingGeometryRecord.h"
+#include "MagneticField/Records/interface/IdealMagneticFieldRecord.h"
+#include "RecoMuon/Records/interface/MuonRecoGeometryRecord.h"
+#include "RecoTracker/Record/interface/TrackerRecoGeometryRecord.h"
+#include "TrackingTools/Records/interface/TrackingComponentsRecord.h"
+#include "TrackingTools/TrajectoryState/interface/TrajectoryStateTransform.h"
 
 #include "SIDMNano/MiniAODDSA/interface/MuonSegmentTools.h"
+#include "SIDMNano/MiniAODDSA/interface/GeometricMatchTools.h"
 
 namespace {
   // one set of segment columns: counts, five best PAT-muon matches, outer direction
@@ -63,6 +74,25 @@ namespace {
           auto [md, mc] = sidmnano::sharedSegments(patMuons[j], *segs, minPositionDiff);
           matches[j] = std::make_pair(md + mc, j);
         }
+        std::sort(matches.rbegin(), matches.rend());
+      }
+      for (int k = 0; k < 5; k++) {
+        match[k].push_back(matches[k].first);
+        matchIdx[k].push_back(matches[k].second);
+      }
+      outerEta.push_back(oEta);
+      outerPhi.push_back(oPhi);
+    }
+
+    // from the number of shared segments with each of the first five PAT muons (nullptr: not available)
+    void fillCounts(int d, int c, const std::vector<int>* shared, float oEta = -999, float oPhi = -999) {
+      std::vector<std::pair<float, float>> matches(5, std::make_pair(-1.0, -1.0));
+      nDT.push_back(d);
+      nCSC.push_back(c);
+      nSeg.push_back(d < 0 ? -1 : d + c);
+      if (shared != nullptr) {
+        for (unsigned int j = 0; j < shared->size() && j < 5; j++)
+          matches[j] = std::make_pair((*shared)[j], j);
         std::sort(matches.rbegin(), matches.rend());
       }
       for (int k = 0; k < 5; k++) {
@@ -108,8 +138,22 @@ public:
         vtxTag_(consumes<reco::VertexCollection>(iConfig.getParameter<edm::InputTag>("primaryVertex"))),
         bsTag_(consumes<reco::BeamSpot>(iConfig.getParameter<edm::InputTag>("beamspot"))),
         transientTrackBuilderToken_(esConsumes(edm::ESInputTag("", "TransientTrackBuilder"))),
-        geometryToken_(esConsumes()) {
+        geometryToken_(esConsumes()),
+        fieldToken_(esConsumes()),
+        propagatorToken_(esConsumes(edm::ESInputTag("", iConfig.getParameter<std::string>("propagator")))),
+        muonLayersToken_(esConsumes()),
+        trackerLayersToken_(esConsumes()),
+        window_{float(iConfig.getParameter<double>("windowDTx")),
+                float(iConfig.getParameter<double>("windowDTy")),
+                float(iConfig.getParameter<double>("windowCSCx")),
+                float(iConfig.getParameter<double>("windowCSCy")),
+                iConfig.getParameter<bool>("requireHitStation")},
+        cscCount_(iConfig.getParameter<std::string>("cscCount")),
+        writeAux_(iConfig.getParameter<bool>("writeAux")) {
+    if (cscCount_ != "stations" && cscCount_ != "stationRings" && cscCount_ != "ceil6")
+      throw cms::Exception("Configuration") << "cscCount must be stations, stationRings or ceil6";
     produces<nanoaod::FlatTable>();
+    produces<nanoaod::FlatTable>("seg");
   }
 
   ~MiniAODDSAMuonTableProducer() override {}
@@ -125,6 +169,15 @@ public:
         ->setComment("TrackExtras stored with the displaced PAT muons; only extras of this product are used for ex_");
     desc.add<edm::InputTag>("primaryVertex")->setComment("input primary vertex collection");
     desc.add<edm::InputTag>("beamspot")->setComment("input beamspot collection");
+    desc.add<std::string>("propagator", "SteppingHelixPropagatorAlong")->setComment("propagator for definition G");
+    desc.add<double>("windowDTx")->setComment("G: |dx| window for DT segments with a phi projection (cm)");
+    desc.add<double>("windowDTy")->setComment("G: |dy| window for DT segments with a z projection (cm)");
+    desc.add<double>("windowCSCx")->setComment("G: |dx| window for CSC segments (cm)");
+    desc.add<double>("windowCSCy")->setComment("G: |dy| window for CSC segments (cm)");
+    desc.add<bool>("requireHitStation", true)
+        ->setComment("G: share only in stations where the DSA hit pattern has valid hits of that subdetector");
+    desc.add<bool>("writeAux", true)->setComment("fill the auxiliary table (else it has no rows)");
+    desc.add<std::string>("cscCount", "stations")->setComment("G: CSC segment count, stations | stationRings | ceil6");
     descriptions.add("MiniAODDSAMuonTable", desc);
   }
 
@@ -147,6 +200,13 @@ private:
   edm::EDGetTokenT<reco::BeamSpot> bsTag_;
   edm::ESGetToken<TransientTrackBuilder, TransientTrackRecord> transientTrackBuilderToken_;
   edm::ESGetToken<GlobalTrackingGeometry, GlobalTrackingGeometryRecord> geometryToken_;
+  edm::ESGetToken<MagneticField, IdealMagneticFieldRecord> fieldToken_;
+  edm::ESGetToken<Propagator, TrackingComponentsRecord> propagatorToken_;
+  edm::ESGetToken<MuonDetLayerGeometry, MuonRecoGeometryRecord> muonLayersToken_;
+  edm::ESGetToken<GeometricSearchTracker, TrackerRecoGeometryRecord> trackerLayersToken_;
+  sidmnano::Window window_;
+  std::string cscCount_;
+  bool writeAux_;
 };
 
 void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, const edm::EventSetup& iSetup) const {
@@ -169,6 +229,11 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
 
   const TransientTrackBuilder& builder = iSetup.getData(transientTrackBuilderToken_);
   const GlobalTrackingGeometry& geometry = iSetup.getData(geometryToken_);
+  const MagneticField* field = &iSetup.getData(fieldToken_);
+  // the stepping-helix propagator keeps internal state: one copy per call
+  std::unique_ptr<Propagator> propagator(iSetup.getData(propagatorToken_).clone());
+  const MuonDetLayerGeometry& muonLayers = iSetup.getData(muonLayersToken_);
+  const GeometricSearchTracker& trackerLayers = iSetup.getData(trackerLayersToken_);
 
   unsigned int nDSAMuons = dsaMuons.size();
   unsigned int nMuons = patMuons.size();
@@ -202,7 +267,12 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
   std::vector<float> muonCSCMatch1, muonCSCMatch1idx, muonCSCMatch2, muonCSCMatch2idx, muonCSCMatch3, muonCSCMatch3idx;
   std::vector<float> nSegments, nDTSegments, nCSCSegments;
 
-  SegmentColumns refCols, exCols, rbCols[3];
+  SegmentColumns refCols, exCols, rb3Cols, gCols;
+  std::vector<int> gNCSCStations, gNCSCStationRings, gNCSCCeil6, gOuterSubdet, gOuterStation;
+  // auxiliary table
+  std::vector<int> aDsa, aMu, aRawId, aSubdet, aStation, aSeg, aHasPhi, aHasZed, aMask, aHitStation, aIsRef, aPropOk,
+      aShared;
+  std::vector<float> aDx, aDy, aSigX, aSigY, aSegXErr, aSegYErr, aDDXDZ, aDDYDZ;
   std::vector<float> refOuterPosEta, refOuterPosPhi, rbOuterEta, rbOuterPhi;
   std::vector<int> rbOuterSubdet, rbOuterStation;
   std::vector<int> dsaClass, dispMuIdx, dispMuIdxRef, dispMuNCand, dispMuType;
@@ -297,8 +367,11 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
     nCSCSegments.push_back(nCSCSegments_);
 
     // ---- ref_: hits of the track's own extra ----
-    if (dsaMuon.extra().isNonnull() && dsaMuon.extra().isAvailable()) {
+    std::vector<sidmnano::Segment> refSegs;
+    bool refAvailable = dsaMuon.extra().isNonnull() && dsaMuon.extra().isAvailable();
+    if (refAvailable) {
       auto segs = sidmnano::segmentsFromHits(dsaMuon);
+      refSegs = segs;
       refCols.fill(&segs, patMuons, minPositionDiffForMatching, dsaMuon.outerEta(), dsaMuon.outerPhi());
       refOuterPosEta.push_back(dsaMuon.outerPosition().eta());
       refOuterPosPhi.push_back(dsaMuon.outerPosition().phi());
@@ -355,16 +428,11 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
       else if (dmu.isGlobalMuon() || (dmu.isTrackerMuon() && dmu.isStandAloneMuon()))
         cls = 2;
 
-      // ---- rb: segments from the segment matches of the PAT muon ----
+      // ---- rb3: arbitrated segment matches of the PAT muon in stations with valid hits ----
       auto hitStations = sidmnano::stationsWithValidHits(dsaMuon.hitPattern());
       auto outer = sidmnano::outerPositionFromMatches(dmu, dsaMuon.hitPattern(), geometry);
-      const sidmnano::SegmentSelection sels[3] = {sidmnano::SegmentSelection::All,
-                                                  sidmnano::SegmentSelection::Arbitrated,
-                                                  sidmnano::SegmentSelection::ArbitratedInHitStations};
-      for (int v = 0; v < 3; v++) {
-        auto segs = sidmnano::segmentsFromMatches(dmu, sels[v], hitStations);
-        rbCols[v].fill(&segs, patMuons, minPositionDiffForMatching);
-      }
+      auto segs = sidmnano::segmentsFromMatches(dmu, sidmnano::SegmentSelection::ArbitratedInHitStations, hitStations);
+      rb3Cols.fill(&segs, patMuons, minPositionDiffForMatching);
       rbOuterEta.push_back(outer.eta);
       rbOuterPhi.push_back(outer.phi);
       rbOuterSubdet.push_back(outer.subdet);
@@ -376,14 +444,84 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
       dispMuTrkEta.push_back(-999);
       dispMuTrkPhi.push_back(-999);
       exCols.fill(nullptr, patMuons, minPositionDiffForMatching);
-      for (int v = 0; v < 3; v++)
-        rbCols[v].fill(nullptr, patMuons, minPositionDiffForMatching);
+      rb3Cols.fill(nullptr, patMuons, minPositionDiffForMatching);
       rbOuterEta.push_back(-999);
       rbOuterPhi.push_back(-999);
       rbOuterSubdet.push_back(0);
       rbOuterStation.push_back(0);
     }
     dsaClass.push_back(cls);
+
+    // ---- G: hit-pattern counts, propagation to the chambers of the PAT muons' segment matches ----
+    auto hpc = sidmnano::hitPatternCounts(dsaMuon.hitPattern());
+    int gCSC = cscCount_ == "stations" ? hpc.nCSCStations
+               : cscCount_ == "stationRings" ? hpc.nCSCStationRings : hpc.nCSCCeil6;
+    gNCSCStations.push_back(hpc.nCSCStations);
+    gNCSCStationRings.push_back(hpc.nCSCStationRings);
+    gNCSCCeil6.push_back(hpc.nCSCCeil6);
+    FreeTrajectoryState fts = trajectoryStateTransform::initialFreeState(dsaMuon, field);
+    auto hitStationsG = sidmnano::stationsWithValidHits(dsaMuon.hitPattern());
+    std::map<uint32_t, sidmnano::ChamberState> chamberCache;
+    std::vector<int> shared;
+    for (unsigned int j = 0; j < nMuons && j < 5; j++) {
+      int nShared = 0;
+      for (auto const& chamber : patMuons[j].matches()) {
+        int subdet = chamber.detector();
+        if ((subdet != MuonSubdetId::DT && subdet != MuonSubdetId::CSC) || chamber.segmentMatches.empty())
+          continue;
+        uint32_t raw = chamber.id.rawId();
+        auto it = chamberCache.find(raw);
+        if (it == chamberCache.end())
+          it = chamberCache.emplace(raw, sidmnano::propagateToChamber(fts, chamber.id, *propagator, geometry)).first;
+        const sidmnano::ChamberState& st = it->second;
+        bool inHit = hitStationsG.count({subdet, chamber.station()}) > 0;
+        bool chamberShared = false;
+        for (unsigned int k = 0; k < chamber.segmentMatches.size(); k++) {
+          auto const& seg = chamber.segmentMatches[k];
+          float dx = st.ok ? seg.x - st.x : -999, dy = st.ok ? seg.y - st.y : -999;
+          bool pass = st.ok && (inHit || !window_.requireHitStation) && sidmnano::insideWindow(window_, subdet, seg, dx, dy);
+          chamberShared |= pass;
+          int isRef = -1;
+          if (refAvailable) {
+            isRef = 0;
+            for (auto const& r : refSegs)
+              if (r.rawId == raw && std::fabs(seg.x - r.x) < minPositionDiffForMatching &&
+                  std::fabs(seg.y - r.y) < minPositionDiffForMatching)
+                isRef = 1;
+          }
+          if (!writeAux_)
+            continue;
+          aDsa.push_back(i);
+          aMu.push_back(j);
+          aRawId.push_back(int(raw));
+          aSubdet.push_back(subdet);
+          aStation.push_back(chamber.station());
+          aSeg.push_back(k);
+          aHasPhi.push_back(seg.hasPhi());
+          aHasZed.push_back(seg.hasZed());
+          aMask.push_back(int(seg.mask));
+          aHitStation.push_back(inHit);
+          aIsRef.push_back(isRef);
+          aPropOk.push_back(st.ok);
+          aShared.push_back(pass);
+          aDx.push_back(dx);
+          aDy.push_back(dy);
+          aSigX.push_back(st.sigmaX);
+          aSigY.push_back(st.sigmaY);
+          aSegXErr.push_back(seg.xErr);
+          aSegYErr.push_back(seg.yErr);
+          aDDXDZ.push_back(st.ok ? seg.dXdZ - st.dXdZ : -999);
+          aDDYDZ.push_back(st.ok ? seg.dYdZ - st.dYdZ : -999);
+        }
+        if (chamberShared)
+          nShared++;
+      }
+      shared.push_back(nShared);
+    }
+    auto gOuter = sidmnano::outerDirection(dsaMuon, fts, *propagator, muonLayers, trackerLayers);
+    gCols.fillCounts(hpc.nDTStations, gCSC, &shared, gOuter.eta, gOuter.phi);
+    gOuterSubdet.push_back(gOuter.subdet);
+    gOuterStation.push_back(gOuter.station);
   }
 
   auto dsaMuonTab = std::make_unique<nanoaod::FlatTable>(dsaMuons.size(), name_, false, extension_);
@@ -441,9 +579,13 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
   dsaMuonTab->addColumn<float>("ref_outerPosEta", refOuterPosEta, "eta of the outermost hit position (own extra)");
   dsaMuonTab->addColumn<float>("ref_outerPosPhi", refOuterPosPhi, "phi of the outermost hit position (own extra)");
   exCols.addTo(*dsaMuonTab, "ex_", true, "hits through the displaced PAT muon, stored extras only");
-  rbCols[0].addTo(*dsaMuonTab, "rb1_", false, "all segment matches of the displaced PAT muon");
-  rbCols[1].addTo(*dsaMuonTab, "rb2_", false, "arbitrated segment matches of the displaced PAT muon");
-  rbCols[2].addTo(*dsaMuonTab, "rb3_", false, "arbitrated segment matches in stations with valid hits");
+  rb3Cols.addTo(*dsaMuonTab, "rb3_", false, "arbitrated segment matches in stations with valid hits");
+  gCols.addTo(*dsaMuonTab, "G_", true, "definition G");
+  dsaMuonTab->addColumn<int>("G_nCSCStations", gNCSCStations, "CSC stations with valid hits");
+  dsaMuonTab->addColumn<int>("G_nCSCStationRings", gNCSCStationRings, "distinct CSC (station, ring) with valid hits");
+  dsaMuonTab->addColumn<int>("G_nCSCCeil6", gNCSCCeil6, "sum over CSC stations of ceil(valid hits / 6)");
+  dsaMuonTab->addColumn<int>("G_outerSubdet", gOuterSubdet, "subdetector of the outer surface (1 DT, 2 CSC, 10+n tracker)");
+  dsaMuonTab->addColumn<int>("G_outerStation", gOuterStation, "station (layer) of the outer surface");
   dsaMuonTab->addColumn<float>(
       "rb_outerEta", rbOuterEta, "eta of the propagated track at the matched chamber of the outermost station");
   dsaMuonTab->addColumn<float>(
@@ -464,6 +606,30 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
   dsaMuonTab->addColumn<int>("nCSCStations", nCSCStations, "CSC stations with valid hits");
 
   iEvent.put(std::move(dsaMuonTab));
+
+  auto segTab = std::make_unique<nanoaod::FlatTable>(aDsa.size(), name_ + "Seg", false, false);
+  segTab->addColumn<int>("dsaIdx", aDsa, "index of the DSA muon");
+  segTab->addColumn<int>("muIdx", aMu, "index of the PAT muon (first five)");
+  segTab->addColumn<int>("rawId", aRawId, "chamber raw DetId");
+  segTab->addColumn<int>("subdet", aSubdet, "1 DT, 2 CSC");
+  segTab->addColumn<int>("station", aStation, "station");
+  segTab->addColumn<int>("seg", aSeg, "index of the segment match in the chamber match");
+  segTab->addColumn<float>("dx", aDx, "segment local x - propagated DSA local x (cm); -999 if propagation failed");
+  segTab->addColumn<float>("dy", aDy, "segment local y - propagated DSA local y (cm)");
+  segTab->addColumn<float>("sigX", aSigX, "propagated DSA local x uncertainty (cm)");
+  segTab->addColumn<float>("sigY", aSigY, "propagated DSA local y uncertainty (cm)");
+  segTab->addColumn<float>("segXErr", aSegXErr, "segment x uncertainty (cm)");
+  segTab->addColumn<float>("segYErr", aSegYErr, "segment y uncertainty (cm)");
+  segTab->addColumn<float>("dDXDZ", aDDXDZ, "segment dX/dZ - propagated dX/dZ");
+  segTab->addColumn<float>("dDYDZ", aDDYDZ, "segment dY/dZ - propagated dY/dZ");
+  segTab->addColumn<int>("hasPhi", aHasPhi, "segment has a phi projection");
+  segTab->addColumn<int>("hasZed", aHasZed, "segment has a z projection");
+  segTab->addColumn<int>("mask", aMask, "segment match mask bits");
+  segTab->addColumn<int>("hitStation", aHitStation, "DSA hit pattern has valid hits of this subdetector and station");
+  segTab->addColumn<int>("isRef", aIsRef, "segment is a hit of the DSA track (own extra); -1 if not available");
+  segTab->addColumn<int>("propOk", aPropOk, "propagation to the chamber succeeded");
+  segTab->addColumn<int>("shared", aShared, "counted as shared by G with the configured window");
+  iEvent.put(std::move(segTab), "seg");
 }
 
 bool MiniAODDSAMuonTableProducer::passesDisplacedID(const reco::Track& dsaMuon) const {
