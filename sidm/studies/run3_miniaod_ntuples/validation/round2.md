@@ -171,7 +171,7 @@ the lean output still carries. The EXO flavour on MiniAOD costs 1.38-1.42 s/even
 Ten chosen at random (seed 7) from s2a (3), s2b (2), s3 (5), printed in full (event, DSA muon, the first five PF
 muons with shared counts and outer dR, every auxiliary row) in `disagreements_s2.txt`, `disagreements_s3.txt`. All ten
 are "reference removes, G keeps". In eight, both algorithms share the same number of segments with a good PF muon of pt
-5-10 GeV (one at 13 GeV, one at 17 GeV), and the outer dR is 0.002-0.03 for the reference against 0.11-0.19 for G:
+5-10 GeV (one at 13 GeV, one at 17 GeV), and the outer dR is 0.002-0.032 for the reference against 0.11-0.19 for G:
 the propagated PF direction crosses dR = 0.1. In s3 two of the five also have fewer shared chambers in G (3 against 1,
 3 against 2), in the endcap and barrel, DSA pt 13-14 GeV.
 
