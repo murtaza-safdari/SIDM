@@ -14,109 +14,127 @@
     "identical": 345722,
     "within1pct": 345722,
     "n": 345722,
-    "maxdiff": 0.0
-   },
-   "pt": {
-    "identical": 345722,
-    "within1pct": 345722,
-    "n": 345722,
-    "maxdiff": 0.020434235222637653
-   },
-   "eta": {
-    "identical": 345722,
-    "within1pct": 345722,
-    "n": 345722,
-    "maxdiff": 2.379985097888948e-07
-   },
-   "phi": {
-    "identical": 345722,
-    "within1pct": 345722,
-    "n": 345722,
-    "maxdiff": 1.1920893694394863e-07
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 1.0
    },
    "trkNumPlanes": {
     "identical": 345722,
     "within1pct": 345722,
     "n": 345722,
-    "maxdiff": 0.0
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 4.0
    },
    "trkNumHits": {
     "identical": 345722,
     "within1pct": 345722,
     "n": 345722,
-    "maxdiff": 0.0
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 20.0
    },
    "trkNumDTHits": {
     "identical": 345722,
     "within1pct": 345722,
     "n": 345722,
-    "maxdiff": 0.0
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 0.0
    },
    "trkNumCSCHits": {
     "identical": 345722,
     "within1pct": 345722,
     "n": 345722,
-    "maxdiff": 0.0
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 18.0
    },
    "ndof": {
     "identical": 345722,
     "within1pct": 345722,
     "n": 345722,
-    "maxdiff": 0.0
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 11.0
    },
    "displacedID": {
     "identical": 345722,
     "within1pct": 345722,
     "n": 345722,
-    "maxdiff": 0.0
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 1.0
+   },
+   "pt": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 0.020434235222637653,
+    "abs_value_at_maxdiff": 3905356.229565765
+   },
+   "eta": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 2.379985097888948e-07,
+    "abs_value_at_maxdiff": 4.272806405601049
+   },
+   "phi": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 1.1920893694394863e-07,
+    "abs_value_at_maxdiff": 2.0441480875011733
    },
    "ptErr": {
     "identical": 345722,
     "within1pct": 345722,
     "n": 345722,
-    "maxdiff": 28788.920166015625
+    "maxdiff": 28788.920166015625,
+    "abs_value_at_maxdiff": 875423960971.0798
    },
    "normChi2": {
     "identical": 345722,
     "within1pct": 345722,
     "n": 345722,
-    "maxdiff": 0.9708251953125
+    "maxdiff": 0.9708251953125,
+    "abs_value_at_maxdiff": 17888566.970825195
    },
    "chi2": {
     "identical": 345722,
     "within1pct": 345722,
     "n": 345722,
-    "maxdiff": 0.0
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 7.030064105987549
    },
    "dxy": {
     "identical": 345722,
     "within1pct": 345722,
     "n": 345722,
-    "maxdiff": 3.0512259172610356e-05
+    "maxdiff": 3.0512259172610356e-05,
+    "abs_value_at_maxdiff": 566.2284240669467
    },
    "dz": {
     "identical": 345722,
     "within1pct": 345722,
     "n": 345722,
-    "maxdiff": 0.0007773929828545079
+    "maxdiff": 0.0007773929828545079,
+    "abs_value_at_maxdiff": 17866.716019482017
    },
    "vx": {
     "identical": 345722,
     "within1pct": 345722,
     "n": 345722,
-    "maxdiff": 0.0
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 0.9994785189628601
    },
    "vy": {
     "identical": 345722,
     "within1pct": 345722,
     "n": 345722,
-    "maxdiff": 0.0
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 2.00561785697937
    },
    "vz": {
     "identical": 345722,
     "within1pct": 345722,
     "n": 345722,
-    "maxdiff": 0.0
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 9.887343406677246
    }
   }
  },
@@ -125,97 +143,114 @@
   "slimmed": 556271,
   "slimmed_sel": 256283,
   "events_equal_multiplicity": 114133,
-  "matched_one": 256281,
+  "matched_one_any_position": 256281,
+  "matched_several_any_position": 2,
+  "rows_compared": 256283,
   "columns": {
    "charge": {
-    "identical": 256281,
-    "within1pct": 256281,
-    "n": 256281,
-    "maxdiff": 0.0
-   },
-   "pt": {
-    "identical": 256281,
-    "within1pct": 256281,
-    "n": 256281,
-    "maxdiff": 0.0
-   },
-   "eta": {
-    "identical": 141,
-    "within1pct": 256281,
-    "n": 256281,
-    "maxdiff": 0.000453948974609375
-   },
-   "phi": {
-    "identical": 120,
-    "within1pct": 256281,
-    "n": 256281,
-    "maxdiff": 0.000244140625
+    "identical": 256283,
+    "within1pct": 256283,
+    "n": 256283,
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 1.0
    },
    "looseId": {
-    "identical": 256281,
-    "within1pct": 256281,
-    "n": 256281,
-    "maxdiff": 0.0
+    "identical": 256283,
+    "within1pct": 256283,
+    "n": 256283,
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 1.0
    },
    "isGlobal": {
-    "identical": 256281,
-    "within1pct": 256281,
-    "n": 256281,
-    "maxdiff": 0.0
+    "identical": 256283,
+    "within1pct": 256283,
+    "n": 256283,
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 1.0
    },
    "isTracker": {
-    "identical": 256281,
-    "within1pct": 256281,
-    "n": 256281,
-    "maxdiff": 0.0
+    "identical": 256283,
+    "within1pct": 256283,
+    "n": 256283,
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 1.0
    },
    "isStandalone": {
-    "identical": 256281,
-    "within1pct": 256281,
-    "n": 256281,
-    "maxdiff": 0.0
+    "identical": 256283,
+    "within1pct": 256283,
+    "n": 256283,
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 1.0
    },
    "isPFcand": {
-    "identical": 256281,
-    "within1pct": 256281,
-    "n": 256281,
-    "maxdiff": 0.0
+    "identical": 256283,
+    "within1pct": 256283,
+    "n": 256283,
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 1.0
    },
    "trkNumDTHits": {
-    "identical": 256281,
-    "within1pct": 256281,
-    "n": 256281,
-    "maxdiff": 0.0
+    "identical": 256283,
+    "within1pct": 256283,
+    "n": 256283,
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 0.0
    },
    "trkNumCSCHits": {
-    "identical": 256281,
-    "within1pct": 256281,
-    "n": 256281,
-    "maxdiff": 0.0
+    "identical": 256283,
+    "within1pct": 256283,
+    "n": 256283,
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 24.0
    },
    "trkNumPlanes": {
-    "identical": 256281,
-    "within1pct": 256281,
-    "n": 256281,
-    "maxdiff": 0.0
+    "identical": 256283,
+    "within1pct": 256283,
+    "n": 256283,
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 4.0
    },
    "trkNumHits": {
-    "identical": 256281,
-    "within1pct": 256281,
-    "n": 256281,
-    "maxdiff": 0.0
+    "identical": 256283,
+    "within1pct": 256283,
+    "n": 256283,
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 24.0
+   },
+   "pt": {
+    "identical": 256283,
+    "within1pct": 256283,
+    "n": 256283,
+    "maxdiff": 0.0,
+    "abs_value_at_maxdiff": 54.86993408203125
+   },
+   "eta": {
+    "identical": 256283,
+    "within1pct": 256283,
+    "n": 256283,
+    "maxdiff": 0.000453948974609375,
+    "abs_value_at_maxdiff": 4.899936676025391
+   },
+   "phi": {
+    "identical": 256283,
+    "within1pct": 256283,
+    "n": 256283,
+    "maxdiff": 0.000244140625,
+    "abs_value_at_maxdiff": 3.039306640625
    },
    "outerEta": {
-    "identical": 39657,
-    "within1pct": 39657,
-    "n": 256281,
-    "maxdiff": 9.19128942489624
+    "identical": 39659,
+    "within1pct": 39659,
+    "n": 256283,
+    "maxdiff": 9.19128942489624,
+    "abs_value_at_maxdiff": 5.0
    },
    "outerPhi": {
-    "identical": 39657,
-    "within1pct": 39657,
-    "n": 256281,
-    "maxdiff": 8.141546249389648
+    "identical": 39659,
+    "within1pct": 39659,
+    "n": 256283,
+    "maxdiff": 8.141546249389648,
+    "abs_value_at_maxdiff": 5.0
    }
   },
   "good_pf": {
@@ -283,24 +318,63 @@
  },
  "checks": [
   {
+   "name": "event sets: only in ntuples, only in MiniAOD, duplicated keys ntuples, duplicated keys MiniAOD",
+   "pass": true,
+   "value": "0, 0, 0, 0",
+   "only_ntuple": 0,
+   "only_mini": 0,
+   "dup_ntuple": 0,
+   "dup_mini": 0
+  },
+  {
    "name": "events with equal DSA multiplicity",
+   "pass": true,
+   "value": "114133/114133",
    "n": 114133,
    "of": 114133
   },
   {
    "name": "DSA rows matching in order",
+   "pass": true,
+   "value": "345722/345722",
    "n": 345722,
    "of": 345722
   },
   {
+   "name": "DSA columns identical in every matched row (345722 rows)",
+   "pass": true,
+   "value": "18/18 columns",
+   "n": 18,
+   "of": 18,
+   "failing": []
+  },
+  {
    "name": "events with equal Muon multiplicity (re-selected slimmedMuons)",
+   "pass": true,
+   "value": "114133/114133",
    "n": 114133,
    "of": 114133
   },
   {
+   "name": "Muon rows: charge, pt (float32) and the other 9 MU_INT columns identical",
+   "pass": true,
+   "value": "256283/256283",
+   "n": 256283,
+   "of": 256283
+  },
+  {
+   "name": "Muon rows: eta, phi equal to the 12-bit reduction of float32(MiniAOD)",
+   "pass": true,
+   "value": "256283/256283",
+   "n": 256283,
+   "of": 256283
+  },
+  {
    "name": "common events >= 20000",
+   "pass": true,
+   "value": "114133",
    "n": 114133,
-   "of": 20000
+   "threshold": 20000
   }
  ],
  "result": "identical"

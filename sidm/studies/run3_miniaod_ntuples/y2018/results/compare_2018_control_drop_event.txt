@@ -1,0 +1,207 @@
+ntuples: output_300.root, output_420.root, output_556.root
+MiniAOD dumps: 81B440EF-75AF-CA42-B423-3D7C892E0304_drop_event.npz, AD383BBF-7094-A041-9224-2C879B22C5A0.npz, D3643C71-4596-3748-9625-461DC989F61A.npz
+== Events
+ntuple events 114133 (duplicated keys 0), MiniAOD events read in the ntuple lumis 114132 (duplicated keys 0)
+common 114132; only in ntuple 1; only in MiniAOD 0
+common events: runs 319639, 319687, 319912, 319941, 320039; distinct (run, luminosity block) pairs 87
+
+== DSA tracks: DSAMuon (ntuple) vs displacedStandAloneMuons (MiniAOD)
+events with equal multiplicity 114132/114132 (100.000%); DSA rows ntuple 345720, MiniAOD 345720
+   n(ntuple) - n(MiniAOD): +0: 114132
+row-by-row in collection order (equal-multiplicity events): same charge; |dpT|/pT(MiniAOD), |deta|, |dphi| <= 0.0001: 345720/345720 (100.000%)
+ntuple rows with a MiniAOD row matching in any position: 345720/345720 (100.000%)
+   charge, pt, eta, phi define the row match (tolerance above); float32 identity is stricter
+-- DSA columns of the matched rows (displacedID recomputed from the MiniAOD track): 345720 rows
+   identical: integers equal, floats equal in float32; max |diff| in double precision before the float32 cast
+   column                       identical             within 1%    max |diff|
+   charge          345720/345720 (100.000%)345720/345720 (100.000%)             0
+   trkNumPlanes    345720/345720 (100.000%)345720/345720 (100.000%)             0
+   trkNumHits      345720/345720 (100.000%)345720/345720 (100.000%)             0
+   trkNumDTHits    345720/345720 (100.000%)345720/345720 (100.000%)             0
+   trkNumCSCHits   345720/345720 (100.000%)345720/345720 (100.000%)             0
+   ndof            345720/345720 (100.000%)345720/345720 (100.000%)             0
+   displacedID     345720/345720 (100.000%)345720/345720 (100.000%)             0
+   pt              345720/345720 (100.000%)345720/345720 (100.000%)       0.02043
+   eta             345720/345720 (100.000%)345720/345720 (100.000%)      2.38e-07
+   phi             345720/345720 (100.000%)345720/345720 (100.000%)     1.192e-07
+   ptErr           345720/345720 (100.000%)345720/345720 (100.000%)     2.879e+04
+   normChi2        345720/345720 (100.000%)345720/345720 (100.000%)        0.9708
+   chi2            345720/345720 (100.000%)345720/345720 (100.000%)             0
+   dxy             345720/345720 (100.000%)345720/345720 (100.000%)     3.051e-05
+   dz              345720/345720 (100.000%)345720/345720 (100.000%)     0.0007774
+   vx              345720/345720 (100.000%)345720/345720 (100.000%)             0
+   vy              345720/345720 (100.000%)345720/345720 (100.000%)             0
+   vz              345720/345720 (100.000%)345720/345720 (100.000%)             0
+   MiniAOD DSA tracks with TrackExtra available: 0/345720 (0.000%)
+   ntuple DSAMuon_outerEta: == -5 0, non-finite 0, of 345720
+   ntuple DSAMuon_outerPhi: == -5 0, non-finite 0, of 345720
+
+== PF muons: Muon (ntuple) vs slimmedMuons (MiniAOD)
+slimmedMuons 556269, of which pass the NanoAOD Muon selection (pt > 15 || (pt > 3 && (loose|soft|softMva|highPt|trkHighPt))) 256281; ntuple Muon rows 256281
+events with n(Muon) == n(selected slimmedMuons) 114132/114132 (100.000%); == n(all slimmedMuons) 14534/114132 (12.734%)
+diagnostic: ntuple Muon rows with exactly one matching selected slimmedMuon in any position (charge, |dpT|/pT(MiniAOD) <= 0.0001, |deta|, |dphi| <= max(0.0001, 2^-11 |value|)): 256279/256281 (99.999%); none 0, several 2
+-- Muon row i vs the i-th selected slimmedMuon, events of equal multiplicity (trkNum*: global track if global, else standalone, else tunePMuonBestTrack; outerEta/Phi -5 without TrackExtra): 256281 rows
+   identical: integers equal, floats equal in float32, eta, phi equal to the 12-bit reduction of float32(MiniAOD); max |diff| in double precision before the float32 cast
+   column                       identical             within 1%    max |diff|
+   charge          256281/256281 (100.000%)256281/256281 (100.000%)             0
+   looseId         256281/256281 (100.000%)256281/256281 (100.000%)             0
+   isGlobal        256281/256281 (100.000%)256281/256281 (100.000%)             0
+   isTracker       256281/256281 (100.000%)256281/256281 (100.000%)             0
+   isStandalone    256281/256281 (100.000%)256281/256281 (100.000%)             0
+   isPFcand        256281/256281 (100.000%)256281/256281 (100.000%)             0
+   trkNumDTHits    256281/256281 (100.000%)256281/256281 (100.000%)             0
+   trkNumCSCHits   256281/256281 (100.000%)256281/256281 (100.000%)             0
+   trkNumPlanes    256281/256281 (100.000%)256281/256281 (100.000%)             0
+   trkNumHits      256281/256281 (100.000%)256281/256281 (100.000%)             0
+   pt              256281/256281 (100.000%)256281/256281 (100.000%)             0
+   eta             256281/256281 (100.000%)256281/256281 (100.000%)     0.0004539
+   phi             256281/256281 (100.000%)256281/256281 (100.000%)     0.0002441
+   outerEta        39657/256281 (15.474%)39657/256281 (15.474%)         9.191
+   outerPhi        39657/256281 (15.474%)39657/256281 (15.474%)         8.142
+   largest |diff| of eta: 0.0004539 at |eta(MiniAOD)| = 4.89994
+   largest |diff| of phi: 0.0002441 at |phi(MiniAOD)| = 3.03931
+   outerEta and outerPhi are not part of the conditions: MiniAOD keeps no TrackExtra for most muons
+   ntuple Muon_outerEta == -5: 30531/256281 (11.913%); MiniAOD outerEta == -5 (no TrackExtra in MiniAOD): 247155/256281 (96.439%)
+   rows where MiniAOD has the TrackExtra: 9126; outerEta and outerPhi identical (float32) in 9126 of them
+-- good PF muons (PF cuts) from the ntuple and from MiniAOD; the ntuple stores eta with 12 mantissa bits
+   without eta-phi veto: ntuple 178944, MiniAOD 178940; compared rows good on one side only 4; compared rows crossing |eta| = 2.4 through the rounding 11 (of which good on one side only 4)
+   with eta-phi veto: ntuple 175138, MiniAOD 175134; compared rows good on one side only 4; compared rows crossing |eta| = 2.4 through the rounding 11 (of which good on one side only 4)
+
+== Stored cross-cleaning columns (ntuple)
+   DSAMuon_muonCSCMatch1       float[]
+   DSAMuon_muonCSCMatch1idx    float[]
+   DSAMuon_muonCSCMatch2       float[]
+   DSAMuon_muonCSCMatch2idx    float[]
+   DSAMuon_muonCSCMatch3       float[]
+   DSAMuon_muonCSCMatch3idx    float[]
+   DSAMuon_muonDTMatch1        float[]
+   DSAMuon_muonDTMatch1idx     float[]
+   DSAMuon_muonDTMatch2        float[]
+   DSAMuon_muonDTMatch2idx     float[]
+   DSAMuon_muonDTMatch3        float[]
+   DSAMuon_muonDTMatch3idx     float[]
+   DSAMuon_muonMatch1          float[]
+   DSAMuon_muonMatch1idx       float[]
+   DSAMuon_muonMatch2          float[]
+   DSAMuon_muonMatch2idx       float[]
+   DSAMuon_muonMatch3          float[]
+   DSAMuon_muonMatch3idx       float[]
+   DSAMuon_muonMatch4          float[]
+   DSAMuon_muonMatch4idx       float[]
+   DSAMuon_muonMatch5          float[]
+   DSAMuon_muonMatch5idx       float[]
+   DSAMuon_nCSCSegments        float[]
+   DSAMuon_nDTSegments         float[]
+   DSAMuon_nSegments           float[]
+   DSAMuon_outerEta            float[]
+   DSAMuon_outerPhi            float[]
+   DSAMuon_trkNumCSCHits       float[]
+   DSAMuon_trkNumDTHits        float[]
+   DSAMuon_trkNumHits          float[]
+   DSAMuon_trkNumPlanes        float[]
+   Muon_dsaMatch1              float[]
+   Muon_dsaMatch1idx           float[]
+   Muon_dsaMatch2              float[]
+   Muon_dsaMatch2idx           float[]
+   Muon_dsaMatch3              float[]
+   Muon_dsaMatch3idx           float[]
+   Muon_dsaMatch4              float[]
+   Muon_dsaMatch4idx           float[]
+   Muon_dsaMatch5              float[]
+   Muon_dsaMatch5idx           float[]
+   Muon_outerEta               float[]
+   Muon_outerPhi               float[]
+   Muon_trkNumCSCHits          float[]
+   Muon_trkNumDTHits           float[]
+   Muon_trkNumHits             float[]
+   Muon_trkNumPixelHits        float[]
+   Muon_trkNumPlanes           float[]
+   Muon_trkNumTrkLayers        float[]
+-- cut 'all' from the stored columns on selected DSA muons (pT > 10, |eta| < 2.4, displaced ID), split by the DSA eta-phi veto region; 'near' = with a good PF muon (same PF cuts) within dR < 0.4 at the vertex
+   PF cuts without eta-phi veto, DSA outside the DSA veto region: selected 95568, kept 3634, near 92896, kept and near 1182
+   PF cuts without eta-phi veto, DSA inside the DSA veto region: selected 2419, kept 144, near 2320, kept and near 49
+   PF cuts without eta-phi veto: events with more than 5 Muon rows 559, selected DSA muons in them 632; selected DSA muons kept whose good PF muons within dR < 0.4 all sit at Muon row 5 or later: 30 (outside the DSA veto region 29)
+   PF cuts with eta-phi veto, DSA outside the DSA veto region (analysis configuration): selected 95568, kept 3882, near 92672, kept and near 1200
+   PF cuts with eta-phi veto, DSA inside the DSA veto region: selected 2419, kept 2169, near 324, kept and near 79
+   PF cuts with eta-phi veto: events with more than 5 Muon rows 559, selected DSA muons in them 632; selected DSA muons kept whose good PF muons within dR < 0.4 all sit at Muon row 5 or later: 29 (outside the DSA veto region 29)
+-- nSegments (rows) vs DT+CSC stations with valid hits (MiniAOD hitPattern), all matched DSA rows (values >= 12 in the last bin); 345720 rows; diagonal 318397/345720 (92.097%)
+                0       1       2       3       4       5
+        0   21361       0       0       0       0       0
+        1       0   45987       0       0       0       0
+        2       0     374   60988       0       0       0
+        3       0      12    2734  103495       0       0
+        4       0       0     194    8429   86563       0
+        5       0       0       5    1637    8756       3
+        6       0       0       0     293    3044       0
+        7       0       0       0      18    1560       1
+        8       0       0       0       0     265       0
+        9       0       0       0       0       1       0
+-- nSegments (rows) vs nDTSegments + ceil(trkNumCSCHits/6) (ntuple), all matched DSA rows (values >= 12 in the last bin); 345720 rows; diagonal 343903/345720 (99.474%)
+                0       1       2       3       4       5       6       7       8       9
+        0   21361       0       0       0       0       0       0       0       0       0
+        1       0   45987       0       0       0       0       0       0       0       0
+        2       0     135   61227       0       0       0       0       0       0       0
+        3       0       0     346  105895       0       0       0       0       0       0
+        4       0       0       0     693   94493       0       0       0       0       0
+        5       0       0       0       2     345   10054       0       0       0       0
+        6       0       0       0       0       1     162    3174       0       0       0
+        7       0       0       0       0       0       1      99    1479       0       0
+        8       0       0       0       0       0       0       0      33     232       0
+        9       0       0       0       0       0       0       0       0       0       1
+-- nSegments (rows) vs DT+CSC stations with valid hits (MiniAOD hitPattern), selected DSA rows (values >= 12 in the last bin); 97987 rows; diagonal 91798/97987 (93.684%)
+                2       3       4       5
+        2   12245       0       0       0
+        3     457   46398       0       0
+        4      52    2181   33155       0
+        5       0     472    1346       0
+        6       0     127     774       0
+        7       0      10     610       1
+        8       0       0     159       0
+-- nSegments (rows) vs nDTSegments + ceil(trkNumCSCHits/6) (ntuple), selected DSA rows (values >= 12 in the last bin); 97987 rows; diagonal 97797/97987 (99.806%)
+                2       3       4       5       6       7       8
+        2   12245       0       0       0       0       0       0
+        3       0   46855       0       0       0       0       0
+        4       0      83   35305       0       0       0       0
+        5       0       0      28    1790       0       0       0
+        6       0       0       0      32     869       0       0
+        7       0       0       0       0      33     588       0
+        8       0       0       0       0       0      14     145
+   nDTSegments == MiniAOD dtStationsWithValidHits: 345720/345720 (100.000%); nCSCSegments == cscStationsWithValidHits: 318397/345720 (92.097%); nSegments == nDTSegments + nCSCSegments: 345720/345720 (100.000%)
+
+== MiniAOD slimmedMuons of the common events: segment matches and track references
+-- slimmedMuons passing PF cuts without eta-phi veto: 178940
+   >= 1 DT or CSC chamber match holding a segment match: 177014/178940 (98.924%) (DT 102462, CSC 95046)
+   saNonnull   178940/178940 (100.000%)
+   saAvail     178940/178940 (100.000%)
+   glbNonnull  178739/178940 (99.888%)
+   glbAvail    178739/178940 (99.888%)
+   innerAvail  178940/178940 (100.000%)
+   trkExtra    4/178940 (0.002%)
+   saExtra     379/178940 (0.212%)
+   glbExtra    0/178940 (0.000%)
+   innerExtra  0/178940 (0.000%)
+   first segment match of those muons: all of x, y, xErr, yErr, dXdZ, dYdZ finite 177014/177014 (100.000%); xErr > 0 177003; hasPhi 177003; mask != 0 177014; hasZed false 10221 (of which y, yErr, dYdZ all 0: 10221)
+-- slimmedMuons passing PF cuts with eta-phi veto: 175134
+   >= 1 DT or CSC chamber match holding a segment match: 173278/175134 (98.940%) (DT 99136, CSC 94098)
+   saNonnull   175134/175134 (100.000%)
+   saAvail     175134/175134 (100.000%)
+   glbNonnull  174934/175134 (99.886%)
+   glbAvail    174934/175134 (99.886%)
+   innerAvail  175134/175134 (100.000%)
+   trkExtra    4/175134 (0.002%)
+   saExtra     364/175134 (0.208%)
+   glbExtra    0/175134 (0.000%)
+   innerExtra  0/175134 (0.000%)
+   first segment match of those muons: all of x, y, xErr, yErr, dXdZ, dYdZ finite 173278/173278 (100.000%); xErr > 0 173268; hasPhi 173268; mask != 0 173278; hasZed false 9935 (of which y, yErr, dYdZ all 0: 9935)
+-- all slimmedMuons 556269: global 255826, standalone 297769; standalone ref non-null 297769, available 297769; global ref non-null 255826, available 255826; LLPNano track with TrackExtra 26029
+
+== Identity conditions
+FAIL  event sets: only in ntuples, only in MiniAOD, duplicated keys ntuples, duplicated keys MiniAOD: 1, 0, 0, 0
+PASS  events with equal DSA multiplicity: 114132/114132
+PASS  DSA rows matching in order: 345720/345720
+PASS  DSA columns identical in every matched row (345720 rows): 18/18 columns
+PASS  events with equal Muon multiplicity (re-selected slimmedMuons): 114132/114132
+PASS  Muon rows: charge, pt (float32) and the other 9 MU_INT columns identical: 256281/256281
+PASS  Muon rows: eta, phi equal to the 12-bit reduction of float32(MiniAOD): 256281/256281
+PASS  common events >= 20000: 114132
+RESULT: NOT identical

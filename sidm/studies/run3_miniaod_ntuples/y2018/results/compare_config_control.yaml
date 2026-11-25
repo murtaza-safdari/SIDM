@@ -3,6 +3,6 @@ ntuples:
 - root://cmseos.fnal.gov//store/group/lpcmetx/SIDM/Data/2018data/NanoAOD/DoubleMuon/LLPnanoAODv1_Run2018C-15Feb2022_UL2018-v1/251125_125646/0000/output_420.root
 - root://cmseos.fnal.gov//store/group/lpcmetx/SIDM/Data/2018data/NanoAOD/DoubleMuon/LLPnanoAODv1_Run2018C-15Feb2022_UL2018-v1/251125_125646/0000/output_556.root
 mini:
-- /uscms_data/d3/murtazas/agent-handoff/miniaod-2018/work/control/81B440EF-75AF-CA42-B423-3D7C892E0304_dsa_shifted.npz
-- /uscms_data/d3/murtazas/agent-handoff/miniaod-2018/work/mini/AD383BBF-7094-A041-9224-2C879B22C5A0.npz
-- /uscms_data/d3/murtazas/agent-handoff/miniaod-2018/work/mini/D3643C71-4596-3748-9625-461DC989F61A.npz
+- control/81B440EF-75AF-CA42-B423-3D7C892E0304_dsa_shifted.npz
+- mini/AD383BBF-7094-A041-9224-2C879B22C5A0.npz
+- mini/D3643C71-4596-3748-9625-461DC989F61A.npz
