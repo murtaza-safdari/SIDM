@@ -91,7 +91,7 @@ segA+chord: segA's phi with the polar angle of the chord seg2 -> seg1.
   18-30% with gOuter (s3 data: 13.8% against 30.3%), median 0.029-0.035 against 0.058-0.068. Above 20 GeV gOuter,
   prop1 and sa are better (q90 0.008-0.03) than segA (q90 0.03-0.08): the segment's own angular resolution dominates
   there.
-- segA does not exist for 2-10% of the good PF muons (no arbitrated segment, mostly tracker-dominated muons at low pt);
+- segA does not exist for 2-10% of the good PF muons (no station-arbitrated segment match: dirStatus bit 1);
   gOuter exists for all but 0-0.2%.
 - prop1 (propagation to the seg1 chamber) differs little from gOuter: the station surface used is not what matters.
 - sa is close to gOuter: the standalone track propagated from its own reference point scatters the same way.
