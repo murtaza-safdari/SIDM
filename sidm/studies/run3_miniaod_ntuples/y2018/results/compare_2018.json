@@ -1,0 +1,307 @@
+{
+ "events_ntuple": 114133,
+ "events_mini": 114133,
+ "common": 114133,
+ "dsa": {
+  "events": 114133,
+  "equal_multiplicity": 114133,
+  "rows_nt": 345722,
+  "rows_mi": 345722,
+  "rows_in_order_matched": 345722,
+  "rows_eqmult": 345722,
+  "columns": {
+   "charge": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 0.0
+   },
+   "pt": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 0.020434235222637653
+   },
+   "eta": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 2.379985097888948e-07
+   },
+   "phi": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 1.1920893694394863e-07
+   },
+   "trkNumPlanes": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 0.0
+   },
+   "trkNumHits": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 0.0
+   },
+   "trkNumDTHits": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 0.0
+   },
+   "trkNumCSCHits": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 0.0
+   },
+   "ndof": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 0.0
+   },
+   "displacedID": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 0.0
+   },
+   "ptErr": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 28788.920166015625
+   },
+   "normChi2": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 0.9708251953125
+   },
+   "chi2": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 0.0
+   },
+   "dxy": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 3.0512259172610356e-05
+   },
+   "dz": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 0.0007773929828545079
+   },
+   "vx": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 0.0
+   },
+   "vy": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 0.0
+   },
+   "vz": {
+    "identical": 345722,
+    "within1pct": 345722,
+    "n": 345722,
+    "maxdiff": 0.0
+   }
+  }
+ },
+ "mu": {
+  "rows_nt": 256283,
+  "slimmed": 556271,
+  "slimmed_sel": 256283,
+  "events_equal_multiplicity": 114133,
+  "matched_one": 256281,
+  "columns": {
+   "charge": {
+    "identical": 256281,
+    "within1pct": 256281,
+    "n": 256281,
+    "maxdiff": 0.0
+   },
+   "pt": {
+    "identical": 256281,
+    "within1pct": 256281,
+    "n": 256281,
+    "maxdiff": 0.0
+   },
+   "eta": {
+    "identical": 141,
+    "within1pct": 256281,
+    "n": 256281,
+    "maxdiff": 0.000453948974609375
+   },
+   "phi": {
+    "identical": 120,
+    "within1pct": 256281,
+    "n": 256281,
+    "maxdiff": 0.000244140625
+   },
+   "looseId": {
+    "identical": 256281,
+    "within1pct": 256281,
+    "n": 256281,
+    "maxdiff": 0.0
+   },
+   "isGlobal": {
+    "identical": 256281,
+    "within1pct": 256281,
+    "n": 256281,
+    "maxdiff": 0.0
+   },
+   "isTracker": {
+    "identical": 256281,
+    "within1pct": 256281,
+    "n": 256281,
+    "maxdiff": 0.0
+   },
+   "isStandalone": {
+    "identical": 256281,
+    "within1pct": 256281,
+    "n": 256281,
+    "maxdiff": 0.0
+   },
+   "isPFcand": {
+    "identical": 256281,
+    "within1pct": 256281,
+    "n": 256281,
+    "maxdiff": 0.0
+   },
+   "trkNumDTHits": {
+    "identical": 256281,
+    "within1pct": 256281,
+    "n": 256281,
+    "maxdiff": 0.0
+   },
+   "trkNumCSCHits": {
+    "identical": 256281,
+    "within1pct": 256281,
+    "n": 256281,
+    "maxdiff": 0.0
+   },
+   "trkNumPlanes": {
+    "identical": 256281,
+    "within1pct": 256281,
+    "n": 256281,
+    "maxdiff": 0.0
+   },
+   "trkNumHits": {
+    "identical": 256281,
+    "within1pct": 256281,
+    "n": 256281,
+    "maxdiff": 0.0
+   },
+   "outerEta": {
+    "identical": 39657,
+    "within1pct": 39657,
+    "n": 256281,
+    "maxdiff": 9.19128942489624
+   },
+   "outerPhi": {
+    "identical": 39657,
+    "within1pct": 39657,
+    "n": 256281,
+    "maxdiff": 8.141546249389648
+   }
+  },
+  "good_pf": {
+   "without eta-phi veto": {
+    "ntuple": 178944,
+    "mini": 178940,
+    "one_side": 4,
+    "eta_cross": 11
+   },
+   "with eta-phi veto": {
+    "ntuple": 175138,
+    "mini": 175134,
+    "one_side": 4,
+    "eta_cross": 11
+   }
+  }
+ },
+ "xclean": {
+  "PF cuts without eta-phi veto": {
+   "outside the DSA veto region": {
+    "selected": 95568,
+    "kept": 3634,
+    "near": 92896,
+    "kept_near": 1182,
+    "kept_near_only_row5plus": 29
+   },
+   "inside the DSA veto region": {
+    "selected": 2419,
+    "kept": 144,
+    "near": 2320,
+    "kept_near": 49,
+    "kept_near_only_row5plus": 1
+   }
+  },
+  "PF cuts with eta-phi veto": {
+   "outside the DSA veto region": {
+    "selected": 95568,
+    "kept": 3882,
+    "near": 92672,
+    "kept_near": 1200,
+    "kept_near_only_row5plus": 29
+   },
+   "inside the DSA veto region": {
+    "selected": 2419,
+    "kept": 2169,
+    "near": 324,
+    "kept_near": 79,
+    "kept_near_only_row5plus": 0
+   }
+  }
+ },
+ "mini": {
+  "PF cuts without eta-phi veto": {
+   "n": 178940,
+   "with_segment_match": 177014,
+   "seg_all_finite": 177014,
+   "hasZed_false": 10221
+  },
+  "PF cuts with eta-phi veto": {
+   "n": 175134,
+   "with_segment_match": 173278,
+   "seg_all_finite": 173278,
+   "hasZed_false": 9935
+  }
+ },
+ "checks": [
+  {
+   "name": "events with equal DSA multiplicity",
+   "n": 114133,
+   "of": 114133
+  },
+  {
+   "name": "DSA rows matching in order",
+   "n": 345722,
+   "of": 345722
+  },
+  {
+   "name": "events with equal Muon multiplicity (re-selected slimmedMuons)",
+   "n": 114133,
+   "of": 114133
+  },
+  {
+   "name": "common events >= 20000",
+   "n": 114133,
+   "of": 20000
+  }
+ ],
+ "result": "identical"
+}

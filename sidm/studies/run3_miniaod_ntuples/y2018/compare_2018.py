@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Same-event comparison of 2018 LLPNanoAOD data ntuples with the UL18 MiniAOD of the same events.
 
-Usage (SIDM notebook venv, from the repo root):
-  python3 sidm/studies/run3_miniaod_ntuples/y2018/compare_2018.py --config CONFIG.yaml [--json OUT.json]
+Usage (SIDM notebook venv):
+  python3 compare_2018.py --config CONFIG.yaml [--json OUT.json]
 CONFIG.yaml: {ntuples: [xrootd URL, ...], mini: [npz written by mini_dump.py, ...]}
 
 Prints
@@ -11,8 +11,14 @@ Prints
   - PF muons: Muon rows against slimmedMuons after the NanoAOD Muon selection
   - the stored cross-cleaning columns, the cut "all" (sidm/definitions/cuts.py) evaluated from them, and nSegments
     against station counts of the MiniAOD track
-  - what the MiniAOD slimmedMuons carry for a segment-based definition (chamber/segment matches, track refs)
-Exit code 0 when at least 20000 events are common to both inputs, 1 otherwise.
+  - what the MiniAOD slimmedMuons hold for a rebuilt cross-cleaning (chamber/segment matches, track references)
+and ends with one line per identity condition and "RESULT: identical" or "RESULT: NOT identical".
+Exit code 0 when every condition holds:
+  - every common event has the same number of DSA tracks on both sides
+  - every DSA row matches the MiniAOD row in the same position (same charge; relative pT, eta, phi within TOL)
+  - every common event has as many Muon rows as slimmedMuons passing the NanoAOD Muon selection
+  - at least MIN_COMMON common events
+and 1 otherwise.
 """
 import argparse
 import json
@@ -31,9 +37,13 @@ from sidm.tools.utilities import dR_outer  # noqa: E402,F401  (used by the "all"
 
 MIN_COMMON = 20000
 TOL = 1e-4  # matching tolerance on relative pT and on eta, phi (DSA rows)
-PF_CUTS = ["looseID", "pT > 5 GeV", "|eta| < 2.4", "DT + CSC hits > 3"]  # ljsource "muons" cuts minus the veto
+# ljsource "muons" cuts of selections.yaml without "eta-phi_veto"; the analysis applies the veto as well, so every
+# count below is given with PF_CUTS and with PF_CUTS + [VETO]
+PF_CUTS = ["looseID", "pT > 5 GeV", "|eta| < 2.4", "DT + CSC hits > 3"]
 VETO = "eta-phi_veto"
+N_MATCHED_ROWS = 5  # the producer computes segment matches against Muon rows 0 to 4 only
 
+MATCH_VARS = ["charge", "pt", "eta", "phi"]  # the row match uses these
 DSA_INT = ["charge", "trkNumPlanes", "trkNumHits", "trkNumDTHits", "trkNumCSCHits", "ndof", "displacedID"]
 DSA_FLT = ["pt", "eta", "phi", "ptErr", "normChi2", "chi2", "dxy", "dz", "vx", "vy", "vz"]
 XCLEAN = ([f"muonMatch{k}" for k in range(1, 6)] + [f"muonMatch{k}idx" for k in range(1, 6)]
@@ -50,6 +60,10 @@ def dphi(a, b):
 
 def pct(n, d):
     return f"{n}/{d} ({100.0 * n / d:.3f}%)" if d else f"{n}/0"
+
+
+def n_true(x):
+    return int(ak.sum(x))
 
 
 # ---------------------------------------------------------------- inputs
@@ -103,22 +117,31 @@ def match_events(k_nt, k_mi):
 
 # ---------------------------------------------------------------- row comparison helpers
 def column_table(title, nt_rows, mi_rows, ints, flts, mini_name=lambda c: c):
-    """nt_rows, mi_rows: flat records of matched pairs."""
+    """nt_rows, mi_rows: flat records of matched pairs. Floats count as identical when equal in float32."""
     n = len(nt_rows)
-    print(f"-- {title}: {n} matched rows")
-    print(f"   {'column':<16}{'identical':>22}{'within 1%':>22}{'max |diff|':>14}")
-    out = {}
-    for c in ints + flts:
+
+    def compare(c):
         x = ak.to_numpy(nt_rows[c]).astype(np.float64)
         y = ak.to_numpy(mi_rows[mini_name(c)]).astype(np.float64)
-        if c in ints:
-            same = x == y
-            near = same
-        else:
-            same = np.float32(y) == np.float32(x)
-            near = np.abs(x - y) <= 0.01 * np.maximum(np.abs(y), 1e-9)
-        d = np.abs(x - y)
-        mx = float(np.nanmax(d)) if n else 0.0
+        same = (x == y) if c in ints else (np.float32(y) == np.float32(x))
+        near = same if c in ints else np.abs(x - y) <= 0.01 * np.maximum(np.abs(y), 1e-9)
+        return same, near, (float(np.nanmax(np.abs(x - y))) if n else 0.0)
+
+    out = {}
+    matched = [c for c in ints + flts if c in MATCH_VARS]
+    line = []
+    for c in matched:
+        same, near, mx = compare(c)
+        out[c] = {"identical": int(same.sum()), "within1pct": int(near.sum()), "n": n, "maxdiff": mx}
+        line.append(f"{c} {int(same.sum())}")
+    print(f"-- {title}: {n} matched rows")
+    print(f"   {', '.join(matched)} define the match, so they agree within the match tolerance by construction; "
+          f"identical (float32 equal): " + ", ".join(line))
+    print(f"   {'column':<16}{'identical':>22}{'within 1%':>22}{'max |diff|':>14}")
+    for c in ints + flts:
+        if c in MATCH_VARS:
+            continue
+        same, near, mx = compare(c)
         print(f"   {c:<16}{pct(int(same.sum()), n):>22}{pct(int(near.sum()), n):>22}{mx:>14.4g}")
         out[c] = {"identical": int(same.sum()), "within1pct": int(near.sum()), "n": n, "maxdiff": mx}
     return out
@@ -129,28 +152,34 @@ def kin_match(a, b, tol_eta_phi, tol_pt=TOL):
             & (abs(a.eta - b.eta) <= tol_eta_phi) & (abs(dphi(a.phi, b.phi)) <= tol_eta_phi))
 
 
-# ---------------------------------------------------------------- deliverable 2: DSA
-def compare_dsa(dnt, dmi, res):
+def cut_mask(objs, collection, cuts):
+    mask = ak.ones_like(objs.pt, dtype=bool)
+    for c in cuts:
+        mask = mask & obj_cut_defs[collection][c](None, objs)
+    return mask
+
+
+# ---------------------------------------------------------------- DSA tracks
+def compare_dsa(dnt, dmi, res, checks):
     print("\n== DSA tracks: DSAMuon (ntuple) vs displacedStandAloneMuons (MiniAOD)")
     n_nt, n_mi = ak.to_numpy(ak.num(dnt)), ak.to_numpy(ak.num(dmi))
     nev = len(n_nt)
     diff = n_nt - n_mi
-    print(f"events with equal multiplicity {pct(int((diff == 0).sum()), nev)}; "
+    eq = diff == 0
+    print(f"events with equal multiplicity {pct(int(eq.sum()), nev)}; "
           f"DSA rows ntuple {n_nt.sum()}, MiniAOD {n_mi.sum()}")
     vals, cnts = np.unique(diff, return_counts=True)
     print("   n(ntuple) - n(MiniAOD): " + ", ".join(f"{v:+d}: {c}" for v, c in zip(vals, cnts)))
     # row i against row i, in events of equal multiplicity
-    eq = diff == 0
     a, b = dnt[eq], dmi[eq]
     ok = kin_match(a, b, TOL)
     nrow = int(ak.sum(ak.num(a)))
+    n_ok = n_true(ok)
     print(f"row-by-row in collection order (equal-multiplicity events): same charge, |dpT/pT|, |deta|, |dphi| "
-          f"<= {TOL}: {pct(int(ak.sum(ok)), nrow)}")
-    # any-row matching over all events, as a fallback measure
+          f"<= {TOL}: {pct(n_ok, nrow)}")
     pairs = ak.cartesian([dnt, dmi], axis=1, nested=True)
     any_match = ak.any(kin_match(pairs["0"], pairs["1"], TOL), axis=2)
-    print(f"ntuple rows with a MiniAOD row matching in any position: "
-          f"{pct(int(ak.sum(any_match)), int(n_nt.sum()))}")
+    print(f"ntuple rows with a MiniAOD row matching in any position: {pct(n_true(any_match), int(n_nt.sum()))}")
     rows_nt = ak.flatten(a[ok])
     rows_mi = ak.flatten(b[ok])
     mi_disp = ((rows_mi.trkNumDTHits + rows_mi.trkNumCSCHits > 12)
@@ -158,25 +187,30 @@ def compare_dsa(dnt, dmi, res):
                & (rows_mi.normChi2 < 2.5) & (rows_mi.ptErr / rows_mi.pt < 1))
     rows_mi = ak.with_field(rows_mi, mi_disp, "displacedID")
     res["dsa"] = {"events": nev, "equal_multiplicity": int(eq.sum()), "rows_nt": int(n_nt.sum()),
-                  "rows_mi": int(n_mi.sum()), "rows_in_order_matched": int(ak.sum(ok)), "rows_eqmult": nrow,
+                  "rows_mi": int(n_mi.sum()), "rows_in_order_matched": n_ok, "rows_eqmult": nrow,
                   "columns": column_table("DSA columns (displacedID recomputed from the MiniAOD track)",
                                           rows_nt, rows_mi, DSA_INT, DSA_FLT)}
-    print(f"   MiniAOD DSA tracks with TrackExtra available: "
-          f"{pct(int(ak.sum(dmi.hasExtra)), int(n_mi.sum()))}")
-    # ntuple DSA outerEta: what it holds when the producer had the TrackExtra (AOD) vs not
-    print(f"   ntuple DSAMuon_outerEta == -999 (no extra) {pct(int(ak.sum(dnt.outerEta == -999)), int(n_nt.sum()))}")
+    print(f"   MiniAOD DSA tracks with TrackExtra available: {pct(n_true(dmi.hasExtra), int(n_mi.sum()))}")
+    ntot = int(n_nt.sum())
+    for c in ["outerEta", "outerPhi"]:
+        x = dnt[c]
+        print(f"   ntuple DSAMuon_{c}: == -5 {n_true(x == -5)}, non-finite {n_true(~np.isfinite(x))}, of {ntot}")
+    checks.append(("events with equal DSA multiplicity", int(eq.sum()), nev))
+    checks.append(("DSA rows matching in order", n_ok, max(int(n_nt.sum()), int(n_mi.sum()))))
     return eq, ok
 
 
-# ---------------------------------------------------------------- deliverable 2: PF muons
-def compare_mu(mnt, mmi, res):
+# ---------------------------------------------------------------- PF muons
+def compare_mu(mnt, mmi, res, checks):
     print("\n== PF muons: Muon (ntuple) vs slimmedMuons (MiniAOD)")
     sel = mmi[mmi.nanoSel]
     n_nt, n_all, n_sel = (ak.to_numpy(ak.num(x)) for x in (mnt, mmi, sel))
     print(f"slimmedMuons {n_all.sum()}, of which pass the NanoAOD Muon selection "
           f"(pt > 15 || (pt > 3 && (loose|soft|softMva|highPt|trkHighPt))) {n_sel.sum()}; ntuple Muon rows {n_nt.sum()}")
-    print(f"events with n(Muon) == n(selected slimmedMuons) {pct(int((n_nt == n_sel).sum()), len(n_nt))}; "
+    eqm = n_nt == n_sel
+    print(f"events with n(Muon) == n(selected slimmedMuons) {pct(int(eqm.sum()), len(n_nt))}; "
           f"== n(all slimmedMuons) {pct(int((n_nt == n_all).sum()), len(n_nt))}")
+    checks.append(("events with equal Muon multiplicity (re-selected slimmedMuons)", int(eqm.sum()), len(n_nt)))
     # NanoAOD stores Muon eta and phi with 12 mantissa bits: relative precision 2^-12
     tol = lambda x: np.maximum(TOL, 2.0 ** -11 * abs(x))  # noqa: E731
     pairs = ak.cartesian([mnt, sel], axis=1, nested=True)
@@ -185,27 +219,44 @@ def compare_mu(mnt, mmi, res):
          & (abs(a.eta - b.eta) <= tol(b.eta)) & (abs(dphi(a.phi, b.phi)) <= tol(b.phi)))
     nmatch = ak.sum(m, axis=2)
     print(f"ntuple Muon rows with exactly one matching selected slimmedMuon (charge, |dpT/pT| <= {TOL}, "
-          f"|deta|, |dphi| <= max({TOL}, 2^-11 |value|)): {pct(int(ak.sum(nmatch == 1)), int(n_nt.sum()))}; "
-          f"none {int(ak.sum(nmatch == 0))}, several {int(ak.sum(nmatch > 1))}")
+          f"|deta|, |dphi| <= max({TOL}, 2^-11 |value|)): {pct(n_true(nmatch == 1), int(n_nt.sum()))}; "
+          f"none {n_true(nmatch == 0)}, several {n_true(nmatch > 1)}")
     first = ak.argmax(m, axis=2, keepdims=True)
     one = nmatch == 1
     rows_nt = ak.flatten(mnt[one])
     rows_mi = ak.flatten(ak.flatten(b[first], axis=2)[one])
     order = ak.local_index(mnt) == ak.flatten(first, axis=2)
     print(f"   matched rows in the same position as in the selected slimmedMuons: "
-          f"{pct(int(ak.sum(order[one])), int(ak.sum(one)))}")
+          f"{pct(n_true(order[one]), n_true(one))}")
     res["mu"] = {"rows_nt": int(n_nt.sum()), "slimmed": int(n_all.sum()), "slimmed_sel": int(n_sel.sum()),
-                 "matched_one": int(ak.sum(one)),
+                 "events_equal_multiplicity": int(eqm.sum()), "matched_one": n_true(one),
                  "columns": column_table("Muon columns (trkNum*: global track if global, else standalone, else "
                                          "tunePMuonBestTrack; outerEta/Phi -5 without TrackExtra)",
                                          rows_nt, rows_mi, MU_INT, MU_FLT,
                                          mini_name=lambda c: MINI_MU_NAME.get(c, c))}
-    for c in ["outerEta"]:
-        print(f"   ntuple Muon_{c} == -5: {pct(int(ak.sum(rows_nt[c] == -5)), len(rows_nt))}; "
-              f"MiniAOD {c} == -5 (no TrackExtra in MiniAOD): {pct(int(ak.sum(rows_mi[c] == -5)), len(rows_mi))}")
+    print(f"   ntuple Muon_outerEta == -5: {pct(n_true(rows_nt.outerEta == -5), len(rows_nt))}; "
+          f"MiniAOD outerEta == -5 (no TrackExtra in MiniAOD): {pct(n_true(rows_mi.outerEta == -5), len(rows_mi))}")
+    good_pf_rounding(mnt, mmi, rows_nt, rows_mi, res)
 
 
-# ---------------------------------------------------------------- deliverable 3: stored cross-cleaning inputs
+def good_pf_rounding(mnt, mmi, rows_nt, rows_mi, res):
+    """Good PF muons counted from the ntuple (eta rounded to 12 mantissa bits) and from MiniAOD."""
+    print("-- good PF muons (PF cuts) from the ntuple and from MiniAOD; the ntuple stores eta with 12 mantissa bits")
+    res["mu"]["good_pf"] = {}
+    for label, cuts in (("without eta-phi veto", PF_CUTS), ("with eta-phi veto", PF_CUTS + [VETO])):
+        n_nt = n_true(cut_mask(mnt, "muons", cuts))
+        n_mi = n_true(cut_mask(mmi, "muons", cuts))
+        g_nt = cut_mask(rows_nt, "muons", cuts)
+        g_mi = cut_mask(rows_mi, "muons", cuts)
+        cross = (abs(rows_nt.eta) < 2.4) != (abs(rows_mi.eta) < 2.4)
+        print(f"   {label}: ntuple {n_nt}, MiniAOD {n_mi}; matched rows good on one side only {n_true(g_nt != g_mi)}; "
+              f"matched rows crossing |eta| = 2.4 through the rounding {n_true(cross)} "
+              f"(of which good on one side only {n_true(cross & (g_nt != g_mi))})")
+        res["mu"]["good_pf"][label] = {"ntuple": n_nt, "mini": n_mi, "one_side": n_true(g_nt != g_mi),
+                                       "eta_cross": n_true(cross)}
+
+
+# ---------------------------------------------------------------- stored cross-cleaning columns
 def good_matched(dsa, mu, cuts):
     per = []
     mup = ak.pad_none(mu, 1, axis=1)
@@ -221,43 +272,45 @@ def good_matched(dsa, mu, cuts):
     return nested
 
 
-def apply_cuts(mu, cuts):
-    for c in cuts:
-        mu = mu[obj_cut_defs["muons"][c](None, mu)]
-    return mu
-
-
 def crossclean(dnt, mnt, dmi, eq, ok, dtypes, res):
-    print("\n== Stored cross-cleaning inputs (ntuple)")
+    print("\n== Stored cross-cleaning columns (ntuple)")
     for b, t in sorted(dtypes.items()):
         print(f"   {b:<28}{t}")
     pre = (dnt.pt > 10) & (abs(dnt.eta) < 2.4) & (dnt.displacedID > 0)
+    outside = obj_cut_defs["dsaMuons"][VETO](None, dnt)  # True outside the DSA eta-phi veto region
+    row = ak.local_index(mnt)
+    print("-- cut 'all' from the stored columns on selected DSA muons (pT > 10, |eta| < 2.4, displaced ID), split by "
+          "the DSA eta-phi veto region; 'near' = with a good PF muon (same PF cuts) within dR < 0.4 at the vertex")
     res["xclean"] = {}
-    for label, cuts in (("PF cuts without eta-phi veto", PF_CUTS), ("PF cuts with eta-phi veto", PF_CUTS + [VETO])):
+    for pf_label, cuts in (("PF cuts without eta-phi veto", PF_CUTS), ("PF cuts with eta-phi veto", PF_CUTS + [VETO])):
         gm = good_matched(dnt, mnt, cuts)
         d = ak.with_field(dnt, gm, "good_matched_muons")
         with np.errstate(divide="ignore", invalid="ignore"):
             keep = obj_cut_defs["dsaMuons"]["all"](None, d)
-        good_pf = apply_cuts(mnt, cuts)
-        pairs = ak.cartesian([dnt, good_pf], axis=1, nested=True)
-        dr = np.sqrt((pairs["0"].eta - pairs["1"].eta) ** 2 + dphi(pairs["0"].phi, pairs["1"].phi) ** 2)
-        near = ak.fill_none(ak.any(dr < 0.4, axis=2), False)
-        nsel = int(ak.sum(pre))
-        kept = int(ak.sum(pre & keep))
-        nn = int(ak.sum(pre & near))
-        nk = int(ak.sum(pre & near & keep))
-        print(f"-- cut 'all' from the stored columns, {label}")
-        print(f"   selected DSA (pT > 10, |eta| < 2.4, displaced ID): {nsel}; kept {pct(kept, nsel)}, "
-              f"removed {nsel - kept}")
-        print(f"   of which with a good PF muon within dR < 0.4 (vertex directions): {nn}; kept {pct(nk, nn)}, "
-              f"removed {nn - nk}")
-        print(f"   without such a PF muon: {nsel - nn}; kept {pct(kept - nk, nsel - nn)}, "
-              f"removed {(nsel - nn) - (kept - nk)}")
-        res["xclean"][label] = {"selected": nsel, "kept": kept, "near": nn, "near_kept": nk}
-    # the producer computes segment matches for the first five Muon rows only
-    many = ak.num(mnt) > 5
-    print(f"   events with more than 5 Muon rows: {int(ak.sum(many))}; selected DSA muons in them "
-          f"{int(ak.sum(pre[many]))}")
+        good = cut_mask(mnt, "muons", cuts)
+        pairs = ak.cartesian({"d": dnt, "m": ak.zip({"eta": mnt.eta, "phi": mnt.phi, "good": good, "row": row})},
+                             axis=1, nested=True)
+        near_pf = (pairs.m.good & (np.sqrt((pairs.d.eta - pairs.m.eta) ** 2
+                                           + dphi(pairs.d.phi, pairs.m.phi) ** 2) < 0.4))
+        near = ak.fill_none(ak.any(near_pf, axis=2), False)
+        near_low = ak.fill_none(ak.any(near_pf & (pairs.m.row < N_MATCHED_ROWS), axis=2), False)
+        only_high = near & ~near_low
+        res["xclean"][pf_label] = {}
+        for reg_label, reg in (("outside the DSA veto region", outside), ("inside the DSA veto region", ~outside)):
+            s = pre & reg
+            label = (f"{pf_label}, DSA {reg_label}"
+                     + (" (analysis configuration)" if cuts[-1] == VETO and reg is outside else ""))
+            c = {"selected": n_true(s), "kept": n_true(s & keep), "near": n_true(s & near),
+                 "kept_near": n_true(s & keep & near), "kept_near_only_row5plus": n_true(s & keep & only_high)}
+            print(f"   {label}: selected {c['selected']}, kept {c['kept']}, near {c['near']}, kept and near "
+                  f"{c['kept_near']}")
+            res["xclean"][pf_label][reg_label] = c
+        # the producer computes segment matches against Muon rows 0 to 4 only
+        many = ak.num(mnt) > N_MATCHED_ROWS
+        print(f"   {pf_label}: events with more than {N_MATCHED_ROWS} Muon rows {n_true(many)}, selected DSA muons in "
+              f"them {n_true(pre[many])}; selected DSA muons kept whose good PF muons within dR < 0.4 all sit at "
+              f"Muon row {N_MATCHED_ROWS} or later: {n_true(pre & keep & only_high)} "
+              f"(outside the DSA veto region {n_true(pre & outside & keep & only_high)})")
     # nSegments against station counts of the MiniAOD track (rows matched in order)
     a, b = ak.flatten(dnt[eq][ok]), ak.flatten(dmi[eq][ok])
     psel = (a.pt > 10) & (abs(a.eta) < 2.4) & (a.displacedID > 0)
@@ -286,33 +339,36 @@ def table2d(title, x, y, cap=12):
         print("   " + f"{xv:>6}" + "".join(f"{int(((x == xv) & (y == yv)).sum()):>8}" for yv in ys))
 
 
-# ---------------------------------------------------------------- deliverable 4: MiniAOD contents for definition G
-def mini_contents(mmi, dmi, res):
+# ---------------------------------------------------------------- what MiniAOD holds for a rebuilt cross-cleaning
+def mini_contents(mmi, res):
     print("\n== MiniAOD slimmedMuons: segment matches and track references (all MiniAOD events in the ntuple lumis "
           "of the common sample)")
     m = ak.flatten(mmi)
-    cut = (m.looseId & (m.pt > 5) & (abs(m.eta) < 2.4) & (m.trkNumDTHits + m.trkNumCSCHits > 3))
-    veto = ~((m.eta <= 1.4) & (m.eta >= -0.1) & (m.phi >= 0.4) & (m.phi <= 0.8))
-    for label, sel in (("PF cuts without eta-phi veto", cut), ("PF cuts with eta-phi veto", cut & veto)):
-        s = m[sel]
+    seg_cols = ["seg_x", "seg_y", "seg_xErr", "seg_yErr", "seg_dXdZ", "seg_dYdZ"]
+    for label, cuts in (("PF cuts without eta-phi veto", PF_CUTS), ("PF cuts with eta-phi veto", PF_CUTS + [VETO])):
+        s = m[cut_mask(m, "muons", cuts)]
         n = len(s)
         withseg = (s.nDTChWithSeg + s.nCSCChWithSeg) > 0
         print(f"-- slimmedMuons passing {label}: {n}")
-        print(f"   >= 1 DT or CSC chamber match holding a segment match: {pct(int(ak.sum(withseg)), n)} "
-              f"(DT {int(ak.sum(s.nDTChWithSeg > 0))}, CSC {int(ak.sum(s.nCSCChWithSeg > 0))})")
+        print(f"   >= 1 DT or CSC chamber match holding a segment match: {pct(n_true(withseg), n)} "
+              f"(DT {n_true(s.nDTChWithSeg > 0)}, CSC {n_true(s.nCSCChWithSeg > 0)})")
         for f in ["saNonnull", "saAvail", "glbNonnull", "glbAvail", "innerAvail", "trkExtra", "saExtra", "glbExtra",
                   "innerExtra"]:
-            print(f"   {f:<12}{pct(int(ak.sum(s[f])), n)}")
+            print(f"   {f:<12}{pct(n_true(s[f]), n)}")
         sm = s[withseg]
-        print(f"   first segment match of those muons: finite x,y,xErr,yErr,dXdZ,dYdZ "
-              f"{pct(int(np.sum(np.isfinite(ak.to_numpy(sm.seg_x)) & np.isfinite(ak.to_numpy(sm.seg_dYdZ)))), len(sm))}; "
-              f"xErr > 0 {int(ak.sum(sm.seg_xErr > 0))}; hasZed {int(ak.sum(sm.seg_hasZed == 1))}, "
-              f"hasPhi {int(ak.sum(sm.seg_hasPhi == 1))}, mask != 0 {int(ak.sum(sm.seg_mask != 0))}")
-        res.setdefault("mini", {})[label] = {"n": n, "with_segment_match": int(ak.sum(withseg))}
-    print(f"-- all slimmedMuons {len(m)}: global {int(ak.sum(m.isGlobal))}, standalone {int(ak.sum(m.isStandalone))}; "
-          f"standalone ref non-null {int(ak.sum(m.saNonnull))}, available {int(ak.sum(m.saAvail))}; "
-          f"global ref non-null {int(ak.sum(m.glbNonnull))}, available {int(ak.sum(m.glbAvail))}; "
-          f"LLPNano track with TrackExtra {int(ak.sum(m.trkExtra))}")
+        finite = np.logical_and.reduce([np.isfinite(ak.to_numpy(sm[c])) for c in seg_cols])
+        nozed = ak.to_numpy(sm.seg_hasZed) == 0
+        zero_y = np.logical_and.reduce([ak.to_numpy(sm[c]) == 0 for c in ["seg_y", "seg_yErr", "seg_dYdZ"]])
+        print(f"   first segment match of those muons: all of x, y, xErr, yErr, dXdZ, dYdZ finite "
+              f"{pct(int(finite.sum()), len(sm))}; xErr > 0 {n_true(sm.seg_xErr > 0)}; hasPhi "
+              f"{n_true(sm.seg_hasPhi == 1)}; mask != 0 {n_true(sm.seg_mask != 0)}; hasZed false {int(nozed.sum())} "
+              f"(of which y, yErr, dYdZ all 0: {int((nozed & zero_y).sum())})")
+        res.setdefault("mini", {})[label] = {"n": n, "with_segment_match": n_true(withseg),
+                                             "seg_all_finite": int(finite.sum()), "hasZed_false": int(nozed.sum())}
+    print(f"-- all slimmedMuons {len(m)}: global {n_true(m.isGlobal)}, standalone {n_true(m.isStandalone)}; "
+          f"standalone ref non-null {n_true(m.saNonnull)}, available {n_true(m.saAvail)}; "
+          f"global ref non-null {n_true(m.glbNonnull)}, available {n_true(m.glbAvail)}; "
+          f"LLPNano track with TrackExtra {n_true(m.trkExtra)}")
 
 
 def main():
@@ -326,16 +382,28 @@ def main():
     k_mi, dmi, mmi = load_mini(cfg["mini"])
     i_nt, i_mi = match_events(k_nt, k_mi)
     res = {"events_ntuple": len(k_nt), "events_mini": len(k_mi), "common": len(i_nt)}
+    checks = []
     dnt, mnt, dmi, mmi = dnt[i_nt], mnt[i_nt], dmi[i_mi], mmi[i_mi]
-    eq, ok = compare_dsa(dnt, dmi, res)
-    compare_mu(mnt, mmi, res)
+    eq, ok = compare_dsa(dnt, dmi, res, checks)
+    compare_mu(mnt, mmi, res, checks)
     crossclean(dnt, mnt, dmi, eq, ok, dtypes, res)
-    mini_contents(mmi, dmi, res)
+    mini_contents(mmi, res)
+
+    print("\n== Identity conditions")
+    passed = []
+    for name, n, d in checks:
+        passed.append(n == d)
+        print(f"{'PASS' if n == d else 'FAIL'}  {name}: {n}/{d}")
+    passed.append(len(i_nt) >= MIN_COMMON)
+    print(f"{'PASS' if passed[-1] else 'FAIL'}  common events >= {MIN_COMMON}: {len(i_nt)}")
+    identical = all(passed)
+    res["checks"] = [{"name": c[0], "n": c[1], "of": c[2]} for c in checks] + [
+        {"name": f"common events >= {MIN_COMMON}", "n": len(i_nt), "of": MIN_COMMON}]
+    res["result"] = "identical" if identical else "NOT identical"
     if args.json:
         json.dump(res, open(args.json, "w"), indent=1)
-    passed = len(i_nt) >= MIN_COMMON
-    print(f"\ncommon events {len(i_nt)} {'>=' if passed else '<'} {MIN_COMMON}")
-    return 0 if passed else 1
+    print(f"RESULT: {res['result']}")
+    return 0 if identical else 1
 
 
 if __name__ == "__main__":
