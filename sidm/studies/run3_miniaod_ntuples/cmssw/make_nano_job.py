@@ -3,7 +3,8 @@
 
 usage: python3 make_nano_job.py --kind KIND --window-scale S --out-dir DIR --inputs FILE [FILE ...]
                                 [--layout production|production-diag|development] [--lumi-mask RUN:LS-RUN:LS,...]
-                                [--max-events N] [--threads N] [--name NAME] [--condor]
+                                [--max-events N] [--threads N] [--name NAME] [--condor] [--process-name NAME]
+                                [--conditions-override GT]
 
   --kind          sample kind; era and global tag come from KINDS below and nothing else (no default)
   --window-scale  windowScalePt in GeV (no default): 0 = definition G (commit 2da1fcd0), 20 = its successor
@@ -15,6 +16,10 @@ usage: python3 make_nano_job.py --kind KIND --window-scale S --out-dir DIR --inp
   --condor        local inputs are transferred by condor: the configuration names them by their base name and the
                   job line lists them for transfer_input_files
   --name          job name; default: the input's identity (base name of the first input, "+N" if more files)
+  --process-name  name of the cmsRun process (default NANO); MINIAODSIM written by the SIDM signal chain already has a
+                  process NANO, so it needs another name (e.g. SIDMNANO)
+  --conditions-override  run with another global tag than the kind's, for comparisons only; the job name gets
+                  "_gt-<GT>" appended
 
 Writes DIR/<name>_cfg.py (expanded with edmConfigDump, needs no python of the package at run time) and appends
 "<name>, <threads>, <memory>, <file to transfer>" to DIR/jobs.txt for job.sub. The output file is <name>.root;
@@ -31,10 +36,17 @@ KINDS = {
     "data2022": ("Run3,run3_nanoAOD_pre142X", "auto:run3_data", "data"),
     "data2023": ("Run3_2023,run3_nanoAOD_pre142X", "auto:run3_data", "data"),
     "data2024": ("Run3_2024", "150X_dataRun3_v2", "data"),
-    "mc2022": ("Run3", "130X_mcRun3_2022_realistic_v5", "mc"),
-    "mc2022EE": ("Run3", "130X_mcRun3_2022_realistic_postEE_v6", "mc"),
-    "mc2023": ("Run3_2023", "130X_mcRun3_2023_realistic_v15", "mc"),
-    "mc2023BPix": ("Run3_2023", "130X_mcRun3_2023_realistic_postBPix_v6", "mc"),
+    # 2022-23 simulation written by the SIDM signal chain (its MINIAODSIM comes from CMSSW_16_0_10 PAT)
+    "mc2022_sidmchain": ("Run3", "130X_mcRun3_2022_realistic_v5", "mc"),
+    "mc2022EE_sidmchain": ("Run3", "130X_mcRun3_2022_realistic_postEE_v6", "mc"),
+    "mc2023_sidmchain": ("Run3_2023", "130X_mcRun3_2023_realistic_v15", "mc"),
+    "mc2023BPix_sidmchain": ("Run3_2023", "130X_mcRun3_2023_realistic_postBPix_v6", "mc"),
+    # central 2022-23 MiniAODv4, as central NanoAODv15 reads it (Run3Summer22/22EE/23/23BPix NanoAODv15)
+    "mc2022_central": ("Run3,run3_nanoAOD_pre142X", "150X_mcRun3_2022_realistic_v1", "mc"),
+    "mc2022EE_central": ("Run3,run3_nanoAOD_pre142X", "150X_mcRun3_2022_realistic_postEE_v1", "mc"),
+    "mc2023_central": ("Run3_2023,run3_nanoAOD_pre142X", "150X_mcRun3_2023_realistic_v1", "mc"),
+    "mc2023BPix_central": ("Run3_2023,run3_nanoAOD_pre142X", "150X_mcRun3_2023_realistic_postBPix_v1", "mc"),
+    # 2024 simulation: central MiniAODv6 and the SIDM chain's MINIAODSIM alike
     "mc2024": ("Run3_2024", "150X_mcRun3_2024_realistic_v2", "mc"),
 }
 MEMORY = "3200MB"
@@ -73,21 +85,26 @@ def main():
     ap.add_argument("--threads", type=int, default=1)
     ap.add_argument("--name", default="")
     ap.add_argument("--condor", action="store_true")
+    ap.add_argument("--process-name", default="NANO")
+    ap.add_argument("--conditions-override", default="")
     a = ap.parse_args()
     if a.window_scale < 0:
         sys.exit("--window-scale must be >= 0")
     era, gt, dm = KINDS[a.kind]
+    if a.conditions_override:
+        gt = a.conditions_override
     tag = "SIDMNano/MiniAODDSA@" + package_commit()
     os.makedirs(a.out_dir, exist_ok=True)
     first = os.path.splitext(os.path.basename(a.inputs[0]))[0]
     name = a.name or (first + (f"+{len(a.inputs) - 1}" if len(a.inputs) > 1 else ""))
-    name = f"{name}_{a.layout}_ws{a.window_scale:g}"
+    name = f"{name}_{a.layout}_ws{a.window_scale:g}" + (f"_gt-{gt}" if a.conditions_override else "")
     urls, transfer = zip(*(input_url(p, a.condor) for p in a.inputs))
     transfer = [t for t in transfer if t]
 
     base = os.path.join(a.out_dir, f"base_{a.kind}_cfg.py")
     tier = "NANOAOD" if dm == "data" else "NANOAODSIM"
     cmd = (f"cmsDriver.py {a.kind} --step NANO --{dm} --era {era} --conditions {gt} --scenario pp "
+           f"--processName {a.process_name} "
            f"--datatier {tier} --eventcontent {tier} -n -1 --no_exec "
            f"--filein file:dummy.root --fileout file:out.root --python_filename {base}")
     subprocess.run(cmd, shell=True, check=True, cwd=a.out_dir, stdout=subprocess.DEVNULL)
@@ -123,7 +140,7 @@ def main():
         if len(transfer) > 1:
             sys.exit("--condor with more than one local input: copy them to EOS or list them in job.sub")
         f.write(f"{name}, {a.threads}, {MEMORY}, {extra}\n")
-    print(f"{name}: kind {a.kind} era {era} GT {gt} windowScalePt {a.window_scale:g} layout {a.layout} tag {tag} "
+    print(f"{name}: kind {a.kind} era {era} GT {gt} process {a.process_name} windowScalePt {a.window_scale:g} layout {a.layout} tag {tag} "
           f"inputs {len(urls)} lumis {a.lumi_mask or 'all'} max {a.max_events}")
 
 
