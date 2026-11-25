@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Closure of the C++ maker against the offline evaluator of the successor definition.
+
+usage: python3 closure_g2.py <maker_nano.root[,more]> <development|production> <evaluator_g2.root> [--prefix=G_] [--show=N]
+
+The evaluator file holds, per event, DSAMuon_G2_* (the successor: ten match slots, nSegments), DSAMuon_G_outerEta/Phi
+and Muon_gOuterEta/Phi. The maker file holds the same quantities under DSAMuon_G_* / Muon_gOuter* (development layout)
+or under the standard names DSAMuon_* / Muon_outerEta/Phi (production layout). Events are joined on run, lumi, event;
+DSA and PF rows by position, after checking that their counts and DSA pt, eta, phi agree.
+
+Per DSA muon (selected or not): the ten slot values and nSegments must be equal, the outer direction equal (a
+difference of at most one float32 ulp in phi is counted apart). Per PF muon: the outer direction, likewise. Prints the
+number of differing muons; with --show, the first N of them. Exit 1 if any DSA or PF muon differs beyond one ulp.
+"""
+import sys
+
+import awkward as ak
+import numpy as np
+import uproot
+
+SLOTS = [f"muonMatch{k}" for k in range(1, 6)] + [f"muonMatch{k}idx" for k in range(1, 6)]
+KEYS = ["run", "luminosityBlock", "event"]
+
+
+def main(maker, layout, evalf, show):
+    dp = "DSAMuon_G_" if layout == "development" else "DSAMuon_"
+    mo = ("Muon_gOuterEta", "Muon_gOuterPhi") if layout == "development" else ("Muon_outerEta", "Muon_outerPhi")
+    m = uproot.concatenate([f"{p}:Events" for p in maker.split(",")],
+                           KEYS + ["DSAMuon_pt", "DSAMuon_eta", "DSAMuon_phi", "Muon_pt"]
+                           + [dp + c for c in SLOTS + ["nSegments", "outerEta", "outerPhi"]] + list(mo))
+    e = uproot.open(evalf)["Events"].arrays(KEYS + ["DSAMuon_pt", "DSAMuon_eta", "DSAMuon_phi", "Muon_pt",
+                                                    "DSAMuon_G_outerEta", "DSAMuon_G_outerPhi", "Muon_gOuterEta", "Muon_gOuterPhi"]
+                                            + ["DSAMuon_G2_" + c for c in SLOTS + ["nSegments"]])
+    key = lambda a: list(zip(a.run.to_list(), a.luminosityBlock.to_list(), a.event.to_list()))
+    pos = {k: i for i, k in enumerate(key(e))}
+    order = np.array([pos.get(k, -1) for k in key(m)])
+    print(f"=== {maker} ({layout}) against {evalf}")
+    print(f"events: maker {len(m)}, evaluator {len(e)}, maker events missing in the evaluator {int(np.sum(order < 0))},"
+          f" evaluator events missing in the maker {len(e) - int(np.sum(order >= 0))}")
+    m, e = m[order >= 0], e[order[order >= 0]]
+    same_n = ak.to_numpy((ak.num(m.DSAMuon_pt) == ak.num(e.DSAMuon_pt)) & (ak.num(m.Muon_pt) == ak.num(e.Muon_pt)))
+    print(f"events with different DSA or PF muon counts: {int((~same_n).sum())}")
+    m, e = m[same_n], e[same_n]
+    f = lambda x: ak.to_numpy(ak.flatten(x))
+    kin_bad = int(np.sum((f(m.DSAMuon_pt) != f(e.DSAMuon_pt)) | (f(m.DSAMuon_eta) != f(e.DSAMuon_eta)) | (f(m.DSAMuon_phi) != f(e.DSAMuon_phi))))
+    n = len(f(m.DSAMuon_pt))
+    bad = np.zeros(n, bool)
+    for c in SLOTS + ["nSegments"]:
+        bad |= f(m[dp + c]) != f(e["DSAMuon_G2_" + c])
+    ulp = lambda a, b: (a != b) & (np.abs(a - b) <= np.abs(np.spacing(np.maximum(np.abs(a), np.abs(b)).astype(np.float32))))
+    oe_m, op_m, oe_e, op_e = f(m[dp + "outerEta"]), f(m[dp + "outerPhi"]), f(e.DSAMuon_G_outerEta), f(e.DSAMuon_G_outerPhi)
+    d_dir = (oe_m != oe_e) | (op_m != op_e)
+    d_dir_ulp = d_dir & ~((oe_m != oe_e) & ~ulp(oe_m, oe_e)) & ~((op_m != op_e) & ~ulp(op_m, op_e))
+    pe_m, pp_m, pe_e, pp_e = f(m[mo[0]]), f(m[mo[1]]), f(e.Muon_gOuterEta), f(e.Muon_gOuterPhi)
+    p_dir = (pe_m != pe_e) | (pp_m != pp_e)
+    p_dir_ulp = p_dir & ~((pe_m != pe_e) & ~ulp(pe_m, pe_e)) & ~((pp_m != pp_e) & ~ulp(pp_m, pp_e))
+    sel = (f(m.DSAMuon_pt) > 10) & (np.abs(f(m.DSAMuon_eta)) < 2.4)
+    print(f"DSA muons {n} (DSA kinematics differing: {kin_bad}); differing in slots or nSegments: {int(bad.sum())}"
+          f" (of them pt > 10, |eta| < 2.4: {int((bad & sel).sum())}); outer direction differing beyond one ulp:"
+          f" {int((d_dir & ~d_dir_ulp).sum())}, within one ulp: {int(d_dir_ulp.sum())}")
+    print(f"PF muons {len(pe_m)}; outer direction differing beyond one ulp: {int((p_dir & ~p_dir_ulp).sum())},"
+          f" within one ulp: {int(p_dir_ulp.sum())}")
+    total = int(bad.sum()) + int((d_dir & ~d_dir_ulp).sum()) + int((p_dir & ~p_dir_ulp).sum())
+    if show and bad.any():
+        nd = ak.to_numpy(ak.num(m.DSAMuon_pt))
+        evt = np.repeat(np.arange(len(m)), nd)
+        idx = np.concatenate([np.arange(k) for k in nd]) if len(nd) else np.array([], int)
+        for i in np.nonzero(bad)[0][:show]:
+            E, M = e[evt[i]], m[evt[i]]
+            j = idx[i]
+            print(f"  run {E.run} lumi {E.luminosityBlock} event {E.event} DSA {j} pt {M.DSAMuon_pt[j]:.3f}:"
+                  f" maker {[float(M[dp + c][j]) for c in SLOTS + ['nSegments']]}"
+                  f" evaluator {[float(E['DSAMuon_G2_' + c][j]) for c in SLOTS + ['nSegments']]}")
+    print(f"RESULT: {'0 differing muons' if total == 0 else f'{total} differing muons'}")
+    return 1 if total else 0
+
+
+if __name__ == "__main__":
+    args = [x for x in sys.argv[1:] if not x.startswith("--")]
+    show = int(next((x.split("=", 1)[1] for x in sys.argv[1:] if x.startswith("--show=")), "0"))
+    if len(args) != 3 or args[1] not in ("development", "production"):
+        sys.exit(__doc__)
+    sys.exit(main(args[0], args[1], args[2], show))

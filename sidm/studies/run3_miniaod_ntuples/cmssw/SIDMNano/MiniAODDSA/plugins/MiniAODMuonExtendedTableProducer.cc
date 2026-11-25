@@ -414,7 +414,7 @@ void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent
                           gOuterEta,
                           "eta of the momentum of the muon's track (global, else standalone, else tuneP) propagated "
                           "from its reference point to the outermost station (tracker layer) with valid hits "
-                          "(SIDMNano/MiniAODDSA " + definitionTag_ + "); -5 if none");
+                          "(" + definitionTag_ + "); -5 if none");
     tab->addColumn<float>("outerPhi", gOuterPhi, "phi of the same momentum; -5 if none");
     tab->addColumn<uint8_t>("outerStatus", outerStatus, "0: outer direction found, 1: none (propagation failed)");
     tab->addColumn<uint8_t>("nDupChamber",

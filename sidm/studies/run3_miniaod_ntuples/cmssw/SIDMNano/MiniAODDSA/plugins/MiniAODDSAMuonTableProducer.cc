@@ -656,12 +656,12 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
   } else {
     // production: the columns valid on MiniAOD, the definition under the standard names, the counters
     std::ostringstream w;
-    w << "geometric definition (SIDMNano/MiniAODDSA " << definitionTag_ << "): segment matches of the first five PAT "
+    w << "geometric definition (" << definitionTag_ << "): segment matches of the first five PAT "
       << "muons within |dx| < " << window_.dtX << " cm, |dy| < " << window_.dtY << " cm (DT; CSC " << window_.cscX
       << ", " << window_.cscY << " cm) of the DSA track propagated to the chamber, half-widths times max(1, "
       << windowScalePt_ << " GeV / pT), in stations where the DSA track has valid hits; one count per chamber";
     const std::string def = w.str();
-    const std::string cnt = "segment count of the DSA track from its hit pattern (SIDMNano/MiniAODDSA " + definitionTag_ + ")";
+    const std::string cnt = "segment count of the DSA track from its hit pattern (" + definitionTag_ + ")";
     dsaMuonTab->addColumn<float>("idx", idx, "index of the DSA muon");
     dsaMuonTab->addColumn<float>("trkNumPlanes", trkNumPlanes, "muon stations with valid hits");
     dsaMuonTab->addColumn<float>("trkNumHits", trkNumHits, "valid muon hits");
@@ -692,7 +692,7 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
     dsaMuonTab->addColumn<float>("outerEta",
                                  gCols.outerEta,
                                  "eta of the momentum of the DSA track propagated to the outermost station layer with "
-                                 "valid hits (SIDMNano/MiniAODDSA " + definitionTag_ + "); -999 if the propagation failed");
+                                 "valid hits (" + definitionTag_ + "); -999 if the propagation failed");
     dsaMuonTab->addColumn<float>("outerPhi", gCols.outerPhi, "phi of the same momentum; -999 if the propagation failed");
     dsaMuonTab->addColumn<uint8_t>(
         "outerStatus", std::vector<uint8_t>(cOuterStatus.begin(), cOuterStatus.end()), "0: outer direction found, 1: propagation failed");
@@ -722,24 +722,26 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
                                  cNPropFailNear,
                                  "failed propagations to chambers of PAT muons within dR < 0.5, stations with hits");
   }
-  dsaMuonTab->addColumn<float>(
-      "rb_outerEta", rbOuterEta, "eta of the propagated track at the matched chamber of the outermost station");
-  dsaMuonTab->addColumn<float>(
-      "rb_outerPhi", rbOuterPhi, "phi of the propagated track at the matched chamber of the outermost station");
-  dsaMuonTab->addColumn<int>("rb_outerSubdet", rbOuterSubdet, "subdetector of that chamber (1 DT, 2 CSC)");
-  dsaMuonTab->addColumn<int>("rb_outerStation", rbOuterStation, "station of that chamber");
-  dsaMuonTab->addColumn<int>("cls", dsaClass, "1 = S, 2 = T, 0 = N");
-  dsaMuonTab->addColumn<int>("dispMuIdx", dispMuIdx, "index of the displaced PAT muon (kinematic link), -1 if none");
-  dsaMuonTab->addColumn<int>("dispMuNCand", dispMuNCand, "number of displaced PAT muons with identical kinematics");
-  dsaMuonTab->addColumn<int>(
-      "dispMuIdxRef", dispMuIdxRef, "index of the displaced PAT muon through references; -1 none, -2 unavailable");
-  dsaMuonTab->addColumn<int>("dispMuType", dispMuType, "reco::Muon type bits of the displaced PAT muon");
-  dsaMuonTab->addColumn<float>("dispMuPt", dispMuPt, "pt of the displaced PAT muon");
-  dsaMuonTab->addColumn<float>("dispMuTrkPt", dispMuTrkPt, "pt of its tracker track, -1 if none");
-  dsaMuonTab->addColumn<float>("dispMuTrkEta", dispMuTrkEta, "eta of its tracker track");
-  dsaMuonTab->addColumn<float>("dispMuTrkPhi", dispMuTrkPhi, "phi of its tracker track");
-  dsaMuonTab->addColumn<int>("nDTStations", nDTStations, "DT stations with valid hits");
-  dsaMuonTab->addColumn<int>("nCSCStations", nCSCStations, "CSC stations with valid hits");
+  if (layout_ == "full") {  // the displaced-PAT-muon link and the rb3 baseline: development only
+    dsaMuonTab->addColumn<float>(
+        "rb_outerEta", rbOuterEta, "eta of the propagated track at the matched chamber of the outermost station");
+    dsaMuonTab->addColumn<float>(
+        "rb_outerPhi", rbOuterPhi, "phi of the propagated track at the matched chamber of the outermost station");
+    dsaMuonTab->addColumn<int>("rb_outerSubdet", rbOuterSubdet, "subdetector of that chamber (1 DT, 2 CSC)");
+    dsaMuonTab->addColumn<int>("rb_outerStation", rbOuterStation, "station of that chamber");
+    dsaMuonTab->addColumn<int>("cls", dsaClass, "1 = S, 2 = T, 0 = N");
+    dsaMuonTab->addColumn<int>("dispMuIdx", dispMuIdx, "index of the displaced PAT muon (kinematic link), -1 if none");
+    dsaMuonTab->addColumn<int>("dispMuNCand", dispMuNCand, "number of displaced PAT muons with identical kinematics");
+    dsaMuonTab->addColumn<int>(
+        "dispMuIdxRef", dispMuIdxRef, "index of the displaced PAT muon through references; -1 none, -2 unavailable");
+    dsaMuonTab->addColumn<int>("dispMuType", dispMuType, "reco::Muon type bits of the displaced PAT muon");
+    dsaMuonTab->addColumn<float>("dispMuPt", dispMuPt, "pt of the displaced PAT muon");
+    dsaMuonTab->addColumn<float>("dispMuTrkPt", dispMuTrkPt, "pt of its tracker track, -1 if none");
+    dsaMuonTab->addColumn<float>("dispMuTrkEta", dispMuTrkEta, "eta of its tracker track");
+    dsaMuonTab->addColumn<float>("dispMuTrkPhi", dispMuTrkPhi, "phi of its tracker track");
+    dsaMuonTab->addColumn<int>("nDTStations", nDTStations, "DT stations with valid hits");
+    dsaMuonTab->addColumn<int>("nCSCStations", nCSCStations, "CSC stations with valid hits");
+  }
 
   iEvent.put(std::move(dsaMuonTab));
 
