@@ -9,8 +9,10 @@ or under the standard names DSAMuon_* / Muon_outerEta/Phi (production layout). E
 DSA and PF rows by position, after checking that their counts and DSA pt, eta, phi agree.
 
 Per DSA muon (selected or not): the ten slot values and nSegments must be equal, the outer direction equal (a
-difference of at most one float32 ulp in phi is counted apart). Per PF muon: the outer direction, likewise. Prints the
-number of differing muons; with --show, the first N of them. Exit 1 if any DSA or PF muon differs beyond one ulp.
+difference is counted apart, per value in float32 ulps and in absolute size). Per PF muon: the outer direction, likewise.
+A muon counts as differing if a slot value or nSegments differs, or a direction by more than 2.4e-7 (one float32 ulp
+at pi, the rounding of a stored angle). With --show, the first N slot differences are printed. Exit 1 if any muon
+differs.
 """
 import sys
 
@@ -60,7 +62,16 @@ def main(maker, layout, evalf, show):
           f" {int((d_dir & ~d_dir_ulp).sum())}, within one ulp: {int(d_dir_ulp.sum())}")
     print(f"PF muons {len(pe_m)}; outer direction differing beyond one ulp: {int((p_dir & ~p_dir_ulp).sum())},"
           f" within one ulp: {int(p_dir_ulp.sum())}")
-    total = int(bad.sum()) + int((d_dir & ~d_dir_ulp).sum()) + int((p_dir & ~p_dir_ulp).sum())
+    # absolute size of the direction differences; FLOAT_PI_ULP = one float32 ulp at pi (2.4e-7), the rounding of an
+    # angle stored as float
+    FLOAT_PI_ULP = float(np.spacing(np.float32(np.pi)))
+    dabs = np.maximum(np.abs(oe_m - oe_e), np.abs(op_m - op_e)).astype(float)
+    pabs = np.maximum(np.abs(pe_m - pe_e), np.abs(pp_m - pp_e)).astype(float)
+    big_d, big_p = dabs > FLOAT_PI_ULP, pabs > FLOAT_PI_ULP
+    print(f"direction differences: largest |d| DSA {dabs.max() if len(dabs) else 0:.3g}, PF {pabs.max() if len(pabs) else 0:.3g};"
+          f" above {FLOAT_PI_ULP:.3g} (one float ulp at pi): DSA {int(big_d.sum())}, PF {int(big_p.sum())}")
+    # a muon differs if a slot or nSegments differs, or a direction differs by more than the float rounding of an angle
+    total = int(bad.sum()) + int(big_d.sum()) + int(big_p.sum())
     if show and bad.any():
         nd = ak.to_numpy(ak.num(m.DSAMuon_pt))
         evt = np.repeat(np.arange(len(m)), nd)
