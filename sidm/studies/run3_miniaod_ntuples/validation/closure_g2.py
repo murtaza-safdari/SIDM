@@ -10,8 +10,8 @@ DSA and PF rows by position, after checking that their counts and DSA pt, eta, p
 
 Per DSA muon (selected or not): the ten slot values and nSegments must be equal, the outer direction equal (a
 difference is counted apart, per value in float32 ulps and in absolute size). Per PF muon: the outer direction, likewise.
-A muon counts as differing if a slot value or nSegments differs, or a direction by more than 2.4e-7 (one float32 ulp
-at pi, the rounding of a stored angle). With --show, the first N slot differences are printed. Exit 1 if any muon
+A muon counts as differing if a slot value or nSegments differs, or a direction by more than one float32 ulp of its
+value or 2.4e-7 (one ulp at pi), whichever is larger: the rounding of a stored angle. With --show, the first N slot differences are printed. Exit 1 if any muon
 differs.
 """
 import sys
@@ -67,9 +67,13 @@ def main(maker, layout, evalf, show):
     FLOAT_PI_ULP = float(np.spacing(np.float32(np.pi)))
     dabs = np.maximum(np.abs(oe_m - oe_e), np.abs(op_m - op_e)).astype(float)
     pabs = np.maximum(np.abs(pe_m - pe_e), np.abs(pp_m - pp_e)).astype(float)
-    big_d, big_p = dabs > FLOAT_PI_ULP, pabs > FLOAT_PI_ULP
+    # tolerance per value: one float32 ulp of the value, but at least one ulp at pi (values near zero)
+    tol = lambda a, b: np.maximum(np.abs(np.spacing(np.maximum(np.abs(a), np.abs(b)).astype(np.float32))).astype(float), FLOAT_PI_ULP)
+    over = lambda a1, b1, a2, b2: (np.abs(a1 - b1).astype(float) > tol(a1, b1)) | (np.abs(a2 - b2).astype(float) > tol(a2, b2))
+    big_d, big_p = over(oe_m, oe_e, op_m, op_e), over(pe_m, pe_e, pp_m, pp_e)
     print(f"direction differences: largest |d| DSA {dabs.max() if len(dabs) else 0:.3g}, PF {pabs.max() if len(pabs) else 0:.3g};"
-          f" above {FLOAT_PI_ULP:.3g} (one float ulp at pi): DSA {int(big_d.sum())}, PF {int(big_p.sum())}")
+          f" above max(1 ulp of the value, {FLOAT_PI_ULP:.3g}): DSA {int(big_d.sum())}, PF {int(big_p.sum())};"
+          f" above {FLOAT_PI_ULP:.3g} in absolute size: DSA {int((dabs > FLOAT_PI_ULP).sum())}, PF {int((pabs > FLOAT_PI_ULP).sum())}")
     # a muon differs if a slot or nSegments differs, or a direction differs by more than the float rounding of an angle
     total = int(bad.sum()) + int(big_d.sum()) + int(big_p.sum())
     if show and bad.any():

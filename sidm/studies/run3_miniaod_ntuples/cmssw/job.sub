@@ -1,19 +1,19 @@
-# condor_submit job.sub cfgdir=<dir> jobs=<list file of "name, cpus">
+# condor_submit job.sub cfgdir=<dir with <name>_cfg.py and jobs.txt>; jobs.txt lines: name, threads, memory, extra input file (the configuration itself if none)
 universe = vanilla
-executable = /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/run_job.sh
+executable = /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor_r4/run_job.sh
 arguments = $(name)
-transfer_input_files = /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/cmssw_area.tgz, /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/$(cfgdir)/$(name)_cfg.py
+transfer_input_files = /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor_r4/cmssw_area.tgz, $(cfgdir)/$(name)_cfg.py, $(extra)
 transfer_output_files = $(name).root, $(name)_fjr.xml, $(name).log.gz, $(name).time
-initialdir = /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/out
+initialdir = /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor_r4/out
 should_transfer_files = YES
 when_to_transfer_output = ON_EXIT
-output = /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/logs/$(name).$(Cluster).out
-error  = /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/logs/$(name).$(Cluster).err
-log    = /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/logs/$(name).$(Cluster).log
+output = /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor_r4/logs/$(name).$(Cluster).out
+error  = /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor_r4/logs/$(name).$(Cluster).err
+log    = /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor_r4/logs/$(name).$(Cluster).log
 request_cpus = $(cpus)
 request_memory = $(mem)
 request_disk = 6GB
 priority = 15
 x509userproxy = /uscms_data/d3/murtazas/x509_proxy.pem
 +ApptainerImage = "/cvmfs/singularity.opensciencegrid.org/cmssw/cms:rhel8"
-queue name, cpus, mem from /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/$(jobs)
+queue name, cpus, mem, extra from $(cfgdir)/jobs.txt
