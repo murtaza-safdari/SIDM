@@ -55,25 +55,44 @@ too; they are part of the definition and are not meant to be changed.
 `make_nano_job.py` writes one expanded configuration per job; era and global tag come from its table of sample kinds,
 and the window scale must be given:
 
-| kind | era | global tag |
-|---|---|---|
-| data2022 | `Run3,run3_nanoAOD_pre142X` | `auto:run3_data` |
-| data2023 | `Run3_2023,run3_nanoAOD_pre142X` | `auto:run3_data` |
-| data2024 | `Run3_2024` | `150X_dataRun3_v2` |
-| mc2022 / mc2022EE | `Run3` | `130X_mcRun3_2022_realistic_v5` / `..._postEE_v6` |
-| mc2023 / mc2023BPix | `Run3_2023` | `130X_mcRun3_2023_realistic_v15` / `..._postBPix_v6` |
-| mc2024 | `Run3_2024` | `150X_mcRun3_2024_realistic_v2` |
+| kind | era list | global tag | run on |
+|---|---|---|---|
+| data2022 | `Run3,run3_nanoAOD_pre142X` | `auto:run3_data` (`150X_dataRun3_v8` in CMSSW_16_0_10) | development: Muon_2022D (22,065 events); test: T22F (Run2022F, 45,201) |
+| data2023 | `Run3_2023,run3_nanoAOD_pre142X` | `auto:run3_data` | development: Muon0_2023C (23,556); test: T23D (Run2023D, 29,836) |
+| data2024 | `Run3_2024` | `150X_dataRun3_v2` | development: Muon0_2024D (run 380624, lumis 616-617); test: T24I (run 386604, lumi 223) |
+| mc2022_sidmchain / mc2022EE_sidmchain | `Run3` | `130X_mcRun3_2022_realistic_v5` / `..._postEE_v6` | the SIDM chain's 2022 / 2022EE test MINIAODSIM (200 events each, analysis side) |
+| mc2023_sidmchain / mc2023BPix_sidmchain | `Run3_2023` | `130X_mcRun3_2023_realistic_v15` / `..._postBPix_v6` | the SIDM chain's 2023 / 2023BPix test MINIAODSIM (200 events each, analysis side) |
+| mc2022_central | `Run3,run3_nanoAOD_pre142X` | `150X_mcRun3_2022_realistic_v1` | one DYto2Mu Run3Summer22MiniAODv4 file (743 events) |
+| mc2022EE_central | `Run3,run3_nanoAOD_pre142X` | `150X_mcRun3_2022_realistic_postEE_v1` | never run |
+| mc2023_central | `Run3_2023,run3_nanoAOD_pre142X` | `150X_mcRun3_2023_realistic_v1` | never run |
+| mc2023BPix_central | `Run3_2023,run3_nanoAOD_pre142X` | `150X_mcRun3_2023_realistic_postBPix_v1` | never run |
+| mc2024 | `Run3_2024` | `150X_mcRun3_2024_realistic_v2` | development: S1 (300), TTALPto2Mu ctau 100 mm (3,973) and 1000 mm (4,178), the SIDM chain's 2024 samples; test: TTALPto2Mu ctau 1000 mm other lumis (T1000), five SIDM chain samples (TP1, TP2, TA1, TA2, TB1) |
+
+Use the `*_sidmchain` kinds only for MINIAODSIM written by the SIDM signal chain (CMSSW_16_0_10 PAT, process `NANO`:
+give `--process-name SIDMNANO`), and the `*_central` kinds for central 2022-23 MiniAODv4. The `*_central` era lists and
+tags are those of the central NanoAODv15 of each campaign (cmsDriver lines of the request configurations).
+
+Compared with an AOD-route reference (the central algorithm on the hits, for the same events): mc2024 on S1 and the
+two TTALPto2Mu development samples, data2024 on Muon0_2024D (AOD and MiniAOD jobs of this package); data2022 on
+Muon_2022D and data2023 on Muon0_2023C (by the analysis side, against private LLPNanoAOD of the same AOD); the four
+`*_sidmchain` kinds on the chain's 2022-2023BPix test samples (by the analysis side, against the chain's EXONanoAOD of
+the same job). The test samples (T22F, T23D, T24I, T1000, TP1, TP2, TA1, TA2, TB1) were compared with the offline
+evaluator of the definition; whether each also has an AOD-route reference is not recorded here. Never compared with an
+AOD-route reference: `mc2022_central` (its only run was checked against the central NanoAODv15 of the same events,
+which has no hit-based DSA columns), and the other three `*_central` kinds, which have not been run.
 
 Inside the CMSSW environment:
 
 ```
 python3 make_nano_job.py --kind mc2024 --window-scale 20 --out-dir jobs --inputs /store/mc/.../MINIAODSIM/.../file.root
+python3 make_nano_job.py --kind mc2023_sidmchain --window-scale 20 --process-name SIDMNANO --out-dir jobs --inputs SIDM_..._MINIAODSIM.root
 python3 make_nano_job.py --kind data2024 --window-scale 20 --out-dir jobs --inputs /store/data/.../MINIAOD/.../a.root /store/data/.../b.root
 python3 make_nano_job.py --kind data2022 --window-scale 0 --out-dir jobs --lumi-mask 357900:1-357900:50 --inputs ...
 cmsRun -j jobs/<name>_fjr.xml jobs/<name>_cfg.py
 ```
 
-Options: `--layout production|production-diag|development`, `--max-events`, `--threads`, `--name`, `--condor`
+Options: `--layout production|production-diag|development`, `--max-events`, `--threads`, `--name`, `--process-name`,
+`--conditions-override` (another tag, for comparisons only), `--condor`
 (a local input is transferred by condor; the line appended to `jobs/jobs.txt` feeds `job.sub`). The output is
 `<name>.root`, `<name>` being the first input's base name (`+N` for N more files), the layout and the scale.
 `run_job.sh` (condor worker) runs `cmsRun -j` and fails the job unless the events read equal the events written.
