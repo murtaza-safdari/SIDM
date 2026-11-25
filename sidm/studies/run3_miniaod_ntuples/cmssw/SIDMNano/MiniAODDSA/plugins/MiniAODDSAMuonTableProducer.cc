@@ -20,6 +20,10 @@
 // through its outer-track reference is written as well (dispMuIdxRef) to check the kinematic link.
 
 #include <memory>
+#include <set>
+#include <sstream>
+
+#include "DataFormats/Math/interface/deltaR.h"
 
 #include "FWCore/Framework/interface/Frameworkfwd.h"
 #include "FWCore/Framework/interface/global/EDProducer.h"
@@ -151,11 +155,19 @@ public:
                 iConfig.getParameter<bool>("requireHitStation")},
         cscCount_(iConfig.getParameter<std::string>("cscCount")),
         writeAux_(iConfig.getParameter<bool>("writeAux")),
-        writeDiagnosticsV2_(iConfig.getParameter<bool>("writeDiagnosticsV2")) {
+        writeDiagnosticsV2_(iConfig.getParameter<bool>("writeDiagnosticsV2")),
+        windowScalePt_(iConfig.getParameter<double>("windowScalePt")),
+        layout_(iConfig.getParameter<std::string>("layout")),
+        definitionTag_(iConfig.getParameter<std::string>("definitionTag")) {
     if (cscCount_ != "stations" && cscCount_ != "stationRings" && cscCount_ != "ceil6")
       throw cms::Exception("Configuration") << "cscCount must be stations, stationRings or ceil6";
+    if (layout_ != "full" && layout_ != "production")
+      throw cms::Exception("Configuration") << "layout must be full or production";
+    if (windowScalePt_ < 0)
+      throw cms::Exception("Configuration") << "windowScalePt must be >= 0";
     produces<nanoaod::FlatTable>();
-    produces<nanoaod::FlatTable>("seg");
+    if (writeAux_)
+      produces<nanoaod::FlatTable>("seg");
   }
 
   ~MiniAODDSAMuonTableProducer() override {}
@@ -179,6 +191,14 @@ public:
     desc.add<bool>("requireHitStation", true)
         ->setComment("G: share only in stations where the DSA hit pattern has valid hits of that subdetector");
     desc.add<bool>("writeAux", true)->setComment("fill the auxiliary table (else it has no rows)");
+    desc.add<double>("windowScalePt", 0.)
+        ->setComment("G: both window half-widths times max(1, windowScalePt / pT of the DSA muon); 0: fixed window "
+                     "(definition G as frozen in 2da1fcd0); 20: its successor");
+    desc.add<std::string>("layout", "full")
+        ->setComment("full: the central columns and every set (ref_, ex_, rb3_, G_); production: the definition "
+                     "under the standard names and the counters only");
+    desc.add<std::string>("definitionTag", "unspecified")
+        ->setComment("identifier of the code (e.g. the commit), written into the doc strings of the definition");
     desc.add<bool>("writeDiagnosticsV2", false)
         ->setComment("add the diagnostic columns for a successor of G (station hits, failed propagations, fallback "
                      "outer direction)");
@@ -213,6 +233,9 @@ private:
   std::string cscCount_;
   bool writeAux_;
   bool writeDiagnosticsV2_;
+  double windowScalePt_;
+  std::string layout_;
+  std::string definitionTag_;
 };
 
 void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, const edm::EventSetup& iSetup) const {
@@ -278,6 +301,8 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
   // diagnostics v2
   std::vector<int> dDTStationMask, dCSCHits[4], dNPropFailHitSt, dOuterStatus, dG2Subdet, dG2Station;
   std::vector<float> dG2Eta, dG2Phi;
+  // counters kept in production
+  std::vector<int> cOuterStatus, cNPropFailNear;
   // auxiliary table
   std::vector<int> aDsa, aMu, aRawId, aSubdet, aStation, aSeg, aHasPhi, aHasZed, aMask, aHitStation, aIsRef, aPropOk,
       aShared;
@@ -472,8 +497,11 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
     auto hitStationsG = sidmnano::stationsWithValidHits(dsaMuon.hitPattern());
     std::map<uint32_t, sidmnano::ChamberState> chamberCache;
     std::vector<int> shared;
+    const double wScale = sidmnano::windowScale(windowScalePt_, float(dsaMuon.pt()));
+    std::set<uint32_t> failedNear;  // failed propagations, chambers of PAT muons within dR < 0.5, stations with hits
     for (unsigned int j = 0; j < nMuons && j < 5; j++) {
-      int nShared = 0;
+      std::set<uint32_t> sharedChambers;  // one count per chamber
+      const bool nearPat = reco::deltaR(dsaMuon.eta(), dsaMuon.phi(), patMuons[j].eta(), patMuons[j].phi()) < 0.5;
       for (auto const& chamber : patMuons[j].matches()) {
         int subdet = chamber.detector();
         if ((subdet != MuonSubdetId::DT && subdet != MuonSubdetId::CSC) || chamber.segmentMatches.empty())
@@ -484,11 +512,14 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
           it = chamberCache.emplace(raw, sidmnano::propagateToChamber(fts, chamber.id, *propagator, geometry)).first;
         const sidmnano::ChamberState& st = it->second;
         bool inHit = hitStationsG.count({subdet, chamber.station()}) > 0;
+        if (nearPat && inHit && !st.ok)
+          failedNear.insert(raw);
         bool chamberShared = false;
         for (unsigned int k = 0; k < chamber.segmentMatches.size(); k++) {
           auto const& seg = chamber.segmentMatches[k];
           float dx = st.ok ? seg.x - st.x : -999, dy = st.ok ? seg.y - st.y : -999;
-          bool pass = st.ok && (inHit || !window_.requireHitStation) && sidmnano::insideWindow(window_, subdet, seg, dx, dy);
+          bool pass = st.ok && (inHit || !window_.requireHitStation) &&
+                      sidmnano::insideWindow(window_, wScale, subdet, seg, dx, dy);
           chamberShared |= pass;
           int isRef = -1;
           if (refAvailable) {
@@ -523,13 +554,15 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
           aDDYDZ.push_back(st.ok ? seg.dYdZ - st.dYdZ : -999);
         }
         if (chamberShared)
-          nShared++;
+          sharedChambers.insert(raw);
       }
-      shared.push_back(nShared);
+      shared.push_back(sharedChambers.size());
     }
     auto gOuter = sidmnano::outerDirection(dsaMuon, fts, *propagator, muonLayers, trackerLayers);
     gCols.fillCounts(hpc.nDTStations, gCSC, &shared, gOuter.eta, gOuter.phi);
     gOuterSubdet.push_back(gOuter.subdet);
+    cOuterStatus.push_back(gOuter.subdet == 0 ? 1 : 0);
+    cNPropFailNear.push_back(failedNear.size());
     if (writeDiagnosticsV2_) {
       auto sh = sidmnano::stationHits(dsaMuon.hitPattern());
       dDTStationMask.push_back(sh.dtStationMask);
@@ -559,66 +592,115 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
 
   auto dsaMuonTab = std::make_unique<nanoaod::FlatTable>(dsaMuons.size(), name_, false, extension_);
 
-  dsaMuonTab->addColumn<float>("idx", idx, "");
-  dsaMuonTab->addColumn<float>("trkNumPlanes", trkNumPlanes, "");
-  dsaMuonTab->addColumn<float>("trkNumHits", trkNumHits, "");
-  dsaMuonTab->addColumn<float>("trkNumDTHits", trkNumDTHits, "");
-  dsaMuonTab->addColumn<float>("trkNumCSCHits", trkNumCSCHits, "");
+  if (layout_ == "full") {
+    dsaMuonTab->addColumn<float>("idx", idx, "");
+    dsaMuonTab->addColumn<float>("trkNumPlanes", trkNumPlanes, "");
+    dsaMuonTab->addColumn<float>("trkNumHits", trkNumHits, "");
+    dsaMuonTab->addColumn<float>("trkNumDTHits", trkNumDTHits, "");
+    dsaMuonTab->addColumn<float>("trkNumCSCHits", trkNumCSCHits, "");
 
-  dsaMuonTab->addColumn<float>("outerEta", outerEta, "");
-  dsaMuonTab->addColumn<float>("outerPhi", outerPhi, "");
+    dsaMuonTab->addColumn<float>("outerEta", outerEta, "");
+    dsaMuonTab->addColumn<float>("outerPhi", outerPhi, "");
 
-  dsaMuonTab->addColumn<float>("dzPV", dzPV, "");
-  dsaMuonTab->addColumn<float>("dzPVErr", dzPVErr, "");
-  dsaMuonTab->addColumn<float>("dxyPVTraj", dxyPVTraj, "");
-  dsaMuonTab->addColumn<float>("dxyPVTrajErr", dxyPVTrajErr, "");
-  dsaMuonTab->addColumn<float>("dxyPVSigned", dxyPVSigned, "");
-  dsaMuonTab->addColumn<float>("dxyPVSignedErr", dxyPVSignedErr, "");
-  dsaMuonTab->addColumn<float>("ip3DPVSigned", ip3DPVSigned, "");
-  dsaMuonTab->addColumn<float>("ip3DPVSignedErr", ip3DPVSignedErr, "");
+    dsaMuonTab->addColumn<float>("dzPV", dzPV, "");
+    dsaMuonTab->addColumn<float>("dzPVErr", dzPVErr, "");
+    dsaMuonTab->addColumn<float>("dxyPVTraj", dxyPVTraj, "");
+    dsaMuonTab->addColumn<float>("dxyPVTrajErr", dxyPVTrajErr, "");
+    dsaMuonTab->addColumn<float>("dxyPVSigned", dxyPVSigned, "");
+    dsaMuonTab->addColumn<float>("dxyPVSignedErr", dxyPVSignedErr, "");
+    dsaMuonTab->addColumn<float>("ip3DPVSigned", ip3DPVSigned, "");
+    dsaMuonTab->addColumn<float>("ip3DPVSignedErr", ip3DPVSignedErr, "");
 
-  dsaMuonTab->addColumn<float>("displacedID", displacedId, "");
+    dsaMuonTab->addColumn<float>("displacedID", displacedId, "");
 
-  dsaMuonTab->addColumn<float>("muonMatch1", muonMatch1, "");
-  dsaMuonTab->addColumn<float>("muonMatch1idx", muonMatch1idx, "");
-  dsaMuonTab->addColumn<float>("muonMatch2", muonMatch2, "");
-  dsaMuonTab->addColumn<float>("muonMatch2idx", muonMatch2idx, "");
-  dsaMuonTab->addColumn<float>("muonMatch3", muonMatch3, "");
-  dsaMuonTab->addColumn<float>("muonMatch3idx", muonMatch3idx, "");
-  dsaMuonTab->addColumn<float>("muonMatch4", muonMatch4, "");
-  dsaMuonTab->addColumn<float>("muonMatch4idx", muonMatch4idx, "");
-  dsaMuonTab->addColumn<float>("muonMatch5", muonMatch5, "");
-  dsaMuonTab->addColumn<float>("muonMatch5idx", muonMatch5idx, "");
+    dsaMuonTab->addColumn<float>("muonMatch1", muonMatch1, "");
+    dsaMuonTab->addColumn<float>("muonMatch1idx", muonMatch1idx, "");
+    dsaMuonTab->addColumn<float>("muonMatch2", muonMatch2, "");
+    dsaMuonTab->addColumn<float>("muonMatch2idx", muonMatch2idx, "");
+    dsaMuonTab->addColumn<float>("muonMatch3", muonMatch3, "");
+    dsaMuonTab->addColumn<float>("muonMatch3idx", muonMatch3idx, "");
+    dsaMuonTab->addColumn<float>("muonMatch4", muonMatch4, "");
+    dsaMuonTab->addColumn<float>("muonMatch4idx", muonMatch4idx, "");
+    dsaMuonTab->addColumn<float>("muonMatch5", muonMatch5, "");
+    dsaMuonTab->addColumn<float>("muonMatch5idx", muonMatch5idx, "");
 
-  dsaMuonTab->addColumn<float>("muonDTMatch1", muonDTMatch1, "");
-  dsaMuonTab->addColumn<float>("muonDTMatch1idx", muonDTMatch1idx, "");
-  dsaMuonTab->addColumn<float>("muonDTMatch2", muonDTMatch2, "");
-  dsaMuonTab->addColumn<float>("muonDTMatch2idx", muonDTMatch2idx, "");
-  dsaMuonTab->addColumn<float>("muonDTMatch3", muonDTMatch3, "");
-  dsaMuonTab->addColumn<float>("muonDTMatch3idx", muonDTMatch3idx, "");
+    dsaMuonTab->addColumn<float>("muonDTMatch1", muonDTMatch1, "");
+    dsaMuonTab->addColumn<float>("muonDTMatch1idx", muonDTMatch1idx, "");
+    dsaMuonTab->addColumn<float>("muonDTMatch2", muonDTMatch2, "");
+    dsaMuonTab->addColumn<float>("muonDTMatch2idx", muonDTMatch2idx, "");
+    dsaMuonTab->addColumn<float>("muonDTMatch3", muonDTMatch3, "");
+    dsaMuonTab->addColumn<float>("muonDTMatch3idx", muonDTMatch3idx, "");
 
-  dsaMuonTab->addColumn<float>("muonCSCMatch1", muonCSCMatch1, "");
-  dsaMuonTab->addColumn<float>("muonCSCMatch1idx", muonCSCMatch1idx, "");
-  dsaMuonTab->addColumn<float>("muonCSCMatch2", muonCSCMatch2, "");
-  dsaMuonTab->addColumn<float>("muonCSCMatch2idx", muonCSCMatch2idx, "");
-  dsaMuonTab->addColumn<float>("muonCSCMatch3", muonCSCMatch3, "");
-  dsaMuonTab->addColumn<float>("muonCSCMatch3idx", muonCSCMatch3idx, "");
+    dsaMuonTab->addColumn<float>("muonCSCMatch1", muonCSCMatch1, "");
+    dsaMuonTab->addColumn<float>("muonCSCMatch1idx", muonCSCMatch1idx, "");
+    dsaMuonTab->addColumn<float>("muonCSCMatch2", muonCSCMatch2, "");
+    dsaMuonTab->addColumn<float>("muonCSCMatch2idx", muonCSCMatch2idx, "");
+    dsaMuonTab->addColumn<float>("muonCSCMatch3", muonCSCMatch3, "");
+    dsaMuonTab->addColumn<float>("muonCSCMatch3idx", muonCSCMatch3idx, "");
 
-  dsaMuonTab->addColumn<float>("nSegments", nSegments, "");
-  dsaMuonTab->addColumn<float>("nDTSegments", nDTSegments, "");
-  dsaMuonTab->addColumn<float>("nCSCSegments", nCSCSegments, "");
+    dsaMuonTab->addColumn<float>("nSegments", nSegments, "");
+    dsaMuonTab->addColumn<float>("nDTSegments", nDTSegments, "");
+    dsaMuonTab->addColumn<float>("nCSCSegments", nCSCSegments, "");
 
-  refCols.addTo(*dsaMuonTab, "ref_", true, "hits of the track's own extra");
-  dsaMuonTab->addColumn<float>("ref_outerPosEta", refOuterPosEta, "eta of the outermost hit position (own extra)");
-  dsaMuonTab->addColumn<float>("ref_outerPosPhi", refOuterPosPhi, "phi of the outermost hit position (own extra)");
-  exCols.addTo(*dsaMuonTab, "ex_", true, "hits through the displaced PAT muon, stored extras only");
-  rb3Cols.addTo(*dsaMuonTab, "rb3_", false, "arbitrated segment matches in stations with valid hits");
-  gCols.addTo(*dsaMuonTab, "G_", true, "definition G");
-  dsaMuonTab->addColumn<int>("G_nCSCStations", gNCSCStations, "CSC stations with valid hits");
-  dsaMuonTab->addColumn<int>("G_nCSCStationRings", gNCSCStationRings, "distinct CSC (station, ring) with valid hits");
-  dsaMuonTab->addColumn<int>("G_nCSCCeil6", gNCSCCeil6, "sum over CSC stations of ceil(valid hits / 6)");
-  dsaMuonTab->addColumn<int>("G_outerSubdet", gOuterSubdet, "subdetector of the outer surface (1 DT, 2 CSC, 10+n tracker)");
-  dsaMuonTab->addColumn<int>("G_outerStation", gOuterStation, "station (layer) of the outer surface");
+    refCols.addTo(*dsaMuonTab, "ref_", true, "hits of the track's own extra");
+    dsaMuonTab->addColumn<float>("ref_outerPosEta", refOuterPosEta, "eta of the outermost hit position (own extra)");
+    dsaMuonTab->addColumn<float>("ref_outerPosPhi", refOuterPosPhi, "phi of the outermost hit position (own extra)");
+    exCols.addTo(*dsaMuonTab, "ex_", true, "hits through the displaced PAT muon, stored extras only");
+    rb3Cols.addTo(*dsaMuonTab, "rb3_", false, "arbitrated segment matches in stations with valid hits");
+    gCols.addTo(*dsaMuonTab, "G_", true, "definition G");
+    dsaMuonTab->addColumn<int>("G_nCSCStations", gNCSCStations, "CSC stations with valid hits");
+    dsaMuonTab->addColumn<int>("G_nCSCStationRings", gNCSCStationRings, "distinct CSC (station, ring) with valid hits");
+    dsaMuonTab->addColumn<int>("G_nCSCCeil6", gNCSCCeil6, "sum over CSC stations of ceil(valid hits / 6)");
+    dsaMuonTab->addColumn<int>("G_outerSubdet", gOuterSubdet, "subdetector of the outer surface (1 DT, 2 CSC, 10+n tracker)");
+    dsaMuonTab->addColumn<int>("G_outerStation", gOuterStation, "station (layer) of the outer surface");
+  } else {
+    // production: the columns valid on MiniAOD, the definition under the standard names, the counters
+    std::ostringstream w;
+    w << "geometric definition (SIDMNano/MiniAODDSA " << definitionTag_ << "): segment matches of the first five PAT "
+      << "muons within |dx| < " << window_.dtX << " cm, |dy| < " << window_.dtY << " cm (DT; CSC " << window_.cscX
+      << ", " << window_.cscY << " cm) of the DSA track propagated to the chamber, half-widths times max(1, "
+      << windowScalePt_ << " GeV / pT), in stations where the DSA track has valid hits; one count per chamber";
+    const std::string def = w.str();
+    const std::string cnt = "segment count of the DSA track from its hit pattern (SIDMNano/MiniAODDSA " + definitionTag_ + ")";
+    dsaMuonTab->addColumn<float>("idx", idx, "index of the DSA muon");
+    dsaMuonTab->addColumn<float>("trkNumPlanes", trkNumPlanes, "muon stations with valid hits");
+    dsaMuonTab->addColumn<float>("trkNumHits", trkNumHits, "valid muon hits");
+    dsaMuonTab->addColumn<float>("trkNumDTHits", trkNumDTHits, "valid DT hits");
+    dsaMuonTab->addColumn<float>("trkNumCSCHits", trkNumCSCHits, "valid CSC hits");
+    dsaMuonTab->addColumn<float>("dzPV", dzPV, "");
+    dsaMuonTab->addColumn<float>("dzPVErr", dzPVErr, "");
+    dsaMuonTab->addColumn<float>("dxyPVTraj", dxyPVTraj, "");
+    dsaMuonTab->addColumn<float>("dxyPVTrajErr", dxyPVTrajErr, "");
+    dsaMuonTab->addColumn<float>("dxyPVSigned", dxyPVSigned, "");
+    dsaMuonTab->addColumn<float>("dxyPVSignedErr", dxyPVSignedErr, "");
+    dsaMuonTab->addColumn<float>("ip3DPVSigned", ip3DPVSigned, "");
+    dsaMuonTab->addColumn<float>("ip3DPVSignedErr", ip3DPVSignedErr, "");
+    dsaMuonTab->addColumn<float>("displacedID", displacedId, "Muon POG displaced ID");
+    dsaMuonTab->addColumn<float>("nDTSegments", gCols.nDT, "DT stations with valid hits; " + cnt);
+    dsaMuonTab->addColumn<float>(
+        "nCSCSegments", gCols.nCSC, "sum over CSC stations of ceil(valid hits / " + std::string("6)") + "; " + cnt);
+    dsaMuonTab->addColumn<float>("nSegments", gCols.nSeg, "nDTSegments + nCSCSegments; " + cnt);
+    for (int k = 0; k < 5; k++) {
+      std::string n = std::to_string(k + 1);
+      dsaMuonTab->addColumn<float>("muonMatch" + n,
+                                   gCols.match[k],
+                                   "chambers shared with the PAT muon of slot " + n +
+                                       " (slots sorted by count, then by PAT index, both downwards; -1 if fewer "
+                                       "than " + n + " PAT muons), " + def);
+      dsaMuonTab->addColumn<float>("muonMatch" + n + "idx", gCols.matchIdx[k], "Muon index of slot " + n + ", -1 if none");
+    }
+    dsaMuonTab->addColumn<float>("outerEta",
+                                 gCols.outerEta,
+                                 "eta of the momentum of the DSA track propagated to the outermost station layer with "
+                                 "valid hits (SIDMNano/MiniAODDSA " + definitionTag_ + "); -999 if the propagation failed");
+    dsaMuonTab->addColumn<float>("outerPhi", gCols.outerPhi, "phi of the same momentum; -999 if the propagation failed");
+    dsaMuonTab->addColumn<uint8_t>(
+        "outerStatus", std::vector<uint8_t>(cOuterStatus.begin(), cOuterStatus.end()), "0: outer direction found, 1: propagation failed");
+    dsaMuonTab->addColumn<uint8_t>("nPropFailNear",
+                                   std::vector<uint8_t>(cNPropFailNear.begin(), cNPropFailNear.end()),
+                                   "chambers with segment matches of the first five PAT muons within dR < 0.5, in "
+                                   "stations with DSA hits, where the propagation of the DSA track failed (never shared)");
+  }
   if (writeDiagnosticsV2_) {
     dsaMuonTab->addColumn<int>("dtStationMask", dDTStationMask, "bit s-1: DT station s has valid hits (hit pattern)");
     for (int st = 0; st < 4; st++)
@@ -628,12 +710,17 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
                                dNPropFailHitSt,
                                "G: chambers (of the first five PF muons' segment matches) in stations with DSA hits "
                                "whose propagation failed");
-    dsaMuonTab->addColumn<int>("outerStatus", dOuterStatus, "G_outer: 0 direction found, 1 failed");
+    if (layout_ == "full")  // production writes it in any case
+      dsaMuonTab->addColumn<int>("outerStatus", dOuterStatus, "G_outer: 0 direction found, 1 failed");
     dsaMuonTab->addColumn<float>(
         "G2try_outerEta", dG2Eta, "G_outer, falling back to inner stations with hits when it fails; -999 if none");
     dsaMuonTab->addColumn<float>("G2try_outerPhi", dG2Phi, "phi of the same");
     dsaMuonTab->addColumn<int>("G2try_outerSubdet", dG2Subdet, "surface used (as G_outerSubdet)");
     dsaMuonTab->addColumn<int>("G2try_outerStation", dG2Station, "station of the surface used");
+    if (layout_ == "full")
+      dsaMuonTab->addColumn<int>("nPropFailNear",
+                                 cNPropFailNear,
+                                 "failed propagations to chambers of PAT muons within dR < 0.5, stations with hits");
   }
   dsaMuonTab->addColumn<float>(
       "rb_outerEta", rbOuterEta, "eta of the propagated track at the matched chamber of the outermost station");
@@ -656,29 +743,31 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
 
   iEvent.put(std::move(dsaMuonTab));
 
-  auto segTab = std::make_unique<nanoaod::FlatTable>(aDsa.size(), name_ + "Seg", false, false);
-  segTab->addColumn<int>("dsaIdx", aDsa, "index of the DSA muon");
-  segTab->addColumn<int>("muIdx", aMu, "index of the PAT muon (first five)");
-  segTab->addColumn<int>("rawId", aRawId, "chamber raw DetId");
-  segTab->addColumn<int>("subdet", aSubdet, "1 DT, 2 CSC");
-  segTab->addColumn<int>("station", aStation, "station");
-  segTab->addColumn<int>("seg", aSeg, "index of the segment match in the chamber match");
-  segTab->addColumn<float>("dx", aDx, "segment local x - propagated DSA local x (cm); -999 if propagation failed");
-  segTab->addColumn<float>("dy", aDy, "segment local y - propagated DSA local y (cm)");
-  segTab->addColumn<float>("sigX", aSigX, "propagated DSA local x uncertainty (cm)");
-  segTab->addColumn<float>("sigY", aSigY, "propagated DSA local y uncertainty (cm)");
-  segTab->addColumn<float>("segXErr", aSegXErr, "segment x uncertainty (cm)");
-  segTab->addColumn<float>("segYErr", aSegYErr, "segment y uncertainty (cm)");
-  segTab->addColumn<float>("dDXDZ", aDDXDZ, "segment dX/dZ - propagated dX/dZ");
-  segTab->addColumn<float>("dDYDZ", aDDYDZ, "segment dY/dZ - propagated dY/dZ");
-  segTab->addColumn<int>("hasPhi", aHasPhi, "segment has a phi projection");
-  segTab->addColumn<int>("hasZed", aHasZed, "segment has a z projection");
-  segTab->addColumn<int>("mask", aMask, "segment match mask bits");
-  segTab->addColumn<int>("hitStation", aHitStation, "DSA hit pattern has valid hits of this subdetector and station");
-  segTab->addColumn<int>("isRef", aIsRef, "segment is a hit of the DSA track (own extra); -1 if not available");
-  segTab->addColumn<int>("propOk", aPropOk, "propagation to the chamber succeeded");
-  segTab->addColumn<int>("shared", aShared, "counted as shared by G with the configured window");
-  iEvent.put(std::move(segTab), "seg");
+  if (writeAux_) {
+    auto segTab = std::make_unique<nanoaod::FlatTable>(aDsa.size(), name_ + "Seg", false, false);
+    segTab->addColumn<int>("dsaIdx", aDsa, "index of the DSA muon");
+    segTab->addColumn<int>("muIdx", aMu, "index of the PAT muon (first five)");
+    segTab->addColumn<int>("rawId", aRawId, "chamber raw DetId");
+    segTab->addColumn<int>("subdet", aSubdet, "1 DT, 2 CSC");
+    segTab->addColumn<int>("station", aStation, "station");
+    segTab->addColumn<int>("seg", aSeg, "index of the segment match in the chamber match");
+    segTab->addColumn<float>("dx", aDx, "segment local x - propagated DSA local x (cm); -999 if propagation failed");
+    segTab->addColumn<float>("dy", aDy, "segment local y - propagated DSA local y (cm)");
+    segTab->addColumn<float>("sigX", aSigX, "propagated DSA local x uncertainty (cm)");
+    segTab->addColumn<float>("sigY", aSigY, "propagated DSA local y uncertainty (cm)");
+    segTab->addColumn<float>("segXErr", aSegXErr, "segment x uncertainty (cm)");
+    segTab->addColumn<float>("segYErr", aSegYErr, "segment y uncertainty (cm)");
+    segTab->addColumn<float>("dDXDZ", aDDXDZ, "segment dX/dZ - propagated dX/dZ");
+    segTab->addColumn<float>("dDYDZ", aDDYDZ, "segment dY/dZ - propagated dY/dZ");
+    segTab->addColumn<int>("hasPhi", aHasPhi, "segment has a phi projection");
+    segTab->addColumn<int>("hasZed", aHasZed, "segment has a z projection");
+    segTab->addColumn<int>("mask", aMask, "segment match mask bits");
+    segTab->addColumn<int>("hitStation", aHitStation, "DSA hit pattern has valid hits of this subdetector and station");
+    segTab->addColumn<int>("isRef", aIsRef, "segment is a hit of the DSA track (own extra); -1 if not available");
+    segTab->addColumn<int>("propOk", aPropOk, "propagation to the chamber succeeded");
+    segTab->addColumn<int>("shared", aShared, "counted as shared by G with the configured window");
+    iEvent.put(std::move(segTab), "seg");
+  }
 }
 
 bool MiniAODDSAMuonTableProducer::passesDisplacedID(const reco::Track& dsaMuon) const {

@@ -46,6 +46,8 @@ public:
       : name_(iConfig.getParameter<std::string>("name")),
         extension_(iConfig.getParameter<bool>("extension")),
         writeDiagnosticsV2_(iConfig.getParameter<bool>("writeDiagnosticsV2")),
+        layout_(iConfig.getParameter<std::string>("layout")),
+        definitionTag_(iConfig.getParameter<std::string>("definitionTag")),
         rhoTag_(consumes<double>(iConfig.getParameter<edm::InputTag>("rho"))),
         muonTag_(consumes<std::vector<pat::Muon>>(iConfig.getParameter<edm::InputTag>("muons"))),
         vtxTag_(consumes<reco::VertexCollection>(iConfig.getParameter<edm::InputTag>("primaryVertex"))),
@@ -59,6 +61,8 @@ public:
         propagatorToken_(esConsumes(edm::ESInputTag("", iConfig.getParameter<std::string>("propagator")))),
         muonLayersToken_(esConsumes()),
         trackerLayersToken_(esConsumes()) {
+    if (layout_ != "full" && layout_ != "production")
+      throw cms::Exception("Configuration") << "layout must be full or production";
     produces<nanoaod::FlatTable>();
   }
 
@@ -76,6 +80,10 @@ public:
     desc.add<std::string>("name")->setComment("name of the muon nanoaod::FlatTable we are extending");
     desc.add<bool>("extension", true)->setComment("whether the table extends an existing one");
     desc.add<std::string>("propagator", "SteppingHelixPropagatorAlong")->setComment("propagator for gOuterEta/Phi");
+    desc.add<std::string>("layout", "full")
+        ->setComment("full: the central columns plus rbOuter*, gOuter*; production: outerEta/outerPhi hold the "
+                     "propagated direction, no second jetIdx, counters");
+    desc.add<std::string>("definitionTag", "unspecified")->setComment("identifier of the code, for the doc strings");
     desc.add<bool>("writeDiagnosticsV2", false)
         ->setComment("add the candidates for a measured outer direction (seg1_*, seg2_*, segA_*, segB_*, prop1_*, sa_*)");
     descriptions.add("miniAODMuonExtendedTable", desc);
@@ -99,6 +107,8 @@ private:
   std::string name_;
   bool extension_;
   bool writeDiagnosticsV2_;
+  std::string layout_;
+  std::string definitionTag_;
   edm::EDGetTokenT<double> rhoTag_;
   edm::EDGetTokenT<std::vector<pat::Muon>> muonTag_;
   edm::EDGetTokenT<reco::VertexCollection> vtxTag_;
@@ -158,6 +168,7 @@ void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent
   std::vector<float> rbOuterEta(nMuons, -5), rbOuterPhi(nMuons, -5);
   std::vector<float> gOuterEta(nMuons, -5), gOuterPhi(nMuons, -5);
   std::vector<int> gOuterSubdet(nMuons, 0);
+  std::vector<uint8_t> nDupChamber(nMuons, 0);
   // diagnostics v2: outer-direction candidates
   std::vector<int> s1Sub(nMuons, 0), s1St(nMuons, 0), s2Sub(nMuons, 0), s2St(nMuons, 0), dStatus(nMuons, 0);
   std::vector<int> s1PosFrom(nMuons, 0), s2PosFrom(nMuons, 0);
@@ -306,6 +317,15 @@ void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent
       }
       dStatus[i] = status;
     }
+    {
+      std::map<uint32_t, int> entries;
+      for (auto const& chamber : muon.matches())
+        if (chamber.detector() == MuonSubdetId::DT || chamber.detector() == MuonSubdetId::CSC)
+          entries[chamber.id.rawId()]++;
+      for (auto const& kv : entries)
+        if (kv.second > 1)
+          nDupChamber[i]++;
+    }
     if (g.subdet != 0) {
       gOuterEta[i] = g.eta;
       gOuterPhi[i] = g.phi;
@@ -314,51 +334,94 @@ void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent
   }
 
   auto tab = std::make_unique<nanoaod::FlatTable>(nMuons, name_, false, extension_);
-  tab->addColumn<float>("idx", idx, "EXOnanoAOD muon index");
+  if (layout_ == "full") {
+    tab->addColumn<float>("idx", idx, "EXOnanoAOD muon index");
 
-  tab->addColumn<float>("trkPt", trkPt, "");
-  tab->addColumn<float>("trkPtErr", trkPtErr, "");
+    tab->addColumn<float>("trkPt", trkPt, "");
+    tab->addColumn<float>("trkPtErr", trkPtErr, "");
 
-  tab->addColumn<float>("relIso0p4", relIso0p4, "");
-  tab->addColumn<float>("jetPtRatio", jetPtRatio, "");
-  tab->addColumn<float>("jetPtRel", jetPtRel, "");
-  tab->addColumn<int>("jetSelectedChargedMultiplicity", jetSelectedChargedMultiplicity, "");
-  tab->addColumn<int>("jetIdx", jetIdx, "");
-  tab->addColumn<int>("jetFatIdx", jetFatIdx, "");
-  tab->addColumn<int>("jetSubIdx", jetSubIdx, "");
+    tab->addColumn<float>("relIso0p4", relIso0p4, "");
+    tab->addColumn<float>("jetPtRatio", jetPtRatio, "");
+    tab->addColumn<float>("jetPtRel", jetPtRel, "");
+    tab->addColumn<int>("jetSelectedChargedMultiplicity", jetSelectedChargedMultiplicity, "");
+    tab->addColumn<int>("jetIdx", jetIdx, "");
+    tab->addColumn<int>("jetFatIdx", jetFatIdx, "");
+    tab->addColumn<int>("jetSubIdx", jetSubIdx, "");
 
-  tab->addColumn<int>("numberInnerHitsMissing", numberInnerHitsMissing, "");
+    tab->addColumn<int>("numberInnerHitsMissing", numberInnerHitsMissing, "");
 
-  tab->addColumn<float>("dzPV", dzPV, "");
-  tab->addColumn<float>("dzPVErr", dzPVErr, "");
-  tab->addColumn<float>("dxyPVTraj", dxyPVTraj, "");
-  tab->addColumn<float>("dxyPVTrajErr", dxyPVTrajErr, "");
-  tab->addColumn<float>("dxyPVSigned", dxyPVSigned, "");
-  tab->addColumn<float>("dxyPVSignedErr", dxyPVSignedErr, "");
-  tab->addColumn<float>("ip3DPVSigned", ip3DPVSigned, "");
-  tab->addColumn<float>("ip3DPVSignedErr", ip3DPVSignedErr, "");
+    tab->addColumn<float>("dzPV", dzPV, "");
+    tab->addColumn<float>("dzPVErr", dzPVErr, "");
+    tab->addColumn<float>("dxyPVTraj", dxyPVTraj, "");
+    tab->addColumn<float>("dxyPVTrajErr", dxyPVTrajErr, "");
+    tab->addColumn<float>("dxyPVSigned", dxyPVSigned, "");
+    tab->addColumn<float>("dxyPVSignedErr", dxyPVSignedErr, "");
+    tab->addColumn<float>("ip3DPVSigned", ip3DPVSigned, "");
+    tab->addColumn<float>("ip3DPVSignedErr", ip3DPVSignedErr, "");
 
-  tab->addColumn<float>("trkNumPlanes", trkNumPlanes, "");
-  tab->addColumn<float>("trkNumHits", trkNumHits, "");
-  tab->addColumn<float>("trkNumDTHits", trkNumDTHits, "");
-  tab->addColumn<float>("trkNumCSCHits", trkNumCSCHits, "");
-  tab->addColumn<float>("normChi2", normChi2, "");
-  tab->addColumn<float>("trkNumPixelHits", trkNumPixelHits, "");
-  tab->addColumn<float>("trkNumTrkLayers", trkNumTrkLayers, "");
+    tab->addColumn<float>("trkNumPlanes", trkNumPlanes, "");
+    tab->addColumn<float>("trkNumHits", trkNumHits, "");
+    tab->addColumn<float>("trkNumDTHits", trkNumDTHits, "");
+    tab->addColumn<float>("trkNumCSCHits", trkNumCSCHits, "");
+    tab->addColumn<float>("normChi2", normChi2, "");
+    tab->addColumn<float>("trkNumPixelHits", trkNumPixelHits, "");
+    tab->addColumn<float>("trkNumTrkLayers", trkNumTrkLayers, "");
 
-  tab->addColumn<float>("outerEta", outerEta, "");
-  tab->addColumn<float>("outerPhi", outerPhi, "");
-  tab->addColumn<float>("rbOuterEta",
-                        rbOuterEta,
-                        "eta of the propagated track at the matched chamber of the outermost station with valid "
-                        "DT/CSC hits; -5 if none");
-  tab->addColumn<float>("rbOuterPhi", rbOuterPhi, "phi of the same position; -5 if none");
-  tab->addColumn<float>("gOuterEta",
-                        gOuterEta,
-                        "eta of the momentum of the propagated track at the outermost station (tracker layer) with "
-                        "valid hits; -5 if none");
-  tab->addColumn<float>("gOuterPhi", gOuterPhi, "phi of the same momentum; -5 if none");
-  tab->addColumn<int>("gOuterSubdet", gOuterSubdet, "surface used: 1 DT, 2 CSC, 10+n tracker substructure n");
+    tab->addColumn<float>("outerEta", outerEta, "");
+    tab->addColumn<float>("outerPhi", outerPhi, "");
+    tab->addColumn<float>("rbOuterEta",
+                          rbOuterEta,
+                          "eta of the propagated track at the matched chamber of the outermost station with valid "
+                          "DT/CSC hits; -5 if none");
+    tab->addColumn<float>("rbOuterPhi", rbOuterPhi, "phi of the same position; -5 if none");
+    tab->addColumn<float>("gOuterEta",
+                          gOuterEta,
+                          "eta of the momentum of the propagated track at the outermost station (tracker layer) with "
+                          "valid hits; -5 if none");
+    tab->addColumn<float>("gOuterPhi", gOuterPhi, "phi of the same momentum; -5 if none");
+    tab->addColumn<int>("gOuterSubdet", gOuterSubdet, "surface used: 1 DT, 2 CSC, 10+n tracker substructure n");
+    tab->addColumn<uint8_t>("nDupChamber", nDupChamber, "DT/CSC chambers in more than one chamber match");
+  } else {
+    std::vector<uint8_t> outerStatus(nMuons);
+    for (unsigned int i = 0; i < nMuons; i++)
+      outerStatus[i] = gOuterSubdet[i] == 0 ? 1 : 0;
+    tab->addColumn<float>("idx", idx, "muon index");
+    tab->addColumn<float>("trkPt", trkPt, "");
+    tab->addColumn<float>("trkPtErr", trkPtErr, "");
+    tab->addColumn<float>("relIso0p4", relIso0p4, "");
+    tab->addColumn<float>("jetPtRatio", jetPtRatio, "");
+    tab->addColumn<float>("jetPtRel", jetPtRel, "");
+    tab->addColumn<int>("jetSelectedChargedMultiplicity", jetSelectedChargedMultiplicity, "");
+    tab->addColumn<int>("jetFatIdx", jetFatIdx, "");
+    tab->addColumn<int>("jetSubIdx", jetSubIdx, "");
+    tab->addColumn<int>("numberInnerHitsMissing", numberInnerHitsMissing, "");
+    tab->addColumn<float>("dzPV", dzPV, "");
+    tab->addColumn<float>("dzPVErr", dzPVErr, "");
+    tab->addColumn<float>("dxyPVTraj", dxyPVTraj, "");
+    tab->addColumn<float>("dxyPVTrajErr", dxyPVTrajErr, "");
+    tab->addColumn<float>("dxyPVSigned", dxyPVSigned, "");
+    tab->addColumn<float>("dxyPVSignedErr", dxyPVSignedErr, "");
+    tab->addColumn<float>("ip3DPVSigned", ip3DPVSigned, "");
+    tab->addColumn<float>("ip3DPVSignedErr", ip3DPVSignedErr, "");
+    tab->addColumn<float>("trkNumPlanes", trkNumPlanes, "");
+    tab->addColumn<float>("trkNumHits", trkNumHits, "");
+    tab->addColumn<float>("trkNumDTHits", trkNumDTHits, "");
+    tab->addColumn<float>("trkNumCSCHits", trkNumCSCHits, "");
+    tab->addColumn<float>("normChi2", normChi2, "");
+    tab->addColumn<float>("trkNumPixelHits", trkNumPixelHits, "");
+    tab->addColumn<float>("trkNumTrkLayers", trkNumTrkLayers, "");
+    tab->addColumn<float>("outerEta",
+                          gOuterEta,
+                          "eta of the momentum of the muon's track (global, else standalone, else tuneP) propagated "
+                          "from its reference point to the outermost station (tracker layer) with valid hits "
+                          "(SIDMNano/MiniAODDSA " + definitionTag_ + "); -5 if none");
+    tab->addColumn<float>("outerPhi", gOuterPhi, "phi of the same momentum; -5 if none");
+    tab->addColumn<uint8_t>("outerStatus", outerStatus, "0: outer direction found, 1: none (propagation failed)");
+    tab->addColumn<uint8_t>("nDupChamber",
+                            nDupChamber,
+                            "DT/CSC chambers that appear in more than one chamber match of this muon (each counts "
+                            "once in the DSA shared-segment count)");
+  }
   if (writeDiagnosticsV2_) {
     const std::string arb = "station holding an arbitrated (BestInStationByDR and BelongsToTrackByDR) segment match";
     tab->addColumn<int>("seg1_subdet", s1Sub, "outermost " + arb + ": subdetector (1 DT, 2 CSC; 0 none)");

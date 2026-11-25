@@ -6,6 +6,7 @@
 // (or tracker layer) found by propagation. Needs only the track parameters and covariance, the hit pattern and the
 // segment matches of the PAT muons, which MiniAOD keeps.
 
+#include <algorithm>
 #include <cmath>
 #include <map>
 #include <set>
@@ -101,11 +102,20 @@ namespace sidmnano {
     bool requireHitStation;      // the track's hit pattern must have valid hits of that subdetector in that station
   };
 
-  inline bool insideWindow(const Window& w, int subdet, const reco::MuonSegmentMatch& seg, float dx, float dy) {
+  // Both half-widths are multiplied by scale (>= 1; exactly 1 for the fixed window). The comparison is strict and in
+  // double precision; with scale 1 it gives the same result as comparing the floats. A DT segment without a phi (z)
+  // projection is not tested in x (y) at any scale; CSC segments are tested in both.
+  inline bool insideWindow(
+      const Window& w, double scale, int subdet, const reco::MuonSegmentMatch& seg, float dx, float dy) {
+    double ax = std::fabs(double(dx)), ay = std::fabs(double(dy));
     if (subdet == MuonSubdetId::DT)
-      return (!seg.hasPhi() || std::fabs(dx) < w.dtX) && (!seg.hasZed() || std::fabs(dy) < w.dtY);
-    return std::fabs(dx) < w.cscX && std::fabs(dy) < w.cscY;
+      return (!seg.hasPhi() || ax < double(w.dtX) * scale) && (!seg.hasZed() || ay < double(w.dtY) * scale);
+    return ax < double(w.cscX) * scale && ay < double(w.cscY) * scale;
   }
+
+  // Window scale for a DSA muon of transverse momentum pt: max(1, scalePt / pt), 1 if scalePt <= 0. pt is passed as
+  // the float stored in the DSAMuon_pt column.
+  inline double windowScale(double scalePt, float pt) { return scalePt > 0 ? std::max(1.0, scalePt / double(pt)) : 1.0; }
 
   // ---- direction at the outermost station or tracker layer ----
   struct OuterDirection {

@@ -26,6 +26,10 @@ miniAODDSAMuonTable = cms.EDProducer("MiniAODDSAMuonTableProducer",
     cscCount = cms.string("ceil6"),
     writeAux = cms.bool(True),
     writeDiagnosticsV2 = cms.bool(False),
+    # both half-widths times max(1, windowScalePt / pT of the DSA muon): 0 = definition G (2da1fcd0), 20 = its successor
+    windowScalePt = cms.double(0.),
+    layout = cms.string("full"),
+    definitionTag = cms.string("unspecified"),
 )
 
 miniAODMuonExtendedTable = cms.EDProducer("MiniAODMuonExtendedTableProducer",
@@ -40,6 +44,8 @@ miniAODMuonExtendedTable = cms.EDProducer("MiniAODMuonExtendedTableProducer",
     jetsSub = cms.InputTag("slimmedJetsAK8PFPuppiSoftDropPacked", "SubJets"),
     propagator = cms.string("SteppingHelixPropagatorAlong"),
     writeDiagnosticsV2 = cms.bool(False),
+    layout = cms.string("full"),
+    definitionTag = cms.string("unspecified"),
 )
 
 
@@ -70,20 +76,44 @@ def add_miniaod_dsa_tables(process, replace=False):
     return process
 
 
-def add_lean_tables(process):
-    """Standard NANO plus the DSA muon kinematics (central simple table) and the two tables, as extensions of DSAMuon and
-    Muon, without the auxiliary rows: the content a MiniAOD-based production would add."""
-    from PhysicsTools.NanoAOD.custom_exo_cff import DSAmuonsSimpleTable
+def _is_mc(process):
+    return hasattr(process, "nanoSequenceMC") and process.schedule.contains(process.nanoSequenceMC)
+
+
+def add_production_tables(process, windowScalePt, definitionTag, diagnostics=False):
+    """Standard NANO plus what SIDM reads from the EXO customisation: the DSA muon kinematics and the central PF muon
+    extension (simple tables), the generator vertex and momentum precision (MC), and the two tables in the production
+    layout, as extensions of DSAMuon and Muon: the definition under the standard names (DSAMuon_nSegments,
+    nDTSegments, nCSCSegments, muonMatch1..5, muonMatch1..5idx, outerEta, outerPhi; Muon_outerEta, outerPhi) and the
+    counters. windowScalePt: 0 = definition G, 20 = its successor (no default on purpose). diagnostics=True adds the
+    auxiliary table DSAMuonSeg and the diagnostic columns."""
+    from PhysicsTools.NanoAOD.custom_exo_cff import DSAmuonsSimpleTable, PATmuonExtendedSimpleTable, update_genParticleTable
     process.DSAmuonsSimpleTable = DSAmuonsSimpleTable.clone()
+    process.PATmuonExtendedSimpleTable = PATmuonExtendedSimpleTable.clone()
     process = add_miniaod_dsa_tables(process, replace=True)
-    process.miniAODDSAMuonTable.writeAux = False
-    process.miniAODDSATask.add(process.DSAmuonsSimpleTable)
+    for t in (process.miniAODDSAMuonTable, process.miniAODMuonExtendedTable):
+        t.layout = "production"
+        t.definitionTag = definitionTag
+        t.writeDiagnosticsV2 = diagnostics
+    process.miniAODDSAMuonTable.windowScalePt = float(windowScalePt)
+    process.miniAODDSAMuonTable.writeAux = diagnostics
+    process.miniAODDSATask.add(process.DSAmuonsSimpleTable, process.PATmuonExtendedSimpleTable)
+    if _is_mc(process):
+        process = update_genParticleTable(process)
     return process
 
 
-def add_lean_diag_tables(process):
-    """The lean configuration with the auxiliary table and the diagnostic columns for a successor of G."""
-    process = add_lean_tables(process)
+def add_lean_diag_tables(process, windowScalePt, definitionTag="unspecified"):
+    """Development layout: standard NANO, the DSA kinematics, and the two tables in the full layout as extensions of
+    DSAMuon and Muon (the sets under their prefixes, G_*, ref_*, ex_*, rb3_*, gOuter*), with the auxiliary table and
+    the diagnostic columns. The central algorithm's columns keep their standard names and hold its MiniAOD defaults:
+    not for analysis."""
+    from PhysicsTools.NanoAOD.custom_exo_cff import DSAmuonsSimpleTable
+    process.DSAmuonsSimpleTable = DSAmuonsSimpleTable.clone()
+    process = add_miniaod_dsa_tables(process, replace=True)
+    process.miniAODDSATask.add(process.DSAmuonsSimpleTable)
+    process.miniAODDSAMuonTable.windowScalePt = float(windowScalePt)
+    process.miniAODDSAMuonTable.definitionTag = definitionTag
     process.miniAODDSAMuonTable.writeAux = True
     process.miniAODDSAMuonTable.writeDiagnosticsV2 = True
     process.miniAODMuonExtendedTable.writeDiagnosticsV2 = True
