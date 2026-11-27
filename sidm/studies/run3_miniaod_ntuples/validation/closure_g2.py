@@ -1,21 +1,27 @@
 #!/usr/bin/env python3
 """Closure of the C++ maker against the offline evaluator of the successor definition.
 
-usage: python3 closure_g2.py <maker_nano.root[,more]> <development|production> <evaluator_g2.root> [--prefix=G_] [--show=N]
+usage: python3 closure_g2.py <maker_nano.root[,more]> <development|production> <evaluator_g2.root> [--show=N]
 
 The evaluator file holds, per event, DSAMuon_G2_* (the successor: ten match slots, nSegments), DSAMuon_G_outerEta/Phi
 and Muon_gOuterEta/Phi. The maker file holds the same quantities under DSAMuon_G_* / Muon_gOuter* (development layout)
 or under the standard names DSAMuon_* / Muon_outerEta/Phi (production layout). Events are joined on run, lumi, event;
 DSA and PF rows by position, after checking that their counts and DSA pt, eta, phi agree.
 
+What is recomputed offline: the evaluator computes the ten match slots from the residuals of the auxiliary table of
+the diagnostic build (d8734740). Its nSegments, DSA outer direction and PF outer direction are copies of the columns of
+that build; for these three the closure compares the production layout with the diagnostic build, not with an offline
+calculation.
+
 Per DSA muon (selected or not): the ten slot values and nSegments must be equal, the outer direction equal (a
-difference is counted apart, per value in float32 ulps and in absolute size). Per PF muon: the outer direction, likewise.
-A muon counts as differing if a slot value or nSegments differs, or a direction component differs by more than one
-float32 ulp of its value or 2.4e-7 (one ulp at pi), whichever is larger (the rounding of a stored angle; NaN against a
-number differs, NaN on both sides does not). Events are joined on the set of keys of each side. The comparison fails
-(exit 1, the RESULT line names what failed) if any of these is not zero: maker events missing in the evaluator,
-evaluator events missing in the maker, repeated keys on either side, events with different DSA or PF muon counts, DSA
-muons with different pt, eta or phi, differing muons. With --show, the first N slot differences are printed.
+difference is counted apart, per value in float32 ulps and in absolute size). Per PF muon: the outer direction,
+likewise. A muon counts as differing if a slot value or nSegments differs, or a direction component differs by more
+than one float32 ulp of its value or 2.4e-7 (one ulp at pi), whichever is larger (the rounding of a stored angle; NaN
+against a number differs, NaN on both sides does not). Events are joined on the set of keys of each side. The
+comparison fails (exit 1, the RESULT line names what failed) if any of these is not zero: maker events missing in the
+evaluator, evaluator events missing in the maker, repeated keys on either side, events with different DSA or PF muon
+counts, DSA muons with different pt, eta or phi, differing muons; it also fails when no event or no DSA muon was
+compared. With --show, the first N slot differences are printed. An unknown option exits with this text (code 2).
 """
 import sys
 
@@ -55,6 +61,11 @@ def main(maker, layout, evalf, show):
     print(f"=== {maker} ({layout}) against {evalf}")
     print(f"events: maker {len(km)}, evaluator {len(ke)}; maker events missing in the evaluator {only_m},"
           f" evaluator events missing in the maker {only_e}; repeated keys maker {rep_m}, evaluator {rep_e}")
+    if not (order >= 0).any():
+        failed = (f"maker events missing in the evaluator {only_m}; evaluator events missing in the maker {only_e};"
+                  f" repeated keys in the maker {rep_m}; repeated keys in the evaluator {rep_e}")
+        print(f"RESULT: FAIL: no event compared (no key on both sides); {failed}")
+        return 1
     m, e = m[order >= 0], e[order[order >= 0]]
     same_n = ak.to_numpy((ak.num(m.DSAMuon_pt) == ak.num(e.DSAMuon_pt)) & (ak.num(m.Muon_pt) == ak.num(e.Muon_pt)))
     n_count = int((~same_n).sum())
@@ -100,7 +111,8 @@ def main(maker, layout, evalf, show):
              "events with different DSA or PF muon counts": n_count, "DSA muons with different pt, eta or phi": kin_bad,
              "DSA muons differing in slots or nSegments": int(bad.sum()),
              "DSA muons with a direction above tolerance": int(big_d.sum()),
-             "PF muons with a direction above tolerance": int(big_p.sum())}
+             "PF muons with a direction above tolerance": int(big_p.sum()),
+             "no event compared (count 1 = true)": int(len(m) == 0), "no DSA muon compared (count 1 = true)": int(n == 0)}
     total = sum(parts.values())
     if show and bad.any():
         nd = ak.to_numpy(ak.num(m.DSAMuon_pt))
@@ -119,6 +131,11 @@ def main(maker, layout, evalf, show):
 
 if __name__ == "__main__":
     args = [x for x in sys.argv[1:] if not x.startswith("--")]
+    unknown = [x for x in sys.argv[1:] if x.startswith("--") and not x.startswith("--show=")]
+    if unknown:
+        print(f"unknown option {unknown}", file=sys.stderr)
+        print(__doc__, file=sys.stderr)
+        sys.exit(2)
     show = int(next((x.split("=", 1)[1] for x in sys.argv[1:] if x.startswith("--show=")), "0"))
     if len(args) != 3 or args[1] not in ("development", "production"):
         sys.exit(__doc__)

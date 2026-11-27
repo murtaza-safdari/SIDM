@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Every branch of two NANO files equal, events joined on run, lumi, event.
+"""Every branch of the Events tree of two NANO files equal, events joined on run, lumi, event.
 
 usage: python3 regression.py <reference_nano.root> <new_nano.root>
 
 Exit 1 if a branch is present on one side only, an event is present in one file only, a key is repeated in either
-file, a branch changed its type, or a common branch differs in any value (NaN equals NaN). Prints what failed; events
-present in one file only are listed (at most 20 of each).
+file, a branch changed its type, a common branch differs in any value (NaN equals NaN), or the files have no event in
+common (nothing compared). Prints what failed; events present in one file only are listed (at most 20 of each).
 """
 import sys
 
@@ -53,6 +53,8 @@ def main(ref, new):
             bad.append((n, int(d.sum()), float(np.max(np.abs(fx[d] - fy[d]))) if fx.dtype.kind == "f" else None))
     if bad:
         fails.append(f"differing branches {bad}")
+    if not common:
+        fails.append("no event in common: nothing compared")
     print(f"{len(ka_names & kb_names)} common branches, {len(common)} common events (reference {len(ka)}, new {len(kb)})")
     print("RESULT: " + ("PASS" if not fails else "FAIL: " + " | ".join(fails)))
     return 1 if fails else 0
