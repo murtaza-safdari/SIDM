@@ -1,0 +1,55 @@
+What the processor of the base branch skipped or could not build on these files (step 3)
+
+Population: the 171 runs of run_selection_on_main.sh (57 tags x 3 flavours), logs <work>/new/<TAG>_{ref,G,G2}.log.
+Every message below appears in every one of the 171 logs (count per flavour in brackets: 57 = once per run; 171 =
+once per channel per run, channels base, 4mu, 2mu2e). No other "Warning", "WARNING", "Error" or skip line appears.
+Tally: cat <work>/new/*_<flavour>.log | grep -i "warn\|error\|skip" | grep -v "warnings.warn\|raise " | sort | uniq -c
+
+Branch presence was read from the Events tree of the reference file (REFP of the list line) and of the rebuilt file
+(<test>/g5/out/<TAG>_diag.root) of all 57 tags with uproot; the result is the same for all 57 tags.
+"both" = absent from the reference file and from the rebuilt file.
+
+A. Changes to the package copy (pkg_provenance.txt); each was needed, in this order, for TP1 to finish:
+1. Muon_dsaMatch1..5 (PF -> DSA match) absent: both.
+   unchanged package: AttributeError: no field named 'dsaMatch1' (sidm_processor.py, process, building
+   muons.good_matched_dsa_muons from muons.matched_dsa_muons). With the guard, printed [57]:
+     Warning: Muon_dsaMatch* not in this sample; muons.good_matched_dsa_muons not built
+2. Photon_mass absent: both.
+   unchanged package: awkward.errors.FieldNotFoundError: no field 'mass' in record with 52 fields
+   (sidm_processor.py, make_vector called from build_lepton_jets for photons). With the change photons get mass 0.
+3. No luminosity for year 2024 in configs/run_periods.yaml.
+   unchanged package: KeyError: '2024' (utilities.get_lumi from get_lumixs_weight, in postprocess).
+   With placeholder luminosities of 1.0 /pb for 2022, 2022EE, 2023, 2023BPix, 2024. Raw cutflow counts do not use it.
+No further guard was added.
+
+B. Skipped by the processor's own handling (no change made):
+4. Electron identification MVANonIsoWPL, branch Electron_mvaFall17V2noIso_WPL absent: both
+   (the files carry Electron_mvaNoIso, Electron_mvaNoIso_WP80, Electron_mvaNoIso_WP90 and the Iso variants). [57]
+     Warning: Unable to apply MVANonIsoWPL for electrons. Skipping. Error message:
+       no field named 'mvaFall17V2noIso_WPL'
+   (preceded in the log by the printed traceback ending in AttributeError: no field named 'mvaFall17V2noIso_WPL')
+5. Object bs (evts.BS): no BS_* branch, both (the files have BeamSpot_*). [57]
+     Warning: bs not found in this sample. Skipping.
+6. Object met (evts.MET): no MET_* branch, both (the files have PFMET_*, PuppiMET_*, RawPFMET_* and others). [57]
+     Warning: met not found in this sample. Skipping.
+7. Object rho_PFIso (evts.fixedGridRhoFastjetAll): branch absent, both
+   (the files have Rho_fixedGridRhoFastjetAll). [57]
+     Warning: rho_PFIso not found in this sample. Skipping.
+8. Histograms of collection muon_base not filled, one message per channel [171 each]:
+     Warning: the fill function of a histogram with the name muon_numOverlapSegments_matchedDSAMuons could not be
+       evaluated and will be skipped (AttributeError("no field named 'dsaMatch1'"))
+     Warning: the fill function of a histogram with the name muon_numOverlapSegments_goodMatchedDSAMuons could not be
+       evaluated and will be skipped (AttributeError("no field named 'good_matched_dsa_muons'"))
+   Cause: item 1 (Muon_dsaMatch* absent in both; the second follows from the guard of item 1).
+9. Gen-filter efficiency (new on main, used in the normalisation in postprocess), per run [57]:
+     WARNING: no gen filter efficiency for <sample> (production None) in signal_gen_filter_eff.yaml, assuming 1.0
+   Not a branch: the fileset of the tools has no production tag. Raw cutflow counts do not use it.
+
+C. Schema and reader messages (coffea; same as in the earlier runs):
+- RuntimeWarning: Missing cross-reference index for Muon_dsaMatch{1..5}idx => DSAMuon [57 each]: item 1.
+- UserWarning: Found duplicate branch Muon_jetIdx ..., taking first instance [57].
+
+D. Cuts of the new selection that did run on these files:
+- "pass flags": the ten Flag_ branches it reads (goodVertices, globalSuperTightHalo2016Filter, HBHENoiseFilter,
+  HBHENoiseIsoFilter, EcalDeadCellTriggerPrimitiveFilter, BadPFMuonFilter, BadPFMuonDzFilter, eeBadScFilter,
+  ecalBadCalibFilter, hfNoisyHitsFilter) are present in both files of all 57 tags; the cut is evaluated (cutflows).

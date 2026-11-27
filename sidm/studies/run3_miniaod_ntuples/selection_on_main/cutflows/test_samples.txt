@@ -1,0 +1,33 @@
+test_samples: raw counts summed over 5 tags: TP1 TA1 TB1 TP2 TA2
+
+== base
+                                                    ref       G      G2
+  None                                             1000    1000    1000
+  pass triggers                                     786     786     786
+  PV filter                                         786     786     786
+  pass flags                                        686     686     686
+  >=2 muons (pf or dsa) pT > 26 GeV                 547     547     547
+  all cosAlpha(mu, mu) > -0.99                      512     512     512
+  >=2 LJs                                           419     419     419
+
+== 4mu
+                                                    ref       G      G2
+  None                                             1000    1000    1000
+  pass triggers                                     786     786     786
+  PV filter                                         786     786     786
+  pass flags                                        686     686     686
+  >=2 muons (pf or dsa) pT > 26 GeV                 547     547     547
+  all cosAlpha(mu, mu) > -0.99                      512     512     512
+  >=2 LJs                                           419     419     419
+  4mu                                                96      96      96
+
+== 2mu2e
+                                                    ref       G      G2
+  None                                             1000    1000    1000
+  pass triggers                                     786     786     786
+  PV filter                                         786     786     786
+  pass flags                                        686     686     686
+  >=2 muons (pf or dsa) pT > 26 GeV                 547     547     547
+  all cosAlpha(mu, mu) > -0.99                      512     512     512
+  >=2 LJs                                           419     419     419
+  2mu2e                                              38      38      38
