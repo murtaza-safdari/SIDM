@@ -26,7 +26,8 @@ Writes DIR/<name>_cfg.py (expanded with edmConfigDump, needs no python of the pa
 on a condor worker (remote inputs, or --condor), it appends "<name>, <threads>, <memory>, <file to transfer>" to
 DIR/<jobs-file> (default jobs.txt) for job.sub; it refuses a name already listed there, and any name whose
 <name>_cfg.py exists in DIR (whatever the jobs file). The output file is <name>.root, <name> being --name or the first
-input's base name, then the layout, the scale and "_gt-<GT>" with --conditions-override; run_job.sh runs cmsRun -j <name>_fjr.xml and fails the job unless the events read equal the events written.
+input's base name, then the layout, the scale and "_gt-<GT>" with --conditions-override; run_job.sh runs
+cmsRun -j <name>_fjr.xml and fails the job unless the events read equal the events written.
 """
 import argparse
 import os

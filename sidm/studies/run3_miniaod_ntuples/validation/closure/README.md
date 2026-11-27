@@ -8,9 +8,9 @@ DSA outer direction and PF outer direction are copies of the columns of the diag
 closure compares the production layout with the diagnostic build, not with an offline calculation. Object-level counts
 only; no event selection.
 
-All tables were printed by `../closure_g2.py` of commit 3635bbe0; reprinted with that of fad1d15c (round 8), they are
-identical. In the printouts `<work>/` stands for the directory of the development jobs' outputs, and `<evaluator>/`
-for that of the evaluator's files; neither is kept in the repository.
+All tables were printed by `../closure_g2.py` of commit 3635bbe0; reprinted with that of fad1d15c, they are
+identical. In the printouts `<work>/` stands for the directory of the development jobs' outputs, and
+`<evaluator>/` for that of the evaluator's files; neither is kept in the repository.
 
 One table, for example:
 
