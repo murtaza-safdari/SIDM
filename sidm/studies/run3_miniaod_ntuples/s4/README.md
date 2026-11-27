@@ -32,3 +32,20 @@ Submitted 2026-11-24 as cluster 5084431 on lpcschedd4.fnal.gov, from a directory
 `chain_job_keep_tiers.sh` plus empty `logs/`, `cksum/`, `faillog/` (`condor_submit s4.sub`).
 
 Check: `bash check_s4.sh` (exit 0 when all 40 jobs are found in condor_q or condor_history).
+
+## State when the study was written up (2026-11-24 to 27)
+
+- The 40 jobs were still idle in the queue, so no output of this submission enters the test of
+  `../frozen_test/`. The six collimated development files and the five test files of that test were made with
+  the same job script run on an interactive node (`../frozen_test/signal_chain/`, 200 events per file, file
+  indices L000 to L002).
+- The 40 jobs and 12 of a second submission completed afterwards with exit code 0 (read on 2026-11-27): 52
+  chunks of 500 events over eight points, each with AODSIM, MINIAODSIM and EXONanoAOD, in the output directory
+  named above, next to the 11 interactive files.
+- The MINIAODSIM this chain writes comes from a CMSSW_16_0_10 job whose process is already called `NANO`. A
+  second job that reads it, such as the maker of `../cmssw/`, needs another process name
+  (`make_nano_job.py --process-name SIDMNANO`).
+- Comments at the top of `chain_job_keep_tiers.sh` are those of the production script it was copied from: they
+  name `chain_job_v2.sh` and say that only the EXONanoAOD file is kept. In mode `TEST=2` all three tiers are
+  kept, as described above. The script itself is unchanged so that it stays the file the jobs ran.
+- `s4.sub` takes the proxy from the environment variable `X509_USER_PROXY`; the submission named a file.
