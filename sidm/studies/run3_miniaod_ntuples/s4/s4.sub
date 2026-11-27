@@ -1,0 +1,69 @@
+# miniaod_s4: 8 points x 5 chunks of 500 events, era 2024, chain_job_keep_tiers.sh in mode TEST=2 (AODSIM,
+# MINIAODSIM and EXONanoAOD kept, under run3_samplegen/miniaod_study/2024/<NAME>/). Plain submit file derived from
+# production/prod_v2_2024.sub (same resources and container). Submit from a fresh directory holding this file and
+# chain_job_keep_tiers.sh, with logs/, cksum/ and faillog/ created (README.md).
+universe   = vanilla
+executable = chain_job_keep_tiers.sh
+ERA = 2024
+NEV = 500
+arguments  = $(MBs) $(MDp) $(CHAN) $(CTAU) $(ERA) $(NEV) $(JOBIDX) 2
+CKSUM   = $(NAME)_$(ERA)_$(JOBIDX).cksum
+FAILLOG = $(NAME)_$(ERA)_$(JOBIDX).faillog.gz
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+output = logs/$(CHAN)_$(MBs)_$(MDp)_$(CTAU)_$(JOBIDX).$(Cluster).out
+error  = logs/$(CHAN)_$(MBs)_$(MDp)_$(CTAU)_$(JOBIDX).$(Cluster).err
+log    = logs/s4.$(Cluster).log
+transfer_output_files = $(CKSUM),$(FAILLOG)
+transfer_output_remaps = "$(CKSUM) = cksum/$(CKSUM); $(FAILLOG) = faillog/$(FAILLOG)"
+request_cpus   = 4
+request_memory = 9500MB
+request_disk   = 4GB
+x509userproxy  = /uscms_data/d3/murtazas/x509_proxy.pem
+max_retries    = 2
+priority       = 15
++ApptainerImage = "/cvmfs/singularity.opensciencegrid.org/cmssw/cms:rhel8"
++SIDMCampaign = "miniaod_s4"
++SIDMEra = "$(ERA)"
+queue MBs MDp CHAN CTAU JOBIDX NAME from (
+  200 1.2 4Mu 48.0 s000 SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-48p0
+  200 1.2 4Mu 48.0 s001 SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-48p0
+  200 1.2 4Mu 48.0 s002 SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-48p0
+  200 1.2 4Mu 48.0 s003 SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-48p0
+  200 1.2 4Mu 48.0 s004 SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-48p0
+  500 0.25 4Mu 4.0 s000 SIDM_BsTo2DpTo4Mu_MBs-500_MDp-0p25_ctau-4p0
+  500 0.25 4Mu 4.0 s001 SIDM_BsTo2DpTo4Mu_MBs-500_MDp-0p25_ctau-4p0
+  500 0.25 4Mu 4.0 s002 SIDM_BsTo2DpTo4Mu_MBs-500_MDp-0p25_ctau-4p0
+  500 0.25 4Mu 4.0 s003 SIDM_BsTo2DpTo4Mu_MBs-500_MDp-0p25_ctau-4p0
+  500 0.25 4Mu 4.0 s004 SIDM_BsTo2DpTo4Mu_MBs-500_MDp-0p25_ctau-4p0
+  500 5.0 4Mu 80.0 s000 SIDM_BsTo2DpTo4Mu_MBs-500_MDp-5p0_ctau-80p0
+  500 5.0 4Mu 80.0 s001 SIDM_BsTo2DpTo4Mu_MBs-500_MDp-5p0_ctau-80p0
+  500 5.0 4Mu 80.0 s002 SIDM_BsTo2DpTo4Mu_MBs-500_MDp-5p0_ctau-80p0
+  500 5.0 4Mu 80.0 s003 SIDM_BsTo2DpTo4Mu_MBs-500_MDp-5p0_ctau-80p0
+  500 5.0 4Mu 80.0 s004 SIDM_BsTo2DpTo4Mu_MBs-500_MDp-5p0_ctau-80p0
+  1000 0.25 4Mu 2.0 s000 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-2p0
+  1000 0.25 4Mu 2.0 s001 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-2p0
+  1000 0.25 4Mu 2.0 s002 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-2p0
+  1000 0.25 4Mu 2.0 s003 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-2p0
+  1000 0.25 4Mu 2.0 s004 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-2p0
+  1000 1.2 4Mu 0.96 s000 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96
+  1000 1.2 4Mu 0.96 s001 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96
+  1000 1.2 4Mu 0.96 s002 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96
+  1000 1.2 4Mu 0.96 s003 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96
+  1000 1.2 4Mu 0.96 s004 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96
+  1000 5.0 4Mu 40.0 s000 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-5p0_ctau-40p0
+  1000 5.0 4Mu 40.0 s001 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-5p0_ctau-40p0
+  1000 5.0 4Mu 40.0 s002 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-5p0_ctau-40p0
+  1000 5.0 4Mu 40.0 s003 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-5p0_ctau-40p0
+  1000 5.0 4Mu 40.0 s004 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-5p0_ctau-40p0
+  500 1.2 2Mu2E 19.0 s000 SIDM_BsTo2DpTo2Mu2E_MBs-500_MDp-1p2_ctau-19p0
+  500 1.2 2Mu2E 19.0 s001 SIDM_BsTo2DpTo2Mu2E_MBs-500_MDp-1p2_ctau-19p0
+  500 1.2 2Mu2E 19.0 s002 SIDM_BsTo2DpTo2Mu2E_MBs-500_MDp-1p2_ctau-19p0
+  500 1.2 2Mu2E 19.0 s003 SIDM_BsTo2DpTo2Mu2E_MBs-500_MDp-1p2_ctau-19p0
+  500 1.2 2Mu2E 19.0 s004 SIDM_BsTo2DpTo2Mu2E_MBs-500_MDp-1p2_ctau-19p0
+  1000 0.25 2Mu2E 2.0 s000 SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-2p0
+  1000 0.25 2Mu2E 2.0 s001 SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-2p0
+  1000 0.25 2Mu2E 2.0 s002 SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-2p0
+  1000 0.25 2Mu2E 2.0 s003 SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-2p0
+  1000 0.25 2Mu2E 2.0 s004 SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-2p0
+)
