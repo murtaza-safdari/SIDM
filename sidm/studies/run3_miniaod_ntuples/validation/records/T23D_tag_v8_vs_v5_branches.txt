@@ -1,4 +1,7 @@
+# a: 150X_dataRun3_v8 (auto:run3_data), b: 150X_dataRun3_v5; printed by validation/branch_diff.py of 3635bbe0
+$ python3 branch_diff.py <work>/condor_r6/out/T23D_p1_production_ws20.root,<work>/condor_r6/out/T23D_p2_production_ws20.root,<work>/condor_r6/out/T23D_p3_production_ws20.root <work>/condor_r6/out/T23D_p1_production_ws20_gt-150X_dataRun3_v5.root,<work>/condor_r6/out/T23D_p2_production_ws20_gt-150X_dataRun3_v5.root,<work>/condor_r6/out/T23D_p3_production_ws20_gt-150X_dataRun3_v5.root --list
 events: a 29836, b 29836, common 29836; b entries read 29836
+branches in one file only, per prefix: none
 branches in common 1934: equal 1934, unequal 0
 prefix                       common  equal unequal max rel. diff
 BeamSpot                          5      5       0             0
