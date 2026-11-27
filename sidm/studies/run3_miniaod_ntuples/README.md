@@ -1,0 +1,419 @@
+# Run 3 ntuples from standard MiniAOD
+
+The Run 3 analysis reads EXONanoAOD, the EXO flavour of NanoAOD (`NANO:@EXO`). It is made from AOD, and its
+central production does not follow the analysis timeline. This study asks whether ntuples that the processor can
+read can be made from standard MiniAOD instead. MiniAOD exists for all of 2022 to 2024, data and simulation.
+
+**Outcome.** They can, for the selections the analysis runs today, with one group of columns rebuilt and tested.
+Two table groups of EXONanoAOD that no selection reads are not made (last but one bullet).
+
+- Standard MiniAOD keeps the displaced standalone (DSA) muon tracks. The `DSAMuon` kinematic and quality columns
+  made from them are identical to those of EXONanoAOD on the same events (all 24,659 DSA muons of two central 2024
+  simulation samples).
+- MiniAOD does not keep the hits of those tracks. The AOD-level producer uses the hits to count the muon segments
+  a DSA track shares with each PF muon, and the DSA cross-cleaning of the processor reads those counts (cut `all`
+  of the DSA muons in `sidm/definitions/cuts.py`: it removes a DSA muon that is the same muon as a PF muon). The
+  maker in [`cmssw/`](cmssw/README.md) rebuilds the counts from what MiniAOD has, by propagating the DSA track to
+  the chambers where the PF muon has segment matches.
+- The rebuilt cut was tested with a definition fixed before the test files were opened (section 3). It takes the
+  same decision as the AOD-level cut for 1,537 of 1,547 selected DSA muons on five files of collimated 2024 signal
+  (99.35%), for 3,892 of 3,900 on central TTALPto2Mu simulation (99.79%) and for 5,092 of 5,101 on 2024 data
+  (99.82%). Summed over the five signal files the processor selects 118 events in the 4mu channel and 37 in the
+  2mu2e channel with either set of columns; on two of the files the 4mu yield differs by one event, in opposite
+  directions. These runs skipped the electron identification `MVANonIsoWPL`, which Run 3 NanoAOD does not have
+  (section 7, item 6).
+- Read after the test, as information: 22,400 further events of 2024 signal at eight mass and lifetime points
+  (the condor chunks of [`s4/`](s4/README.md)). The rebuilt cut takes the decision of the AOD-level cut for
+  24,730 of 24,813 selected DSA muons (99.67%, and 99.5% or more at every point), and the processor selects
+  858 events in the 4mu channel against 865 with the reference columns, 149 against 149 in 2mu2e (last
+  section of [`frozen_test/README.md`](frozen_test/README.md)).
+- Known difference: on data more DSA muons next to a PF muon survive the rebuilt cut. 386 against 345 in 45,201
+  events of 2022F (12% more: above the 10% the requirement allows, below its fail line of 50%) and 308 against
+  292 in 29,836 events of 2023D (5.5% more). A PF muon and a surviving DSA muon within 0.4 of it can form a
+  two-muon lepton jet, so these muons are candidates for fake lepton jets. How many pass the rest of the
+  selection, and what they do to the background yields, has not been measured.
+- Cost: 0.025 to 0.030 s per event on 2024 data, 33 times less than the EXO flavour run on the same MiniAOD. The
+  2024 data and background simulation with a trigger filter take 44,000 to 46,000 CPU-hours. The filter is not
+  yet an option of the job maker, and on simulation it needs a change in the processor (section 4).
+- Not made on this route: the dimuon vertex tables (the central producer needs `generalTracks`) and the
+  muon-detector-shower cluster tables (muon rec hits) of EXONanoAOD. The analysis selections read neither. The
+  vertex-fit study on main (`sidm/tools/lj_vertex_chi2.py`) reads the vertex tables and cannot run on these
+  ntuples.
+- The existing v2 signal (EXONanoAOD made from AOD) does not have to be made again. Its stored `nSegments` is
+  wrong in the central release (section 6). The correction is one line to be added to the processor; it is not
+  on main yet.
+
+What the group has to decide is listed in section 7, and what is not established in section 8.
+
+## Contents
+
+| directory | what it holds |
+|---|---|
+| [`cmssw/`](cmssw/README.md) | the maker: CMSSW package `SIDMNano/MiniAODDSA` (DSA muon table and PF muon extension from MiniAOD), job maker, condor files |
+| `validation/` | development of the definition: comparison scripts and the notes of each development round (`round1.md`, `round2.md`, `round3_diagnostics.md`) |
+| [`frozen_test/`](frozen_test/README.md) | the test of the fixed definition: the tools as they were run (with checksums), sample lists, reference jobs, every result file |
+| [`probes/`](probes/README.md) | the measurements that came before the maker: MiniAOD content, identity of the DSA columns, cost of the nano flavours, dataset inventory, production cost, the columns of the existing signal ntuples, the 2022-23 LLPNanoAOD |
+| [`y2018/`](y2018/README.md) | 2018: same-event sample of UL18 MiniAOD and the 2018 LLPNanoAOD data ntuples (inventory and identity checks) |
+| [`s4/`](s4/README.md) | condor job that makes 2024 signal with AODSIM, MINIAODSIM and EXONanoAOD kept for the same events |
+
+On this branch `probes/` holds the write-up of each measurement (Markdown files). The scripts, job lists and
+output files those write-ups name are kept on the author's development branch of the study and are not part of this
+branch.
+
+Terms: *reference* always means the cross-cleaning columns as an AOD-level producer writes them (EXONanoAOD or
+LLPNanoAOD: `DSAMuon_muonMatch1..5`, their indices, `DSAMuon_nSegments`, and `outerEta`, `outerPhi` of both muon
+tables). A *selected* DSA muon has pT > 10 GeV, abs(eta) < 2.4 and passes the displaced ID. A *good* PF muon is a
+loose PF muon with pT > 5 GeV, abs(eta) < 2.4 and more than three DT plus CSC hits, as in the processor.
+
+## 1. What MiniAOD keeps
+
+Measured on ten MiniAOD files, 2,000 events each: one of data and one of simulation for 2018, 2022 and 2023, three
+of data and one of simulation for 2024 (`probes/miniaod_content/`):
+
+- 2022, 2023 and 2024 MiniAOD hold the DSA tracks (`displacedStandAloneMuons`, as `reco::Track`) for every event,
+  together with `slimmedDisplacedMuons`. UL18 MiniAOD holds the tracks only: it has no `slimmedDisplacedMuons`.
+- The tracks come without their hits (no `TrackExtra`), except for those that became a displaced PAT muon with
+  stored extras: 1.3 to 4.0% of the selected DSA tracks in data (all of them in one atypical 2024 run, 383033,
+  whose file holds no displaced tracker tracks), 53 to 63% in simulation, none in UL18. Track parameters,
+  covariance and the hit pattern are complete for all of them.
+- PF muons (`slimmedMuons`) keep their chamber and segment matches.
+
+The `DSAMuon` columns that need only the track are therefore exact. On two central TTALPto2Mu samples of the 2024
+campaign, the columns made from MiniAOD equal those of the central EXONanoAOD on 13,240 of 13,240 and 11,419 of
+11,419 DSA muons, with a largest relative difference of 6e-8 (`probes/dsa_identity_central/`). The same holds for
+our own signal (`probes/dsa_identity_signal/`), for the private 2022-23 LLPNanoAOD against the central 22Sep2023
+MiniAOD (four same-event pairs, seven LLPNanoAOD files against twelve MiniAOD files: 120,658 events, 359,024 DSA
+muons; `probes/llpnano_2022_2023/README.md`) and for 2018 (the 18 DSA columns compared are identical for
+345,722 DSA muons in 114,133 events of UL18 MiniAOD and the 2018 LLPNanoAOD data ntuples;
+`y2018/results/compare_2018.txt`). Generator particles keep their production vertices on the MiniAOD route:
+`GenPart_vx`, `vy`, `vz` are filled in all 7,029 rows of a 300-event signal sample, and the 10%, 50% and 90%
+quantiles of the transverse displacement of the dark-photon muons are the same as from AOD
+(part 4 of `probes/signal_columns/README.md`).
+
+Running the unmodified `NANO:@EXO` step on MiniAOD fails on the first event. With the three failing modules removed
+it runs, but writes empty cross-cleaning columns (`nSegments` 0 in every row) and costs about 1 s per data event,
+almost all of it in displaced-jet vertexing that the processor does not read (`probes/nano_flavours/`). Hence a
+maker of our own on top of the standard NANO step.
+
+## 2. The rebuilt cross-cleaning columns
+
+The cut removes a selected DSA muon when, for a good PF muon among the first five PF muons of the event, the two
+share at least one segment, lie within 0.1 of each other in outer direction, and share at least 0.34 of the DSA
+muon's segments; it also removes the muon when the two share all of them. Its inputs are the number of shared
+segments per PF muon, the number of segments of the DSA muon, and the direction of both muons at their outermost
+muon station.
+
+The reference counts shared segments by comparing the hits of the two tracks. Without hits, the maker uses
+geometry (full statement in [`cmssw/README.md`](cmssw/README.md)):
+
+- `nSegments` from the hit pattern of the DSA track: DT stations with valid hits, plus ceil(valid CSC hits / 6)
+  summed over CSC stations.
+- A segment match of a PF muon counts as shared when the DSA track, propagated to that chamber, passes within
+  abs(dx) < 3 cm x s and abs(dy) < 5 cm x s of it, in a station where the DSA track has hits. Two definitions were
+  tested: **fixed windows** (s = 1) and **scaled windows** (s = max(1, 20 GeV / pT of the DSA muon)). Above
+  20 GeV the two are the same. The scaled windows can only add shared segments, so they remove every muon the
+  fixed windows remove.
+- Outer directions from the propagated track at the outermost station with hits. For the PF muon this is the
+  global track propagated from the vertex, where the reference has the measured direction of the outer track.
+
+The first five PF muons of the event are tried, as in the reference producer. In the production layout the
+definition is written under the standard column names, so the processor needs no change to read it.
+
+## 3. The test
+
+**Protocol.** The fixed-window definition was tuned on two samples (one file of 2024 signal and central
+TTALPto2Mu with ctau 100 mm) and committed (2da1fcd0) before it was run on anything else. Its first pass over
+reserved samples met the agreement requirements and left more duplicates on 2022-23 data than the pass threshold
+allows. A window rule was then studied on those samples, which thereby became development samples, and the
+scaled-window definition was fixed together with its evaluation code (13 files, sha256 in
+`frozen_test/tools.sha256`), the pass and fail thresholds, the list of test files and the rule for choosing
+between the two definitions. Only then were the test files read with the two definitions. A requirement that is
+not met is reported as not met; no threshold was moved.
+
+Limits of that protocol:
+
+- The test files are not all new samples. The five signal files are further jobs (statistically independent
+  events) of mass points that also have a development file, and the TTALPto2Mu test events are four other lumi
+  sections of a dataset that has development lumi sections.
+- The 2022F and 2023D pairs had been read once before the definition was fixed, by the column comparison of
+  section 1: DSA columns and the reference's own decisions, nothing of either definition.
+- The verdicts come from the first reading of each file with the fixed tools. The files were read again
+  afterwards to verify the numbers and to study the muons that differ.
+- The per-Lxy-bin clause of the agreement requirement was evaluated after the test, by a script that is not one
+  of the 13 (`frozen_test/results/g3a_lxy_bins.py`).
+
+**Samples and references.**
+
+| sample | events | reference |
+|---|---|---|
+| five files of collimated 2024 signal: 4mu and 2mu2e, m(Bs) 1000 GeV, m(Zd) 0.25 and 1.2 GeV | 5 x 200 | EXONanoAOD of the same chain job (from AOD), segment count corrected |
+| central TTALPto2Mu, ctau 1000 mm, m(ALP) 7 GeV, four lumi sections | 4,183 | the reference algorithm run on the AODSIM of the same events |
+| data, Muon0 Run2024I, run 386604, lumi section 223 | 7,900 | the reference algorithm run on the AOD of the same events |
+| data, Muon Run2022F, one file | 45,201 | stored columns of the private 2022-23 LLPNanoAOD (section 5) |
+| data, Muon0 Run2023D, three files | 29,836 | stored columns of the private 2022-23 LLPNanoAOD (section 5) |
+
+Data were read at object level only: counts of DSA muons kept and removed. No event selection was run on data.
+
+**Results**, scaled windows, with the fixed windows in brackets where they differ. "Kept next to a PF muon" counts
+the selected DSA muons that survive the cut and have a good PF muon within dR < 0.4: the population in which a
+surviving duplicate would sit.
+
+| sample | selected DSA muons | same decision as the reference | reference removes, rebuilt keeps | reference keeps, rebuilt removes | kept next to a PF muon: rebuilt / reference |
+|---|---|---|---|---|---|
+| collimated signal, five files | 1,547 | 1,537 = 99.35% (1,536) | 3 (4) | 7 | 358 / 362 (359) |
+| TTALPto2Mu | 3,900 | 3,892 = 99.79% | 7 | 1 | 279 / 273 |
+| data 2024I | 5,101 | 5,092 = 99.82% (5,090) | 9 (11) | 0 | 65 / 62 (67) |
+| data 2022F | 28,787 | 28,697 = 99.69% (28,678) | 76 (97) | 14 (12) | 386 / 345 (409) |
+| data 2023D | 20,405 | 20,361 = 99.78% (20,349) | 36 (48) | 8 | 308 / 292 (320) |
+
+Against the requirements fixed beforehand (names as printed by the tools, see `frozen_test/README.md`):
+
+- Decision agreement of at least 99% on signal and on the same-event 2024 pairs: met on every sample. These are
+  point estimates: the 95% interval of the five signal files together is 98.81 to 99.69%, so it includes the 99%
+  line (TTALPto2Mu: 99.60 to 99.91%; 2024I: 99.67 to 99.92%). Per signal file the agreement is 99.06 to 99.72%
+  for the scaled windows; the fixed windows are at 98.78% on the 2mu2e file. The requirement also asks for 98%
+  in every Lxy bin with more than 500 muons. Only TTALPto2Mu has such bins (three, at 100%, 100% and 99.65%),
+  and the five signal files added together have one (99.43%).
+- At least 99% of the reference-removed muons also removed: met on TTALPto2Mu (99.67%) and on the three data
+  samples (2024I 99.81%, 2022F 99.73%, 2023D 99.82%).
+- Generator truth on simulation: the rebuilt cut removes 914 of 998 true duplicates on the collimated files where
+  the reference removes 911, and keeps 488 of 524 distinct muons where the reference keeps 489. On TTALPto2Mu:
+  2,062 against 2,065 of 2,189 duplicates removed, 1,569 against 1,566 of 1,596 distinct muons kept. Met pooled and
+  on four of the five files; on one file the rebuilt cut keeps 92 of 101 distinct muons against 94.
+- Processor yields within 2% of the reference: 118 against 118 events (4mu) and 37 against 37 (2mu2e) over the
+  five files. Per file two 4mu yields differ by one event (22 against 23, 33 against 32), which is more than 2%
+  of a yield of 23 or 32 events.
+- Kept next to a PF muon, at most 1.10 times the reference (fail above 1.5): met on TTALPto2Mu (1.022) and on
+  2023D (1.055 +- 0.019). On 2022F the ratio is 1.119 +- 0.024, between pass and fail. On 2024I it was not
+  evaluated because the reference count is below 100 (65 against 62). The three data samples together give
+  759 / 699 = 1.086 +- 0.014 for the scaled windows and 796 / 699 = 1.139 +- 0.017 for the fixed ones.
+
+Nothing fails. For the scaled windows four readings are not met without failing: the truth requirement on one
+signal file, the 4mu yield on two signal files (one event each), and the 2022F ratio.
+
+**Choice between the two definitions.** The rule fixed beforehand has two conditions. (a) On no requirement and
+no test sample (for the collimated signal: on no file and not on the five files together) is the verdict of the
+scaled windows worse than that of the fixed windows read on the same muons; "met" is better than "not met
+without failing", which is better than "fail". (b) Summed over the three test data samples, the count of muons
+kept next to a PF muon is smaller for the scaled windows by more than twice its uncertainty, the uncertainty
+being the square root of the number of muons counted with one definition and not with the other. Both hold. Of
+the 35 registered readings two carry no verdict (no 4mu events on the 2mu2e file; the ratio on 2024I, not
+evaluated). On the other 33 no verdict is worse and one is better (the agreement on the 2mu2e file). The count
+falls from 796 to 759: 37 muons are kept by the fixed windows only and none by the scaled windows only, against
+twice the uncertainty of 12.2. The scaled windows are therefore the definition proposed here. The rule has
+little power: any wider window that removes a few more muons meets its second condition, and on simulation the
+two definitions differ on one muon of 5,447, so the first condition was hardly tested there. The support that
+the rule does not contain is that the reference also removes 35 of those 37 muons.
+
+**Where the remaining differences come from** (`frozen_test/results/discordant_muons/`):
+
+- The outer direction of the PF muon. The reference has the measured direction of the outer track, the maker
+  propagates the global track from the vertex. For good PF muons of 5 to 10 GeV the two differ by a median of
+  0.060 and by more than the cut value of 0.1 for 24% of them; above 10 GeV the median is 0.009 and 0.5% are
+  above 0.1 (137,946 PF muons of the four 2022-23 pairs, `pf_outer_medians.txt`). All 8 differences on
+  TTALPto2Mu (PF muons of 10 to 30 GeV) and 7 of the 9 on 2024I (5 to 10 GeV) are muons where the shared count
+  agrees and the rebuilt direction falls on the other side of the 0.1 cut. This is the lead for a better
+  definition. It would be a third definition and would need its own test files.
+- The shared count. The scaled windows recover two 10 GeV DSA tracks of 2024I whose PF muons have 32 and 51 GeV.
+  No common cause was found for the count differences that remain.
+- On 2022F, 76 muons are removed by the reference and kept by the rebuilt cut. Given to the rebuilt cut, only the
+  reference's shared count restores the reference's decision for 36 of them, only its outer directions for 25,
+  and either of the two for 15 (2023D: 9, 20 and 7 of 36; `cause_split.txt`). In all 25 direction-only cases of
+  2022F the PF muon that removes the DSA muon in the reference is below 10 GeV.
+
+The truth labels on the collimated files are fragile. For 97.6% of the selected DSA muons both generated muons of
+the pair lie within 0.3, so the class is decided by the reconstructed charge of the DSA muon (measured during the
+verification of the test; that output was not kept). The reference itself removes only 91% of the true
+duplicates there.
+
+## 4. Cost and layout of a production
+
+Lean configuration: the standard NANO step of CMSSW_16_0_10 plus the two rebuilt tables, the extended PF muon
+columns and, on simulation, the generator vertex columns. CPU per event on one thread, initialisation excluded
+(`probes/production_cost/`; the second 2024 data file and DYto2Mu are in its `check/`):
+
+| input | standard NANO | lean | lean with a trigger filter |
+|---|---|---|---|
+| 2024 data (two files, 20,000 and 10,000 events) | 0.026, 0.020 s | 0.030, 0.025 s | 0.006 to 0.009 s |
+| 2024 TTto2L2Nu, DYto2Mu | | 0.053, 0.039 s | 0.013, 0.018 s |
+| 2022D and 2023C data, 22Sep2023 MiniAOD | | 0.123, 0.143 s | 0.013 to 0.028 s |
+
+- The EXO flavour costs 1.01 s per event on the same 2024 data file. The lean output is 2.4 kB per data event.
+- 2022-23 inputs cost four to five times more because the era modifier needed to read the 22Sep2023 MiniAOD in
+  this release (`run3_nanoAOD_pre142X`) runs PUPPI, the jet clustering and the taggers again.
+- With one input file per job and 500 slots: all 2024 muon data unfiltered take 30,000 CPU-hours (2.9 days,
+  8 TB). The 2024 data and background simulation together take 166,000 CPU-hours unfiltered (16 days) and 44,000
+  to 46,000 with a trigger filter on both (about 5 days, 6.1 to 6.8 TB). The sizing script (`sizing.py`) gives
+  every background sample the filtered cost of TTto2L2Nu, which makes 41,000 to 43,000 CPU-hours and 4.8 to
+  5.5 TB. DYto2Mu, a quarter of the background events, passed the four-path filter in 29.7% of the first 5,000
+  events of one MLL-50to130 powheg file, against 8.6% for TTto2L2Nu. Applied to all 2.24 billion DYto2Mu events
+  this adds about 3,300 CPU-hours and 1.3 TB (the check job writes about 960 bytes of event data per event read,
+  against 389 for TTto2L2Nu). The madgraph samples (69% of the DYto2Mu events) and the 10 to 50 GeV bins (29%)
+  were not measured, and no DYto2Mu job ran with the second filter (any `HLT_DoubleL2Mu*` path), so the same
+  increment is used at both ends of the range. Unfiltered data with filtered simulation take about 68,000
+  CPU-hours (7 days, 13.5 TB). All of Run 3, data and background, with the filter: 97,000 to 107,000 CPU-hours
+  before that DYto2Mu correction, with the Summer22, Summer22EE and Summer23BPix simulation given the cost
+  measured on Summer23 (those campaigns were not timed in this configuration).
+- The days assume 500 slots held throughout, a wall-clock to CPU ratio of 1.10 (the unfiltered QCD job, which
+  read its input remotely) and 120 s of overhead per job. The twelve filtered jobs that read remotely gave 1.02
+  to 1.37, with a median of 1.14, and one of them 2.67. Reading the 997 TB of 2024 input once takes 11.5 days at
+  1 GB/s and 23 days at 0.5 GB/s, so the read rate, which was not measured, can bound the production where the
+  CPU does not. About 29% of the 2024 muon data (file-level placement) and about 41% of the background
+  simulation (dataset-level placement, DAS queries not kept) are not on FNAL disk, so roughly 385 of the 997 TB
+  would be read from other sites. CRAB was not tried.
+- A trigger filter on simulation is valid only with the generator weights summed on a path of their own, and
+  only for uses that apply the trigger anyway. It removes the denominator of a trigger efficiency measured in
+  simulation. Two pieces are missing for it. The filter is not an option of the job maker: the cost jobs used a
+  configuration fragment (`make_g5_cfgs.py`). And the processor sums `genWeight` over the events it reads
+  (`scaled_sum_weights` in `sidm/tools/sidm_processor.py`), so with a filter in the job it has to take the
+  generator-weight sum from the Runs tree instead.
+- One output file per input file does not fit the group area: `/eos/uscms/store/user/lpcmetx` had about 71,000
+  of its 1.5 million files free on 2026-11-24 (quota printout, not kept), and the 2024 data and background are
+  320,000 input files.
+
+## 5. 2022 and 2023
+
+The lean configuration runs on the 22Sep2023 MiniAOD data of 2022 and 2023 in CMSSW_16_0_10, and the test above
+includes one data sample of each year. For the central simulation of those years the cost was measured on one
+Summer23 TTto2L2Nu file, and one DYto2Mu file of each of the four campaigns went through the job maker (next
+paragraph). No cross-cleaning decision of central 2022-23 simulation has been compared with a reference.
+
+The job maker has two sets of simulation kinds for these years. The `*_sidmchain` kinds carry the era and the
+global tags of our private signal chain and are for its MINIAODSIM only. Each was run through the job maker on
+the 200-event signal file of its era (development files); none of the 3,326 DSA muons differs from the offline
+evaluator in a slot or a segment count (`frozen_test/maker_closure/own_closure2_era.log`). The `*_central` kinds
+carry the era list (with `run3_nanoAOD_pre142X`) and the tags of central NanoAODv15 and are for central
+MiniAODv4. Each was run on one DYto2Mu file and compared with the central NanoAODv15 of the same events
+(tables in `validation/records/`):
+
+| kind | events | shared branches | equal | unequal |
+|---|---|---|---|---|
+| `mc2022_central` | 743 | 2,022 | 1,985 | 37 |
+| `mc2022EE_central` | 2,000 | 1,885 | 1,859 | 26 |
+| `mc2023_central` | 2,000 | 1,968 | 1,944 | 24 |
+| `mc2023BPix_central` | 2,000 | 1,968 | 1,928 | 40 |
+
+The 77 shared `Muon` branches are equal in 2022 and 2022EE; one value of `Muon_pnScore_prompt` (2023) and four
+of `Muon_pnScore_tau` (2023BPix) differ, by less than 1e-37. The other unequal branches are ParticleNet outputs,
+areas and masses of jets (up to 5% of the jets; the largest change of a score is 0.22), tau scores in two of the
+files, a generator photon mass and two generator-level collections whose multiplicities differ (`GenProton`,
+`TrackGenJetAK4`); the releases differ (CMSSW_16_0_10 here). The differences per branch, in absolute value,
+are in `frozen_test/maker_closure/own_checks/` (a second comparison of the same files). The cross-cleaning
+columns of these outputs have no reference.
+
+For data, the test ran with the release default global tag (`150X_dataRun3_v8`), where central NanoAODv15 used
+`150X_dataRun3_v5`. The two tags differ in two jet-correction records only (`conddb diff`), not in the muon
+alignment, and the two data test samples made with either tag are equal in every branch (1,853 and 1,934
+branches). The job maker names `150X_dataRun3_v5` for these years (see [`cmssw/README.md`](cmssw/README.md)).
+
+The alternative for those years is the private LLPNanoAOD data published in DBS phys03 (`LLPnanoAODv1`;
+presumably the data of EXO-25-022, which no document read for this study confirms). Measured in
+`probes/llpnano_2022_2023/`:
+
+- On four pairs of files it holds the same events and DSA muons as the central MiniAOD, with the `Muon`
+  kinematics equal within the NanoAOD storage precision, and its `nSegments` is the DT plus CSC count the
+  analysis expects. The processor, with a patch for the absent `Photon_mass`, ran on four of its simulation
+  files; on data only the objects were built, and `rho_PFIso` is not built on any of these files (the branch
+  has another name). One of the seven LLPNanoAOD files of the pairs was written again at its site after its
+  DBS record was made (`probes/llpnano_2022_2023/README.md`, Caveats); its events are in the comparison.
+- It covers 0.98 of the golden luminosity of each year by a pileup-JSON proxy (brilcalc was not run). Missing:
+  DoubleMuon 2022 up to run 356386 and 2023B, about 0.6 fb^-1 each.
+- Two datasets hold duplicated events. A golden-JSON mask does not remove them; a list of 492 files to drop does.
+- The 96,557 files (4.94 TB) belong to another analysis. DBS names one origin site, T2_DE_DESY, for every
+  block and DAS finds no Rucio replica record, so no second copy is known. The commit of the code that made
+  them is not recorded in the files.
+- Its simulation is incomplete for this analysis: QCD and TT samples exist, DY has 10,000 to 21,000 events per
+  campaign (`probes/datasets_and_triggers/results/summary.md`). With this option the 2022-23 simulation still
+  goes through the MiniAOD route.
+
+## 6. Signal
+
+The v2 signal was kept as EXONanoAOD only, so the maker cannot run on it. It does not need to: every
+cross-cleaning input of those files equals the reference, except `nSegments`. The central
+`DSAMuonTableProducer` of CMSSW_16_0_10 tests the DT condition twice, so `nCSCSegments` equals `nDTSegments` and
+`nSegments` is twice the DT count. The correction proposed here is one line in the processor,
+`nSegments = nDTSegments + ceil(trkNumCSCHits / 6)`, for EXONanoAOD of this release only. It is not in the
+processor on main; in this study it is applied by `frozen_test/tools/run_proc_alias.py`. Measured in
+`probes/signal_columns/`:
+
+- With the corrected count the decision of the cut equals the reference on 674 of 674 selected DSA muons of one
+  2024 signal sample of 300 events.
+- On 2018 signal LLPNanoAOD, where the stored count is right, the same formula gives the decision of the stored
+  count for 159,150 of 159,155 selected DSA muons (18 samples). Twice the DT count would change 2,755 of them
+  (2,666 when the PF muons must also pass the `eta-phi_veto` cut of the 2018 selection).
+- Uncorrected, the error moves 0 to 2 selected events per file of 200 or 300 events, in both directions. Over
+  eight 2024 signal files the 4mu and 2mu2e sums are unchanged at 200 and 36.
+
+The same correction applies to any central EXONanoAOD of this release, data included. As far as this study
+found, the error has not been reported upstream.
+
+Data from the MiniAOD route and signal from AOD then differ by the definition of the columns. That difference is
+what section 3 measures on signal: 10 of 1,547 muon decisions and no net change of the yields on five files.
+Making the signal again with MINIAODSIM kept would remove the difference at 65,000 to 80,000 core-hours for
+2024, or 320,000 to 400,000 for five eras (0.017 to 0.021 core-hours per event in the two private productions;
+their job records are not kept here). The MINIAODSIM of the present chain job carries the process name `NANO`,
+so the maker has to run on it under another process name.
+
+## 7. For the group to decide
+
+1. Whether Run 3 data and background go through this route. If so: whether the data are filtered (unfiltered
+   2024 data take 2.9 days at 500 slots), and which trigger filter the simulation gets (a filter needs the job
+   maker option and the processor change of section 4).
+2. 2022 and 2023: the same route (one ntuple flavour, four to five times the CPU per event, cross-cleaning of
+   central simulation without a reference) or the private LLPNanoAOD for data (available now, two flavours in
+   one analysis, files of another analysis with no known second copy, simulation through the MiniAOD route
+   anyway).
+3. Signal: keep v2 with the corrected `nSegments`, or make it again with MINIAODSIM kept.
+4. Whether the effect of the surviving duplicates on the background is measured before a production or in
+   parallel with it (third item of section 8).
+5. Who reports the `nSegments` error of the central producer upstream.
+6. The electron identification of the lepton-jet sources: `MVANonIsoWPL` does not exist in Run 3 NanoAOD (WP80
+   and WP90 only). This is independent of the route. The other changes the processor needs before it runs on
+   Run 3 ntuples are in the first item of section 8; of those, only `bs` and `met` depend on the route.
+
+## 8. Not established
+
+- The yield of the search selection on Run 3 ntuples, on either route. The processor ran here with three changes
+  (`frozen_test/build/pkg_provenance.txt`: placeholder luminosities, a guard for the absent `Muon_dsaMatch*`, a
+  zero mass for photons, which have no `Photon_mass`). The package was that of commit 27598a2d, whose selection
+  is that of main at de6c7aec. The selection changes made on main since then (among them the leading surviving
+  lepton-jet pair, the gen-filter efficiency in the signal normalization and the MET filters of the base
+  selection) are not in these runs, and the comparison has not been repeated with them. In every run it
+  skipped the electron identification
+  `MVANonIsoWPL` (Run 3 NanoAOD has no `Electron_mvaFall17V2noIso_WPL`) and did not build `bs`, `met` and
+  `rho_PFIso` (`BS`, `MET` and `fixedGridRhoFastjetAll` are absent or named otherwise). Both sets of columns were
+  treated alike, so the comparison of section 3 stands. The processor was not run on Run 3 data. There it would
+  stop first where it loads the golden JSON (`sidm/tools/sidm_processor.py`): `sidm/configs/run_periods.yaml`
+  names one for 2018 only and `sidm/data/` holds only that file. On ntuples without `MET` it would stop next
+  where it takes the event weights from `met`. The processor logs are not kept here. The electron
+  identification, `rho_PFIso`, the photon mass and the golden JSON concern every route. `bs` and `met` do not:
+  the NanoAODv15-based ntuples (the MiniAOD route and EXONanoAOD) name these tables `BeamSpot` and `PFMET`,
+  while the LLPNanoAOD of 2022-23 carries `BS` and `MET`
+  (branch lists of the 15 Run 3 files read in `probes/llpnano_2022_2023/`, kept with its outputs).
+- The cross-cleaning decisions of central 2022-23 simulation against a reference. The four central simulation
+  kinds of the job maker each ran on one DYto2Mu file, where the standard NanoAOD content was compared with
+  central NanoAODv15 (section 5).
+- The effect of the surviving duplicates on background yields. It needs background simulation through both
+  routes. On 2022F they are 41 muons in 45,201 events.
+- Why 2022F and 2023D differ (1.119 against 1.055). The 2023D LLPNanoAOD is the only one of the four made
+  directly from the central AOD; the other three were made from a private LLPminiAOD
+  (`probes/llpnano_2022_2023/README.md`, part `same_event/`). On 2023D the DSA outer direction of the reference in the
+  endcap is closer to the MiniAOD route: 2.6% of the muons differ by more than 0.05, against 6.9 to 7.0% on the
+  three other pairs. Whether that production or the 2023D conditions make the difference was not tested.
+- Why the collimated test files show more disagreements than the development signal files: 11 of 1,547 against
+  10 of 4,230 for the fixed windows (p = 0.012), and 10 of 1,547 for the scaled windows. No cause was found.
+- The scaled-window decisions of the test were computed by the evaluation code in `frozen_test/tools/` from a
+  diagnostic table of the maker. The maker's own implementation of the scaled windows, in the production layout,
+  was compared with that code afterwards (`frozen_test/maker_closure/`).
+  None of 182,643 DSA muons of six development samples and none of 269,422 of the nine test samples (88,120
+  events) differs in a slot or a segment count, and no (DSA muon, slot) pair lies on the other side of 0.1 in
+  dR_outer. The comparison fails as it must on a file made with a scale of 30 and on a file set with half of the
+  events missing.
+- The ratio of kept muons next to a PF muon on 2024 data. It has no test reading: the test sample holds 62 such
+  muons in the reference (65 rebuilt), below the 100 the requirement asks for. Together with the 2024D sample on
+  which the windows were chosen the two give 166 against 158.
+- Sustained read rates, CRAB, and a production at scale.
+- Whether the four trigger paths of the 2018 analysis are unprescaled and suitable in 2022 to 2024. The bits
+  exist. This is independent of the route.
+- The dimuon vertex tables: whether a reduced version can be built from MiniAOD (the DSA tracks are there with
+  their covariance) was not tried.
