@@ -1,8 +1,10 @@
 # MiniAOD-based DSA muon table: round 2 (2026-11-24), definition G
 
-Printouts behind every number: the handoff record's `work/tables/` (`frozen_<s>.txt` from `frozen_tables.py`,
-`gvr_<s>.txt` from the reviewer's `g_vs_ref.py` (not in the repository), run unchanged on the same files, `compare_<s>.txt` from `compare.py`,
-`cost_s3.txt`, `window_S1_s2a.txt`, `direction_<s>.txt`). Job outputs (`work/condor/out/`; S1: `work/s1f/`) are outputs of development jobs, not kept in the repository.
+Printouts behind every number: `work/tables/`, printouts of the development jobs, not kept in the repository
+(`frozen_<s>.txt` from `frozen_tables.py`, `gvr_<s>.txt` from `../frozen_test/tools/g_vs_ref.py`, the comparison
+script of the test, run unchanged on the same files, `compare_<s>.txt` from `compare.py`, `cost_s3.txt`,
+`window_S1_s2a.txt`, `direction_<s>.txt`). Job outputs (`work/condor/out/`; S1: `work/s1f/`) are outputs of
+development jobs, not kept in the repository.
 
 Here "test" means the test of the fixed windows (definition G) on s2b and s3; the repository's `frozen_test/` is the
 later test of the scaled windows, in which s2b and s3 are development samples. s3 is Muon0_2024D (Run2024D).
@@ -20,8 +22,9 @@ muons):
   PF muon the same, for the track the central producer uses (tracker layer if it has no muon hits).
 
 Chosen on S1 and the first two lumi sections of s2a (development build): the CSC count equals ref_nCSCSegments for
-100% of selected DSA muons of both; the window covers >= 99% of the DSA's own segments per station and pt bin (d. below)
-and sits on the plateau of the decision scan (S1 + s2a lumis 838, 843: 9 + 5 disagreements, best grid point 8 + 5).
+100% of selected DSA muons of both; the window covers >= 99% of the DSA's own segments per station and pt bin (d.
+below) and sits on the plateau of the decision scan (S1 + s2a lumis 838, 843: 9 + 5 disagreements, best grid point 8 +
+5).
 
 ## Samples and jobs (cluster 86618165, lpcschedd6, and 86617439 for standard NANO)
 
@@ -36,12 +39,13 @@ and sits on the plateau of the decision scan (S1 + s2a lumis 838, 843: 9 + 5 dis
 | s3_lean_0..4 | 0 | 10000 each | 0.049-0.062 | 2124-2262 | events 0-50k of the MiniAOD file |
 | s3_lean_short, s3_std_long, s3_std_short | 0 | 2000, 10000, 2000 | 0.090, 0.048, 0.049 | 2204-2243 | |
 
-No fatal exception in any job. CPU from `/usr/bin/time` (the job reports carry no timing); the AOD-route jobs run PAT and
-the full EXO NANO. S1 (300 events) was run interactively. s2 = TTALPto2Mu (MALP 7 GeV), 2024 MiniAODv6 and its
+No fatal exception in any job. CPU from `/usr/bin/time` (the job reports carry no timing); the AOD-route jobs run PAT
+and the full EXO NANO. S1 (300 events) was run interactively. s2 = TTALPto2Mu (MALP 7 GeV), 2024 MiniAODv6 and its
 AODSIM parent; s3 = Muon0 Run2024D, AOD 2024CDEReprocessing and its MINIv6NANOv15 child.
 
-`compare.py` compared the MiniAOD-route and AOD-route jobs on S1, s2a, s2b and s3, and every comparison passes: class S ex_ = ref_, ref_ = central table, every
-MiniAOD-fillable column (76 columns, auxiliary rows included) equal between the MiniAOD and AOD jobs, all events found.
+`compare.py` compared the MiniAOD-route and AOD-route jobs on S1, s2a, s2b and s3, and every comparison passes: class
+S ex_ = ref_, ref_ = central table, every MiniAOD-fillable column (76 columns, auxiliary rows included) equal between
+the MiniAOD and AOD jobs, all events found.
 
 ## a. Decision of "all": G (MiniAOD route) against ref_ (AOD route), selected DSA muons, no eta-phi veto
 
@@ -56,7 +60,8 @@ Selected: pt > 10 GeV, |eta| < 2.4, displacedID. Intervals: 68% Clopper-Pearson.
 
 N = selected DSA muons kept with a good PF muon within dR < 0.4 (as in `g_vs_ref.py`). With the 2018 eta-phi veto on
 the PF muons (`veto_all_selected` of `g_vs_ref.py`): S1 197 / 2 / 2 / 473; s2a 2749 / 10 / 13 / 2687; s2b
-1763 / 3 / 9 / 2126; s3 544 / 2 / 19 / 6486 (agreement 99.70%, G removes 6486/6505 of the muons the reference removes, N 99 / 110).
+1763 / 3 / 9 / 2126; s3 544 / 2 / 19 / 6486 (agreement 99.70%, G removes 6486/6505 of the muons the reference removes,
+N 99 / 110).
 
 Agreement per generated Lxy (MC):
 
@@ -85,12 +90,12 @@ Agreement per generated Lxy (MC):
 | > 1.2 | 6/1556 = 0.39% | 2/1081 = 0.19% | 5/2644 = 0.19% |
 
 Selected DSA muons whose nearest good PF muon (dR < 0.4 at the vertex) is at Muon index >= 5, which neither algorithm
-considers: S1 3 (3 events), s2a 20 (16 events), s2b 8 (6 events), s3 0 (24 of 10476 events have more than five PF muons). Events with more than five PF muons:
-S1 6/300, s2a 61/3973, s2b 25/4178.
+considers: S1 3 (3 events), s2a 20 (16 events), s2b 8 (6 events), s3 0 (24 of 10476 events have more than five PF
+muons). Events with more than five PF muons: S1 6/300, s2a 61/3973, s2b 25/4178.
 
-"Reference kept, G removed" in s3: 2 (pt 15-20 GeV, one barrel, one endcap). G's selected DSA muons in s3 come from the
-MiniAOD route in the side-by-side configuration; the lean configuration gives identical G columns on the same 10476
-events (`lean_vs_sbs.py`, 27024 DSA rows, 20 DSA and 5 PF columns, no difference).
+"Reference kept, G removed" in s3: 2 (pt 15-20 GeV, one barrel, one endcap). G's selected DSA muons in s3 come from
+the MiniAOD route in the side-by-side configuration; the lean configuration gives identical G columns on the same
+10476 events (`lean_vs_sbs.py`, 27024 DSA rows, 20 DSA and 5 PF columns, no difference).
 
 Cause of each disagreement (`causes.txt`: decision recomputed with G's counts and the reference's outer directions,
 and with the reference's counts and G's directions): nSegments never differs in a disagreement.
@@ -116,8 +121,8 @@ muon; distinct: the DSA muon is matched to a generated muon and no such PF muon 
 | s2a | 2929 | 91.98% [91.44, 92.48] | 91.91% [91.37, 92.41] | 2433 | 98.36% [98.06, 98.61] | 98.36% |
 | s2b | 2239 | 95.36% [94.87, 95.80] | 95.27% [94.77, 95.72] | 1542 | 98.44% [98.06, 98.76] | 98.64% [98.27, 98.93] |
 
-Per Lxy bin in `frozen_s2a.txt`, `frozen_s2b.txt`: G and the reference differ by at most 3 muons in any bin. Both remove
-only 34-62% of duplicates beyond Lxy 60 cm.
+Per Lxy bin in `frozen_s2a.txt`, `frozen_s2b.txt`: G and the reference differ by at most 3 muons in any bin. Both
+remove only 34-62% of duplicates beyond Lxy 60 cm.
 
 ## c. Class S closure, G against ex_
 
@@ -151,7 +156,8 @@ segments at low pt in station 4 (`window_study.py` on S1 and s2a, simulation; no
 
 ## e. Branches of the AOD and MiniAOD jobs
 
-Of the 923 Muon_*, DSAMuon_*, PV_*, HLT_*, GenPart_* branches in both jobs, those that differ: s2a 35, s2b 34, s3 37 (891 in both):
+Of the 923 Muon_*, DSAMuon_*, PV_*, HLT_*, GenPart_* branches in both jobs, those that differ: s2a 35, s2b 34, s3 37
+(891 in both):
 - the hit-based DSAMuon columns of the central table (nSegments, nDT/nCSCSegments, muonMatch*, muonDTMatch*,
   muonCSCMatch*, outerEta/Phi): expected, MiniAOD has no hits;
 - Muon_outerEta/Phi: expected (5787 of s2a's PF muons);
@@ -176,8 +182,8 @@ the lean output still carries. The EXO flavour on MiniAOD costs 1.38-1.42 s/even
 
 Ten chosen at random (seed 7) from s2a (3), s2b (2), s3 (5), printed in full (event, DSA muon, the first five PF
 muons with shared counts and outer dR, every auxiliary row) in `disagreements_s2.txt`, `disagreements_s3.txt`. All ten
-are "reference removes, G keeps". In eight, both algorithms share the same number of segments with a good PF muon of pt
-5-10 GeV (one at 13 GeV, one at 17 GeV), and the outer dR is 0.002-0.032 for the reference against 0.11-0.19 for G:
+are "reference removes, G keeps". In eight, both algorithms share the same number of segments with a good PF muon of
+pt 5-10 GeV (one at 13 GeV, one at 17 GeV), and the outer dR is 0.002-0.032 for the reference against 0.11-0.19 for G:
 the propagated PF direction crosses dR = 0.1. In s3 two of the five also have fewer shared chambers in G (3 against 1,
 3 against 2), in the endcap and barrel, DSA pt 13-14 GeV.
 

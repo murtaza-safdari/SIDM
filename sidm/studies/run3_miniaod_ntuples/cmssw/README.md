@@ -2,9 +2,9 @@
 
 NanoAOD from MiniAOD with the columns the SIDM cross-cleaning cut "all" reads (`sidm/definitions/cuts.py`): per DSA
 muon the segments shared with the PF muons and the segment count, and the outer directions of DSA and PF muons. The
-central EXO tables compute these from the TrackExtras and hits of the tracks, which MiniAOD does not keep; this package
-computes them from what MiniAOD keeps (track parameters and covariance, hit patterns, the PAT muons' chamber and
-segment matches).
+central EXO tables compute these from the TrackExtras and hits of the tracks, which MiniAOD does not keep; this
+package computes them from what MiniAOD keeps (track parameters and covariance, hit patterns, the PAT muons' chamber
+and segment matches).
 
 ## Build
 
@@ -20,10 +20,11 @@ CMSSW_16_0_10, `el8_amd64_gcc13`, inside the el8 container:
 ## Package
 
 - `plugins/MiniAODDSAMuonTableProducer.cc`: the DSA muon table (one row per `displacedStandAloneMuons` track).
-- `plugins/MiniAODMuonExtendedTableProducer.cc`: the PF muon extension (copy of the central `MuonExtendedTableProducer`
-  with the outer direction rebuilt).
-- `interface/GeometricMatchTools.h`: segment counts from the hit pattern, propagation to chambers, the window, the outer
-  direction. `interface/MuonSegmentTools.h`, `interface/DiagnosticsV2Tools.h`: development and diagnostic columns.
+- `plugins/MiniAODMuonExtendedTableProducer.cc`: the PF muon extension (copy of the central
+  `MuonExtendedTableProducer` with the outer direction rebuilt).
+- `interface/GeometricMatchTools.h`: segment counts from the hit pattern, propagation to chambers, the window, the
+  outer direction. `interface/MuonSegmentTools.h`, `interface/DiagnosticsV2Tools.h`: development and diagnostic
+  columns.
 - `python/miniaod_dsa_cff.py`: `add_production_tables(process, windowScalePt, definitionTag, diagnostics=False)`, the
   production content; `add_lean_diag_tables`, `add_miniaod_dsa_tables`: development layouts used in the validation.
 
@@ -36,7 +37,8 @@ For every DSA track and each of the first five PF muons of the event (as in the 
   along momentum) to that chamber, lies within |dx| < 3 cm x s and |dy| < 5 cm x s of it, in a station where the DSA
   track has valid hits of that subdetector; s = max(1, `windowScalePt` / pT of the DSA muon). A DT segment without a
   phi (z) projection is not tested in x (y); a failed propagation is never shared. `muonMatchN` is the number of
-  chambers with a shared segment; slots are sorted by count, then by PF muon index, both downwards, and padded with -1.
+  chambers with a shared segment; slots are sorted by count, then by PF muon index, both downwards, and padded with
+  -1.
 - Outer directions: the momentum direction of the propagated track at the outermost station layer with valid hits
   (DSA track; for the PF muon the global track, else standalone, else tuneP; tracker layer if it has no muon hits).
 
@@ -75,20 +77,20 @@ campaign (cmsDriver lines of the request configurations, `../validation/records/
 
 Data tag: the test and every earlier 2022-23 data run of the study used `auto:run3_data`, which is `150X_dataRun3_v8`
 in CMSSW_16_0_10; the kinds now name `150X_dataRun3_v5`, the tag of central NanoAODv15. The two tags differ in two
-jet-correction records only (`conddb diff`, `../validation/records/`), and T22F and T23D made with either tag are equal
-in every branch.
+jet-correction records only (`conddb diff`, `../validation/records/`), and T22F and T23D made with either tag are
+equal in every branch.
 
 What was compared in the test of `../frozen_test/`: the decisions of the offline evaluator
 `../frozen_test/tools/g2_make.py`, run on the output of the diagnostic build at d8734740, against an AOD-route
 reference (the central algorithm on the hits, for the same events). Each of the nine test samples has a reference
-(`../frozen_test/samples/refs.txt`): private LLPNanoAOD of the same AOD for T22F and T23D; AOD jobs of this package for
-T24I and T1000; the chain's EXONanoAOD of the same job, with `nSegments` recomputed as
+(`../frozen_test/samples/refs.txt`): private LLPNanoAOD of the same AOD for T22F and T23D; AOD jobs of this package
+for T24I and T1000; the chain's EXONanoAOD of the same job, with `nSegments` recomputed as
 `nDTSegments + ceil(trkNumCSCHits / 6)`, for TP1, TP2, TA1, TA2 and TB1. The production layout against the evaluator
 is the closure: `../validation/closure/README.md` lists its tables (development and test samples, the era files of the
-`*_sidmchain` kinds), every one with 0 differing muons. The evaluator recomputes only the ten match slots offline, from
-the residuals of the auxiliary table; its `nSegments` and the DSA and PF outer directions are copies of the columns of
-the diagnostic build (d8734740), so for these three the closure compares the production layout with that build, not
-with an offline calculation. Never compared with an AOD-route reference: the four
+`*_sidmchain` kinds), every one with 0 differing muons. The evaluator recomputes only the ten match slots offline,
+from the residuals of the auxiliary table; its `nSegments` and the DSA and PF outer directions are copies of the
+columns of the diagnostic build (d8734740), so for these three the closure compares the production layout with that
+build, not with an offline calculation. Never compared with an AOD-route reference: the four
 `*_central` kinds (checked against the central NanoAODv15 of the same events only, which has no hit-based DSA
 columns).
 
@@ -144,7 +146,8 @@ Standard NANO of the release and era, plus:
   LHE and parton-shower weights and the `Runs` tree as in standard NANO.
 
 Every definition column says in its doc string what it is, including the window, the scale and the definition tag, and
-the configuration is stored in the file (`ParameterSets` tree; `../validation/read_definition.py FILE.root` prints the parameters of the DSA table).
+the configuration is stored in the file (`ParameterSets` tree; `../validation/read_definition.py FILE.root` prints the
+parameters of the DSA table).
 
 ## Counters
 

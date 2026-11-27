@@ -1,14 +1,16 @@
 # Diagnostic build for a successor of G (round 3, 2026-11-24)
 
 Build: commits 5ee2fdda and fb462f95 (switch `writeDiagnosticsV2`, default False). Frozen columns unchanged: with the
-switch on, the S1 MiniAOD side-by-side job has all 2480 branches it shares with the frozen job (`work/s1f`, an output of a development job, not kept in the repository) identical,
-auxiliary rows included (`regression.py`), and `compare.py` still gives 669 / 674; on s3 the diagnostic lean job and
-the frozen side-by-side job have identical G columns on all 10476 events (`lean_vs_sbs.py`).
+switch on, the S1 MiniAOD side-by-side job has all 2480 branches it shares with the frozen job (`work/s1f`, an output
+of a development job, not kept in the repository) identical, auxiliary rows included (`regression.py`), and
+`compare.py` still gives 669 / 674; on s3 the diagnostic lean job and the frozen side-by-side job have identical G
+columns on all 10476 events (`lean_vs_sbs.py`).
 
-Runs (MiniAOD route, lean configuration, `writeAux = True`; outputs of development jobs, not kept in the repository): S1 `work/s1diag/s1_diag.root` (interactive);
-s2a, s2b, s3 `work/condor/out/s{2a,2b,3}_diag.root` (clusters 5085041 lpcschedd4, 31214246 lpcschedd5, 86618901
-lpcschedd6; 1 core, 3.2 GB; 0.08-0.19 CPU s/event). Reference directions: the frozen pass's AOD-route files, joined on
-run, lumi, event (`direction_study.py`; every event has the same PF muons in both routes).
+Runs (MiniAOD route, lean configuration, `writeAux = True`; outputs of development jobs, not kept in the repository):
+S1 `work/s1diag/s1_diag.root` (interactive); s2a, s2b, s3 `work/condor/out/s{2a,2b,3}_diag.root` (clusters 5085041
+lpcschedd4, 31214246 lpcschedd5, 86618901 lpcschedd6; 1 core, 3.2 GB; 0.08-0.19 CPU s/event). Reference directions:
+the frozen pass's AOD-route files, joined on run, lumi, event (`direction_study.py`; every event has the same PF muons
+in both routes).
 
 ## Checks of the inputs
 
@@ -22,10 +24,10 @@ run, lumi, event (`direction_study.py`; every event has the same PF muons in bot
   which is why segB is poor in the endcap; segA takes that slope from the propagation (|deta| median 0.004).
 - DSA columns: the DT station mask and ceil(cscHitsSt/6) reproduce G_nDTSegments and G_nCSCSegments for 100% of
   selected DSA muons (S1, s2a, s2b). `outerStatus` = 1 for no selected DSA muon, so `G2try_outer*` equals
-  `G_outer*` for every selected DSA muon in these samples (not for every DSA muon). `nPropFailHitSt` is > 0 for about half of the DSA muons (S1 343 of 674):
-  it counts every failed chamber in a (subdetector, station) where the DSA has hits, including chambers of PF muons on
-  the other side of the detector; the propagation to the DSA's own segments never failed (isRef rows, S1 + s2a: 0 of
-  17491).
+  `G_outer*` for every selected DSA muon in these samples (not for every DSA muon). `nPropFailHitSt` is > 0 for about
+  half of the DSA muons (S1 343 of 674): it counts every failed chamber in a (subdetector, station) where the DSA has
+  hits, including chambers of PF muons on the other side of the detector; the propagation to the DSA's own segments
+  never failed (isRef rows, S1 + s2a: 0 of 17491).
 
 ## PF muon outer direction: candidates against the central outerEta/outerPhi
 
@@ -33,7 +35,8 @@ Good PF muons (looseId, pt > 5, |eta| < 2.4, DT+CSC hits > 3) with a reference d
 dR(candidate, reference) / fraction with dR > 0.1 (where the candidate exists) / fraction where it does not exist.
 segA+chord: segA's phi with the polar angle of the chord seg2 -> seg1.
 
-**S1** (705 good PF muons with a reference direction; dirStatus among them: no arbitrated segment 2.84%, one station only 0.99%, seg1 propagation failed 0.14%, no standalone track 0.00%, standalone direction failed 0.14%)
+**S1** (705 good PF muons with a reference direction; dirStatus among them: no arbitrated segment 2.84%, one station
+only 0.99%, seg1 propagation failed 0.14%, no standalone track 0.00%, standalone direction failed 0.14%)
 
 | slice | N | gOuter | prop1 | sa | segA | segB | segA+chord |
 |---|---|---|---|---|---|---|---|
@@ -46,7 +49,8 @@ segA+chord: segA's phi with the polar angle of the chord seg2 -> seg1.
 | endcap 1.2-2.4 | 225 | 0.0097 / 0.0491 / 1.3% / 0.0% | 0.0096 / 0.0455 / 1.4% / 1.3% | 0.0085 / 0.0475 / 2.2% / 0.0% | 0.0159 / 0.0638 / 5.4% / 1.3% | 0.1132 / 0.3523 / 54.5% / 1.3% | 0.0174 / 0.0702 / 5.9% / 2.2% |
 | all | 705 | 0.0087 / 0.0525 / 3.4% / 0.1% | 0.0086 / 0.0502 / 3.4% / 3.0% | 0.0072 / 0.0473 / 2.6% / 0.1% | 0.0103 / 0.0561 / 6.3% / 2.8% | 0.0906 / 0.3289 / 45.9% / 46.5% | 0.0161 / 0.0987 / 9.9% / 3.8% |
 
-**s2a** (4592 good PF muons with a reference direction; dirStatus among them: no arbitrated segment 7.21%, one station only 2.29%, seg1 propagation failed 0.04%, no standalone track 0.00%, standalone direction failed 0.07%)
+**s2a** (4592 good PF muons with a reference direction; dirStatus among them: no arbitrated segment 7.21%, one station
+only 2.29%, seg1 propagation failed 0.04%, no standalone track 0.00%, standalone direction failed 0.07%)
 
 | slice | N | gOuter | prop1 | sa | segA | segB | segA+chord |
 |---|---|---|---|---|---|---|---|
@@ -59,7 +63,8 @@ segA+chord: segA's phi with the polar angle of the chord seg2 -> seg1.
 | endcap 1.2-2.4 | 1526 | 0.0134 / 0.0685 / 4.7% / 0.0% | 0.0124 / 0.0634 / 3.8% / 5.8% | 0.0144 / 0.0671 / 4.9% / 0.0% | 0.0190 / 0.1119 / 10.9% / 5.8% | 0.1278 / 0.3770 / 60.5% / 5.8% | 0.0173 / 0.1130 / 11.2% / 7.7% |
 | all | 4592 | 0.0129 / 0.0782 / 6.7% / 0.0% | 0.0116 / 0.0662 / 4.9% / 7.3% | 0.0120 / 0.0697 / 5.3% / 0.1% | 0.0126 / 0.0827 / 8.5% / 7.2% | 0.0920 / 0.3289 / 46.7% / 46.7% | 0.0166 / 0.1215 / 12.0% / 9.5% |
 
-**s2b** (3594 good PF muons with a reference direction; dirStatus among them: no arbitrated segment 5.90%, one station only 1.92%, seg1 propagation failed 0.03%, no standalone track 0.00%, standalone direction failed 0.08%)
+**s2b** (3594 good PF muons with a reference direction; dirStatus among them: no arbitrated segment 5.90%, one station
+only 1.92%, seg1 propagation failed 0.03%, no standalone track 0.00%, standalone direction failed 0.08%)
 
 | slice | N | gOuter | prop1 | sa | segA | segB | segA+chord |
 |---|---|---|---|---|---|---|---|
@@ -72,7 +77,8 @@ segA+chord: segA's phi with the polar angle of the chord seg2 -> seg1.
 | endcap 1.2-2.4 | 1212 | 0.0144 / 0.0721 / 6.2% / 0.0% | 0.0137 / 0.0596 / 3.6% / 5.1% | 0.0148 / 0.0723 / 6.2% / 0.1% | 0.0196 / 0.0974 / 9.4% / 5.1% | 0.1297 / 0.3923 / 60.2% / 5.1% | 0.0167 / 0.0879 / 8.5% / 6.4% |
 | all | 3594 | 0.0138 / 0.0869 / 8.2% / 0.1% | 0.0125 / 0.0688 / 5.2% / 5.9% | 0.0129 / 0.0771 / 7.1% / 0.1% | 0.0129 / 0.0819 / 8.2% / 5.9% | 0.0895 / 0.3273 / 46.3% / 44.3% | 0.0162 / 0.1071 / 10.7% / 7.8% |
 
-**s3** (11193 good PF muons with a reference direction; dirStatus among them: no arbitrated segment 2.01%, one station only 0.99%, seg1 propagation failed 0.04%, no standalone track 0.00%, standalone direction failed 0.09%)
+**s3** (11193 good PF muons with a reference direction; dirStatus among them: no arbitrated segment 2.01%, one station
+only 0.99%, seg1 propagation failed 0.04%, no standalone track 0.00%, standalone direction failed 0.09%)
 
 | slice | N | gOuter | prop1 | sa | segA | segB | segA+chord |
 |---|---|---|---|---|---|---|---|
@@ -96,5 +102,5 @@ segA+chord: segA's phi with the polar angle of the chord seg2 -> seg1.
   S1 pt > 50 slice).
 - prop1 (propagation to the seg1 chamber) differs little from gOuter: the station surface used is not what matters.
 - sa is close to gOuter: the standalone track propagated from its own reference point scatters the same way.
-- segB is unusable in the endcap (CSC dY/dZ) and missing for 80% of barrel muons (MB4 without z); the chord brings back
-  a polar angle but its tail (dR > 0.1 for 5-12% above 10 GeV) is wider than segA's own.
+- segB is unusable in the endcap (CSC dY/dZ) and missing for 80% of barrel muons (MB4 without z); the chord brings
+  back a polar angle but its tail (dR > 0.1 for 5-12% above 10 GeV) is wider than segA's own.
