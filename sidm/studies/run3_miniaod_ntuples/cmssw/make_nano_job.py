@@ -6,7 +6,8 @@ usage: python3 make_nano_job.py --kind KIND --window-scale S --out-dir DIR --inp
                                 [--max-events N] [--threads N] [--name NAME] [--condor] [--process-name NAME]
                                 [--conditions-override GT]
 
-  --kind          sample kind; era and global tag come from KINDS below and nothing else (no default)
+  --kind          sample kind (no default); era and global tag come from KINDS below, the tag can be replaced with
+                  --conditions-override for comparisons
   --window-scale  windowScalePt in GeV (no default): 0 = definition G (commit 2da1fcd0), 20 = its successor
   --layout        production (default): the definition under the standard names and the counters;
                   production-diag: the same plus the auxiliary table DSAMuonSeg and the diagnostic columns;
@@ -21,8 +22,11 @@ usage: python3 make_nano_job.py --kind KIND --window-scale S --out-dir DIR --inp
   --conditions-override  run with another global tag than the kind's, for comparisons only; the job name gets
                   "_gt-<GT>" appended
 
-Writes DIR/<name>_cfg.py (expanded with edmConfigDump, needs no python of the package at run time) and appends
-"<name>, <threads>, <memory>, <file to transfer>" to DIR/jobs.txt for job.sub. The output file is <name>.root;
+Writes DIR/<name>_cfg.py (expanded with edmConfigDump, needs no python of the package at run time). If the job can run
+on a condor worker (remote inputs, or --condor), it appends "<name>, <threads>, <memory>, <file to transfer>" to
+DIR/<jobs-file> (default jobs.txt) for job.sub, and refuses a name that is already listed there. The output file is
+<name>.root, <name> being --name or the first input's base name, then the layout, the scale and "_gt-<GT>" with
+--conditions-override;
 run_job.sh runs cmsRun -j <name>_fjr.xml and fails the job unless the events read equal the events written.
 """
 import argparse
@@ -31,10 +35,11 @@ import subprocess
 import sys
 
 XRD = "root://cmsxrootd.fnal.gov/"
-# era, conditions, data or simulation; checked against the central NanoAOD of each period (see the README)
+# era, conditions, data or simulation. Which central NanoAOD each row matches, and what each kind was run on: the
+# kinds table of the README.
 KINDS = {
-    "data2022": ("Run3,run3_nanoAOD_pre142X", "auto:run3_data", "data"),
-    "data2023": ("Run3_2023,run3_nanoAOD_pre142X", "auto:run3_data", "data"),
+    "data2022": ("Run3,run3_nanoAOD_pre142X", "150X_dataRun3_v5", "data"),
+    "data2023": ("Run3_2023,run3_nanoAOD_pre142X", "150X_dataRun3_v5", "data"),
     "data2024": ("Run3_2024", "150X_dataRun3_v2", "data"),
     # 2022-23 simulation written by the SIDM signal chain (its MINIAODSIM comes from CMSSW_16_0_10 PAT)
     "mc2022_sidmchain": ("Run3", "130X_mcRun3_2022_realistic_v5", "mc"),
@@ -53,13 +58,14 @@ MEMORY = "3200MB"
 
 
 def package_commit():
+    """HEAD of the checkout this script is in, "-dirty" if SIDMNano/ has changes; None if git cannot tell."""
     here = os.path.dirname(os.path.abspath(__file__))
     try:
         c = subprocess.run(["git", "-C", here, "rev-parse", "--short=8", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
-        dirty = subprocess.run(["git", "-C", here, "status", "--porcelain", "--", "SIDMNano"], capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(["git", "-C", here, "status", "--porcelain", "--", "SIDMNano"], capture_output=True, text=True, check=True).stdout.strip()
         return c + ("-dirty" if dirty else "")
     except Exception:
-        return "unknown"
+        return None
 
 
 def input_url(path, condor):
@@ -87,27 +93,40 @@ def main():
     ap.add_argument("--condor", action="store_true")
     ap.add_argument("--process-name", default="NANO")
     ap.add_argument("--conditions-override", default="")
+    ap.add_argument("--definition-tag", default="", help="written into the doc strings; default SIDMNano/MiniAODDSA@<git HEAD>")
+    ap.add_argument("--jobs-file", default="jobs.txt", help="job list in --out-dir for job.sub (default jobs.txt)")
     a = ap.parse_args()
+    a.out_dir = os.path.abspath(a.out_dir)
     if a.window_scale < 0:
         sys.exit("--window-scale must be >= 0")
     era, gt, dm = KINDS[a.kind]
     if a.conditions_override:
         gt = a.conditions_override
-    tag = "SIDMNano/MiniAODDSA@" + package_commit()
+    if a.definition_tag:
+        tag = a.definition_tag
+    else:
+        commit = package_commit()
+        if commit is None:
+            sys.exit("git cannot give the commit of the package: give --definition-tag")
+        tag = "SIDMNano/MiniAODDSA@" + commit
     os.makedirs(a.out_dir, exist_ok=True)
     first = os.path.splitext(os.path.basename(a.inputs[0]))[0]
     name = a.name or (first + (f"+{len(a.inputs) - 1}" if len(a.inputs) > 1 else ""))
     name = f"{name}_{a.layout}_ws{a.window_scale:g}" + (f"_gt-{gt}" if a.conditions_override else "")
     urls, transfer = zip(*(input_url(p, a.condor) for p in a.inputs))
     transfer = [t for t in transfer if t]
+    if len(transfer) > 1:
+        sys.exit("--condor with more than one local input: copy them to EOS or list them in job.sub")
+    jobs_file = os.path.join(a.out_dir, a.jobs_file)
+    if os.path.exists(jobs_file) and any(l.split(",")[0].strip() == name for l in open(jobs_file)):
+        sys.exit(f"{name} is already listed in {jobs_file}: a second line would run it again over the same output")
 
     base = os.path.join(a.out_dir, f"base_{a.kind}_cfg.py")
     tier = "NANOAOD" if dm == "data" else "NANOAODSIM"
-    cmd = (f"cmsDriver.py {a.kind} --step NANO --{dm} --era {era} --conditions {gt} --scenario pp "
-           f"--processName {a.process_name} "
-           f"--datatier {tier} --eventcontent {tier} -n -1 --no_exec "
-           f"--filein file:dummy.root --fileout file:out.root --python_filename {base}")
-    subprocess.run(cmd, shell=True, check=True, cwd=a.out_dir, stdout=subprocess.DEVNULL)
+    cmd = ["cmsDriver.py", a.kind, "--step", "NANO", f"--{dm}", "--era", era, "--conditions", gt, "--scenario", "pp",
+           "--processName", a.process_name, "--datatier", tier, "--eventcontent", tier, "-n", "-1", "--no_exec",
+           "--filein", "file:dummy.root", "--fileout", "file:out.root", "--python_filename", base]
+    subprocess.run(cmd, check=True, cwd=a.out_dir, stdout=subprocess.DEVNULL)
     text = open(base).read()
     if a.layout == "development":
         ins = ("from SIDMNano.MiniAODDSA.miniaod_dsa_cff import add_lean_diag_tables\n"
@@ -134,12 +153,14 @@ def main():
     dump = dump[dump.index("import FWCore.ParameterSet.Config as cms\n"):]
     open(os.path.join(a.out_dir, f"{name}_cfg.py"), "w").write(dump)
     os.remove(tmp)
-    with open(os.path.join(a.out_dir, "jobs.txt"), "a") as f:
-        # job.sub transfers the fourth field; with nothing to transfer it repeats the configuration
-        extra = transfer[0] if transfer else os.path.abspath(os.path.join(a.out_dir, f"{name}_cfg.py"))
-        if len(transfer) > 1:
-            sys.exit("--condor with more than one local input: copy them to EOS or list them in job.sub")
-        f.write(f"{name}, {a.threads}, {MEMORY}, {extra}\n")
+    local = [u for u in urls if u.startswith("file:/")]
+    if local:
+        print(f"{name}: local input without --condor, no line in {a.jobs_file}; run it with cmsRun -j {name}_fjr.xml {name}_cfg.py")
+    else:
+        with open(jobs_file, "a") as f:
+            # job.sub transfers the fourth field; with nothing to transfer it repeats the configuration
+            extra = transfer[0] if transfer else os.path.join(a.out_dir, f"{name}_cfg.py")
+            f.write(f"{name}, {a.threads}, {MEMORY}, {extra}\n")
     print(f"{name}: kind {a.kind} era {era} GT {gt} process {a.process_name} windowScalePt {a.window_scale:g} layout {a.layout} tag {tag} "
           f"inputs {len(urls)} lumis {a.lumi_mask or 'all'} max {a.max_events}")
 
