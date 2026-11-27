@@ -1,0 +1,22 @@
+== test: 5 tags, 1000 events, pass all ten 886 (88.60%)
+  goodVertices                         fail     0 (0.00%)   fail this one only     0
+  globalSuperTightHalo2016Filter       fail     3 (0.30%)   fail this one only     3
+  HBHENoiseFilter                      fail     0 (0.00%)   fail this one only     0
+  HBHENoiseIsoFilter                   fail     0 (0.00%)   fail this one only     0
+  EcalDeadCellTriggerPrimitiveFilter   fail     0 (0.00%)   fail this one only     0
+  BadPFMuonFilter                      fail    32 (3.20%)   fail this one only     0
+  BadPFMuonDzFilter                    fail   110 (11.00%)   fail this one only    78
+  eeBadScFilter                        fail     0 (0.00%)   fail this one only     0
+  ecalBadCalibFilter                   fail     1 (0.10%)   fail this one only     1
+  hfNoisyHitsFilter                    fail     0 (0.00%)   fail this one only     0
+== chunks: 52 tags, 22400 events, pass all ten 21235 (94.80%)
+  goodVertices                         fail     0 (0.00%)   fail this one only     0
+  globalSuperTightHalo2016Filter       fail    21 (0.09%)   fail this one only    21
+  HBHENoiseFilter                      fail     0 (0.00%)   fail this one only     0
+  HBHENoiseIsoFilter                   fail     0 (0.00%)   fail this one only     0
+  EcalDeadCellTriggerPrimitiveFilter   fail     8 (0.04%)   fail this one only     7
+  BadPFMuonFilter                      fail   389 (1.74%)   fail this one only     0
+  BadPFMuonDzFilter                    fail  1132 (5.05%)   fail this one only   742
+  eeBadScFilter                        fail     0 (0.00%)   fail this one only     0
+  ecalBadCalibFilter                   fail     0 (0.00%)   fail this one only     0
+  hfNoisyHitsFilter                    fail     5 (0.02%)   fail this one only     5

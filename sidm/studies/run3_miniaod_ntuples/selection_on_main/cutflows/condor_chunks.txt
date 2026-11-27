@@ -1,0 +1,33 @@
+condor_chunks: raw counts summed over 52 tags: Oa_s000 Oa_s002 Oa_s004 Oa_h001 Ob_s000 Ob_s002 Ob_s004 Oc_s001 Oc_s003 Oc_h000 Oc_h002 Od_s001 Od_s003 Oe_s000 Oe_s002 Oe_s004 Of_s001 Of_s003 Og_s000 Og_s002 Og_s004 Og_h001 Oh_s000 Oh_s002 Oh_s004 Oh_h001 Oa_s001 Oa_s003 Oa_h000 Oa_h002 Ob_s001 Ob_s003 Oc_s000 Oc_s002 Oc_s004 Oc_h001 Od_s000 Od_s002 Od_s004 Oe_s001 Oe_s003 Of_s000 Of_s002 Of_s004 Og_s001 Og_s003 Og_h000 Og_h002 Oh_s001 Oh_s003 Oh_h000 Oh_h002
+
+== base
+                                                    ref       G      G2
+  None                                            22400   22400   22400
+  pass triggers                                   10523   10523   10523
+  PV filter                                       10523   10523   10523
+  pass flags                                       9650    9650    9650
+  >=2 muons (pf or dsa) pT > 26 GeV                5520    5519    5519
+  all cosAlpha(mu, mu) > -0.99                     5242    5240    5240
+  >=2 LJs                                          3359    3362    3362
+
+== 4mu
+                                                    ref       G      G2
+  None                                            22400   22400   22400
+  pass triggers                                   10523   10523   10523
+  PV filter                                       10523   10523   10523
+  pass flags                                       9650    9650    9650
+  >=2 muons (pf or dsa) pT > 26 GeV                5520    5519    5519
+  all cosAlpha(mu, mu) > -0.99                     5242    5240    5240
+  >=2 LJs                                          3359    3362    3362
+  4mu                                               686     679     677
+
+== 2mu2e
+                                                    ref       G      G2
+  None                                            22400   22400   22400
+  pass triggers                                   10523   10523   10523
+  PV filter                                       10523   10523   10523
+  pass flags                                       9650    9650    9650
+  >=2 muons (pf or dsa) pT > 26 GeV                5520    5519    5519
+  all cosAlpha(mu, mu) > -0.99                     5242    5240    5240
+  >=2 LJs                                          3359    3362    3362
+  2mu2e                                             182     182     182

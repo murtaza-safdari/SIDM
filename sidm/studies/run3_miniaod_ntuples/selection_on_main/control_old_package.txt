@@ -1,0 +1,21 @@
+Control of the driver with the package of the earlier runs (<test>/g4/pkg, sidm of commit 27598a2d plus the changes
+in frozen_test/build/pkg_provenance.txt): tags TP1 and Oa_s000, three flavours, cutflows compared byte by byte with
+the stored ones of the earlier runs.
+
+list (<work>/control_list.txt): the TP1 line of frozen_test/samples/follow_test_coll1.txt and the Oa_s000 line of
+frozen_test/out_of_sample/oos_follow_1.txt
+
+PKG=<test>/g4/pkg OUT=<work>/control TOOLS=frozen_test/tools FRIEND=<test>/g_frozen/g2 DIAG=<test>/g5/out \
+  VENV=<sidm_venv> run_selection_on_main.sh <work>/control_list.txt
+
+<work>/control/done.txt:
+  TP1 sample 4Mu_1000GeV_1p2GeV_0p96mm year 2024 | RESULT OK count ref:1 G2:1 G:1
+  Oa_s000 sample 2Mu2E_1000GeV_0p25GeV_2p0mm year 2024 | RESULT OK count ref:1 G2:1 G:1
+  LIST END
+
+cmp <work>/control/TP1_ref_cutflow.txt <test>/g_frozen/g2/proc/TP1_ref_cutflow.txt   -> identical (exit 0)
+cmp <work>/control/TP1_G2_cutflow.txt <test>/g_frozen/g2/proc/TP1_G2_cutflow.txt   -> identical (exit 0)
+cmp <work>/control/TP1_G_cutflow.txt <test>/g_frozen/g2/proc/TP1_G_cutflow.txt   -> identical (exit 0)
+cmp <work>/control/Oa_s000_ref_cutflow.txt <test>/g_frozen/g2/proc/Oa_s000_ref_cutflow.txt   -> identical (exit 0)
+cmp <work>/control/Oa_s000_G2_cutflow.txt <test>/g_frozen/g2/proc/Oa_s000_G2_cutflow.txt   -> identical (exit 0)
+cmp <work>/control/Oa_s000_G_cutflow.txt <test>/g_frozen/g2/proc/Oa_s000_G_cutflow.txt   -> identical (exit 0)

@@ -1,0 +1,33 @@
+Ob: raw counts summed over 5 tags: Ob_s000 Ob_s002 Ob_s004 Ob_s001 Ob_s003
+
+== base
+                                                    ref       G      G2
+  None                                             2500    2500    2500
+  pass triggers                                     437     437     437
+  PV filter                                         437     437     437
+  pass flags                                        417     417     417
+  >=2 muons (pf or dsa) pT > 26 GeV                 179     178     178
+  all cosAlpha(mu, mu) > -0.99                      179     178     178
+  >=2 LJs                                            46      46      46
+
+== 4mu
+                                                    ref       G      G2
+  None                                             2500    2500    2500
+  pass triggers                                     437     437     437
+  PV filter                                         437     437     437
+  pass flags                                        417     417     417
+  >=2 muons (pf or dsa) pT > 26 GeV                 179     178     178
+  all cosAlpha(mu, mu) > -0.99                      179     178     178
+  >=2 LJs                                            46      46      46
+  4mu                                                 0       0       0
+
+== 2mu2e
+                                                    ref       G      G2
+  None                                             2500    2500    2500
+  pass triggers                                     437     437     437
+  PV filter                                         437     437     437
+  pass flags                                        417     417     417
+  >=2 muons (pf or dsa) pT > 26 GeV                 179     178     178
+  all cosAlpha(mu, mu) > -0.99                      179     178     178
+  >=2 LJs                                            46      46      46
+  2mu2e                                              44      44      44

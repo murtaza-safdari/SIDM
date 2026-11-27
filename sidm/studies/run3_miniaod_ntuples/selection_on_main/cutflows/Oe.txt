@@ -1,0 +1,33 @@
+Oe: raw counts summed over 5 tags: Oe_s000 Oe_s002 Oe_s004 Oe_s001 Oe_s003
+
+== base
+                                                    ref       G      G2
+  None                                             2500    2500    2500
+  pass triggers                                    1335    1335    1335
+  PV filter                                        1335    1335    1335
+  pass flags                                       1181    1181    1181
+  >=2 muons (pf or dsa) pT > 26 GeV                 598     598     598
+  all cosAlpha(mu, mu) > -0.99                      562     562     562
+  >=2 LJs                                           351     351     351
+
+== 4mu
+                                                    ref       G      G2
+  None                                             2500    2500    2500
+  pass triggers                                    1335    1335    1335
+  PV filter                                        1335    1335    1335
+  pass flags                                       1181    1181    1181
+  >=2 muons (pf or dsa) pT > 26 GeV                 598     598     598
+  all cosAlpha(mu, mu) > -0.99                      562     562     562
+  >=2 LJs                                           351     351     351
+  4mu                                                41      40      40
+
+== 2mu2e
+                                                    ref       G      G2
+  None                                             2500    2500    2500
+  pass triggers                                    1335    1335    1335
+  PV filter                                        1335    1335    1335
+  pass flags                                       1181    1181    1181
+  >=2 muons (pf or dsa) pT > 26 GeV                 598     598     598
+  all cosAlpha(mu, mu) > -0.99                      562     562     562
+  >=2 LJs                                           351     351     351
+  2mu2e                                              11      11      11

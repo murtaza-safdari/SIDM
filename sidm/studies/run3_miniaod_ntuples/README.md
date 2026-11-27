@@ -26,7 +26,9 @@ Two table groups of EXONanoAOD that no selection reads are not made (last but on
   (the condor chunks of [`s4/`](s4/README.md)). The rebuilt cut takes the decision of the AOD-level cut for
   24,730 of 24,813 selected DSA muons (99.67%, and 99.5% or more at every point), and the processor selects
   858 events in the 4mu channel against 865 with the reference columns, 149 against 149 in 2mu2e (last
-  section of [`frozen_test/README.md`](frozen_test/README.md)).
+  section of [`frozen_test/README.md`](frozen_test/README.md)). With the selection of main at 727bca88, which
+  has the MET filters in the base selection, the same runs give 677 against 686 and 182 against 182
+  ([`selection_on_main/`](selection_on_main/README.md)).
 - Known difference: on data more DSA muons next to a PF muon survive the rebuilt cut. 386 against 345 in 45,201
   events of 2022F (12% more: above the 10% the requirement allows, below its fail line of 50%) and 308 against
   292 in 29,836 events of 2023D (5.5% more). A PF muon and a surviving DSA muon within 0.4 of it can form a
@@ -55,6 +57,7 @@ What the group has to decide is listed in section 7, and what is not established
 | [`probes/`](probes/README.md) | the measurements that came before the maker: MiniAOD content, identity of the DSA columns, cost of the nano flavours, dataset inventory, production cost, the columns of the existing signal ntuples, the 2022-23 LLPNanoAOD |
 | [`y2018/`](y2018/README.md) | 2018: same-event sample of UL18 MiniAOD and the 2018 LLPNanoAOD data ntuples (inventory and identity checks) |
 | [`s4/`](s4/README.md) | condor job that makes 2024 signal with AODSIM, MINIAODSIM and EXONanoAOD kept for the same events |
+| [`selection_on_main/`](selection_on_main/README.md) | the processor comparison of the test repeated with the selection of main at 727bca88, and the counts of the MET-filter flags |
 
 On this branch `probes/` holds the write-up of each measurement (Markdown files). The scripts, job lists and
 output files those write-ups name are kept on the author's development branch of the study and are not part of this
@@ -376,10 +379,14 @@ so the maker has to run on it under another process name.
 - The yield of the search selection on Run 3 ntuples, on either route. The processor ran here with three changes
   (`frozen_test/build/pkg_provenance.txt`: placeholder luminosities, a guard for the absent `Muon_dsaMatch*`, a
   zero mass for photons, which have no `Photon_mass`). The package was that of commit 27598a2d, whose selection
-  is that of main at de6c7aec. The selection changes made on main since then (among them the leading surviving
-  lepton-jet pair, the gen-filter efficiency in the signal normalization and the MET filters of the base
-  selection) are not in these runs, and the comparison has not been repeated with them. In every run it
-  skipped the electron identification
+  is that of main at de6c7aec. The runs were repeated afterwards with the package of main at 727bca88
+  ([`selection_on_main/`](selection_on_main/README.md)): it needs the same three changes and no other. Its
+  selection has, among other changes, the MET filters in the base selection. With it the processor selects 686
+  (reference columns), 679 (fixed windows) and 677 (scaled windows) of the 22,400 out-of-sample events in 4mu and
+  182 with every set of columns in 2mu2e, against 865, 860, 858 and 149 before. The MET filters remove 873 of the
+  10,523 triggered events; of all 22,400 events 1,165 fail at least one of the ten flags, 1,132 of them
+  `BadPFMuonDzFilter`. How much of the change in the yields each change of the selection accounts for was not
+  traced. In every run, with either package, it skipped the electron identification
   `MVANonIsoWPL` (Run 3 NanoAOD has no `Electron_mvaFall17V2noIso_WPL`) and did not build `bs`, `met` and
   `rho_PFIso` (`BS`, `MET` and `fixedGridRhoFastjetAll` are absent or named otherwise). Both sets of columns were
   treated alike, so the comparison of section 3 stands. The processor was not run on Run 3 data. There it would
