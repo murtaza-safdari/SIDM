@@ -85,7 +85,10 @@ reference (the central algorithm on the hits, for the same events). Each of the 
 T24I and T1000; the chain's EXONanoAOD of the same job, with `nSegments` recomputed as
 `nDTSegments + ceil(trkNumCSCHits / 6)`, for TP1, TP2, TA1, TA2 and TB1. The production layout against the evaluator
 is the closure: `../validation/closure/README.md` lists its tables (development and test samples, the era files of the
-`*_sidmchain` kinds), every one with 0 differing muons. Never compared with an AOD-route reference: the four
+`*_sidmchain` kinds), every one with 0 differing muons. The evaluator recomputes only the ten match slots offline, from
+the residuals of the auxiliary table; its `nSegments` and the DSA and PF outer directions are copies of the columns of
+the diagnostic build (d8734740), so for these three the closure compares the production layout with that build, not
+with an offline calculation. Never compared with an AOD-route reference: the four
 `*_central` kinds (checked against the central NanoAODv15 of the same events only, which has no hit-based DSA
 columns).
 
@@ -107,8 +110,9 @@ Options: `--layout production|production-diag|development`, `--lumi-mask RUN:LS-
 `_gt-<GT>`), `--definition-tag`, `--jobs-file`, `--condor` (a local input is transferred by condor). The output is
 `<name>.root`; `<name>` is `--name` or the first input's base name (`+N` for N more files), then the layout, the scale
 and the `_gt-<GT>` suffix. A job a condor worker can run (remote inputs, or `--condor`) gets a line in
-`jobs/jobs.txt`; a name already listed there is refused, so that a rerun in the same directory does not queue a job
-over an existing output. The maker writes every event: a trigger filter and a separate path that sums the generator
+`jobs/jobs.txt` (or the `--jobs-file`); a name already listed there, or one whose `<name>_cfg.py` exists in
+`--out-dir`, is refused, so that a rerun does not overwrite a configuration a job line runs or queue a job over an
+existing output. The maker writes every event: a trigger filter and a separate path that sums the generator
 weights are not options.
 
 Condor: `bash make_tarball.sh <work_area> cmssw_area.tgz` makes the tarball of the built release area (without `tmp/`,
@@ -117,8 +121,11 @@ with the package directories copied), then, from a directory holding `jobs/` and
 
     condor_submit job.sub cfgdir=jobs outdir=out area=cmssw_area.tgz
 
-`run_job.sh` runs `cmsRun -j` and fails the job unless the events read equal the events written; a failed job returns
-`<name>.failed` and its log, never a `<name>.root`.
+The tarball can have any name; a job list written with `--jobs-file` is submitted with `jobs=<file>` (default
+`jobs.txt`). `run_job.sh` runs `cmsRun -j` and fails the job unless the events read equal the events written; a failed
+job returns `<name>.failed` (exit code 4 if the tarball cannot be unpacked or the release area entered) and its log,
+never a `<name>.root`. An output with 0 events (a lumi mask can leave a file empty) is returned as a good file, with
+"WARNING: 0 events read" in its log: `zgrep -l "WARNING: 0 events read" out/*.log.gz` lists such jobs.
 
 Splitting an input that is too large for the condor input sandbox: `cmsRun copy_events_cfg.py inputFiles=<local file>
 outputFile=file:<part>.root skip=N max=M` per part, then `../validation/parts_check.py <evaluator or reference>
