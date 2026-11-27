@@ -281,8 +281,11 @@ void MiniAODMuonExtendedTableProducer::produce(edm::StreamID, edm::Event& iEvent
         auto st = sidmnano::propagateToChamber(trackFts, a.chamber->id, *propagator, geometry);
         if (st.ok) {
           TrajectoryStateOnSurface tsos = propagator->propagate(trackFts, det->surface());
-          prop1Eta[i] = tsos.globalMomentum().eta();
-          prop1Phi[i] = tsos.globalMomentum().phi();
+          if (tsos.isValid()) {
+            prop1Eta[i] = tsos.globalMomentum().eta();
+            prop1Phi[i] = tsos.globalMomentum().phi();
+          } else
+            status |= 4;
         } else
           status |= 4;
         auto const& seg = *a.segment;

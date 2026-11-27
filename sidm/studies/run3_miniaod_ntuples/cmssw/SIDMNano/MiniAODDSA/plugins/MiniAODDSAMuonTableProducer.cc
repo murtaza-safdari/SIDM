@@ -11,7 +11,8 @@
 //         shared when the DSA track, propagated from its reference point to that chamber, passes within a window of
 //         it, in a station where the DSA hit pattern has valid hits of that subdetector; G_outerEta/Phi: momentum
 //         direction of the propagated track at the outermost station with valid hits;
-//   and an auxiliary table <name>Seg with one row per (DSA track, PAT muon, chamber with segment matches, segment);
+//   and, with writeAux, an auxiliary table <name>Seg with one row per (DSA track, PAT muon, chamber with segment
+//   matches, segment);
 //   the class of the track (1 = S: standalone-only displaced PAT muon with stored hits; 2 = T: global or
 //   tracker+standalone displaced PAT muon; 0 = N: anything else), the index and type of its displaced PAT muon,
 //   the kinematics of that muon's tracker track, and the DT and CSC station counts of the hit pattern.
@@ -190,7 +191,7 @@ public:
     desc.add<double>("windowCSCy")->setComment("G: |dy| window for CSC segments (cm)");
     desc.add<bool>("requireHitStation", true)
         ->setComment("G: share only in stations where the DSA hit pattern has valid hits of that subdetector");
-    desc.add<bool>("writeAux", true)->setComment("fill the auxiliary table (else it has no rows)");
+    desc.add<bool>("writeAux", true)->setComment("produce the auxiliary table <name>Seg (not registered otherwise)");
     desc.add<double>("windowScalePt", 0.)
         ->setComment("G: both window half-widths times max(1, windowScalePt / pT of the DSA muon); 0: fixed window "
                      "(definition G as frozen in 2da1fcd0); 20: its successor");
@@ -202,7 +203,7 @@ public:
     desc.add<bool>("writeDiagnosticsV2", false)
         ->setComment("add the diagnostic columns for a successor of G (station hits, failed propagations, fallback "
                      "outer direction)");
-    desc.add<std::string>("cscCount", "stations")->setComment("G: CSC segment count, stations | stationRings | ceil6");
+    desc.add<std::string>("cscCount", "ceil6")->setComment("G: CSC segment count, stations | stationRings | ceil6");
     descriptions.add("MiniAODDSAMuonTable", desc);
   }
 
@@ -592,6 +593,20 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
 
   auto dsaMuonTab = std::make_unique<nanoaod::FlatTable>(dsaMuons.size(), name_, false, extension_);
 
+  // doc strings of the definition, built from the configured parameters
+  std::ostringstream w;
+  w << "geometric definition (" << definitionTag_ << "): segment matches of the first five PAT "
+    << "muons within |dx| < " << window_.dtX << " cm, |dy| < " << window_.dtY << " cm (DT; CSC " << window_.cscX
+    << ", " << window_.cscY << " cm) of the DSA track propagated to the chamber, half-widths times max(1, "
+    << windowScalePt_ << " GeV / pT), "
+    << (window_.requireHitStation ? "in stations where the DSA track has valid hits of that subdetector"
+                                  : "in any station")
+    << "; one count per chamber";
+  const std::string def = w.str();
+  const std::string cnt = "segment count of the DSA track from its hit pattern (" + definitionTag_ + ")";
+  const std::string cscDoc = cscCount_ == "stations"       ? "CSC stations with valid hits"
+                             : cscCount_ == "stationRings" ? "distinct CSC (station, ring) with valid hits"
+                                                           : "sum over CSC stations of ceil(valid hits / 6)";
   if (layout_ == "full") {
     dsaMuonTab->addColumn<float>("idx", idx, "");
     dsaMuonTab->addColumn<float>("trkNumPlanes", trkNumPlanes, "");
@@ -647,7 +662,7 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
     dsaMuonTab->addColumn<float>("ref_outerPosPhi", refOuterPosPhi, "phi of the outermost hit position (own extra)");
     exCols.addTo(*dsaMuonTab, "ex_", true, "hits through the displaced PAT muon, stored extras only");
     rb3Cols.addTo(*dsaMuonTab, "rb3_", false, "arbitrated segment matches in stations with valid hits");
-    gCols.addTo(*dsaMuonTab, "G_", true, "definition G");
+    gCols.addTo(*dsaMuonTab, "G_", true, def + "; CSC count: " + cscDoc);
     dsaMuonTab->addColumn<int>("G_nCSCStations", gNCSCStations, "CSC stations with valid hits");
     dsaMuonTab->addColumn<int>("G_nCSCStationRings", gNCSCStationRings, "distinct CSC (station, ring) with valid hits");
     dsaMuonTab->addColumn<int>("G_nCSCCeil6", gNCSCCeil6, "sum over CSC stations of ceil(valid hits / 6)");
@@ -655,13 +670,6 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
     dsaMuonTab->addColumn<int>("G_outerStation", gOuterStation, "station (layer) of the outer surface");
   } else {
     // production: the columns valid on MiniAOD, the definition under the standard names, the counters
-    std::ostringstream w;
-    w << "geometric definition (" << definitionTag_ << "): segment matches of the first five PAT "
-      << "muons within |dx| < " << window_.dtX << " cm, |dy| < " << window_.dtY << " cm (DT; CSC " << window_.cscX
-      << ", " << window_.cscY << " cm) of the DSA track propagated to the chamber, half-widths times max(1, "
-      << windowScalePt_ << " GeV / pT), in stations where the DSA track has valid hits; one count per chamber";
-    const std::string def = w.str();
-    const std::string cnt = "segment count of the DSA track from its hit pattern (" + definitionTag_ + ")";
     dsaMuonTab->addColumn<float>("idx", idx, "index of the DSA muon");
     dsaMuonTab->addColumn<float>("trkNumPlanes", trkNumPlanes, "muon stations with valid hits");
     dsaMuonTab->addColumn<float>("trkNumHits", trkNumHits, "valid muon hits");
@@ -678,7 +686,7 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
     dsaMuonTab->addColumn<float>("displacedID", displacedId, "Muon POG displaced ID");
     dsaMuonTab->addColumn<float>("nDTSegments", gCols.nDT, "DT stations with valid hits; " + cnt);
     dsaMuonTab->addColumn<float>(
-        "nCSCSegments", gCols.nCSC, "sum over CSC stations of ceil(valid hits / " + std::string("6)") + "; " + cnt);
+        "nCSCSegments", gCols.nCSC, cscDoc + "; " + cnt);
     dsaMuonTab->addColumn<float>("nSegments", gCols.nSeg, "nDTSegments + nCSCSegments; " + cnt);
     for (int k = 0; k < 5; k++) {
       std::string n = std::to_string(k + 1);
