@@ -1,0 +1,53 @@
+== era_2022: maker 1 file(s), 2535 branches; evaluator 45 branches
+events: maker 200 (distinct 200), evaluator 200 (distinct 200)
+joined 200; maker only 0; evaluator only 0
+events with unequal DSA or PF muon counts: 0
+DSA muons 820 (pt > 10 and |eta| < 2.4: 564); DSA kinematics unequal 0; PF muons 625, PF pt unequal 0
+slots or nSegments unequal to the successor columns: 0 (selected 0)
+control, unequal to the fixed-window columns:        45 (selected 0)
+evaluator: DSA outer direction of G against G2 columns, largest difference 0
+evaluator: PF outer direction, G columns unequal to successor columns for 0 PF muons
+outer direction, maker against evaluator: DSA unequal 1, largest 1.19e-07, above 1e-6: 0, NaN on one side only 0; PF unequal 0, largest 0, above 1e-6: 0, NaN on one side only 0
+dR_outer over 2721 (DSA muon, slot) pairs: on the other side of 0.1 with the maker's directions: 0; closest evaluator dR_outer to 0.1: 2.82e-07; slot index outside the PF list: 0
+RESULT era_2022: equal
+rc=0
+== era_2022EE: maker 1 file(s), 2398 branches; evaluator 45 branches
+events: maker 200 (distinct 200), evaluator 200 (distinct 200)
+joined 200; maker only 0; evaluator only 0
+events with unequal DSA or PF muon counts: 0
+DSA muons 790 (pt > 10 and |eta| < 2.4: 540); DSA kinematics unequal 0; PF muons 602, PF pt unequal 0
+slots or nSegments unequal to the successor columns: 0 (selected 0)
+control, unequal to the fixed-window columns:        48 (selected 2)
+evaluator: DSA outer direction of G against G2 columns, largest difference 0
+evaluator: PF outer direction, G columns unequal to successor columns for 0 PF muons
+outer direction, maker against evaluator: DSA unequal 1, largest 1.49e-08, above 1e-6: 0, NaN on one side only 0; PF unequal 1, largest 3.73e-09, above 1e-6: 0, NaN on one side only 0
+dR_outer over 2605 (DSA muon, slot) pairs: on the other side of 0.1 with the maker's directions: 0; closest evaluator dR_outer to 0.1: 1.75e-05; slot index outside the PF list: 0
+RESULT era_2022EE: equal
+rc=0
+== era_2023: maker 1 file(s), 2490 branches; evaluator 45 branches
+events: maker 200 (distinct 200), evaluator 200 (distinct 200)
+joined 200; maker only 0; evaluator only 0
+events with unequal DSA or PF muon counts: 0
+DSA muons 834 (pt > 10 and |eta| < 2.4: 524); DSA kinematics unequal 0; PF muons 600, PF pt unequal 0
+slots or nSegments unequal to the successor columns: 0 (selected 0)
+control, unequal to the fixed-window columns:        46 (selected 6)
+evaluator: DSA outer direction of G against G2 columns, largest difference 0
+evaluator: PF outer direction, G columns unequal to successor columns for 0 PF muons
+outer direction, maker against evaluator: DSA unequal 2, largest 5.96e-08, above 1e-6: 0, NaN on one side only 0; PF unequal 0, largest 0, above 1e-6: 0, NaN on one side only 0
+dR_outer over 2716 (DSA muon, slot) pairs: on the other side of 0.1 with the maker's directions: 0; closest evaluator dR_outer to 0.1: 0.000219; slot index outside the PF list: 0
+RESULT era_2023: equal
+rc=0
+== era_2023BPix: maker 1 file(s), 2490 branches; evaluator 45 branches
+events: maker 200 (distinct 200), evaluator 200 (distinct 200)
+joined 200; maker only 0; evaluator only 0
+events with unequal DSA or PF muon counts: 0
+DSA muons 882 (pt > 10 and |eta| < 2.4: 577); DSA kinematics unequal 0; PF muons 654, PF pt unequal 0
+slots or nSegments unequal to the successor columns: 0 (selected 0)
+control, unequal to the fixed-window columns:        49 (selected 3)
+evaluator: DSA outer direction of G against G2 columns, largest difference 0
+evaluator: PF outer direction, G columns unequal to successor columns for 0 PF muons
+outer direction, maker against evaluator: DSA unequal 4, largest 1.19e-07, above 1e-6: 0, NaN on one side only 0; PF unequal 0, largest 0, above 1e-6: 0, NaN on one side only 0
+dR_outer over 3074 (DSA muon, slot) pairs: on the other side of 0.1 with the maker's directions: 0; closest evaluator dR_outer to 0.1: 0.000264; slot index outside the PF list: 0
+RESULT era_2023BPix: equal
+rc=0
+OWN CLOSURE 2 ERA END 09:25:38

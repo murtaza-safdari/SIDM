@@ -1,0 +1,92 @@
+{
+ "tag": "T1000_G2",
+ "ref_files": [
+  "/uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t1000_aod_746.root",
+  "/uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out/t1000_aod_752.root",
+  "/uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t1000_aod_753.root",
+  "/uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t1000_aod_775.root"
+ ],
+ "g_files": [
+  "T1000_g2.root"
+ ],
+ "ref_nseg_ceil6": false,
+ "ref_columns": [
+  "DSAMuonMA",
+  "ref_",
+  "MuonMA"
+ ],
+ "g_columns": [
+  "DSAMuon",
+  "G2_",
+  "Muon"
+ ],
+ "ref_mu_outer": [
+  "outerEta",
+  "outerPhi"
+ ],
+ "g_mu_outer": [
+  "g2OuterEta",
+  "g2OuterPhi"
+ ],
+ "events_ref": 4183,
+ "events_g": 4183,
+ "dup_keys_ref": 0,
+ "dup_keys_g": 0,
+ "events_common": 4183,
+ "events_dsa_count_differs": 0,
+ "dsa_rows": 11803,
+ "dsa_rows_identical_pt_eta_phi": 11803,
+ "dsa_rows_close_1e-3": 11803,
+ "selection_differs_rows": 0,
+ "good_pf_noveto_ref": 3583,
+ "good_pf_noveto_g": 3583,
+ "noveto_all_selected": {
+  "n": 3900,
+  "kept_both": 1773,
+  "kept_ref_removed_g": 1,
+  "removed_ref_kept_g": 7,
+  "removed_both": 2119,
+  "kept_ref": 1774,
+  "kept_g": 1780,
+  "kept_near_ref": 273,
+  "kept_near_g": 279,
+  "kept_near_ref_by_g_near": 273,
+  "near_flag_differs": 0,
+  "agreement": 0.997949,
+  "g3b_removed_also_removed": 0.996707,
+  "g3f_ratio": 1.022
+ },
+ "discordant_listed": 8,
+ "veto_outside_dsa_region": {
+  "n": 3806,
+  "kept_both": 1741,
+  "kept_ref_removed_g": 1,
+  "removed_ref_kept_g": 7,
+  "removed_both": 2057,
+  "kept_ref": 1742,
+  "kept_g": 1748,
+  "kept_near_ref": 266,
+  "kept_near_g": 272,
+  "kept_near_ref_by_g_near": 266,
+  "near_flag_differs": 0,
+  "agreement": 0.997898,
+  "g3b_removed_also_removed": 0.996609,
+  "g3f_ratio": 1.0226
+ },
+ "veto_all_selected": {
+  "n": 3900,
+  "kept_both": 1827,
+  "kept_ref_removed_g": 1,
+  "removed_ref_kept_g": 7,
+  "removed_both": 2065,
+  "kept_ref": 1828,
+  "kept_g": 1834,
+  "kept_near_ref": 269,
+  "kept_near_g": 275,
+  "kept_near_ref_by_g_near": 269,
+  "near_flag_differs": 0,
+  "agreement": 0.997949,
+  "g3b_removed_also_removed": 0.996622,
+  "g3f_ratio": 1.0223
+ }
+}

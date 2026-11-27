@@ -1,0 +1,1 @@
+TP2 4Mu_1000GeV_1p2GeV_0p96mm 2024 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4t/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96_2024_L002.root

@@ -1,0 +1,2 @@
+T22F data Run3,run3_nanoAOD_pre142X auto:run3_data 3 /uscms_data/d3/murtazas/miniaod_probe/R/C/mini/Muon_2022F.root -
+T24I data Run3_2024 150X_dataRun3_v2 3 root://cmsxrootd.fnal.gov//store/data/Run2024I/Muon0/MINIAOD/MINIv6NANOv15-v1/2530000/812df842-9df8-44e1-8894-0600f8147662.root - 386604:223-386604:223

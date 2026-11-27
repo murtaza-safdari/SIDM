@@ -1,0 +1,32 @@
+== DY2022EE: events A 2000, B 1010320, common 2000; B entries read 2001
+branches: A 1991, B 1888, common (without the three keys) 1885, only A 103, only B 0
+  only A by prefix: DSAMuon 46, GenPart 6, Muon 44, TrackGenJetAK4Njets10 1, TrackGenJetAK4Njets2 1, TrackGenJetAK4Njets5 1, TrackGenJetSoftActivityHT10 1, TrackGenJetSoftActivityHT2 1, TrackGenJetSoftActivityHT5 1, nDSAMuon 1
+compared 1885 branches, 4338238 values: equal 1859, unequal 26
+  unequal by prefix: CorrT1METJet 2, FatJet 1, GenIsolatedPhoton 1, GenProton 5, Jet 11, SubJet 1, TrackGenJetAK4 3, nGenProton 1, nTrackGenJetAK4 1
+  CorrT1METJet_area: values, differing 58 of 3297, largest |a-b| 0.08984
+  CorrT1METJet_rawMass: values, differing 4 of 3297, largest |a-b| 3.292e-06
+  FatJet_area: values, differing 1 of 12, largest |a-b| 0.01953
+  GenIsolatedPhoton_mass: values, differing 9 of 35, largest |a-b| 7.334e-08
+  GenProton_isPU: structure, differing -1 of -1, largest |a-b| nan
+  GenProton_px: structure, differing -1 of -1, largest |a-b| nan
+  GenProton_py: structure, differing -1 of -1, largest |a-b| nan
+  GenProton_pz: structure, differing -1 of -1, largest |a-b| nan
+  GenProton_vz: structure, differing -1 of -1, largest |a-b| nan
+  Jet_PNetRegPtRawCorr: values, differing 114 of 5249, largest |a-b| 0.03027
+  Jet_PNetRegPtRawCorrNeutrino: values, differing 50 of 5249, largest |a-b| 0.02051
+  Jet_PNetRegPtRawRes: values, differing 193 of 5249, largest |a-b| 0.02393
+  Jet_area: values, differing 103 of 5249, largest |a-b| 0.07983
+  Jet_btagPNetB: values, differing 223 of 5249, largest |a-b| 0.05542
+  Jet_btagPNetCvB: values, differing 185 of 5249, largest |a-b| 0.05566
+  Jet_btagPNetCvL: values, differing 198 of 5249, largest |a-b| 0.04932
+  Jet_btagPNetCvNotB: values, differing 218 of 5249, largest |a-b| 0.04907
+  Jet_btagPNetQvG: values, differing 216 of 5249, largest |a-b| 0.03882
+  Jet_btagPNetTauVJet: values, differing 232 of 5249, largest |a-b| 0.02527
+  Jet_mass: values, differing 3 of 5249, largest |a-b| 5.235e-06
+  SubJet_mass: values, differing 1 of 84, largest |a-b| 6.284e-07
+  TrackGenJetAK4_eta: structure, differing -1 of -1, largest |a-b| nan
+  TrackGenJetAK4_phi: structure, differing -1 of -1, largest |a-b| nan
+  TrackGenJetAK4_pt: structure, differing -1 of -1, largest |a-b| nan
+  nGenProton: values, differing 1255 of 2000, largest |a-b| 6
+  nTrackGenJetAK4: values, differing 1723 of 2000, largest |a-b| 8
+Muon_ branches in common 77, unequal 0

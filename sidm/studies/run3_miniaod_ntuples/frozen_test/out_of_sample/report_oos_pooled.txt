@@ -1,0 +1,126 @@
+===== group a (sim): Oa_s000 Oa_s001 Oa_s002 Oa_s003 Oa_s004 Oa_h000 Oa_h001 Oa_h002
+--- decisions of cut 'all' against the reference, selected DSA muons, no eta-phi veto
+sample | events (reference file, g2 file, used) | definition | selected | ref kept, def removed | ref removed, def kept | agreement | G3a | G3b: reference-removed also removed | G3f: N(def)/N(ref) | counts vs g_vs_ref.py
+POOLED |  | frozen G | 1417 | 2 | 2 | 1413/1417 = 99.72% [99.28, 99.92] | pass | 361/363 = 99.45% [98.02, 99.93]  pass | 160/162 = 0.988 +- 0.009  pass (<= 178) | 
+POOLED |  | successor | 1417 | 2 | 2 | 1413/1417 = 99.72% [99.28, 99.92] | pass | 361/363 = 99.45% [98.02, 99.93]  pass | 160/162 = 0.988 +- 0.009  pass (<= 178) | 
+--- frozen G against the successor on the same muons
+POOLED | G kept, successor removed 0 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+--- truth (G3d): duplicates = selected DSA muons matched to the generated muon of a good PF muon; rows by generated Lxy [cm]
+  G3d on the pooled sample: frozen G met (2 tests: duplicates all, distinct all) | successor met (2 tests: duplicates all, distinct all)
+  pooled, with intervals: P(removed | duplicate) reference 331/374 = 88.50% [84.83, 91.55], frozen G 333/374 = 89.04% [85.42, 92.02], successor 333/374 = 89.04% [85.42, 92.02]
+  pooled, with intervals: P(kept | distinct) reference 986/1011 = 97.53% [96.37, 98.39], frozen G 988/1011 = 97.73% [96.61, 98.55], successor 988/1011 = 97.73% [96.61, 98.55]
+--- processor yields (G4), raw events: reference with the corrected segment count | frozen G | successor
+POOLED over 8 files: >=2 LJs 49 | 49 | 49; 4mu 0 | 0 | 0 (G no events, successor no events); 2mu2e 42 | 42 | 42 (G within 2%, successor within 2%)
+events in the files of this group: 3100
+===== group b (sim): Ob_s000 Ob_s001 Ob_s002 Ob_s003 Ob_s004
+--- decisions of cut 'all' against the reference, selected DSA muons, no eta-phi veto
+sample | events (reference file, g2 file, used) | definition | selected | ref kept, def removed | ref removed, def kept | agreement | G3a | G3b: reference-removed also removed | G3f: N(def)/N(ref) | counts vs g_vs_ref.py
+POOLED |  | frozen G | 1586 | 2 | 5 | 1579/1586 = 99.56% [99.09, 99.82] | pass | 437/442 = 98.87% [97.38, 99.63]  BELOW 99 | 223/223 = 1.000 +- 0.009  pass (<= 245) | 
+POOLED |  | successor | 1586 | 2 | 5 | 1579/1586 = 99.56% [99.09, 99.82] | pass | 437/442 = 98.87% [97.38, 99.63]  BELOW 99 | 223/223 = 1.000 +- 0.009  pass (<= 245) | 
+--- frozen G against the successor on the same muons
+POOLED | G kept, successor removed 0 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+--- truth (G3d): duplicates = selected DSA muons matched to the generated muon of a good PF muon; rows by generated Lxy [cm]
+  G3d on the pooled sample: frozen G met (2 tests: duplicates all, distinct all) | successor met (2 tests: duplicates all, distinct all)
+  pooled, with intervals: P(removed | duplicate) reference 421/479 = 87.89% [84.63, 90.68], frozen G 420/479 = 87.68% [84.40, 90.49], successor 420/479 = 87.68% [84.40, 90.49]
+  pooled, with intervals: P(kept | distinct) reference 1072/1087 = 98.62% [97.73, 99.23], frozen G 1074/1087 = 98.80% [97.96, 99.36], successor 1074/1087 = 98.80% [97.96, 99.36]
+--- processor yields (G4), raw events: reference with the corrected segment count | frozen G | successor
+POOLED over 5 files: >=2 LJs 48 | 48 | 48; 4mu 0 | 0 | 0 (G no events, successor no events); 2mu2e 46 | 46 | 46 (G within 2%, successor within 2%)
+events in the files of this group: 2500
+===== group c (sim): Oc_s000 Oc_s001 Oc_s002 Oc_s003 Oc_s004 Oc_h000 Oc_h001 Oc_h002
+--- decisions of cut 'all' against the reference, selected DSA muons, no eta-phi veto
+sample | events (reference file, g2 file, used) | definition | selected | ref kept, def removed | ref removed, def kept | agreement | G3a | G3b: reference-removed also removed | G3f: N(def)/N(ref) | counts vs g_vs_ref.py
+POOLED |  | frozen G | 2875 | 9 | 2 | 2864/2875 = 99.62% [99.32, 99.81] | pass | 677/679 = 99.71% [98.94, 99.96]  pass | 367/375 = 0.979 +- 0.008  pass (<= 412) | 
+POOLED |  | successor | 2875 | 9 | 2 | 2864/2875 = 99.62% [99.32, 99.81] | pass | 677/679 = 99.71% [98.94, 99.96]  pass | 367/375 = 0.979 +- 0.008  pass (<= 412) | 
+--- frozen G against the successor on the same muons
+POOLED | G kept, successor removed 0 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+--- truth (G3d): duplicates = selected DSA muons matched to the generated muon of a good PF muon; rows by generated Lxy [cm]
+  G3d on the pooled sample: frozen G met (3 tests: distinct 110-300, duplicates all, distinct all) | successor met (3 tests: distinct 110-300, duplicates all, distinct all)
+  pooled, with intervals: P(removed | duplicate) reference 613/710 = 86.34% [83.59, 88.78], frozen G 618/710 = 87.04% [84.35, 89.42], successor 618/710 = 87.04% [84.35, 89.42]
+  pooled, with intervals: P(kept | distinct) reference 2058/2114 = 97.35% [96.57, 97.99], frozen G 2056/2114 = 97.26% [96.47, 97.91], successor 2056/2114 = 97.26% [96.47, 97.91]
+--- processor yields (G4), raw events: reference with the corrected segment count | frozen G | successor
+POOLED over 8 files: >=2 LJs 399 | 400 | 400; 4mu 22 | 22 | 22 (G within 2%, successor within 2%); 2mu2e 14 | 14 | 14 (G within 2%, successor within 2%)
+events in the files of this group: 3100
+===== group d (sim): Od_s000 Od_s001 Od_s002 Od_s003 Od_s004
+--- decisions of cut 'all' against the reference, selected DSA muons, no eta-phi veto
+sample | events (reference file, g2 file, used) | definition | selected | ref kept, def removed | ref removed, def kept | agreement | G3a | G3b: reference-removed also removed | G3f: N(def)/N(ref) | counts vs g_vs_ref.py
+POOLED |  | frozen G | 4836 | 12 | 13 | 4811/4836 = 99.48% [99.24, 99.67] | pass | 3133/3146 = 99.59% [99.29, 99.78]  pass | 984/986 = 0.998 +- 0.005  pass (<= 1084) | 
+POOLED |  | successor | 4836 | 13 | 10 | 4813/4836 = 99.52% [99.29, 99.70] | pass | 3136/3146 = 99.68% [99.42, 99.85]  pass | 980/986 = 0.994 +- 0.005  pass (<= 1084) | 
+--- frozen G against the successor on the same muons
+POOLED | G kept, successor removed 4 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 4 and 0 | N(G) - N(successor) = 4, uncertainty sqrt(4) = 2.0, more than twice the uncertainty: no
+--- truth (G3d): duplicates = selected DSA muons matched to the generated muon of a good PF muon; rows by generated Lxy [cm]
+  G3d on the pooled sample: frozen G met (5 tests: duplicates 1-10, duplicates 10-30, duplicates 30-60, duplicates all, distinct all) | successor met (5 tests: duplicates 1-10, duplicates 10-30, duplicates 30-60, duplicates all, distinct all)
+  pooled, with intervals: P(removed | duplicate) reference 3039/3264 = 93.11% [92.18, 93.95], frozen G 3033/3264 = 92.92% [91.99, 93.78], successor 3034/3264 = 92.95% [92.02, 93.81]
+  pooled, with intervals: P(kept | distinct) reference 1418/1504 = 94.28% [92.99, 95.40], frozen G 1410/1504 = 93.75% [92.41, 94.92], successor 1408/1504 = 93.62% [92.26, 94.80]
+--- processor yields (G4), raw events: reference with the corrected segment count | frozen G | successor
+POOLED over 5 files: >=2 LJs 1504 | 1504 | 1504; 4mu 501 | 498 | 496 (G within 2%, successor within 2%); 2mu2e 20 | 20 | 20 (G within 2%, successor within 2%)
+events in the files of this group: 2500
+===== group e (sim): Oe_s000 Oe_s001 Oe_s002 Oe_s003 Oe_s004
+--- decisions of cut 'all' against the reference, selected DSA muons, no eta-phi veto
+sample | events (reference file, g2 file, used) | definition | selected | ref kept, def removed | ref removed, def kept | agreement | G3a | G3b: reference-removed also removed | G3f: N(def)/N(ref) | counts vs g_vs_ref.py
+POOLED |  | frozen G | 2896 | 4 | 3 | 2889/2896 = 99.76% [99.50, 99.90] | pass | 768/771 = 99.61% [98.87, 99.92]  pass | 330/331 = 0.997 +- 0.008  pass (<= 364) | 
+POOLED |  | successor | 2896 | 6 | 2 | 2888/2896 = 99.72% [99.46, 99.88] | pass | 769/771 = 99.74% [99.07, 99.97]  pass | 327/331 = 0.988 +- 0.009  pass (<= 364) | 
+--- frozen G against the successor on the same muons
+POOLED | G kept, successor removed 3 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 3 and 0 | N(G) - N(successor) = 3, uncertainty sqrt(3) = 1.7, more than twice the uncertainty: no
+--- truth (G3d): duplicates = selected DSA muons matched to the generated muon of a good PF muon; rows by generated Lxy [cm]
+  G3d on the pooled sample: frozen G met (3 tests: distinct 110-300, duplicates all, distinct all) | successor met (3 tests: distinct 110-300, duplicates all, distinct all)
+  pooled, with intervals: P(removed | duplicate) reference 723/830 = 87.11% [84.64, 89.31], frozen G 722/830 = 86.99% [84.51, 89.20], successor 722/830 = 86.99% [84.51, 89.20]
+  pooled, with intervals: P(kept | distinct) reference 1982/2020 = 98.12% [97.43, 98.67], frozen G 1980/2020 = 98.02% [97.31, 98.58], successor 1978/2020 = 97.92% [97.20, 98.50]
+--- processor yields (G4), raw events: reference with the corrected segment count | frozen G | successor
+POOLED over 5 files: >=2 LJs 425 | 425 | 425; 4mu 61 | 60 | 60 (G within 2%, successor within 2%); 2mu2e 6 | 6 | 6 (G within 2%, successor within 2%)
+events in the files of this group: 2500
+===== group f (sim): Of_s000 Of_s001 Of_s002 Of_s003 Of_s004
+--- decisions of cut 'all' against the reference, selected DSA muons, no eta-phi veto
+sample | events (reference file, g2 file, used) | definition | selected | ref kept, def removed | ref removed, def kept | agreement | G3a | G3b: reference-removed also removed | G3f: N(def)/N(ref) | counts vs g_vs_ref.py
+POOLED |  | frozen G | 3271 | 4 | 1 | 3266/3271 = 99.85% [99.64, 99.95] | pass | 877/878 = 99.89% [99.37, 100.00]  pass | 427/430 = 0.993 +- 0.005  pass (<= 473) | 
+POOLED |  | successor | 3271 | 5 | 1 | 3265/3271 = 99.82% [99.60, 99.93] | pass | 877/878 = 99.89% [99.37, 100.00]  pass | 426/430 = 0.991 +- 0.006  pass (<= 473) | 
+--- frozen G against the successor on the same muons
+POOLED | G kept, successor removed 1 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 1 and 0 | N(G) - N(successor) = 1, uncertainty sqrt(1) = 1.0, more than twice the uncertainty: no
+--- truth (G3d): duplicates = selected DSA muons matched to the generated muon of a good PF muon; rows by generated Lxy [cm]
+  G3d on the pooled sample: frozen G met (4 tests: distinct 60-110, distinct 110-300, duplicates all, distinct all) | successor met (4 tests: distinct 60-110, distinct 110-300, duplicates all, distinct all)
+  pooled, with intervals: P(removed | duplicate) reference 852/1004 = 84.86% [82.49, 87.02], frozen G 854/1004 = 85.06% [82.70, 87.21], successor 855/1004 = 85.16% [82.81, 87.30]
+  pooled, with intervals: P(kept | distinct) reference 2190/2214 = 98.92% [98.39, 99.30], frozen G 2189/2214 = 98.87% [98.34, 99.27], successor 2189/2214 = 98.87% [98.34, 99.27]
+--- processor yields (G4), raw events: reference with the corrected segment count | frozen G | successor
+POOLED over 5 files: >=2 LJs 356 | 355 | 355; 4mu 99 | 99 | 99 (G within 2%, successor within 2%); 2mu2e 0 | 0 | 0 (G no events, successor no events)
+events in the files of this group: 2500
+===== group g (sim): Og_s000 Og_s001 Og_s002 Og_s003 Og_s004 Og_h000 Og_h001 Og_h002
+--- decisions of cut 'all' against the reference, selected DSA muons, no eta-phi veto
+sample | events (reference file, g2 file, used) | definition | selected | ref kept, def removed | ref removed, def kept | agreement | G3a | G3b: reference-removed also removed | G3f: N(def)/N(ref) | counts vs g_vs_ref.py
+POOLED |  | frozen G | 3816 | 5 | 6 | 3805/3816 = 99.71% [99.48, 99.86] | pass | 895/901 = 99.33% [98.56, 99.76]  pass | 553/555 = 0.996 +- 0.005  pass (<= 610) | 
+POOLED |  | successor | 3816 | 5 | 5 | 3806/3816 = 99.74% [99.52, 99.87] | pass | 896/901 = 99.45% [98.71, 99.82]  pass | 552/555 = 0.995 +- 0.005  pass (<= 610) | 
+--- frozen G against the successor on the same muons
+POOLED | G kept, successor removed 1 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 1 and 0 | N(G) - N(successor) = 1, uncertainty sqrt(1) = 1.0, more than twice the uncertainty: no
+--- truth (G3d): duplicates = selected DSA muons matched to the generated muon of a good PF muon; rows by generated Lxy [cm]
+  G3d on the pooled sample: frozen G met (4 tests: distinct 60-110, distinct 110-300, duplicates all, distinct all) | successor met (4 tests: distinct 60-110, distinct 110-300, duplicates all, distinct all)
+  pooled, with intervals: P(removed | duplicate) reference 839/996 = 84.24% [81.82, 86.45], frozen G 838/996 = 84.14% [81.72, 86.35], successor 839/996 = 84.24% [81.82, 86.45]
+  pooled, with intervals: P(kept | distinct) reference 2704/2751 = 98.29% [97.73, 98.74], frozen G 2704/2751 = 98.29% [97.73, 98.74], successor 2704/2751 = 98.29% [97.73, 98.74]
+--- processor yields (G4), raw events: reference with the corrected segment count | frozen G | successor
+POOLED over 8 files: >=2 LJs 505 | 508 | 508; 4mu 80 | 79 | 79 (G within 2%, successor within 2%); 2mu2e 11 | 11 | 11 (G within 2%, successor within 2%)
+events in the files of this group: 3100
+===== group h (sim): Oh_s000 Oh_s001 Oh_s002 Oh_s003 Oh_s004 Oh_h000 Oh_h001 Oh_h002
+--- decisions of cut 'all' against the reference, selected DSA muons, no eta-phi veto
+sample | events (reference file, g2 file, used) | definition | selected | ref kept, def removed | ref removed, def kept | agreement | G3a | G3b: reference-removed also removed | G3f: N(def)/N(ref) | counts vs g_vs_ref.py
+POOLED |  | frozen G | 4116 | 7 | 7 | 4102/4116 = 99.66% [99.43, 99.81] | pass | 1083/1090 = 99.36% [98.68, 99.74]  pass | 422/425 = 0.993 +- 0.008  pass (<= 467) | 
+POOLED |  | successor | 4116 | 9 | 5 | 4102/4116 = 99.66% [99.43, 99.81] | pass | 1085/1090 = 99.54% [98.93, 99.85]  pass | 418/425 = 0.984 +- 0.008  pass (<= 467) | 
+--- frozen G against the successor on the same muons
+POOLED | G kept, successor removed 4 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 4 and 0 | N(G) - N(successor) = 4, uncertainty sqrt(4) = 2.0, more than twice the uncertainty: no
+--- truth (G3d): duplicates = selected DSA muons matched to the generated muon of a good PF muon; rows by generated Lxy [cm]
+  G3d on the pooled sample: frozen G met (4 tests: distinct 60-110, distinct 110-300, duplicates all, distinct all) | successor met (4 tests: distinct 60-110, distinct 110-300, duplicates all, distinct all)
+  pooled, with intervals: P(removed | duplicate) reference 1034/1201 = 86.09% [84.01, 88.00], frozen G 1036/1201 = 86.26% [84.18, 88.16], successor 1038/1201 = 86.43% [84.36, 88.32]
+  pooled, with intervals: P(kept | distinct) reference 2803/2850 = 98.35% [97.81, 98.79], frozen G 2803/2850 = 98.35% [97.81, 98.79], successor 2803/2850 = 98.35% [97.81, 98.79]
+--- processor yields (G4), raw events: reference with the corrected segment count | frozen G | successor
+POOLED over 8 files: >=2 LJs 548 | 548 | 548; 4mu 102 | 102 | 102 (G within 2%, successor within 2%); 2mu2e 10 | 10 | 10 (G within 2%, successor within 2%)
+events in the files of this group: 3100
+===== group all (sim): Oa_s000 Oa_s001 Oa_s002 Oa_s003 Oa_s004 Oa_h000 Oa_h001 Oa_h002 Ob_s000 Ob_s001 Ob_s002 Ob_s003 Ob_s004 Oc_s000 Oc_s001 Oc_s002 Oc_s003 Oc_s004 Oc_h000 Oc_h001 Oc_h002 Od_s000 Od_s001 Od_s002 Od_s003 Od_s004 Oe_s000 Oe_s001 Oe_s002 Oe_s003 Oe_s004 Of_s000 Of_s001 Of_s002 Of_s003 Of_s004 Og_s000 Og_s001 Og_s002 Og_s003 Og_s004 Og_h000 Og_h001 Og_h002 Oh_s000 Oh_s001 Oh_s002 Oh_s003 Oh_s004 Oh_h000 Oh_h001 Oh_h002
+--- decisions of cut 'all' against the reference, selected DSA muons, no eta-phi veto
+sample | events (reference file, g2 file, used) | definition | selected | ref kept, def removed | ref removed, def kept | agreement | G3a | G3b: reference-removed also removed | G3f: N(def)/N(ref) | counts vs g_vs_ref.py
+POOLED |  | frozen G | 24813 | 45 | 39 | 24729/24813 = 99.66% [99.58, 99.73] | pass | 8231/8270 = 99.53% [99.36, 99.66]  pass | 3466/3487 = 0.994 +- 0.002  pass (<= 3835) | 
+POOLED |  | successor | 24813 | 51 | 32 | 24730/24813 = 99.67% [99.59, 99.73] | pass | 8238/8270 = 99.61% [99.45, 99.74]  pass | 3453/3487 = 0.990 +- 0.002  pass (<= 3835) | 
+--- frozen G against the successor on the same muons
+POOLED | G kept, successor removed 13 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 13 and 0 | N(G) - N(successor) = 13, uncertainty sqrt(13) = 3.6, more than twice the uncertainty: yes
+--- truth (G3d): duplicates = selected DSA muons matched to the generated muon of a good PF muon; rows by generated Lxy [cm]
+  G3d on the pooled sample: frozen G met (10 tests: duplicates 1-10, duplicates 10-30, distinct 10-30, duplicates 30-60, distinct 30-60, distinct 60-110, distinct 110-300, distinct 300-700, duplicates all, distinct all) | successor met (10 tests: duplicates 1-10, duplicates 10-30, distinct 10-30, duplicates 30-60, distinct 30-60, distinct 60-110, distinct 110-300, distinct 300-700, duplicates all, distinct all)
+  pooled, with intervals: P(removed | duplicate) reference 7852/8858 = 88.64% [87.96, 89.30], frozen G 7854/8858 = 88.67% [87.99, 89.32], successor 7859/8858 = 88.72% [88.04, 89.37]
+  pooled, with intervals: P(kept | distinct) reference 15213/15551 = 97.83% [97.58, 98.05], frozen G 15204/15551 = 97.77% [97.52, 98.00], successor 15200/15551 = 97.74% [97.50, 97.97]
+--- processor yields (G4), raw events: reference with the corrected segment count | frozen G | successor
+POOLED over 52 files: >=2 LJs 3834 | 3837 | 3837; 4mu 865 | 860 | 858 (G within 2%, successor within 2%); 2mu2e 149 | 149 | 149 (G within 2%, successor within 2%)
+events in the files of this group: 22400

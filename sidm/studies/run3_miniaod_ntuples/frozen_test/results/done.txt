@@ -1,0 +1,39 @@
+S1 g2 exit 0 0 0 17:01:13 | --ref <PROTO_WORK>/s1f/aod_nano.root --ref-dsa-table DSAMuonMA --ref-prefix ref_ --ref-mu-table MuonMA
+P1 g2 exit 0 0 0 17:01:22 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-2p0_2024_L000.root --ref-nseg-ceil6
+P2 g2 exit 0 0 0 17:01:32 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96_2024_L000.root --ref-nseg-ceil6
+PA g2 exit 0 0 0 17:01:42 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-0p2_2024_L000.root --ref-nseg-ceil6
+PB g2 exit 0 0 0 17:01:52 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-0p2_2024_L000.root --ref-nseg-ceil6
+PC g2 exit 0 0 0 17:02:02 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-2p0_2024_L000.root --ref-nseg-ceil6
+PD g2 exit 0 0 0 17:02:12 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo4Mu_MBs-500_MDp-0p25_ctau-4p0_2024_L000.root --ref-nseg-ceil6
+era_2022 g2 exit 0 0 0 17:02:23 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/era/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2022_t000.root --ref-nseg-ceil6
+era_2022EE g2 exit 0 0 0 17:02:33 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/era/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2022EE_t000.root --ref-nseg-ceil6
+era_2023 g2 exit 0 0 0 17:02:44 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/era/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2023_t000.root --ref-nseg-ceil6
+era_2023BPix g2 exit 0 0 0 17:02:53 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/era/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2023BPix_t000.root --ref-nseg-ceil6
+era_2024 g2 exit 0 0 0 17:03:03 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2024_t000.root --ref-nseg-ceil6
+s2a g2 exit 0 0 0 17:03:18 | --ref <PROTO_WORK>/condor/out/s2a_aod_1.root <PROTO_WORK>/condor/out/s2a_aod_2.root --ref-dsa-table DSAMuonMA --ref-prefix ref_ --ref-mu-table MuonMA
+s2b g2 exit 0 0 0 17:03:30 | --ref <PROTO_WORK>/condor/out/s2b_aod_1.root <PROTO_WORK>/condor/out/s2b_aod_2.root --ref-dsa-table DSAMuonMA --ref-prefix ref_ --ref-mu-table MuonMA
+Muon_2022D g2 exit 0 0 0 17:03:41 | --ref /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon_2022D__250113_152938_output_51.root
+Muon0_2023C g2 exit 0 0 0 17:03:56 | --ref /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon0_2023C__250207_104351_output_163.root /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon0_2023C__250207_104351_output_207.root
+Muon0_2024D g2 exit 0 0 0 17:04:10 | --ref <PROTO_WORK>/condor/out/s3_aod_1.root <PROTO_WORK>/condor/out/s3_aod_2.root  --ref-dsa-table DSAMuonMA --ref-prefix ref_ --ref-mu-table MuonMA
+G2 LIST END 17:04:10
+TEST START 17:40:36 TP1 TA1
+TP1 g2 exit 0 0 0 17:40:47 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4t/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96_2024_L001.root --ref-nseg-ceil6
+TA1 g2 exit 0 0 0 17:40:57 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4t/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-0p2_2024_L001.root --ref-nseg-ceil6
+G2 LIST END 17:40:57
+TEST START 18:01:16 TB1
+TB1 g2 exit 0 0 0 18:01:30 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4t/SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-0p2_2024_L001.root --ref-nseg-ceil6
+G2 LIST END 18:01:30
+T23D g2 exit 0 0 0 18:11:20 | --ref /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon0_2023D__250121_103246_output_346.root /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon0_2023D__250121_103246_output_347.root /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon0_2023D__250121_103246_output_350.root
+G2 LIST END 18:11:20
+T22F g2 exit 0 0 0 18:16:23 | --ref /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon_2022F__250113_161013_output_13.root
+G2 LIST END 18:16:23
+TEST START 18:16:59 TP2
+TP2 g2 exit 0 0 0 18:17:12 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4t/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96_2024_L002.root --ref-nseg-ceil6
+G2 LIST END 18:17:12
+TEST START 18:34:49 TA2
+TA2 g2 exit 0 0 0 18:35:00 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4t/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-0p2_2024_L002.root --ref-nseg-ceil6
+G2 LIST END 18:35:00
+T1000 g2 exit 0 0 0 19:04:19 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t1000_aod_746.root /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out/t1000_aod_752.root /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t1000_aod_753.root /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t1000_aod_775.root --ref-dsa-table DSAMuonMA --ref-prefix ref_ --ref-mu-table MuonMA
+G2 LIST END 19:04:19
+T24I g2 exit 0 0 0 19:46:04 | --ref /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t24I_aod_0.root /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out/t24I_aod_1.root /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t24I_aod_2.root /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out/t24I_aod_3.root --ref-dsa-table DSAMuonMA --ref-prefix ref_ --ref-mu-table MuonMA
+G2 LIST END 19:46:04

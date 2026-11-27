@@ -1,0 +1,14 @@
+===== t1000_aod_753: condor 1028 events, 2767 branches | local 1028 events, 2767 branches | branches only in one: 0
+  same events in the same order: True; same set of events: True
+  branches compared 2767; identical 2758; differing 9; unreadable 0
+  differing: DeepMETResolutionTune_phi, DeepMETResolutionTune_pt, DeepMETResponseTune_phi, DeepMETResponseTune_pt, JetCHS_disTauTag_score0, JetCHS_disTauTag_score1, Tau_rawDeepTau2018v2p5VSe, Tau_rawDeepTau2018v2p5VSjet, boostedTau_rawBoostedDeepTauRunIIv2p0VSmu
+    DeepMETResolutionTune_phi: 1 of 1028 values differ; largest absolute difference 3.05e-05, largest relative 0.000234
+    DeepMETResolutionTune_pt: 15 of 1028 values differ; largest absolute difference 0.00387, largest relative 0.000126
+    DeepMETResponseTune_phi: 1 of 1028 values differ; largest absolute difference 0.000488, largest relative 0.000156
+    DeepMETResponseTune_pt: 5 of 1028 values differ; largest absolute difference 0.00357, largest relative 1.29e-05
+    JetCHS_disTauTag_score0: 6044 of 9871 values differ; largest absolute difference 1.01e-06, largest relative 9.02e-06
+    JetCHS_disTauTag_score1: 8003 of 9871 values differ; largest absolute difference 9.83e-07, largest relative 3.83e-06
+    Tau_rawDeepTau2018v2p5VSe: 3 of 1304 values differ; largest absolute difference 6.1e-05, largest relative 0.000899
+    Tau_rawDeepTau2018v2p5VSjet: 1 of 1304 values differ; largest absolute difference 0.000244, largest relative 0.000744
+    boostedTau_rawBoostedDeepTauRunIIv2p0VSmu: 1 of 606 values differ; largest absolute difference 4.77e-07, largest relative 0.000559
+  decisions: events common 1028, with a different number of DSA muons 0; DSA rows 2906; selection differs 0; selected 947; kept by condor 438, by local 438; decision differs (no veto) 0, (veto) 0; near flag differs 0

@@ -1,0 +1,5 @@
+definition: window '(3 x 5) * max(1, 20/pT)', PF outer direction 'prop', DSA outer direction 'G'
+events 200 | control (frozen columns rebuilt from the auxiliary table): {'aux_rows': 12567, 'rows_window_flag_differs': 0, 'match_values_differ': 0}
+G2_  selected 320 kept (no veto) 117 kept with a good PF muon within 0.4 77
+G_   selected 320 kept (no veto) 117 kept with a good PF muon within 0.4 77
+written TA1_g2.root: decisions read back from the file differ from those in memory in 0 places (must be 0)

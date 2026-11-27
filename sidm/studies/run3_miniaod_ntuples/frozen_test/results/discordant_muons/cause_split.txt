@@ -1,0 +1,28 @@
+== slots_T22F_G2.txt: discordant muons 90; without substitutions (Muon tables differ) 0
+   reference removes, definition keeps: 76 | count only 36, direction only 25, either 15, both needed 0, none 0 | PF direction alone restores 30
+      direction only: the reference's removing good PF muon (lowest pT if several) is below 10 GeV in 25 of 25
+   reference keeps, definition removes: 14 | count only 5, direction only 8, either 0, both needed 1, none 0 | PF direction alone restores 1
+== slots_T22F_G.txt: discordant muons 109; without substitutions (Muon tables differ) 0
+   reference removes, definition keeps: 97 | count only 56, direction only 24, either 16, both needed 1, none 0 | PF direction alone restores 32
+      direction only: the reference's removing good PF muon (lowest pT if several) is below 10 GeV in 24 of 24
+   reference keeps, definition removes: 12 | count only 3, direction only 8, either 0, both needed 1, none 0 | PF direction alone restores 1
+== slots_T23D_G2.txt: discordant muons 44; without substitutions (Muon tables differ) 0
+   reference removes, definition keeps: 36 | count only 9, direction only 20, either 7, both needed 0, none 0 | PF direction alone restores 23
+      direction only: the reference's removing good PF muon (lowest pT if several) is below 10 GeV in 18 of 20
+   reference keeps, definition removes: 8 | count only 1, direction only 5, either 0, both needed 2, none 0 | PF direction alone restores 0
+== slots_T23D_G.txt: discordant muons 56; without substitutions (Muon tables differ) 0
+   reference removes, definition keeps: 48 | count only 16, direction only 21, either 11, both needed 0, none 0 | PF direction alone restores 28
+      direction only: the reference's removing good PF muon (lowest pT if several) is below 10 GeV in 18 of 21
+   reference keeps, definition removes: 8 | count only 1, direction only 5, either 0, both needed 2, none 0 | PF direction alone restores 0
+== slots_T24I_G2.txt: discordant muons 9; without substitutions (Muon tables differ) 0
+   reference removes, definition keeps: 9 | count only 2, direction only 7, either 0, both needed 0, none 0 | PF direction alone restores 7
+      direction only: the reference's removing good PF muon (lowest pT if several) is below 10 GeV in 7 of 7
+   reference keeps, definition removes: 0 | count only 0, direction only 0, either 0, both needed 0, none 0 | PF direction alone restores 0
+== slots_T24I_G.txt: discordant muons 11; without substitutions (Muon tables differ) 0
+   reference removes, definition keeps: 11 | count only 4, direction only 7, either 0, both needed 0, none 0 | PF direction alone restores 7
+      direction only: the reference's removing good PF muon (lowest pT if several) is below 10 GeV in 7 of 7
+   reference keeps, definition removes: 0 | count only 0, direction only 0, either 0, both needed 0, none 0 | PF direction alone restores 0
+== slots_T1000_G.txt: discordant muons 8; without substitutions (Muon tables differ) 0
+   reference removes, definition keeps: 7 | count only 0, direction only 7, either 0, both needed 0, none 0 | PF direction alone restores 7
+      direction only: the reference's removing good PF muon (lowest pT if several) is below 10 GeV in 0 of 7
+   reference keeps, definition removes: 1 | count only 0, direction only 1, either 0, both needed 0, none 0 | PF direction alone restores 1

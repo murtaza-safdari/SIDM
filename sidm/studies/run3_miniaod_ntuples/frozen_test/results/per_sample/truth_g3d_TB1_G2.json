@@ -1,0 +1,355 @@
+{
+ "tag": "TB1_G2",
+ "ref_files": [
+  "/uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4t/SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-0p2_2024_L001.root"
+ ],
+ "g_files": [
+  "TB1_g2.root"
+ ],
+ "ref_nseg_ceil6": true,
+ "events": 200,
+ "selected_dsa": 164,
+ "match_dr": 0.3,
+ "unmatched_2x2_[refkept][gkept]": [
+  [
+   2,
+   0
+  ],
+  [
+   0,
+   1
+  ]
+ ],
+ "generated_pairs": 203,
+ "reco_muons_per_generated_pair_0..5+": {
+  "ref": [
+   33,
+   96,
+   72,
+   2,
+   0,
+   0
+  ],
+  "g": [
+   33,
+   97,
+   71,
+   2,
+   0,
+   0
+  ]
+ },
+ "bins": [
+  {
+   "lxy": [
+    0.0,
+    0.1
+   ],
+   "dup_n": 0,
+   "dup_removed_ref": 0,
+   "dup_removed_g": 0,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 0,
+   "dist_n": 0,
+   "dist_kept_ref": 0,
+   "dist_kept_g": 0,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": null,
+   "P_removed_dup_g": null,
+   "P_kept_dist_ref": null,
+   "P_kept_dist_g": null
+  },
+  {
+   "lxy": [
+    0.1,
+    1.0
+   ],
+   "dup_n": 7,
+   "dup_removed_ref": 7,
+   "dup_removed_g": 7,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 0,
+   "dist_n": 2,
+   "dist_kept_ref": 1,
+   "dist_kept_g": 1,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": [
+    1.0,
+    0.7687,
+    1.0
+   ],
+   "P_removed_dup_g": [
+    1.0,
+    0.7687,
+    1.0
+   ],
+   "P_kept_dist_ref": [
+    0.5,
+    0.0827,
+    0.9173
+   ],
+   "P_kept_dist_g": [
+    0.5,
+    0.0827,
+    0.9173
+   ]
+  },
+  {
+   "lxy": [
+    1.0,
+    10.0
+   ],
+   "dup_n": 36,
+   "dup_removed_ref": 33,
+   "dup_removed_g": 33,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 0,
+   "dist_n": 7,
+   "dist_kept_ref": 6,
+   "dist_kept_g": 6,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": [
+    0.9167,
+    0.8422,
+    0.9617
+   ],
+   "P_removed_dup_g": [
+    0.9167,
+    0.8422,
+    0.9617
+   ],
+   "P_kept_dist_ref": [
+    0.8571,
+    0.6,
+    0.9756
+   ],
+   "P_kept_dist_g": [
+    0.8571,
+    0.6,
+    0.9756
+   ]
+  },
+  {
+   "lxy": [
+    10.0,
+    30.0
+   ],
+   "dup_n": 40,
+   "dup_removed_ref": 37,
+   "dup_removed_g": 37,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 0,
+   "dist_n": 17,
+   "dist_kept_ref": 15,
+   "dist_kept_g": 15,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": [
+    0.925,
+    0.8574,
+    0.9655
+   ],
+   "P_removed_dup_g": [
+    0.925,
+    0.8574,
+    0.9655
+   ],
+   "P_kept_dist_ref": [
+    0.8824,
+    0.7477,
+    0.958
+   ],
+   "P_kept_dist_g": [
+    0.8824,
+    0.7477,
+    0.958
+   ]
+  },
+  {
+   "lxy": [
+    30.0,
+    60.0
+   ],
+   "dup_n": 19,
+   "dup_removed_ref": 11,
+   "dup_removed_g": 12,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 1,
+   "dist_n": 11,
+   "dist_kept_ref": 11,
+   "dist_kept_g": 11,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": [
+    0.5789,
+    0.4388,
+    0.7092
+   ],
+   "P_removed_dup_g": [
+    0.6316,
+    0.4905,
+    0.7561
+   ],
+   "P_kept_dist_ref": [
+    1.0,
+    0.8459,
+    1.0
+   ],
+   "P_kept_dist_g": [
+    1.0,
+    0.8459,
+    1.0
+   ]
+  },
+  {
+   "lxy": [
+    60.0,
+    110.0
+   ],
+   "dup_n": 3,
+   "dup_removed_ref": 1,
+   "dup_removed_g": 1,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 0,
+   "dist_n": 16,
+   "dist_kept_ref": 13,
+   "dist_kept_g": 13,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": [
+    0.3333,
+    0.056,
+    0.7479
+   ],
+   "P_removed_dup_g": [
+    0.3333,
+    0.056,
+    0.7479
+   ],
+   "P_kept_dist_ref": [
+    0.8125,
+    0.6631,
+    0.9127
+   ],
+   "P_kept_dist_g": [
+    0.8125,
+    0.6631,
+    0.9127
+   ]
+  },
+  {
+   "lxy": [
+    110.0,
+    300.0
+   ],
+   "dup_n": 0,
+   "dup_removed_ref": 0,
+   "dup_removed_g": 0,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 0,
+   "dist_n": 3,
+   "dist_kept_ref": 3,
+   "dist_kept_g": 3,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": null,
+   "P_removed_dup_g": null,
+   "P_kept_dist_ref": [
+    1.0,
+    0.5414,
+    1.0
+   ],
+   "P_kept_dist_g": [
+    1.0,
+    0.5414,
+    1.0
+   ]
+  },
+  {
+   "lxy": [
+    300.0,
+    700.0
+   ],
+   "dup_n": 0,
+   "dup_removed_ref": 0,
+   "dup_removed_g": 0,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 0,
+   "dist_n": 0,
+   "dist_kept_ref": 0,
+   "dist_kept_g": 0,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": null,
+   "P_removed_dup_g": null,
+   "P_kept_dist_ref": null,
+   "P_kept_dist_g": null
+  },
+  {
+   "lxy": [
+    700.0,
+    1000000000.0
+   ],
+   "dup_n": 0,
+   "dup_removed_ref": 0,
+   "dup_removed_g": 0,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 0,
+   "dist_n": 0,
+   "dist_kept_ref": 0,
+   "dist_kept_g": 0,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": null,
+   "P_removed_dup_g": null,
+   "P_kept_dist_ref": null,
+   "P_kept_dist_g": null
+  },
+  {
+   "lxy": "all",
+   "dup_n": 105,
+   "dup_removed_ref": 89,
+   "dup_removed_g": 90,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 1,
+   "dist_n": 56,
+   "dist_kept_ref": 49,
+   "dist_kept_g": 49,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": [
+    0.8476,
+    0.8042,
+    0.8836
+   ],
+   "P_removed_dup_g": [
+    0.8571,
+    0.8145,
+    0.8921
+   ],
+   "P_kept_dist_ref": [
+    0.875,
+    0.8142,
+    0.9199
+   ],
+   "P_kept_dist_g": [
+    0.875,
+    0.8142,
+    0.9199
+   ]
+  }
+ ],
+ "total_2x2_[refkept][gkept]": [
+  [
+   98,
+   0
+  ],
+  [
+   1,
+   65
+  ]
+ ]
+}

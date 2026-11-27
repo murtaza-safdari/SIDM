@@ -1,0 +1,26 @@
+S1 follow exit truth 0 0 proc 0 0 0 17:18:40
+P1 follow exit truth 0 0 proc 0 0 0 17:19:43
+P2 follow exit truth 0 0 proc 0 0 0 17:20:59
+PA follow exit truth 0 0 proc 0 0 0 17:21:55
+PB follow exit truth 0 0 proc 0 0 0 17:22:49
+PC follow exit truth 0 0 proc 0 0 0 17:23:42
+PD follow exit truth 0 0 proc 0 0 0 17:24:38
+era_2022 follow exit truth 0 0 proc - - - 17:24:48
+era_2022EE follow exit truth 0 0 proc - - - 17:24:57
+era_2023 follow exit truth 0 0 proc - - - 17:25:06
+era_2023BPix follow exit truth 0 0 proc - - - 17:25:16
+era_2024 follow exit truth 0 0 proc 0 0 0 17:26:12
+s2a follow exit truth 0 0 proc - - - 17:26:27
+s2b follow exit truth 0 0 proc - - - 17:26:43
+FOLLOW LIST END 17:26:43
+TP1 follow exit truth 0 0 proc 0 0 0 17:42:05
+TA1 follow exit truth 0 0 proc 0 0 0 17:43:10
+FOLLOW LIST END 17:43:10
+TB1 follow exit truth 0 0 proc 0 0 0 18:02:48
+FOLLOW LIST END 18:02:48
+TP2 follow exit truth 0 0 proc 0 0 0 18:18:23
+FOLLOW LIST END 18:18:23
+TA2 follow exit truth 0 0 proc 0 0 0 18:36:19
+FOLLOW LIST END 18:36:19
+T1000 follow exit truth 0 0 proc - - - 19:04:44
+FOLLOW LIST END 19:04:44

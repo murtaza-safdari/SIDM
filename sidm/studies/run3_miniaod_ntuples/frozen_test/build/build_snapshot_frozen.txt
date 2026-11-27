@@ -1,0 +1,7 @@
+FROZEN build: source = git archive of commit 2da1fcd0 (maker branch), taken 2026-11-24 13:34 CST
+6cf8f9358fcc828f4f256c323b4c2a07 6cf8f9358fcc828f4f256c323b4c2a07 interface/GeometricMatchTools.h
+8306dea3bdab45cbdf2f621179d67a22 8306dea3bdab45cbdf2f621179d67a22 interface/MuonSegmentTools.h
+84d0ba9ab7042f41675e4332936f8747 84d0ba9ab7042f41675e4332936f8747 plugins/BuildFile.xml
+035605a08ee73ee47f1a71a7f38d0383 035605a08ee73ee47f1a71a7f38d0383 plugins/MiniAODDSAMuonTableProducer.cc
+aedaf222bb414a0dd039d6ba15dcac63 aedaf222bb414a0dd039d6ba15dcac63 plugins/MiniAODMuonExtendedTableProducer.cc
+96d7b30ad28fe6609f567a1609b7bea6 96d7b30ad28fe6609f567a1609b7bea6 python/miniaod_dsa_cff.py

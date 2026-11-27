@@ -1,0 +1,8 @@
+condor jobs 0 and 2 left the queue: 1; 20:22:03 (loop 28)
+2 0 t24I_aod_2
+0 0 t24I_aod_0
+1 0 t24I_aod_1
+3 0 t24I_aod_3
+t24I_aod_0 cmp rc=0 20:23:04
+t24I_aod_2 cmp rc=0 20:23:21
+T24I CMP END 20:23:21

@@ -1,0 +1,118 @@
+===== fixed windows (G)
+TP1: selected 354, matched 347, unmatched 7 (discordant among them 0); discordant in all 1, in the bins 1
+  Lxy     0-0.1 cm | muons     4 | discordant  0 | agreement 4/4 = 100.00%
+  Lxy     0.1-1 cm | muons    13 | discordant  0 | agreement 13/13 = 100.00%
+  Lxy      1-10 cm | muons    97 | discordant  0 | agreement 97/97 = 100.00%
+  Lxy     10-30 cm | muons   121 | discordant  1 | agreement 120/121 = 99.17%
+  Lxy     30-60 cm | muons    73 | discordant  0 | agreement 73/73 = 100.00%
+  Lxy    60-110 cm | muons    31 | discordant  0 | agreement 31/31 = 100.00%
+  Lxy   110-300 cm | muons     8 | discordant  0 | agreement 8/8 = 100.00%
+TA1: selected 320, matched 314, unmatched 6 (discordant among them 0); discordant in all 3, in the bins 3
+  Lxy     0-0.1 cm | muons     2 | discordant  0 | agreement 2/2 = 100.00%
+  Lxy     0.1-1 cm | muons    14 | discordant  0 | agreement 14/14 = 100.00%
+  Lxy      1-10 cm | muons   106 | discordant  0 | agreement 106/106 = 100.00%
+  Lxy     10-30 cm | muons   103 | discordant  2 | agreement 101/103 = 98.06%
+  Lxy     30-60 cm | muons    64 | discordant  0 | agreement 64/64 = 100.00%
+  Lxy    60-110 cm | muons    20 | discordant  1 | agreement 19/20 = 95.00%
+  Lxy   110-300 cm | muons     4 | discordant  0 | agreement 4/4 = 100.00%
+  Lxy   300-700 cm | muons     1 | discordant  0 | agreement 1/1 = 100.00%
+TB1: selected 164, matched 161, unmatched 3 (discordant among them 1); discordant in all 2, in the bins 1
+  Lxy     0.1-1 cm | muons     9 | discordant  0 | agreement 9/9 = 100.00%
+  Lxy      1-10 cm | muons    43 | discordant  0 | agreement 43/43 = 100.00%
+  Lxy     10-30 cm | muons    57 | discordant  0 | agreement 57/57 = 100.00%
+  Lxy     30-60 cm | muons    30 | discordant  1 | agreement 29/30 = 96.67%
+  Lxy    60-110 cm | muons    19 | discordant  0 | agreement 19/19 = 100.00%
+  Lxy   110-300 cm | muons     3 | discordant  0 | agreement 3/3 = 100.00%
+TP2: selected 383, matched 379, unmatched 4 (discordant among them 0); discordant in all 2, in the bins 2
+  Lxy     0-0.1 cm | muons     2 | discordant  0 | agreement 2/2 = 100.00%
+  Lxy     0.1-1 cm | muons     7 | discordant  0 | agreement 7/7 = 100.00%
+  Lxy      1-10 cm | muons   117 | discordant  0 | agreement 117/117 = 100.00%
+  Lxy     10-30 cm | muons   128 | discordant  0 | agreement 128/128 = 100.00%
+  Lxy     30-60 cm | muons    71 | discordant  2 | agreement 69/71 = 97.18%
+  Lxy    60-110 cm | muons    41 | discordant  0 | agreement 41/41 = 100.00%
+  Lxy   110-300 cm | muons    13 | discordant  0 | agreement 13/13 = 100.00%
+TA2: selected 326, matched 321, unmatched 5 (discordant among them 0); discordant in all 3, in the bins 3
+  Lxy     0-0.1 cm | muons     2 | discordant  0 | agreement 2/2 = 100.00%
+  Lxy     0.1-1 cm | muons    10 | discordant  0 | agreement 10/10 = 100.00%
+  Lxy      1-10 cm | muons   109 | discordant  1 | agreement 108/109 = 99.08%
+  Lxy     10-30 cm | muons   116 | discordant  0 | agreement 116/116 = 100.00%
+  Lxy     30-60 cm | muons    55 | discordant  2 | agreement 53/55 = 96.36%
+  Lxy    60-110 cm | muons    24 | discordant  0 | agreement 24/24 = 100.00%
+  Lxy   110-300 cm | muons     5 | discordant  0 | agreement 5/5 = 100.00%
+T1000: selected 3900, matched 3785, unmatched 115 (discordant among them 0); discordant in all 8, in the bins 8
+  Lxy     0-0.1 cm | muons  1028 | discordant  0 | agreement 1028/1028 = 100.00%  n > 500: met
+  Lxy     0.1-1 cm | muons   541 | discordant  0 | agreement 541/541 = 100.00%  n > 500: met
+  Lxy      1-10 cm | muons   290 | discordant  0 | agreement 290/290 = 100.00%
+  Lxy     10-30 cm | muons   102 | discordant  0 | agreement 102/102 = 100.00%
+  Lxy     30-60 cm | muons   187 | discordant  2 | agreement 185/187 = 98.93%
+  Lxy    60-110 cm | muons   293 | discordant  0 | agreement 293/293 = 100.00%
+  Lxy   110-300 cm | muons   864 | discordant  3 | agreement 861/864 = 99.65%  n > 500: met
+  Lxy   300-700 cm | muons   480 | discordant  3 | agreement 477/480 = 99.38%
+collimated files added together (the test plan also reads G3a pooled over the five files):
+  Lxy     0-0.1 cm | muons    10 | discordant  0 | agreement 10/10 = 100.00%
+  Lxy     0.1-1 cm | muons    53 | discordant  0 | agreement 53/53 = 100.00%
+  Lxy      1-10 cm | muons   472 | discordant  1 | agreement 471/472 = 99.79%
+  Lxy     10-30 cm | muons   525 | discordant  3 | agreement 522/525 = 99.43%  n > 500: met
+  Lxy     30-60 cm | muons   293 | discordant  5 | agreement 288/293 = 98.29%
+  Lxy    60-110 cm | muons   135 | discordant  1 | agreement 134/135 = 99.26%
+  Lxy   110-300 cm | muons    33 | discordant  0 | agreement 33/33 = 100.00%
+  Lxy   300-700 cm | muons     1 | discordant  0 | agreement 1/1 = 100.00%
+===== scaled windows (G2)
+TP1: selected 354, matched 347, unmatched 7 (discordant among them 0); discordant in all 1, in the bins 1
+  Lxy     0-0.1 cm | muons     4 | discordant  0 | agreement 4/4 = 100.00%
+  Lxy     0.1-1 cm | muons    13 | discordant  0 | agreement 13/13 = 100.00%
+  Lxy      1-10 cm | muons    97 | discordant  0 | agreement 97/97 = 100.00%
+  Lxy     10-30 cm | muons   121 | discordant  1 | agreement 120/121 = 99.17%
+  Lxy     30-60 cm | muons    73 | discordant  0 | agreement 73/73 = 100.00%
+  Lxy    60-110 cm | muons    31 | discordant  0 | agreement 31/31 = 100.00%
+  Lxy   110-300 cm | muons     8 | discordant  0 | agreement 8/8 = 100.00%
+TA1: selected 320, matched 314, unmatched 6 (discordant among them 0); discordant in all 3, in the bins 3
+  Lxy     0-0.1 cm | muons     2 | discordant  0 | agreement 2/2 = 100.00%
+  Lxy     0.1-1 cm | muons    14 | discordant  0 | agreement 14/14 = 100.00%
+  Lxy      1-10 cm | muons   106 | discordant  0 | agreement 106/106 = 100.00%
+  Lxy     10-30 cm | muons   103 | discordant  2 | agreement 101/103 = 98.06%
+  Lxy     30-60 cm | muons    64 | discordant  0 | agreement 64/64 = 100.00%
+  Lxy    60-110 cm | muons    20 | discordant  1 | agreement 19/20 = 95.00%
+  Lxy   110-300 cm | muons     4 | discordant  0 | agreement 4/4 = 100.00%
+  Lxy   300-700 cm | muons     1 | discordant  0 | agreement 1/1 = 100.00%
+TB1: selected 164, matched 161, unmatched 3 (discordant among them 0); discordant in all 1, in the bins 1
+  Lxy     0.1-1 cm | muons     9 | discordant  0 | agreement 9/9 = 100.00%
+  Lxy      1-10 cm | muons    43 | discordant  0 | agreement 43/43 = 100.00%
+  Lxy     10-30 cm | muons    57 | discordant  0 | agreement 57/57 = 100.00%
+  Lxy     30-60 cm | muons    30 | discordant  1 | agreement 29/30 = 96.67%
+  Lxy    60-110 cm | muons    19 | discordant  0 | agreement 19/19 = 100.00%
+  Lxy   110-300 cm | muons     3 | discordant  0 | agreement 3/3 = 100.00%
+TP2: selected 383, matched 379, unmatched 4 (discordant among them 0); discordant in all 2, in the bins 2
+  Lxy     0-0.1 cm | muons     2 | discordant  0 | agreement 2/2 = 100.00%
+  Lxy     0.1-1 cm | muons     7 | discordant  0 | agreement 7/7 = 100.00%
+  Lxy      1-10 cm | muons   117 | discordant  0 | agreement 117/117 = 100.00%
+  Lxy     10-30 cm | muons   128 | discordant  0 | agreement 128/128 = 100.00%
+  Lxy     30-60 cm | muons    71 | discordant  2 | agreement 69/71 = 97.18%
+  Lxy    60-110 cm | muons    41 | discordant  0 | agreement 41/41 = 100.00%
+  Lxy   110-300 cm | muons    13 | discordant  0 | agreement 13/13 = 100.00%
+TA2: selected 326, matched 321, unmatched 5 (discordant among them 0); discordant in all 3, in the bins 3
+  Lxy     0-0.1 cm | muons     2 | discordant  0 | agreement 2/2 = 100.00%
+  Lxy     0.1-1 cm | muons    10 | discordant  0 | agreement 10/10 = 100.00%
+  Lxy      1-10 cm | muons   109 | discordant  1 | agreement 108/109 = 99.08%
+  Lxy     10-30 cm | muons   116 | discordant  0 | agreement 116/116 = 100.00%
+  Lxy     30-60 cm | muons    55 | discordant  2 | agreement 53/55 = 96.36%
+  Lxy    60-110 cm | muons    24 | discordant  0 | agreement 24/24 = 100.00%
+  Lxy   110-300 cm | muons     5 | discordant  0 | agreement 5/5 = 100.00%
+T1000: selected 3900, matched 3785, unmatched 115 (discordant among them 0); discordant in all 8, in the bins 8
+  Lxy     0-0.1 cm | muons  1028 | discordant  0 | agreement 1028/1028 = 100.00%  n > 500: met
+  Lxy     0.1-1 cm | muons   541 | discordant  0 | agreement 541/541 = 100.00%  n > 500: met
+  Lxy      1-10 cm | muons   290 | discordant  0 | agreement 290/290 = 100.00%
+  Lxy     10-30 cm | muons   102 | discordant  0 | agreement 102/102 = 100.00%
+  Lxy     30-60 cm | muons   187 | discordant  2 | agreement 185/187 = 98.93%
+  Lxy    60-110 cm | muons   293 | discordant  0 | agreement 293/293 = 100.00%
+  Lxy   110-300 cm | muons   864 | discordant  3 | agreement 861/864 = 99.65%  n > 500: met
+  Lxy   300-700 cm | muons   480 | discordant  3 | agreement 477/480 = 99.38%
+collimated files added together (the test plan also reads G3a pooled over the five files):
+  Lxy     0-0.1 cm | muons    10 | discordant  0 | agreement 10/10 = 100.00%
+  Lxy     0.1-1 cm | muons    53 | discordant  0 | agreement 53/53 = 100.00%
+  Lxy      1-10 cm | muons   472 | discordant  1 | agreement 471/472 = 99.79%
+  Lxy     10-30 cm | muons   525 | discordant  3 | agreement 522/525 = 99.43%  n > 500: met
+  Lxy     30-60 cm | muons   293 | discordant  5 | agreement 288/293 = 98.29%
+  Lxy    60-110 cm | muons   135 | discordant  1 | agreement 134/135 = 99.26%
+  Lxy   110-300 cm | muons    33 | discordant  0 | agreement 33/33 = 100.00%
+  Lxy   300-700 cm | muons     1 | discordant  0 | agreement 1/1 = 100.00%

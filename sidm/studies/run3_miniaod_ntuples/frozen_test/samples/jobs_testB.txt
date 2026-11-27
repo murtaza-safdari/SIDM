@@ -1,0 +1,4 @@
+TP1 mc Run3_2024 150X_mcRun3_2024_realistic_v2 1 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4t/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96_2024_L001_MINIAODSIM.root SIDMNANO
+TA1 mc Run3_2024 150X_mcRun3_2024_realistic_v2 1 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4t/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-0p2_2024_L001_MINIAODSIM.root SIDMNANO
+T1000 mc Run3_2024 150X_mcRun3_2024_realistic_v2 1 root://cmsxrootd.fnal.gov//store/mc/RunIII2024Summer24MiniAODv6/TTALPto2Mu_Fil-MuVtxR7Z10-MuFromALP_Par-ctau-1e3mm-MALP-7_TuneCP5_13p6TeV_madgraph-pythia8/MINIAODSIM/150X_mcRun3_2024_realistic_v2-v2/2520000/09d9977f-15d8-4102-a7b4-82db7dcd2225.root - 1:746-1:746,1:752-1:752,1:753-1:753,1:775-1:775
+T23D data Run3_2023,run3_nanoAOD_pre142X auto:run3_data 3 /uscms_data/d3/murtazas/miniaod_probe/R/C/mini/Muon0_2023D.root -

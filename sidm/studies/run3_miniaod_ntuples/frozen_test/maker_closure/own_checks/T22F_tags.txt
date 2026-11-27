@@ -1,0 +1,4 @@
+== T22F_auto_vs_v5: events A 45201, B 45201, common 45201; B entries read 45201
+branches: A 1856, B 1856, common (without the three keys) 1853, only A 0, only B 0
+compared 1853 branches, 90096191 values: equal 1853, unequal 0
+Muon_ branches in common 119, unequal 0
