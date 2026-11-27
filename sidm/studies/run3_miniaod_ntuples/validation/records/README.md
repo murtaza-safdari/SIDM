@@ -1,7 +1,7 @@
 # Records of runs outside the closure
 
-Printouts of the scripts of `..`; `<work>/` stands for the directory of the development jobs' outputs, which are not in
-the repository.
+Printouts of the scripts of `..`; `<work>/` stands for the directory of the development jobs' outputs, which are not
+in the repository.
 
 ## Central 2022-23 simulation (`*_central` kinds)
 
@@ -27,12 +27,30 @@ columns are not compared; there is no AOD-route reference for these samples.
 
 `central_nanoaod_cmsdriver_lines.txt`: the cmsDriver lines of the central NanoAOD requests looked up (data Run2022D,
 Run2022F, Run2023C, Run2023D, Run2024D; simulation 2022, 2022EE, 2023, 2023BPix, 2024), fetched through DAS from the
-request configuration cache.
+request configuration cache. The lookups for the two DYto2Mu NanoAODv12 datasets (2022, 2023) failed: DAS returned no
+request configuration; each is one line in the file.
 
 ## The two tags of 2022-23 data
 
 T22F and T23D were made with `150X_dataRun3_v8` (`auto:run3_data` in CMSSW_16_0_10) and again with
 `150X_dataRun3_v5` (the tag of central NanoAODv15). `T22F_tag_v8_vs_v5_*.txt`, `T23D_tag_v8_vs_v5_*.txt`: the
-definition columns (`definition_diff.py`) and every branch (`branch_diff.py` of commit 98b6c8ff): equal everywhere.
+definition columns (`definition_diff.py`) and every branch (`branch_diff.py` of commit 3635bbe0, which also lists
+branches in one file only: none): equal everywhere.
 `conddb_diff_150X_dataRun3_v5_v8.txt`: the two tags differ in two `JetCorrectionsRecord` tags only (labels
 `AK4PFchs`, `AK8PFPuppi`).
+
+## Regressions across the code changes
+
+`regression.py` (every branch of the Events tree, events joined on run, lumi, event) between outputs of the same
+inputs made with two builds of the maker; each file starts with the builds and the command line:
+
+| file | reference build | new build | result |
+|---|---|---|---|
+| `regression_S1_ad962585_vs_6c1ed9d5.txt` | ad962585 | 6c1ed9d5 | 2,110 common branches equal; exit 1 for 15 development-only DSA branches in the reference only |
+| `regression_S1_6c1ed9d5_vs_dee86fd0.txt` | 6c1ed9d5 | dee86fd0 | PASS |
+| `regression_Muon_2022D_h1_ad962585_vs_dee86fd0.txt` | ad962585 | dee86fd0 | 1,842 common branches equal; exit 1 for the same 15 branches |
+| `regression_S1_dee86fd0_vs_1a535ab8.txt` | dee86fd0 | 1a535ab8 | PASS |
+| `regression_Muon_2022D_h1_dee86fd0_vs_1a535ab8.txt` | dee86fd0 | 1a535ab8 | PASS |
+
+The 15 branches (`cls`, `dispMu*`, `nDTStations`, `nCSCStations`, `rb_outer*`) are development-only columns that
+6c1ed9d5 moved into the development layout.

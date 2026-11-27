@@ -2,12 +2,15 @@
 
 Each table compares one output of the maker (scale 20) with the evaluator's file of the same events: the ten match
 slots and `nSegments` of every DSA muon, the outer directions of DSA and PF muons, and the event and muon bookkeeping.
-The evaluator is the offline implementation of the scaled-window definition, `../../frozen_test/tools/g2_make.py`, run on
-the diagnostic build's output of the same events. Object-level counts only; no event selection.
+The evaluator, `../../frozen_test/tools/g2_make.py`, runs on the diagnostic build's (d8734740) output of the same
+events. It recomputes offline only the ten match slots (from the residuals of the auxiliary table); its `nSegments`,
+DSA outer direction and PF outer direction are copies of the columns of the diagnostic build. For these three the
+closure compares the production layout with the diagnostic build, not with an offline calculation. Object-level counts
+only; no event selection.
 
-All tables were printed by `../closure_g2.py` of commit 3635bbe0. In the printouts `<work>/` stands for the
-directory of the development jobs' outputs, and `<evaluator>/` for that of the evaluator's files; neither is kept in the
-repository.
+All tables were printed by `../closure_g2.py` of commit 3635bbe0; reprinted with that of fad1d15c (round 8), they are
+identical. In the printouts `<work>/` stands for the directory of the development jobs' outputs, and `<evaluator>/`
+for that of the evaluator's files; neither is kept in the repository.
 
 One table, for example:
 
@@ -22,16 +25,21 @@ One table, for example:
 | test samples T22F, T23D, T24I, T1000, TP1, TP2, TA1, TA2, TB1 | 6c1ed9d5 | `@2f33c554` |
 | era_2022, era_2022EE, era_2023, era_2023BPix (`*_sidmchain` kinds) | 6c1ed9d5 | `@3fd977a9` |
 
-Between ad962585 and 6c1ed9d5 only doc strings and the column list of the production layout changed; on S1 the
-outputs of the two are equal in every common branch. Between 6c1ed9d5 and dee86fd0 only doc strings, a default and a
-validity check of a diagnostic column changed; `../regression.py` gives PASS on S1 (6c1ed9d5 against dee86fd0). On the first half of Muon_2022D
-(ad962585 against dee86fd0, 11,033 events) the 1,842 common branches are equal and it exits 1 for the 15 development-only
-DSA columns (`cls`, `dispMu*`, `nDTStations`, `nCSCStations`, `rb_outer*`) that 6c1ed9d5 removed from the production
-layout.
+Between ad962585 and 6c1ed9d5 only doc strings and the column list of the production layout changed; between 6c1ed9d5
+and dee86fd0 only doc strings, a default and a validity check of a diagnostic column; between dee86fd0 and 1a535ab8
+one default of a parameter the configuration sets. `../regression.py` on outputs of the same inputs (printouts in
+`../records/`, `regression_*.txt`):
+
+- S1, 6c1ed9d5 against dee86fd0 and dee86fd0 against 1a535ab8: PASS.
+- S1, ad962585 against 6c1ed9d5 (2,110 common branches), and the first half of Muon_2022D, ad962585 against dee86fd0
+  (11,033 events, 1,842 common branches): every common branch equal; exit 1 for the 15 development-only DSA columns
+  (`cls`, `dispMu*`, `nDTStations`, `nCSCStations`, `rb_outer*`) that 6c1ed9d5 removed from the production layout.
+- First half of Muon_2022D, dee86fd0 against 1a535ab8: PASS.
 
 ## Totals
 
-25 sample tables (6 development samples in two layouts, 9 test samples, 4 era files): 218,016 events, 638,034 DSA muons, 397,064 PF muons; every one PASS, 0 differing. The three controls fail, as they must.
+25 sample tables (6 development samples in two layouts, 9 test samples, 4 era files): 218,016 events, 638,034 DSA
+muons, 397,064 PF muons; every one PASS, 0 differing. The three controls fail, as they must.
 
 | table | events maker | events evaluator | DSA muons | PF muons | RESULT |
 |---|---|---|---|---|---|
