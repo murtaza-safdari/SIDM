@@ -1,11 +1,11 @@
 # Diagnostic build for a successor of G (round 3, 2026-11-24)
 
 Build: commits 5ee2fdda and fb462f95 (switch `writeDiagnosticsV2`, default False). Frozen columns unchanged: with the
-switch on, the S1 MiniAOD side-by-side job has all 2480 branches it shares with the frozen job (`work/s1f`) identical,
+switch on, the S1 MiniAOD side-by-side job has all 2480 branches it shares with the frozen job (`work/s1f`, an output of a development job, not kept in the repository) identical,
 auxiliary rows included (`regression.py`), and `compare.py` still gives 669 / 674; on s3 the diagnostic lean job and
 the frozen side-by-side job have identical G columns on all 10476 events (`lean_vs_sbs.py`).
 
-Runs (MiniAOD route, lean configuration, `writeAux = True`): S1 `work/s1diag/s1_diag.root` (interactive);
+Runs (MiniAOD route, lean configuration, `writeAux = True`; outputs of development jobs, not kept in the repository): S1 `work/s1diag/s1_diag.root` (interactive);
 s2a, s2b, s3 `work/condor/out/s{2a,2b,3}_diag.root` (clusters 5085041 lpcschedd4, 31214246 lpcschedd5, 86618901
 lpcschedd6; 1 core, 3.2 GB; 0.08-0.19 CPU s/event). Reference directions: the frozen pass's AOD-route files, joined on
 run, lumi, event (`direction_study.py`; every event has the same PF muons in both routes).
@@ -22,7 +22,7 @@ run, lumi, event (`direction_study.py`; every event has the same PF muons in bot
   which is why segB is poor in the endcap; segA takes that slope from the propagation (|deta| median 0.004).
 - DSA columns: the DT station mask and ceil(cscHitsSt/6) reproduce G_nDTSegments and G_nCSCSegments for 100% of
   selected DSA muons (S1, s2a, s2b). `outerStatus` = 1 for no selected DSA muon, so `G2try_outer*` equals
-  `G_outer*` everywhere in these samples. `nPropFailHitSt` is > 0 for about half of the DSA muons (S1 343 of 674):
+  `G_outer*` for every selected DSA muon in these samples (not for every DSA muon). `nPropFailHitSt` is > 0 for about half of the DSA muons (S1 343 of 674):
   it counts every failed chamber in a (subdetector, station) where the DSA has hits, including chambers of PF muons on
   the other side of the detector; the propagation to the DSA's own segments never failed (isRef rows, S1 + s2a: 0 of
   17491).
@@ -91,8 +91,9 @@ segA+chord: segA's phi with the polar angle of the chord seg2 -> seg1.
   18-30% with gOuter (s3 data: 13.8% against 30.3%), median 0.029-0.035 against 0.058-0.068. Above 20 GeV gOuter,
   prop1 and sa are better (q90 0.008-0.03) than segA (q90 0.03-0.08): the segment's own angular resolution dominates
   there.
-- segA does not exist for 2-10% of the good PF muons (no station-arbitrated segment match: dirStatus bit 1);
-  gOuter exists for all but 0-0.2%.
+- segA does not exist for 2.0-7.2% of the good PF muons per sample (0.8-13.3% per slice; no station-arbitrated
+  segment match: dirStatus bit 1); gOuter does not exist for 0.0-0.1% per sample (0.0-0.4% per slice, 0.4% in the
+  S1 pt > 50 slice).
 - prop1 (propagation to the seg1 chamber) differs little from gOuter: the station surface used is not what matters.
 - sa is close to gOuter: the standalone track propagated from its own reference point scatters the same way.
 - segB is unusable in the endcap (CSC dY/dZ) and missing for 80% of barrel muons (MB4 without z); the chord brings back

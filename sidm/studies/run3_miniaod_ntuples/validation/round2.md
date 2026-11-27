@@ -1,8 +1,11 @@
 # MiniAOD-based DSA muon table: round 2 (2026-11-24), definition G
 
 Printouts behind every number: the handoff record's `work/tables/` (`frozen_<s>.txt` from `frozen_tables.py`,
-`gvr_<s>.txt` from `g_vs_ref.py` of the analysis side, unchanged, `compare_<s>.txt` from `compare.py`,
-`cost_s3.txt`, `window_S1_s2a.txt`, `direction_<s>.txt`). Job outputs: `work/condor/out/`; S1: `work/s1f/`.
+`gvr_<s>.txt` from the reviewer's `g_vs_ref.py` (not in the repository), run unchanged on the same files, `compare_<s>.txt` from `compare.py`,
+`cost_s3.txt`, `window_S1_s2a.txt`, `direction_<s>.txt`). Job outputs (`work/condor/out/`; S1: `work/s1f/`) are outputs of development jobs, not kept in the repository.
+
+Here "test" means the test of the fixed windows (definition G) on s2b and s3; the repository's `frozen_test/` is the
+later test of the scaled windows, in which s2b and s3 are development samples. s3 is Muon0_2024D (Run2024D).
 
 ## Definition G (frozen in 2da1fcd0)
 
@@ -37,7 +40,7 @@ No fatal exception in any job. CPU from `/usr/bin/time` (the job reports carry n
 the full EXO NANO. S1 (300 events) was run interactively. s2 = TTALPto2Mu (MALP 7 GeV), 2024 MiniAODv6 and its
 AODSIM parent; s3 = Muon0 Run2024D, AOD 2024CDEReprocessing and its MINIv6NANOv15 child.
 
-All oracle checks pass on S1, s2a, s2b and s3 (`compare.py`): class S ex_ = ref_, ref_ = central table, every
+`compare.py` compared the MiniAOD-route and AOD-route jobs on S1, s2a, s2b and s3, and every comparison passes: class S ex_ = ref_, ref_ = central table, every
 MiniAOD-fillable column (76 columns, auxiliary rows included) equal between the MiniAOD and AOD jobs, all events found.
 
 ## a. Decision of "all": G (MiniAOD route) against ref_ (AOD route), selected DSA muons, no eta-phi veto
@@ -48,8 +51,8 @@ Selected: pt > 10 GeV, |eta| < 2.4, displacedID. Intervals: 68% Clopper-Pearson.
 |---|---|---|---|---|---|---|---|---|---|
 | S1 (dev. sample) | 674 | 184 | 3 | 2 | 485 | 99.26% [98.76, 99.58] | 485/487 | 94 | 93 |
 | s2a (tuning, 2 of 4 lumis) | 5459 | 2669 | 10 | 13 | 2767 | 99.58% [99.47, 99.67] | 2767/2780 | 615 | 614 |
-| s2b (frozen test) | 3901 | 1702 | 3 | 9 | 2187 | 99.69% [99.58, 99.78] | 2187/2196 | 247 | 250 |
-| s3 data (frozen test) | 7051 | 372 | 2 | 19 | 6658 | 99.70% [99.62, 99.77] | 6658/6677 = 99.72% | 96 | 107 |
+| s2b (test of the fixed windows) | 3901 | 1702 | 3 | 9 | 2187 | 99.69% [99.58, 99.78] | 2187/2196 | 247 | 250 |
+| s3 data (test of the fixed windows) | 7051 | 372 | 2 | 19 | 6658 | 99.70% [99.62, 99.77] | 6658/6677 = 99.72% | 96 | 107 |
 
 N = selected DSA muons kept with a good PF muon within dR < 0.4 (as in `g_vs_ref.py`). With the 2018 eta-phi veto on
 the PF muons (`veto_all_selected` of `g_vs_ref.py`): S1 197 / 2 / 2 / 473; s2a 2749 / 10 / 13 / 2687; s2b
@@ -99,6 +102,9 @@ and with the reference's counts and G's directions): nSegments never differs in 
 | s2b | 12 | 9 | 3 | 9 (all PF) | 0 |
 | s3 | 21 | 14 | 7 | 9 (7 PF) | 6 |
 
+In s3 one muon is in two classes (its decision flips with G's counts alone and with G's directions alone), so
+7 + 9 + 6 = 22 for 21 disagreements.
+
 ## b. Truth scoring (MC)
 
 Duplicate: a PF muon passing the PF object cuts is matched (dR < 0.3 and charge) to the same generated muon as the DSA
@@ -141,7 +147,7 @@ S1 + s2a (AOD route), selected DSA muons, rows with a successful propagation in 
 (99% |dx|): DT 1.69 / 1.81, CSC 1.23 / 2.11 cm; |dy| DT 1.09 / 1.83, CSC 2.21 / 2.34 cm: class S is slightly narrower
 (higher pt), not different in kind. Per pt bin (in `window_S1_s2a.txt` and the round-2 S2 printout): the 99% |dx|
 grows from 0.2-0.4 cm above 100 GeV to 3.1 (DT) and 4.3 cm (CSC) at 10-20 GeV, so the 3 cm window loses some own
-segments at low pt in station 4, which the analysis side also found in data.
+segments at low pt in station 4 (`window_study.py` on S1 and s2a, simulation; not checked in data here).
 
 ## e. Branches of the AOD and MiniAOD jobs
 
@@ -156,10 +162,10 @@ Only in the AOD job: nDSAMuonVertex, nDSAMuonVertexRefittedTracks (the table nee
 
 ## f. Cost (data, s3 MiniAOD, one thread)
 
-| configuration | marginal CPU s/event | marginal bytes/event | start-up |
+| configuration | marginal CPU s/event | marginal bytes/event | total CPU of a 2000-event job |
 |---|---|---|---|
-| standard NANO | 0.0475 | 1303 | 98 CPU s for a 2000-event job |
-| lean (standard + DSA and PF muon tables) | 0.048 +- 0.008 (spread of five 10k jobs) | 1951 +- 14 | 179 CPU s for the same 2000 events |
+| standard NANO | 0.0475 | 1303 | 98 CPU s |
+| lean (standard + DSA and PF muon tables) | 0.048 +- 0.008 (spread of five 10k jobs) | 1951 +- 14 | 179 CPU s |
 
 On the same 10000 events: 486 CPU s (lean) against 478 (standard). The tables' CPU per event is below the
 worker-to-worker spread (< 0.01 s/event); their start-up is about 80 CPU s (geometry and propagator set-up); they add
@@ -178,5 +184,5 @@ the propagated PF direction crosses dR = 0.1. In s3 two of the five also have fe
 ## Limits
 
 - s3_aod_2 started late but finished; both data lumis (616, 617 of run 380624) are in.
-- One TTALP mass point and one signal point; the frozen test on data is one lumi pair of one run.
+- One TTALP mass point and one signal point; the test of the fixed windows on data is one lumi pair of one run.
 - The PF outer direction is propagated from the vertex: its error grows as 1/pt (round-3 diagnostics).

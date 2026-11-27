@@ -45,7 +45,7 @@ the reference link. Selected DSA muons: all 674 linked.
 
 (a) Class fractions (generated Lxy of the dark-photon decay of the gen muon within dR < 0.3)
 
-| slice | N | S | T | N |
+| slice | muons | S | T | N |
 |---|---|---|---|---|
 | all | 674 | 22.3% | 77.4% | 0.3% |
 | Lxy 0-1 cm | 20 | 0.0% | 100% | 0 |

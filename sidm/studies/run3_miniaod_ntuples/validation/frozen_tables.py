@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Frozen test of definition G: G read from the MiniAOD-route job against the reference (ref_) of the AOD-route job.
+"""Test of the fixed windows (definition G): G read from the MiniAOD-route job against the reference (ref_) of the AOD-route job.
 
 usage: python3 frozen_tables.py <aod_job_nano.root[,more]> <miniaod_job_nano.root[,more]> [--label=NAME]
 
-Events joined on run, lumi, event; DSA rows by position after checking pt, eta, phi. For selected DSA muons
+Events joined on run, lumi, event; DSA rows by position after checking pt (relative 1e-3) and eta (1e-3). For selected DSA muons
 (pt > 10 GeV, |eta| < 2.4, displacedID), without the 2018 eta-phi veto:
   - agreement of the decision of "all" per DSA muon, overall and (MC) per generated Lxy, with 68% Clopper-Pearson
     intervals; the 2 x 2 table;
@@ -11,7 +11,7 @@ Events joined on run, lumi, event; DSA rows by position after checking pt, eta, 
   - "reference removed, G kept" and "reference kept, G removed" per selected DSA muon by DSA pt and |eta|;
   - DSA muons whose nearest PF muon passing the PF object cuts within dR < 0.4 (directions at the vertex) has a Muon
     row index >= 5, which the central and G algorithms never consider, and the events holding them.
-The 2 x 2 tables with and without the veto and N(ref), N(G) come from g_vs_ref.py.
+The 2 x 2 tables with and without the veto and N(ref), N(G) come from the reviewer's g_vs_ref.py (not in the repository).
 """
 import sys
 
