@@ -385,8 +385,11 @@ so the maker has to run on it under another process name.
   (reference columns), 679 (fixed windows) and 677 (scaled windows) of the 22,400 out-of-sample events in 4mu and
   182 with every set of columns in 2mu2e, against 865, 860, 858 and 149 before. The MET filters remove 873 of the
   10,523 triggered events; of all 22,400 events 1,165 fail at least one of the ten flags, 1,132 of them
-  `BadPFMuonDzFilter`. How much of the change in the yields each change of the selection accounts for was not
-  traced. In every run, with either package, it skipped the electron identification
+  `BadPFMuonDzFilter`. This is not particular to Run 3: on the 2018 signal ntuples of the same ten samples that
+  flag fails for 8.3% of the triggered events, against 8.5% here. There `HBHENoiseIsoFilter` fails as well, for 14
+  and 17% of the triggered events of the two displaced 2mu2e samples; it fails for no event of the 2024 files
+  (table in `selection_on_main/README.md`). How much of the change in the yields each change of the selection
+  accounts for was not traced. In every run, with either package, it skipped the electron identification
   `MVANonIsoWPL` (Run 3 NanoAOD has no `Electron_mvaFall17V2noIso_WPL`) and did not build `bs`, `met` and
   `rho_PFIso` (`BS`, `MET` and `fixedGridRhoFastjetAll` are absent or named otherwise). Both sets of columns were
   treated alike, so the comparison of section 3 stands. The processor was not run on Run 3 data. There it would
