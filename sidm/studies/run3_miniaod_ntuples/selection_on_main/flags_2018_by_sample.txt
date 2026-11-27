@@ -1,0 +1,50 @@
+files 485, counted 484, not counted 1, samples 10
+  not counted: 2Mu2E_1000GeV_0p25GeV_2p0mm CutDecayFalse_SIDM_BsTo2DpTo2Mu2e_MBs-1000_MDp-0p25_ctau-2p0_v3_part-3.root entries 0 branches 3, absent 14 of the 14 needed (first: Flag_goodVertices)
+== all events: events | fail any of ten | fail BadPFMuonDz | (that flag alone) | fail BadPFMuon | fail only other flags
+  2Mu2E_1000GeV_0p25GeV_0p2mm    files  46   194623 |  16890 ( 8.68%) |  12797 ( 6.58%) |   8261 |   4359 |  4093
+  2Mu2E_1000GeV_0p25GeV_2p0mm    files  33    55389 |  11475 (20.72%) |   1836 ( 3.31%) |    932 |    686 |  9639
+  2Mu2E_500GeV_1p2GeV_19p0mm     files  47   138545 |  27462 (19.82%) |   3794 ( 2.74%) |   1956 |   1366 | 23668
+  4Mu_1000GeV_0p25GeV_0p2mm      files  49   157605 |  19707 (12.50%) |  18490 (11.73%) |  11728 |   6646 |  1217
+  4Mu_1000GeV_0p25GeV_2p0mm      files  48   109194 |   7511 ( 6.88%) |   6159 ( 5.64%) |   3762 |   2358 |  1352
+  4Mu_1000GeV_1p2GeV_0p96mm      files  59   247691 |  29208 (11.79%) |  27331 (11.03%) |  16254 |  10938 |  1877
+  4Mu_1000GeV_5p0GeV_40p0mm      files  52   104373 |   8958 ( 8.58%) |   6537 ( 6.26%) |   4246 |   2227 |  2421
+  4Mu_200GeV_1p2GeV_48p0mm       files  52    96829 |   1780 ( 1.84%) |   1483 ( 1.53%) |    631 |    849 |   297
+  4Mu_500GeV_0p25GeV_4p0mm       files  48   103459 |   5102 ( 4.93%) |   4449 ( 4.30%) |   2808 |   1625 |   653
+  4Mu_500GeV_5p0GeV_80p0mm       files  50   122218 |   8087 ( 6.62%) |   6535 ( 5.35%) |   4650 |   1851 |  1552
+  sum                            files 484  1329926 | 136180 (10.24%) |  89411 ( 6.72%) |  55228 |  32905 | 46769
+== all events, events failing each flag, in the order: goodVertices globalSuperTightHalo2016Filter HBHENoiseFilter HBHENoiseIsoFilter EcalDeadCellTriggerPrimitiveFilter BadPFMuonFilter BadPFMuonDzFilter eeBadScFilter ecalBadCalibFilter hfNoisyHitsFilter
+  2Mu2E_1000GeV_0p25GeV_0p2mm         0    113      8   3060   1219   4359  12797      0      8      1
+  2Mu2E_1000GeV_0p25GeV_2p0mm         0    167      4   9671    148    686   1836      0      2      0
+  2Mu2E_500GeV_1p2GeV_19p0mm          0    327      3  23809    274   1366   3794      0      5      1
+  4Mu_1000GeV_0p25GeV_0p2mm           0     71      3   1354     12   6646  18490      0      4      3
+  4Mu_1000GeV_0p25GeV_2p0mm           0     42      5   1381      5   2358   6159      0      1      1
+  4Mu_1000GeV_1p2GeV_0p96mm           0    103      6   2046     15  10938  27331      0      3      2
+  4Mu_1000GeV_5p0GeV_40p0mm           0     60      5   2449     11   2227   6537      0      1      0
+  4Mu_200GeV_1p2GeV_48p0mm            0     11      5    286      0    849   1483      0      0      0
+  4Mu_500GeV_0p25GeV_4p0mm            0     22      6    646      3   1625   4449      0      2      1
+  4Mu_500GeV_5p0GeV_80p0mm            1     39      9   1560      1   1851   6535      0      2      0
+  sum                                 1    955     54  46262   1688  32905  89411      0     28      9
+== events passing the trigger cut: events | fail any of ten | fail BadPFMuonDz | (that flag alone) | fail BadPFMuon | fail only other flags
+  2Mu2E_1000GeV_0p25GeV_0p2mm    files  46    46276 |   3689 ( 7.97%) |   2872 ( 6.21%) |   1957 |    877 |   817
+  2Mu2E_1000GeV_0p25GeV_2p0mm    files  33     4497 |    971 (21.59%) |    372 ( 8.27%) |    208 |    116 |   599
+  2Mu2E_500GeV_1p2GeV_19p0mm     files  47    26002 |   5520 (21.23%) |   1352 ( 5.20%) |    731 |    435 |  4168
+  4Mu_1000GeV_0p25GeV_0p2mm      files  49   136517 |  17128 (12.55%) |  16127 (11.81%) |  10241 |   5782 |  1001
+  4Mu_1000GeV_0p25GeV_2p0mm      files  48    61070 |   5238 ( 8.58%) |   4433 ( 7.26%) |   2734 |   1669 |   805
+  4Mu_1000GeV_1p2GeV_0p96mm      files  59   222750 |  26467 (11.88%) |  24824 (11.14%) |  14729 |   9968 |  1643
+  4Mu_1000GeV_5p0GeV_40p0mm      files  52    66022 |   6646 (10.07%) |   4996 ( 7.57%) |   3291 |   1654 |  1650
+  4Mu_200GeV_1p2GeV_48p0mm       files  52    62480 |   1297 ( 2.08%) |   1087 ( 1.74%) |    476 |    609 |   210
+  4Mu_500GeV_0p25GeV_4p0mm       files  48    70809 |   4231 ( 5.98%) |   3726 ( 5.26%) |   2377 |   1333 |   505
+  4Mu_500GeV_5p0GeV_80p0mm       files  50    86095 |   6573 ( 7.63%) |   5381 ( 6.25%) |   3864 |   1486 |  1192
+  sum                            files 484   782518 |  77760 ( 9.94%) |  65170 ( 8.33%) |  40608 |  23929 | 12590
+== events passing the trigger cut, events failing each flag, in the order: goodVertices globalSuperTightHalo2016Filter HBHENoiseFilter HBHENoiseIsoFilter EcalDeadCellTriggerPrimitiveFilter BadPFMuonFilter BadPFMuonDzFilter eeBadScFilter ecalBadCalibFilter hfNoisyHitsFilter
+  2Mu2E_1000GeV_0p25GeV_0p2mm         0     22      2    570    277    877   2872      0      3      0
+  2Mu2E_1000GeV_0p25GeV_2p0mm         0     32      0    619     12    116    372      0      1      0
+  2Mu2E_500GeV_1p2GeV_19p0mm          0     46      1   4342     50    435   1352      0      1      0
+  4Mu_1000GeV_0p25GeV_0p2mm           0     41      3   1145     10   5782  16127      0      4      3
+  4Mu_1000GeV_0p25GeV_2p0mm           0     19      2    842      4   1669   4433      0      1      1
+  4Mu_1000GeV_1p2GeV_0p96mm           0     75      5   1815     15   9968  24824      0      3      2
+  4Mu_1000GeV_5p0GeV_40p0mm           0     32      4   1690      6   1654   4996      0      1      0
+  4Mu_200GeV_1p2GeV_48p0mm            0      5      4    205      0    609   1087      0      0      0
+  4Mu_500GeV_0p25GeV_4p0mm            0     12      5    509      2   1333   3726      0      2      1
+  4Mu_500GeV_5p0GeV_80p0mm            0     23      7   1211      1   1486   5381      0      1      0
+  sum                                 0    307     33  12948    377  23929  65170      0     17      7
