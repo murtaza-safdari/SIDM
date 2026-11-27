@@ -1,0 +1,448 @@
+{
+ "Muon_2022D": {
+  "private_dataset": "/Muon/lrygaard-LLPnanoAODv1_Run2022D-27Jun2023-v2-00000000000000000000000000000000/USER",
+  "private_dbs_parent": "/Muon/lrygaard-LLPminiAODv1_Run2022D-27Jun2023-v2-38ef38690661ea445a2643bbff3790b7/USER",
+  "mini_dataset": "/Muon/Run2022D-22Sep2023-v1/MINIAOD",
+  "mini_dbs_parent": "/Muon/Run2022D-27Jun2023-v2/AOD",
+  "private_files": [
+   {
+    "lfn": "/store/user/lrygaard/ttalps/Muon/LLPnanoAODv1_Run2022D-27Jun2023-v2/250113_152938/0000/output_51.root",
+    "local_copy": "nano/Muon_2022D__250113_152938_output_51.root",
+    "das": {
+     "size": 69047413,
+     "nevents": 22065,
+     "adler32": "4aa20122"
+    },
+    "local_adler32": "4aa20122",
+    "local_size": 69047413,
+    "checksum_matches_das": true,
+    "lumis": [
+     [
+      357803,
+      28
+     ],
+     [
+      357803,
+      29
+     ],
+     [
+      357803,
+      35
+     ]
+    ]
+   }
+  ],
+  "mini_files": [
+   {
+    "lfn": "/store/data/Run2022D/Muon/MINIAOD/22Sep2023-v1/2520000/6b6ae7c0-9e7c-4676-af2d-62239f5300ba.root",
+    "das": {
+     "size": 3320709468,
+     "nevents": 66708,
+     "adler32": "1cc392bf"
+    }
+   }
+  ],
+  "runs": [
+   357803
+  ],
+  "lumis": [
+   [
+    357803,
+    28
+   ],
+   [
+    357803,
+    29
+   ],
+   [
+    357803,
+    35
+   ]
+  ],
+  "events_in_lumis_mini_das": 22065,
+  "common_events": 22065,
+  "only_private": 0,
+  "only_mini": 0,
+  "local_mini_pick": "mini/Muon_2022D.root",
+  "mini_pick_redirector": "root://cmsxrootd.fnal.gov/",
+  "mini_dump": "dumps/Muon_2022D.npz",
+  "reference": "ref/ref_Muon_2022D.parquet"
+ },
+ "Muon_2022F": {
+  "private_dataset": "/Muon/lrygaard-LLPnanoAODv1_Run2022F-PromptReco-v1-00000000000000000000000000000000/USER",
+  "private_dbs_parent": "/Muon/lrygaard-LLPminiAODv1-1_Run2022F-PromptReco-v1-d28583fd5c19cd9d96cc0a9145178f7d/USER",
+  "mini_dataset": "/Muon/Run2022F-22Sep2023-v2/MINIAOD",
+  "mini_dbs_parent": "/Muon/Run2022F-PromptReco-v1/AOD",
+  "private_files": [
+   {
+    "lfn": "/store/user/lrygaard/ttalps/Muon/LLPnanoAODv1_Run2022F-PromptReco-v1/250113_161013/0000/output_13.root",
+    "local_copy": "nano/Muon_2022F__250113_161013_output_13.root",
+    "das": {
+     "size": 147493324,
+     "nevents": 45201,
+     "adler32": "77fa98f2"
+    },
+    "local_adler32": "77fa98f2",
+    "local_size": 147493324,
+    "checksum_matches_das": true,
+    "lumis": [
+     [
+      360391,
+      1
+     ],
+     [
+      360391,
+      2
+     ],
+     [
+      360391,
+      3
+     ],
+     [
+      360391,
+      4
+     ],
+     [
+      360391,
+      5
+     ],
+     [
+      360391,
+      6
+     ],
+     [
+      360391,
+      7
+     ]
+    ]
+   }
+  ],
+  "mini_files": [
+   {
+    "lfn": "/store/data/Run2022F/Muon/MINIAOD/22Sep2023-v2/60000/0e8258ce-68ff-4795-b774-a611b1f628ec.root",
+    "das": {
+     "size": 3296975035,
+     "nevents": 74386,
+     "adler32": "ed707f3b"
+    }
+   },
+   {
+    "lfn": "/store/data/Run2022F/Muon/MINIAOD/22Sep2023-v2/60000/85991af2-d981-4ae1-bd6b-23d9b620785a.root",
+    "das": {
+     "size": 3331490834,
+     "nevents": 58966,
+     "adler32": "793528d2"
+    }
+   }
+  ],
+  "runs": [
+   360391
+  ],
+  "lumis": [
+   [
+    360391,
+    1
+   ],
+   [
+    360391,
+    2
+   ],
+   [
+    360391,
+    3
+   ],
+   [
+    360391,
+    4
+   ],
+   [
+    360391,
+    5
+   ],
+   [
+    360391,
+    6
+   ],
+   [
+    360391,
+    7
+   ]
+  ],
+  "events_in_lumis_mini_das": 45201,
+  "common_events": 45201,
+  "only_private": 0,
+  "only_mini": 0,
+  "local_mini_pick": "mini/Muon_2022F.root",
+  "mini_pick_redirector": "root://xrootd-cms.infn.it/",
+  "mini_dump": "dumps/Muon_2022F.npz",
+  "reference": "ref/ref_Muon_2022F.parquet"
+ },
+ "Muon0_2023C": {
+  "private_dataset": "/Muon0/lrygaard-LLPnanoAODv1_LLPminiAODv1_Run2023C-PromptReco-v4-00000000000000000000000000000000/USER",
+  "private_dbs_parent": "/Muon0/lrygaard-LLPminiAODv1-1_Run2023C-PromptReco-v4-905bc08224124a8af93cb10065c39aca/USER",
+  "mini_dataset": "/Muon0/Run2023C-22Sep2023_v4-v1/MINIAOD",
+  "mini_dbs_parent": "/Muon0/Run2023C-PromptReco-v4/AOD",
+  "private_files": [
+   {
+    "lfn": "/store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_LLPminiAODv1_Run2023C-PromptReco-v4/250207_104351/0000/output_207.root",
+    "local_copy": "nano/Muon0_2023C__250207_104351_output_207.root",
+    "das": {
+     "size": 38960118,
+     "nevents": 11415,
+     "adler32": "320d5fae"
+    },
+    "local_adler32": "320d5fae",
+    "local_size": 38960118,
+    "checksum_matches_das": true,
+    "lumis": [
+     [
+      368423,
+      212
+     ],
+     [
+      368423,
+      218
+     ]
+    ]
+   },
+   {
+    "lfn": "/store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_LLPminiAODv1_Run2023C-PromptReco-v4/250207_104351/0000/output_163.root",
+    "local_copy": "nano/Muon0_2023C__250207_104351_output_163.root",
+    "das": {
+     "size": 42819027,
+     "nevents": 12141,
+     "adler32": "1ab77a84"
+    },
+    "local_adler32": "1ab77a84",
+    "local_size": 42819027,
+    "checksum_matches_das": true,
+    "lumis": [
+     [
+      368423,
+      254
+     ],
+     [
+      368423,
+      461
+     ]
+    ]
+   }
+  ],
+  "mini_files": [
+   {
+    "lfn": "/store/data/Run2023C/Muon0/MINIAOD/22Sep2023_v4-v1/40000/13e02811-439e-4171-9392-cc5290263a16.root",
+    "das": {
+     "size": 4169362137,
+     "nevents": 70477,
+     "adler32": "534b52fa"
+    }
+   },
+   {
+    "lfn": "/store/data/Run2023C/Muon0/MINIAOD/22Sep2023_v4-v1/40000/554a11cf-ba8e-4513-9882-9fc9c866c308.root",
+    "das": {
+     "size": 3160752483,
+     "nevents": 56498,
+     "adler32": "42bf0d31"
+    }
+   },
+   {
+    "lfn": "/store/data/Run2023C/Muon0/MINIAOD/22Sep2023_v4-v1/40000/a2b2329a-0785-4bda-b018-12a4a6f17d64.root",
+    "das": {
+     "size": 2298412114,
+     "nevents": 54674,
+     "adler32": "a50d1691"
+    }
+   },
+   {
+    "lfn": "/store/data/Run2023C/Muon0/MINIAOD/22Sep2023_v4-v1/40000/be98814e-1576-4c05-8b31-9bd8b034b7ea.root",
+    "das": {
+     "size": 4158993652,
+     "nevents": 78305,
+     "adler32": "e33e9627"
+    }
+   }
+  ],
+  "runs": [
+   368423
+  ],
+  "lumis": [
+   [
+    368423,
+    212
+   ],
+   [
+    368423,
+    218
+   ],
+   [
+    368423,
+    254
+   ],
+   [
+    368423,
+    461
+   ]
+  ],
+  "events_in_lumis_mini_das": 23556,
+  "common_events": 23556,
+  "only_private": 0,
+  "only_mini": 0,
+  "local_mini_pick": "mini/Muon0_2023C.root",
+  "mini_pick_redirector": "LFN through the FNAL site-local catalog, which fell back to root://cmsxrootd.fnal.gov/ (second run of run_pick.sh with an empty redirector; logs/pick_Muon0_2023C.log)",
+  "mini_dump": "dumps/Muon0_2023C.npz",
+  "reference": "ref/ref_Muon0_2023C.parquet"
+ },
+ "Muon0_2023D": {
+  "private_dataset": "/Muon0/lrygaard-LLPnanoAODv1_Run2023D-PromptReco-v1-00000000000000000000000000000000/USER",
+  "private_dbs_parent": "/Muon0/Run2023D-PromptReco-v1/AOD",
+  "mini_dataset": "/Muon0/Run2023D-22Sep2023_v1-v1/MINIAOD",
+  "mini_dbs_parent": "/Muon0/Run2023D-PromptReco-v1/AOD",
+  "private_files": [
+   {
+    "lfn": "/store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_Run2023D-PromptReco-v1/250121_103246/0000/output_346.root",
+    "local_copy": "nano/Muon0_2023D__250121_103246_output_346.root",
+    "das": {
+     "size": 36700046,
+     "nevents": 9758,
+     "adler32": "e357573e"
+    },
+    "local_adler32": "e357573e",
+    "local_size": 36700046,
+    "checksum_matches_das": true,
+    "lumis": [
+     [
+      369999,
+      17
+     ],
+     [
+      369999,
+      25
+     ]
+    ]
+   },
+   {
+    "lfn": "/store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_Run2023D-PromptReco-v1/250121_103246/0000/output_350.root",
+    "local_copy": "nano/Muon0_2023D__250121_103246_output_350.root",
+    "das": {
+     "size": 38225790,
+     "nevents": 10161,
+     "adler32": "16714f89"
+    },
+    "local_adler32": "16714f89",
+    "local_size": 38225790,
+    "checksum_matches_das": true,
+    "lumis": [
+     [
+      369999,
+      2
+     ],
+     [
+      369999,
+      37
+     ]
+    ]
+   },
+   {
+    "lfn": "/store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_Run2023D-PromptReco-v1/250121_103246/0000/output_347.root",
+    "local_copy": "nano/Muon0_2023D__250121_103246_output_347.root",
+    "das": {
+     "size": 36719322,
+     "nevents": 9917,
+     "adler32": "70366f98"
+    },
+    "local_adler32": "7f5a85aa",
+    "local_size": 36716494,
+    "checksum_matches_das": false,
+    "lumis": [
+     [
+      369999,
+      12
+     ],
+     [
+      369999,
+      30
+     ]
+    ]
+   }
+  ],
+  "mini_files": [
+   {
+    "lfn": "/store/data/Run2023D/Muon0/MINIAOD/22Sep2023_v1-v1/50000/56448372-4ae2-4c65-8bb9-d2d4ed28ff8f.root",
+    "das": {
+     "size": 2962008139,
+     "nevents": 49259,
+     "adler32": "7dd5ffef"
+    }
+   },
+   {
+    "lfn": "/store/data/Run2023D/Muon0/MINIAOD/22Sep2023_v1-v1/50000/a02561bd-b85e-42ae-a5e4-72be316bdc3a.root",
+    "das": {
+     "size": 3421015083,
+     "nevents": 57866,
+     "adler32": "22644de8"
+    }
+   },
+   {
+    "lfn": "/store/data/Run2023D/Muon0/MINIAOD/22Sep2023_v1-v1/50000/b3f36ad3-32af-48c1-b97c-677d8a6d0ae2.root",
+    "das": {
+     "size": 4190133595,
+     "nevents": 78464,
+     "adler32": "67bd13b0"
+    }
+   },
+   {
+    "lfn": "/store/data/Run2023D/Muon0/MINIAOD/22Sep2023_v1-v1/50000/f2dc2155-dfc8-415b-904b-b1194a99ec2e.root",
+    "das": {
+     "size": 3776548370,
+     "nevents": 82583,
+     "adler32": "c9f03d0a"
+    }
+   },
+   {
+    "lfn": "/store/data/Run2023D/Muon0/MINIAOD/22Sep2023_v1-v1/50000/f5cbd864-569c-4516-a0bb-25f03aa48513.root",
+    "das": {
+     "size": 4253643618,
+     "nevents": 81450,
+     "adler32": "7858a50a"
+    }
+   }
+  ],
+  "runs": [
+   369999
+  ],
+  "lumis": [
+   [
+    369999,
+    2
+   ],
+   [
+    369999,
+    12
+   ],
+   [
+    369999,
+    17
+   ],
+   [
+    369999,
+    25
+   ],
+   [
+    369999,
+    30
+   ],
+   [
+    369999,
+    37
+   ]
+  ],
+  "events_in_lumis_mini_das": 29836,
+  "common_events": 29836,
+  "only_private": 0,
+  "only_mini": 0,
+  "local_mini_pick": "mini/Muon0_2023D.root",
+  "mini_pick_redirector": "root://xrootd-cms.infn.it/",
+  "mini_dump": "dumps/Muon0_2023D.npz",
+  "reference": "ref/ref_Muon0_2023D.parquet"
+ }
+}

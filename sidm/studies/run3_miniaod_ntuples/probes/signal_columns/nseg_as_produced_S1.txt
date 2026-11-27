@@ -1,0 +1,6 @@
+aod_nano.root
+  events 300 DSAMuon rows 1279
+  rows with nSegments == nDTSegments + nCSCSegments: 1279
+  rows with nCSCSegments == nDTSegments: 1279
+  rows with nSegments == 2 * nDTSegments: 1279
+  rows with nDTSegments > 0: 694 | rows with nCSCSegments > 0: 694

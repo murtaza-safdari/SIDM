@@ -1,0 +1,14 @@
+Tue Nov 24 13:05:28 CST 2026
+prototype worktree HEAD f41dd06a16db890de3b356c9b86fd7aa202c2907 Tue Nov 24 10:09:54 2026 -0600
+ M sidm/studies/run3_miniaod_ntuples/cmssw/SIDMNano/MiniAODDSA/plugins/BuildFile.xml
+ M sidm/studies/run3_miniaod_ntuples/cmssw/SIDMNano/MiniAODDSA/plugins/MiniAODDSAMuonTableProducer.cc
+ M sidm/studies/run3_miniaod_ntuples/cmssw/SIDMNano/MiniAODDSA/plugins/MiniAODMuonExtendedTableProducer.cc
+ M sidm/studies/run3_miniaod_ntuples/cmssw/SIDMNano/MiniAODDSA/python/miniaod_dsa_cff.py
+?? sidm/studies/run3_miniaod_ntuples/cmssw/SIDMNano/MiniAODDSA/interface/GeometricMatchTools.h
+?? sidm/studies/run3_miniaod_ntuples/cmssw/make_jobs.py
+1b19e5801a0638546b0593cd717246bcc1547268950db17dff88f9804eb3b9af  ./interface/GeometricMatchTools.h
+2ee11772bb14127a137b61b1fead5f94a1ecd8ad0b49a9ccacf4305763c0b3a8  ./interface/MuonSegmentTools.h
+cae9e805fb33a302b20388d519814de93975916b5d23d4df3f28207d9aa01e3e  ./plugins/BuildFile.xml
+52bb8d76182f5ad3fcf78da27a22ecf1cfa842daab5c1dd1a438691b28abac0a  ./plugins/MiniAODDSAMuonTableProducer.cc
+a27bd8397708d73e5ff6bbb6a9fdf4ecf689f9cd305063d4fcc097ef5222961d  ./plugins/MiniAODMuonExtendedTableProducer.cc
+4ea7648bc9daae5fee832378539217f180c95c89da6cb7ef2ce9cf1d21f28176  ./python/miniaod_dsa_cff.py

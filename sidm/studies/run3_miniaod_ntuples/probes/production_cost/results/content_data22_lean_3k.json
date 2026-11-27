@@ -1,0 +1,114 @@
+{
+ "job": "data22_lean_3k",
+ "n_events": 3000,
+ "bytes_per_event_by_group": {
+  "everything else": [
+   1162.2,
+   1676
+  ],
+  "nDSAMuon": [
+   0.7,
+   2
+  ],
+  "DSAMuon other (central columns)": [
+   262.1,
+   59
+  ],
+  "DSAMuonSeg (aux table, no rows in lean)": [
+   2.7,
+   21
+  ],
+  "Muon": [
+   351.7,
+   108
+  ],
+  "DSAMuon definition G": [
+   47.3,
+   20
+  ],
+  "DSAMuon rb_ (dev)": [
+   17.4,
+   4
+  ],
+  "DSAMuon dispMu* (dev link)": [
+   33.8,
+   8
+  ],
+  "DSAMuon ref_ (dev)": [
+   16.7,
+   17
+  ],
+  "DSAMuon ex_ (dev)": [
+   16.9,
+   15
+  ],
+  "DSAMuon rb3_ (dev)": [
+   20.0,
+   13
+  ]
+ },
+ "dsa_rows_per_event": 2.392333333333333,
+ "dsa_rows_total": 7177,
+ "rebuilt_columns": {
+  "G_nSegments": {
+   "rows": 7177,
+   "at_default": 0,
+   "frac_filled": 1.0
+  },
+  "G_nDTSegments": {
+   "rows": 7177,
+   "at_default": 0,
+   "frac_filled": 1.0
+  },
+  "G_nCSCSegments": {
+   "rows": 7177,
+   "at_default": 0,
+   "frac_filled": 1.0
+  },
+  "G_muonMatch1": {
+   "rows": 7177,
+   "at_default": 98,
+   "frac_filled": 0.9863452696112582
+  },
+  "G_muonMatch1idx": {
+   "rows": 7177,
+   "at_default": 98,
+   "frac_filled": 0.9863452696112582
+  },
+  "G_outerEta": {
+   "rows": 7177,
+   "at_default": 823,
+   "frac_filled": 0.8853281315312804
+  },
+  "nSegments": {
+   "rows": 7177,
+   "at_default": 0,
+   "frac_filled": 1.0
+  },
+  "muonMatch1": {
+   "rows": 7177,
+   "at_default": 98,
+   "frac_filled": 0.9863452696112582
+  },
+  "outerEta": {
+   "rows": 7177,
+   "at_default": 7177,
+   "frac_filled": 0.0
+  },
+  "ex_nSegments": {
+   "rows": 7177,
+   "at_default": 6938,
+   "frac_filled": 0.03330082207050299
+  },
+  "ref_nSegments": {
+   "rows": 7177,
+   "at_default": 7177,
+   "frac_filled": 0.0
+  }
+ },
+ "cls_counts": {
+  "0": 2668,
+  "1": 239,
+  "2": 4270
+ }
+}

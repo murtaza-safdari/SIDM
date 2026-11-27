@@ -1,0 +1,7 @@
+tag | events | good PF muons with a direction on both sides | missing on one side | 5 to 10 GeV: n, median dR, fraction > 0.1 | above 10 GeV: n, median dR, fraction > 0.1
+Muon_2022D | 22065 (events with unequal Muon tables dropped: 0) | 25521 | 8 | 4995, 0.0603, 0.2480 | 20526, 0.0090, 0.0052
+T22F | 45201 (events with unequal Muon tables dropped: 0) | 51296 | 9 | 12003, 0.0610, 0.2355 | 39293, 0.0090, 0.0047
+Muon0_2023C | 23556 (events with unequal Muon tables dropped: 0) | 26792 | 10 | 6070, 0.0597, 0.2371 | 20722, 0.0089, 0.0059
+T23D | 29836 (events with unequal Muon tables dropped: 0) | 34337 | 10 | 7672, 0.0602, 0.2411 | 26665, 0.0091, 0.0060
+all tags, 5-10 GeV: n 30740, median dR 0.0604, fraction > 0.1 0.2393
+all tags, >10 GeV: n 107206, median dR 0.0090, fraction > 0.1 0.0053

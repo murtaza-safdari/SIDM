@@ -1,0 +1,297 @@
+===== group dev_coll (sim): P1 P2 PA PB PC PD
+--- decisions of cut 'all' against the reference, selected DSA muons, no eta-phi veto
+sample | events (reference file, g2 file, used) | definition | selected | ref kept, def removed | ref removed, def kept | agreement | G3a | G3b: reference-removed also removed | G3f: N(def)/N(ref) | counts vs g_vs_ref.py
+P1 | 200, 200, 200 | frozen G | 173 | 0 | 1 | 172/173 = 99.42% [96.82, 99.99] | pass | 39/40 = 97.50% [86.84, 99.94]  BELOW 99 | 21/20 = 1.050 +- 0.050  not evaluated (N(ref) < 100) | same
+P1 | 200, 200, 200 | successor | 173 | 0 | 1 | 172/173 = 99.42% [96.82, 99.99] | pass | 39/40 = 97.50% [86.84, 99.94]  BELOW 99 | 21/20 = 1.050 +- 0.050  not evaluated (N(ref) < 100) | same
+P2 | 200, 200, 200 | frozen G | 378 | 0 | 0 | 378/378 = 100.00% [99.03, 100.00] | pass | 247/247 = 100.00% [98.52, 100.00]  pass | 74/74 = 1.000 +- 0.000  not evaluated (N(ref) < 100) | same
+P2 | 200, 200, 200 | successor | 378 | 0 | 0 | 378/378 = 100.00% [99.03, 100.00] | pass | 247/247 = 100.00% [98.52, 100.00]  pass | 74/74 = 1.000 +- 0.000  not evaluated (N(ref) < 100) | same
+PA | 200, 200, 200 | frozen G | 324 | 0 | 0 | 324/324 = 100.00% [98.87, 100.00] | pass | 174/174 = 100.00% [97.90, 100.00]  pass | 99/99 = 1.000 +- 0.000  not evaluated (N(ref) < 100) | same
+PA | 200, 200, 200 | successor | 324 | 0 | 0 | 324/324 = 100.00% [98.87, 100.00] | pass | 174/174 = 100.00% [97.90, 100.00]  pass | 99/99 = 1.000 +- 0.000  not evaluated (N(ref) < 100) | same
+PB | 200, 200, 200 | frozen G | 158 | 0 | 0 | 158/158 = 100.00% [97.69, 100.00] | pass | 95/95 = 100.00% [96.19, 100.00]  pass | 41/41 = 1.000 +- 0.000  not evaluated (N(ref) < 100) | same
+PB | 200, 200, 200 | successor | 158 | 0 | 0 | 158/158 = 100.00% [97.69, 100.00] | pass | 95/95 = 100.00% [96.19, 100.00]  pass | 41/41 = 1.000 +- 0.000  not evaluated (N(ref) < 100) | same
+PC | 200, 200, 200 | frozen G | 100 | 0 | 0 | 100/100 = 100.00% [96.38, 100.00] | pass | 24/24 = 100.00% [85.75, 100.00]  pass | 11/11 = 1.000 +- 0.000  not evaluated (N(ref) < 100) | same
+PC | 200, 200, 200 | successor | 100 | 0 | 0 | 100/100 = 100.00% [96.38, 100.00] | pass | 24/24 = 100.00% [85.75, 100.00]  pass | 11/11 = 1.000 +- 0.000  not evaluated (N(ref) < 100) | same
+PD | 200, 200, 200 | frozen G | 229 | 0 | 0 | 229/229 = 100.00% [98.40, 100.00] | pass | 55/55 = 100.00% [93.51, 100.00]  pass | 30/30 = 1.000 +- 0.000  not evaluated (N(ref) < 100) | same
+PD | 200, 200, 200 | successor | 229 | 0 | 0 | 229/229 = 100.00% [98.40, 100.00] | pass | 55/55 = 100.00% [93.51, 100.00]  pass | 30/30 = 1.000 +- 0.000  not evaluated (N(ref) < 100) | same
+POOLED |  | frozen G | 1362 | 0 | 1 | 1361/1362 = 99.93% [99.59, 100.00] | pass | 634/635 = 99.84% [99.13, 100.00]  pass | 276/275 = 1.004 +- 0.004  pass (<= 302) | 
+POOLED |  | successor | 1362 | 0 | 1 | 1361/1362 = 99.93% [99.59, 100.00] | pass | 634/635 = 99.84% [99.13, 100.00]  pass | 276/275 = 1.004 +- 0.004  pass (<= 302) | 
+--- frozen G against the successor on the same muons
+P1 | G kept, successor removed 0 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+P2 | G kept, successor removed 0 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+PA | G kept, successor removed 0 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+PB | G kept, successor removed 0 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+PC | G kept, successor removed 0 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+PD | G kept, successor removed 0 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+POOLED | G kept, successor removed 0 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+--- truth (G3d): duplicates = selected DSA muons matched to the generated muon of a good PF muon; rows by generated Lxy [cm]
+P1
+  1-10       | duplicates     5: removed by reference 4 (80.00%), frozen G 4 (80.00%), successor 4 (80.00%) | distinct     1: kept by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%)
+  10-30      | duplicates    19: removed by reference 18 (94.74%), frozen G 18 (94.74%), successor 18 (94.74%) | distinct     7: kept by reference 7 (100.00%), frozen G 7 (100.00%), successor 7 (100.00%)
+  30-60      | duplicates    16: removed by reference 15 (93.75%), frozen G 14 (87.50%), successor 14 (87.50%) | distinct    15: kept by reference 14 (93.33%), frozen G 14 (93.33%), successor 14 (93.33%)
+  60-110     | duplicates     4: removed by reference 1 (25.00%), frozen G 1 (25.00%), successor 1 (25.00%) | distinct    34: kept by reference 34 (100.00%), frozen G 34 (100.00%), successor 34 (100.00%)
+  110-300    | duplicates     1: removed by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%) | distinct    42: kept by reference 42 (100.00%), frozen G 42 (100.00%), successor 42 (100.00%)
+  300-700    | duplicates     0: removed by reference 0, frozen G 0, successor 0 | distinct    27: kept by reference 27 (100.00%), frozen G 27 (100.00%), successor 27 (100.00%)
+  all        | duplicates    45: removed by reference 39 (86.67%), frozen G 38 (84.44%), successor 38 (84.44%) | distinct   126: kept by reference 125 (99.21%), frozen G 125 (99.21%), successor 125 (99.21%)
+  G3d by the letter: frozen G NOT MET: duplicates all: 38/45 against the reference's 39/45 | successor NOT MET: duplicates all: 38/45 against the reference's 39/45
+  reconstructed muons per generated pair (0..5+): reference [229, 137, 35, 0, 0, 0] | frozen G [229, 137, 34, 1, 0, 0] | successor [229, 137, 34, 1, 0, 0] | unmatched 2x2 [ref kept][def kept]: G [[0, 0], [0, 2]], successor [[0, 0], [0, 2]]
+P2
+  0.1-1      | duplicates    15: removed by reference 15 (100.00%), frozen G 15 (100.00%), successor 15 (100.00%) | distinct     1: kept by reference 0 (0.00%), frozen G 0 (0.00%), successor 0 (0.00%)
+  1-10       | duplicates   102: removed by reference 101 (99.02%), frozen G 101 (99.02%), successor 101 (99.02%) | distinct    13: kept by reference 12 (92.31%), frozen G 12 (92.31%), successor 12 (92.31%)
+  10-30      | duplicates    95: removed by reference 88 (92.63%), frozen G 88 (92.63%), successor 88 (92.63%) | distinct    23: kept by reference 22 (95.65%), frozen G 22 (95.65%), successor 22 (95.65%)
+  30-60      | duplicates    40: removed by reference 30 (75.00%), frozen G 30 (75.00%), successor 30 (75.00%) | distinct    27: kept by reference 24 (88.89%), frozen G 24 (88.89%), successor 24 (88.89%)
+  60-110     | duplicates     6: removed by reference 4 (66.67%), frozen G 4 (66.67%), successor 4 (66.67%) | distinct    40: kept by reference 38 (95.00%), frozen G 38 (95.00%), successor 38 (95.00%)
+  110-300    | duplicates     0: removed by reference 0, frozen G 0, successor 0 | distinct    13: kept by reference 13 (100.00%), frozen G 13 (100.00%), successor 13 (100.00%)
+  all        | duplicates   258: removed by reference 238 (92.25%), frozen G 238 (92.25%), successor 238 (92.25%) | distinct   117: kept by reference 109 (93.16%), frozen G 109 (93.16%), successor 109 (93.16%)
+  G3d by the letter: frozen G met (2 tests: duplicates all, distinct all) | successor met (2 tests: duplicates all, distinct all)
+  reconstructed muons per generated pair (0..5+): reference [57, 149, 192, 4, 0, 0] | frozen G [57, 149, 192, 4, 0, 0] | successor [57, 149, 192, 4, 0, 0] | unmatched 2x2 [ref kept][def kept]: G [[1, 0], [0, 2]], successor [[1, 0], [0, 2]]
+PA
+  0-0.1      | duplicates     1: removed by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%) | distinct     1: kept by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%)
+  0.1-1      | duplicates     7: removed by reference 7 (100.00%), frozen G 7 (100.00%), successor 7 (100.00%) | distinct     0: kept by reference 0, frozen G 0, successor 0
+  1-10       | duplicates    60: removed by reference 58 (96.67%), frozen G 58 (96.67%), successor 58 (96.67%) | distinct    24: kept by reference 21 (87.50%), frozen G 21 (87.50%), successor 21 (87.50%)
+  10-30      | duplicates    76: removed by reference 71 (93.42%), frozen G 71 (93.42%), successor 71 (93.42%) | distinct    55: kept by reference 48 (87.27%), frozen G 48 (87.27%), successor 48 (87.27%)
+  30-60      | duplicates    28: removed by reference 23 (82.14%), frozen G 23 (82.14%), successor 23 (82.14%) | distinct    34: kept by reference 32 (94.12%), frozen G 32 (94.12%), successor 32 (94.12%)
+  60-110     | duplicates     4: removed by reference 1 (25.00%), frozen G 1 (25.00%), successor 1 (25.00%) | distinct    23: kept by reference 22 (95.65%), frozen G 22 (95.65%), successor 22 (95.65%)
+  110-300    | duplicates     0: removed by reference 0, frozen G 0, successor 0 | distinct     9: kept by reference 9 (100.00%), frozen G 9 (100.00%), successor 9 (100.00%)
+  all        | duplicates   176: removed by reference 161 (91.48%), frozen G 161 (91.48%), successor 161 (91.48%) | distinct   146: kept by reference 133 (91.10%), frozen G 133 (91.10%), successor 133 (91.10%)
+  G3d by the letter: frozen G met (2 tests: duplicates all, distinct all) | successor met (2 tests: duplicates all, distinct all)
+  reconstructed muons per generated pair (0..5+): reference [73, 186, 136, 5, 0, 0] | frozen G [73, 186, 136, 5, 0, 0] | successor [73, 186, 136, 5, 0, 0] | unmatched 2x2 [ref kept][def kept]: G [[0, 0], [0, 2]], successor [[0, 0], [0, 2]]
+PB
+  0-0.1      | duplicates     1: removed by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%) | distinct     0: kept by reference 0, frozen G 0, successor 0
+  0.1-1      | duplicates    10: removed by reference 10 (100.00%), frozen G 10 (100.00%), successor 10 (100.00%) | distinct     1: kept by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%)
+  1-10       | duplicates    40: removed by reference 38 (95.00%), frozen G 38 (95.00%), successor 38 (95.00%) | distinct     9: kept by reference 7 (77.78%), frozen G 7 (77.78%), successor 7 (77.78%)
+  10-30      | duplicates    24: removed by reference 24 (100.00%), frozen G 24 (100.00%), successor 24 (100.00%) | distinct    14: kept by reference 13 (92.86%), frozen G 13 (92.86%), successor 13 (92.86%)
+  30-60      | duplicates    19: removed by reference 13 (68.42%), frozen G 13 (68.42%), successor 13 (68.42%) | distinct     9: kept by reference 8 (88.89%), frozen G 8 (88.89%), successor 8 (88.89%)
+  60-110     | duplicates     2: removed by reference 1 (50.00%), frozen G 1 (50.00%), successor 1 (50.00%) | distinct    14: kept by reference 13 (92.86%), frozen G 13 (92.86%), successor 13 (92.86%)
+  110-300    | duplicates     0: removed by reference 0, frozen G 0, successor 0 | distinct     8: kept by reference 8 (100.00%), frozen G 8 (100.00%), successor 8 (100.00%)
+  all        | duplicates    96: removed by reference 87 (90.62%), frozen G 87 (90.62%), successor 87 (90.62%) | distinct    55: kept by reference 50 (90.91%), frozen G 50 (90.91%), successor 50 (90.91%)
+  G3d by the letter: frozen G met (2 tests: duplicates all, distinct all) | successor met (2 tests: duplicates all, distinct all)
+  reconstructed muons per generated pair (0..5+): reference [27, 109, 63, 1, 0, 0] | frozen G [27, 109, 63, 1, 0, 0] | successor [27, 109, 63, 1, 0, 0] | unmatched 2x2 [ref kept][def kept]: G [[3, 0], [0, 4]], successor [[3, 0], [0, 4]]
+PC
+  0-0.1      | duplicates     1: removed by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%) | distinct     0: kept by reference 0, frozen G 0, successor 0
+  0.1-1      | duplicates     2: removed by reference 2 (100.00%), frozen G 2 (100.00%), successor 2 (100.00%) | distinct     0: kept by reference 0, frozen G 0, successor 0
+  1-10       | duplicates     3: removed by reference 3 (100.00%), frozen G 3 (100.00%), successor 3 (100.00%) | distinct     0: kept by reference 0, frozen G 0, successor 0
+  10-30      | duplicates     7: removed by reference 6 (85.71%), frozen G 6 (85.71%), successor 6 (85.71%) | distinct     1: kept by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%)
+  30-60      | duplicates     8: removed by reference 5 (62.50%), frozen G 5 (62.50%), successor 5 (62.50%) | distinct     7: kept by reference 5 (71.43%), frozen G 5 (71.43%), successor 5 (71.43%)
+  60-110     | duplicates     5: removed by reference 5 (100.00%), frozen G 5 (100.00%), successor 5 (100.00%) | distinct    17: kept by reference 17 (100.00%), frozen G 17 (100.00%), successor 17 (100.00%)
+  110-300    | duplicates     1: removed by reference 0 (0.00%), frozen G 0 (0.00%), successor 0 (0.00%) | distinct    29: kept by reference 29 (100.00%), frozen G 29 (100.00%), successor 29 (100.00%)
+  300-700    | duplicates     0: removed by reference 0, frozen G 0, successor 0 | distinct    17: kept by reference 17 (100.00%), frozen G 17 (100.00%), successor 17 (100.00%)
+  all        | duplicates    27: removed by reference 22 (81.48%), frozen G 22 (81.48%), successor 22 (81.48%) | distinct    71: kept by reference 69 (97.18%), frozen G 69 (97.18%), successor 69 (97.18%)
+  G3d by the letter: frozen G met (2 tests: duplicates all, distinct all) | successor met (2 tests: duplicates all, distinct all)
+  reconstructed muons per generated pair (0..5+): reference [112, 73, 17, 0, 0, 0] | frozen G [112, 73, 17, 0, 0, 0] | successor [112, 73, 17, 0, 0, 0] | unmatched 2x2 [ref kept][def kept]: G [[0, 0], [0, 2]], successor [[0, 0], [0, 2]]
+PD
+  0.1-1      | duplicates     2: removed by reference 2 (100.00%), frozen G 2 (100.00%), successor 2 (100.00%) | distinct     1: kept by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%)
+  1-10       | duplicates    12: removed by reference 12 (100.00%), frozen G 12 (100.00%), successor 12 (100.00%) | distinct     1: kept by reference 0 (0.00%), frozen G 0 (0.00%), successor 0 (0.00%)
+  10-30      | duplicates    24: removed by reference 24 (100.00%), frozen G 24 (100.00%), successor 24 (100.00%) | distinct    10: kept by reference 9 (90.00%), frozen G 9 (90.00%), successor 9 (90.00%)
+  30-60      | duplicates    10: removed by reference 8 (80.00%), frozen G 8 (80.00%), successor 8 (80.00%) | distinct    15: kept by reference 15 (100.00%), frozen G 15 (100.00%), successor 15 (100.00%)
+  60-110     | duplicates     9: removed by reference 4 (44.44%), frozen G 4 (44.44%), successor 4 (44.44%) | distinct    44: kept by reference 43 (97.73%), frozen G 43 (97.73%), successor 43 (97.73%)
+  110-300    | duplicates     2: removed by reference 0 (0.00%), frozen G 0 (0.00%), successor 0 (0.00%) | distinct    68: kept by reference 67 (98.53%), frozen G 67 (98.53%), successor 67 (98.53%)
+  300-700    | duplicates     2: removed by reference 1 (50.00%), frozen G 1 (50.00%), successor 1 (50.00%) | distinct    27: kept by reference 27 (100.00%), frozen G 27 (100.00%), successor 27 (100.00%)
+  all        | duplicates    61: removed by reference 51 (83.61%), frozen G 51 (83.61%), successor 51 (83.61%) | distinct   166: kept by reference 162 (97.59%), frozen G 162 (97.59%), successor 162 (97.59%)
+  G3d by the letter: frozen G met (2 tests: duplicates all, distinct all) | successor met (2 tests: duplicates all, distinct all)
+  reconstructed muons per generated pair (0..5+): reference [219, 108, 71, 4, 0, 0] | frozen G [219, 108, 71, 4, 0, 0] | successor [219, 108, 71, 4, 0, 0] | unmatched 2x2 [ref kept][def kept]: G [[0, 0], [0, 2]], successor [[0, 0], [0, 2]]
+POOLED
+  0-0.1      | duplicates     3: removed by reference 3 (100.00%), frozen G 3 (100.00%), successor 3 (100.00%) | distinct     1: kept by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%)
+  0.1-1      | duplicates    36: removed by reference 36 (100.00%), frozen G 36 (100.00%), successor 36 (100.00%) | distinct     3: kept by reference 2 (66.67%), frozen G 2 (66.67%), successor 2 (66.67%)
+  1-10       | duplicates   222: removed by reference 216 (97.30%), frozen G 216 (97.30%), successor 216 (97.30%) | distinct    48: kept by reference 41 (85.42%), frozen G 41 (85.42%), successor 41 (85.42%)
+  10-30      | duplicates   245: removed by reference 231 (94.29%), frozen G 231 (94.29%), successor 231 (94.29%) | distinct   110: kept by reference 100 (90.91%), frozen G 100 (90.91%), successor 100 (90.91%)
+  30-60      | duplicates   121: removed by reference 94 (77.69%), frozen G 93 (76.86%), successor 93 (76.86%) | distinct   107: kept by reference 98 (91.59%), frozen G 98 (91.59%), successor 98 (91.59%)
+  60-110     | duplicates    30: removed by reference 16 (53.33%), frozen G 16 (53.33%), successor 16 (53.33%) | distinct   172: kept by reference 167 (97.09%), frozen G 167 (97.09%), successor 167 (97.09%)
+  110-300    | duplicates     4: removed by reference 1 (25.00%), frozen G 1 (25.00%), successor 1 (25.00%) | distinct   169: kept by reference 168 (99.41%), frozen G 168 (99.41%), successor 168 (99.41%)
+  300-700    | duplicates     2: removed by reference 1 (50.00%), frozen G 1 (50.00%), successor 1 (50.00%) | distinct    71: kept by reference 71 (100.00%), frozen G 71 (100.00%), successor 71 (100.00%)
+  all        | duplicates   663: removed by reference 598 (90.20%), frozen G 597 (90.05%), successor 597 (90.05%) | distinct   681: kept by reference 648 (95.15%), frozen G 648 (95.15%), successor 648 (95.15%)
+  G3d on the pooled sample: frozen G met (2 tests: duplicates all, distinct all) | successor met (2 tests: duplicates all, distinct all)
+  pooled, with intervals: P(removed | duplicate) reference 598/663 = 90.20% [87.67, 92.35], frozen G 597/663 = 90.05% [87.51, 92.22], successor 597/663 = 90.05% [87.51, 92.22]
+  pooled, with intervals: P(kept | distinct) reference 648/681 = 95.15% [93.26, 96.64], frozen G 648/681 = 95.15% [93.26, 96.64], successor 648/681 = 95.15% [93.26, 96.64]
+--- processor yields (G4), raw events: reference with the corrected segment count | frozen G | successor
+P1: >=2 LJs 23 | 23 | 23; 4mu 0 | 0 | 0 (G no events, successor no events); 2mu2e 0 | 0 | 0 (G no events, successor no events); base cutflow steps that differ: none
+P2: >=2 LJs 109 | 109 | 109; 4mu 39 | 39 | 39 (G within 2%, successor within 2%); 2mu2e 3 | 3 | 3 (G within 2%, successor within 2%); base cutflow steps that differ: none
+PA: >=2 LJs 104 | 104 | 104; 4mu 21 | 21 | 21 (G within 2%, successor within 2%); 2mu2e 0 | 0 | 0 (G no events, successor no events); base cutflow steps that differ: none
+PB: >=2 LJs 31 | 31 | 31; 4mu 0 | 0 | 0 (G no events, successor no events); 2mu2e 29 | 29 | 29 (G within 2%, successor within 2%); base cutflow steps that differ: none
+PC: >=2 LJs 3 | 3 | 3; 4mu 0 | 0 | 0 (G no events, successor no events); 2mu2e 3 | 3 | 3 (G within 2%, successor within 2%); base cutflow steps that differ: none
+PD: >=2 LJs 30 | 30 | 30; 4mu 4 | 4 | 4 (G within 2%, successor within 2%); 2mu2e 0 | 0 | 0 (G no events, successor no events); base cutflow steps that differ: none
+POOLED over 6 files: >=2 LJs 300 | 300 | 300; 4mu 64 | 64 | 64 (G within 2%, successor within 2%); 2mu2e 35 | 35 | 35 (G within 2%, successor within 2%)
+===== group dev_ttalp (sim): s2a s2b
+--- decisions of cut 'all' against the reference, selected DSA muons, no eta-phi veto
+sample | events (reference file, g2 file, used) | definition | selected | ref kept, def removed | ref removed, def kept | agreement | G3a | G3b: reference-removed also removed | G3f: N(def)/N(ref) | counts vs g_vs_ref.py
+s2a | 3973, 3973, 3973 | frozen G | 5459 | 10 | 13 | 5436/5459 = 99.58% [99.37, 99.73] | pass | 2767/2780 = 99.53% [99.20, 99.75]  pass | 614/615 = 0.998 +- 0.007  pass (<= 676) | same
+s2a | 3973, 3973, 3973 | successor | 5459 | 10 | 12 | 5437/5459 = 99.60% [99.39, 99.75] | pass | 2768/2780 = 99.57% [99.25, 99.78]  pass | 613/615 = 0.997 +- 0.007  pass (<= 676) | same
+s2b | 4178, 4178, 4178 | frozen G | 3901 | 3 | 9 | 3889/3901 = 99.69% [99.46, 99.84] | pass | 2187/2196 = 99.59% [99.22, 99.81]  pass | 250/247 = 1.012 +- 0.012  pass (<= 271) | same
+s2b | 4178, 4178, 4178 | successor | 3901 | 3 | 8 | 3890/3901 = 99.72% [99.50, 99.86] | pass | 2188/2196 = 99.64% [99.28, 99.84]  pass | 250/247 = 1.012 +- 0.012  pass (<= 271) | same
+POOLED |  | frozen G | 9360 | 13 | 22 | 9325/9360 = 99.63% [99.48, 99.74] | pass | 4954/4976 = 99.56% [99.33, 99.72]  pass | 864/862 = 1.002 +- 0.006  pass (<= 948) | 
+POOLED |  | successor | 9360 | 13 | 20 | 9327/9360 = 99.65% [99.51, 99.76] | pass | 4956/4976 = 99.60% [99.38, 99.75]  pass | 863/862 = 1.001 +- 0.006  pass (<= 948) | 
+--- frozen G against the successor on the same muons
+s2a | G kept, successor removed 1 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 1 and 0 | N(G) - N(successor) = 1, uncertainty sqrt(1) = 1.0, more than twice the uncertainty: no
+s2b | G kept, successor removed 1 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+POOLED | G kept, successor removed 2 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 1 and 0 | N(G) - N(successor) = 1, uncertainty sqrt(1) = 1.0, more than twice the uncertainty: no
+--- truth (G3d): duplicates = selected DSA muons matched to the generated muon of a good PF muon; rows by generated Lxy [cm]
+s2a
+  0-0.1      | duplicates   696: removed by reference 690 (99.14%), frozen G 690 (99.14%), successor 690 (99.14%) | distinct     3: kept by reference 3 (100.00%), frozen G 3 (100.00%), successor 3 (100.00%)
+  0.1-1      | duplicates   440: removed by reference 436 (99.09%), frozen G 436 (99.09%), successor 436 (99.09%) | distinct     6: kept by reference 6 (100.00%), frozen G 6 (100.00%), successor 6 (100.00%)
+  1-10       | duplicates   541: removed by reference 531 (98.15%), frozen G 531 (98.15%), successor 531 (98.15%) | distinct    40: kept by reference 39 (97.50%), frozen G 39 (97.50%), successor 39 (97.50%)
+  10-30      | duplicates   579: removed by reference 558 (96.37%), frozen G 556 (96.03%), successor 556 (96.03%) | distinct   102: kept by reference 100 (98.04%), frozen G 101 (99.02%), successor 101 (99.02%)
+  30-60      | duplicates   457: removed by reference 396 (86.65%), frozen G 397 (86.87%), successor 398 (87.09%) | distinct   257: kept by reference 252 (98.05%), frozen G 252 (98.05%), successor 252 (98.05%)
+  60-110     | duplicates   100: removed by reference 43 (43.00%), frozen G 45 (45.00%), successor 45 (45.00%) | distinct   736: kept by reference 725 (98.51%), frozen G 724 (98.37%), successor 724 (98.37%)
+  110-300    | duplicates   107: removed by reference 40 (37.38%), frozen G 37 (34.58%), successor 37 (34.58%) | distinct  1076: kept by reference 1060 (98.51%), frozen G 1060 (98.51%), successor 1060 (98.51%)
+  300-700    | duplicates     9: removed by reference 0 (0.00%), frozen G 0 (0.00%), successor 0 (0.00%) | distinct   213: kept by reference 208 (97.65%), frozen G 208 (97.65%), successor 208 (97.65%)
+  all        | duplicates  2929: removed by reference 2694 (91.98%), frozen G 2692 (91.91%), successor 2693 (91.94%) | distinct  2433: kept by reference 2393 (98.36%), frozen G 2393 (98.36%), successor 2393 (98.36%)
+  G3d by the letter: frozen G met (7 tests: duplicates 0-0.1, duplicates 1-10, duplicates 10-30, distinct 60-110, distinct 110-300, duplicates all, distinct all) | successor met (7 tests: duplicates 0-0.1, duplicates 1-10, duplicates 10-30, distinct 60-110, distinct 110-300, duplicates all, distinct all)
+  reconstructed muons per generated pair (0..5+): reference [862, 1527, 1452, 149, 17, 4] | frozen G [860, 1527, 1457, 145, 18, 4] | successor [860, 1527, 1458, 144, 18, 4] | unmatched 2x2 [ref kept][def kept]: G [[45, 1], [0, 51]], successor [[45, 1], [0, 51]]
+s2b
+  0-0.1      | duplicates  1034: removed by reference 1030 (99.61%), frozen G 1030 (99.61%), successor 1030 (99.61%) | distinct     2: kept by reference 2 (100.00%), frozen G 2 (100.00%), successor 2 (100.00%)
+  0.1-1      | duplicates   564: removed by reference 562 (99.65%), frozen G 562 (99.65%), successor 562 (99.65%) | distinct    10: kept by reference 10 (100.00%), frozen G 10 (100.00%), successor 10 (100.00%)
+  1-10       | duplicates   281: removed by reference 276 (98.22%), frozen G 276 (98.22%), successor 276 (98.22%) | distinct    12: kept by reference 12 (100.00%), frozen G 12 (100.00%), successor 12 (100.00%)
+  10-30      | duplicates   136: removed by reference 129 (94.85%), frozen G 129 (94.85%), successor 129 (94.85%) | distinct    19: kept by reference 15 (78.95%), frozen G 17 (89.47%), successor 17 (89.47%)
+  30-60      | duplicates    92: removed by reference 85 (92.39%), frozen G 85 (92.39%), successor 85 (92.39%) | distinct    71: kept by reference 70 (98.59%), frozen G 69 (97.18%), successor 69 (97.18%)
+  60-110     | duplicates    34: removed by reference 21 (61.76%), frozen G 19 (55.88%), successor 19 (55.88%) | distinct   228: kept by reference 224 (98.25%), frozen G 224 (98.25%), successor 224 (98.25%)
+  110-300    | duplicates    77: removed by reference 26 (33.77%), frozen G 26 (33.77%), successor 26 (33.77%) | distinct   757: kept by reference 747 (98.68%), frozen G 749 (98.94%), successor 749 (98.94%)
+  300-700    | duplicates    21: removed by reference 6 (28.57%), frozen G 6 (28.57%), successor 6 (28.57%) | distinct   443: kept by reference 438 (98.87%), frozen G 438 (98.87%), successor 438 (98.87%)
+  all        | duplicates  2239: removed by reference 2135 (95.36%), frozen G 2133 (95.27%), successor 2133 (95.27%) | distinct  1542: kept by reference 1518 (98.44%), frozen G 1521 (98.64%), successor 1521 (98.64%)
+  G3d by the letter: frozen G met (5 tests: duplicates 0-0.1, duplicates 0.1-1, distinct 110-300, duplicates all, distinct all) | successor met (5 tests: duplicates 0-0.1, duplicates 0.1-1, distinct 110-300, duplicates all, distinct all)
+  reconstructed muons per generated pair (0..5+): reference [2712, 911, 558, 45, 7, 0] | frozen G [2709, 914, 556, 47, 7, 0] | successor [2709, 914, 556, 47, 7, 0] | unmatched 2x2 [ref kept][def kept]: G [[36, 1], [0, 83]], successor [[37, 0], [0, 83]]
+POOLED
+  0-0.1      | duplicates  1730: removed by reference 1720 (99.42%), frozen G 1720 (99.42%), successor 1720 (99.42%) | distinct     5: kept by reference 5 (100.00%), frozen G 5 (100.00%), successor 5 (100.00%)
+  0.1-1      | duplicates  1004: removed by reference 998 (99.40%), frozen G 998 (99.40%), successor 998 (99.40%) | distinct    16: kept by reference 16 (100.00%), frozen G 16 (100.00%), successor 16 (100.00%)
+  1-10       | duplicates   822: removed by reference 807 (98.18%), frozen G 807 (98.18%), successor 807 (98.18%) | distinct    52: kept by reference 51 (98.08%), frozen G 51 (98.08%), successor 51 (98.08%)
+  10-30      | duplicates   715: removed by reference 687 (96.08%), frozen G 685 (95.80%), successor 685 (95.80%) | distinct   121: kept by reference 115 (95.04%), frozen G 118 (97.52%), successor 118 (97.52%)
+  30-60      | duplicates   549: removed by reference 481 (87.61%), frozen G 482 (87.80%), successor 483 (87.98%) | distinct   328: kept by reference 322 (98.17%), frozen G 321 (97.87%), successor 321 (97.87%)
+  60-110     | duplicates   134: removed by reference 64 (47.76%), frozen G 64 (47.76%), successor 64 (47.76%) | distinct   964: kept by reference 949 (98.44%), frozen G 948 (98.34%), successor 948 (98.34%)
+  110-300    | duplicates   184: removed by reference 66 (35.87%), frozen G 63 (34.24%), successor 63 (34.24%) | distinct  1833: kept by reference 1807 (98.58%), frozen G 1809 (98.69%), successor 1809 (98.69%)
+  300-700    | duplicates    30: removed by reference 6 (20.00%), frozen G 6 (20.00%), successor 6 (20.00%) | distinct   656: kept by reference 646 (98.48%), frozen G 646 (98.48%), successor 646 (98.48%)
+  all        | duplicates  5168: removed by reference 4829 (93.44%), frozen G 4825 (93.36%), successor 4826 (93.38%) | distinct  3975: kept by reference 3911 (98.39%), frozen G 3914 (98.47%), successor 3914 (98.47%)
+  G3d on the pooled sample: frozen G met (10 tests: duplicates 0-0.1, duplicates 0.1-1, duplicates 1-10, duplicates 10-30, duplicates 30-60, distinct 60-110, distinct 110-300, distinct 300-700, duplicates all, distinct all) | successor met (10 tests: duplicates 0-0.1, duplicates 0.1-1, duplicates 1-10, duplicates 10-30, duplicates 30-60, distinct 60-110, distinct 110-300, distinct 300-700, duplicates all, distinct all)
+  pooled, with intervals: P(removed | duplicate) reference 4829/5168 = 93.44% [92.73, 94.10], frozen G 4825/5168 = 93.36% [92.65, 94.03], successor 4826/5168 = 93.38% [92.67, 94.05]
+  pooled, with intervals: P(kept | distinct) reference 3911/3975 = 98.39% [97.95, 98.76], frozen G 3914/3975 = 98.47% [98.03, 98.82], successor 3914/3975 = 98.47% [98.03, 98.82]
+--- processor yields: not available for ['s2a', 's2b']
+===== group dev_other (sim): S1 era_2022 era_2022EE era_2023 era_2023BPix era_2024
+--- decisions of cut 'all' against the reference, selected DSA muons, no eta-phi veto
+sample | events (reference file, g2 file, used) | definition | selected | ref kept, def removed | ref removed, def kept | agreement | G3a | G3b: reference-removed also removed | G3f: N(def)/N(ref) | counts vs g_vs_ref.py
+S1 | 300, 300, 300 | frozen G | 674 | 3 | 2 | 669/674 = 99.26% [98.28, 99.76] | pass | 485/487 = 99.59% [98.52, 99.95]  pass | 93/94 = 0.989 +- 0.024  not evaluated (N(ref) < 100) | same
+S1 | 300, 300, 300 | successor | 674 | 3 | 2 | 669/674 = 99.26% [98.28, 99.76] | pass | 485/487 = 99.59% [98.52, 99.95]  pass | 93/94 = 0.989 +- 0.024  not evaluated (N(ref) < 100) | same
+era_2022 | 200, 200, 200 | frozen G | 455 | 0 | 1 | 454/455 = 99.78% [98.78, 99.99] | pass | 309/310 = 99.68% [98.22, 99.99]  pass | 64/63 = 1.016 +- 0.016  not evaluated (N(ref) < 100) | same
+era_2022 | 200, 200, 200 | successor | 455 | 0 | 1 | 454/455 = 99.78% [98.78, 99.99] | pass | 309/310 = 99.68% [98.22, 99.99]  pass | 64/63 = 1.016 +- 0.016  not evaluated (N(ref) < 100) | same
+era_2022EE | 200, 200, 200 | frozen G | 418 | 0 | 1 | 417/418 = 99.76% [98.67, 99.99] | pass | 285/286 = 99.65% [98.07, 99.99]  pass | 58/57 = 1.018 +- 0.018  not evaluated (N(ref) < 100) | same
+era_2022EE | 200, 200, 200 | successor | 418 | 0 | 0 | 418/418 = 100.00% [99.12, 100.00] | pass | 286/286 = 100.00% [98.72, 100.00]  pass | 57/57 = 1.000 +- 0.000  not evaluated (N(ref) < 100) | same
+era_2023 | 200, 200, 200 | frozen G | 415 | 0 | 1 | 414/415 = 99.76% [98.66, 99.99] | pass | 279/280 = 99.64% [98.03, 99.99]  pass | 68/67 = 1.015 +- 0.015  not evaluated (N(ref) < 100) | same
+era_2023 | 200, 200, 200 | successor | 415 | 0 | 1 | 414/415 = 99.76% [98.66, 99.99] | pass | 279/280 = 99.64% [98.03, 99.99]  pass | 68/67 = 1.015 +- 0.015  not evaluated (N(ref) < 100) | same
+era_2023BPix | 200, 200, 200 | frozen G | 453 | 0 | 0 | 453/453 = 100.00% [99.19, 100.00] | pass | 307/307 = 100.00% [98.81, 100.00]  pass | 61/61 = 1.000 +- 0.000  not evaluated (N(ref) < 100) | same
+era_2023BPix | 200, 200, 200 | successor | 453 | 0 | 0 | 453/453 = 100.00% [99.19, 100.00] | pass | 307/307 = 100.00% [98.81, 100.00]  pass | 61/61 = 1.000 +- 0.000  not evaluated (N(ref) < 100) | same
+era_2024 | 200, 200, 200 | frozen G | 453 | 1 | 0 | 452/453 = 99.78% [98.78, 99.99] | pass | 312/312 = 100.00% [98.82, 100.00]  pass | 72/73 = 0.986 +- 0.014  not evaluated (N(ref) < 100) | same
+era_2024 | 200, 200, 200 | successor | 453 | 1 | 0 | 452/453 = 99.78% [98.78, 99.99] | pass | 312/312 = 100.00% [98.82, 100.00]  pass | 72/73 = 0.986 +- 0.014  not evaluated (N(ref) < 100) | same
+POOLED |  | frozen G | 2868 | 4 | 5 | 2859/2868 = 99.69% [99.41, 99.86] | pass | 1977/1982 = 99.75% [99.41, 99.92]  pass | 416/415 = 1.002 +- 0.007  pass (<= 456) | 
+POOLED |  | successor | 2868 | 4 | 4 | 2860/2868 = 99.72% [99.45, 99.88] | pass | 1978/1982 = 99.80% [99.48, 99.94]  pass | 415/415 = 1.000 +- 0.007  pass (<= 456) | 
+--- frozen G against the successor on the same muons
+S1 | G kept, successor removed 0 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+era_2022 | G kept, successor removed 0 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+era_2022EE | G kept, successor removed 1 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 1 and 0 | N(G) - N(successor) = 1, uncertainty sqrt(1) = 1.0, more than twice the uncertainty: no
+era_2023 | G kept, successor removed 0 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+era_2023BPix | G kept, successor removed 0 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+era_2024 | G kept, successor removed 0 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 0 and 0 | N(G) - N(successor) = 0, uncertainty sqrt(0) = 0.0, more than twice the uncertainty: no
+POOLED | G kept, successor removed 1 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 1 and 0 | N(G) - N(successor) = 1, uncertainty sqrt(1) = 1.0, more than twice the uncertainty: no
+--- truth (G3d): duplicates = selected DSA muons matched to the generated muon of a good PF muon; rows by generated Lxy [cm]
+S1
+  0-0.1      | duplicates     3: removed by reference 3 (100.00%), frozen G 3 (100.00%), successor 3 (100.00%) | distinct     0: kept by reference 0, frozen G 0, successor 0
+  0.1-1      | duplicates    16: removed by reference 16 (100.00%), frozen G 16 (100.00%), successor 16 (100.00%) | distinct     1: kept by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%)
+  1-10       | duplicates   170: removed by reference 169 (99.41%), frozen G 169 (99.41%), successor 169 (99.41%) | distinct    12: kept by reference 12 (100.00%), frozen G 12 (100.00%), successor 12 (100.00%)
+  10-30      | duplicates   188: removed by reference 183 (97.34%), frozen G 183 (97.34%), successor 183 (97.34%) | distinct    28: kept by reference 27 (96.43%), frozen G 27 (96.43%), successor 27 (96.43%)
+  30-60      | duplicates   112: removed by reference 102 (91.07%), frozen G 103 (91.96%), successor 103 (91.96%) | distinct    43: kept by reference 39 (90.70%), frozen G 39 (90.70%), successor 39 (90.70%)
+  60-110     | duplicates    11: removed by reference 4 (36.36%), frozen G 5 (45.45%), successor 5 (45.45%) | distinct    64: kept by reference 63 (98.44%), frozen G 63 (98.44%), successor 63 (98.44%)
+  110-300    | duplicates     3: removed by reference 2 (66.67%), frozen G 1 (33.33%), successor 1 (33.33%) | distinct    19: kept by reference 19 (100.00%), frozen G 19 (100.00%), successor 19 (100.00%)
+  all        | duplicates   503: removed by reference 479 (95.23%), frozen G 480 (95.43%), successor 480 (95.43%) | distinct   167: kept by reference 161 (96.41%), frozen G 161 (96.41%), successor 161 (96.41%)
+  G3d by the letter: frozen G met (2 tests: duplicates all, distinct all) | successor met (2 tests: duplicates all, distinct all)
+  reconstructed muons per generated pair (0..5+): reference [94, 156, 337, 15, 1, 0] | frozen G [94, 156, 338, 14, 1, 0] | successor [94, 156, 338, 14, 1, 0] | unmatched 2x2 [ref kept][def kept]: G [[2, 0], [0, 2]], successor [[2, 0], [0, 2]]
+era_2022
+  0-0.1      | duplicates     1: removed by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%) | distinct     0: kept by reference 0, frozen G 0, successor 0
+  0.1-1      | duplicates    12: removed by reference 12 (100.00%), frozen G 12 (100.00%), successor 12 (100.00%) | distinct     0: kept by reference 0, frozen G 0, successor 0
+  1-10       | duplicates    99: removed by reference 95 (95.96%), frozen G 95 (95.96%), successor 95 (95.96%) | distinct     6: kept by reference 5 (83.33%), frozen G 5 (83.33%), successor 5 (83.33%)
+  10-30      | duplicates   121: removed by reference 121 (100.00%), frozen G 121 (100.00%), successor 121 (100.00%) | distinct    22: kept by reference 22 (100.00%), frozen G 22 (100.00%), successor 22 (100.00%)
+  30-60      | duplicates    79: removed by reference 68 (86.08%), frozen G 68 (86.08%), successor 68 (86.08%) | distinct    37: kept by reference 35 (94.59%), frozen G 35 (94.59%), successor 35 (94.59%)
+  60-110     | duplicates    10: removed by reference 9 (90.00%), frozen G 9 (90.00%), successor 9 (90.00%) | distinct    48: kept by reference 48 (100.00%), frozen G 48 (100.00%), successor 48 (100.00%)
+  110-300    | duplicates     0: removed by reference 0, frozen G 0, successor 0 | distinct    17: kept by reference 17 (100.00%), frozen G 17 (100.00%), successor 17 (100.00%)
+  300-700    | duplicates     0: removed by reference 0, frozen G 0, successor 0 | distinct     1: kept by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%)
+  all        | duplicates   322: removed by reference 306 (95.03%), frozen G 306 (95.03%), successor 306 (95.03%) | distinct   131: kept by reference 128 (97.71%), frozen G 128 (97.71%), successor 128 (97.71%)
+  G3d by the letter: frozen G met (2 tests: duplicates all, distinct all) | successor met (2 tests: duplicates all, distinct all)
+  reconstructed muons per generated pair (0..5+): reference [59, 118, 214, 10, 0, 0] | frozen G [59, 118, 214, 10, 0, 0] | successor [59, 118, 214, 10, 0, 0] | unmatched 2x2 [ref kept][def kept]: G [[0, 1], [0, 1]], successor [[0, 1], [0, 1]]
+era_2022EE
+  0-0.1      | duplicates     2: removed by reference 2 (100.00%), frozen G 2 (100.00%), successor 2 (100.00%) | distinct     0: kept by reference 0, frozen G 0, successor 0
+  0.1-1      | duplicates    20: removed by reference 20 (100.00%), frozen G 20 (100.00%), successor 20 (100.00%) | distinct     1: kept by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%)
+  1-10       | duplicates    80: removed by reference 80 (100.00%), frozen G 80 (100.00%), successor 80 (100.00%) | distinct     3: kept by reference 3 (100.00%), frozen G 3 (100.00%), successor 3 (100.00%)
+  10-30      | duplicates   121: removed by reference 117 (96.69%), frozen G 117 (96.69%), successor 117 (96.69%) | distinct    21: kept by reference 19 (90.48%), frozen G 19 (90.48%), successor 19 (90.48%)
+  30-60      | duplicates    66: removed by reference 59 (89.39%), frozen G 59 (89.39%), successor 59 (89.39%) | distinct    28: kept by reference 27 (96.43%), frozen G 27 (96.43%), successor 27 (96.43%)
+  60-110     | duplicates     5: removed by reference 3 (60.00%), frozen G 3 (60.00%), successor 3 (60.00%) | distinct    55: kept by reference 55 (100.00%), frozen G 55 (100.00%), successor 55 (100.00%)
+  110-300    | duplicates     2: removed by reference 1 (50.00%), frozen G 1 (50.00%), successor 1 (50.00%) | distinct    12: kept by reference 12 (100.00%), frozen G 12 (100.00%), successor 12 (100.00%)
+  all        | duplicates   296: removed by reference 282 (95.27%), frozen G 282 (95.27%), successor 282 (95.27%) | distinct   120: kept by reference 117 (97.50%), frozen G 117 (97.50%), successor 117 (97.50%)
+  G3d by the letter: frozen G met (2 tests: duplicates all, distinct all) | successor met (2 tests: duplicates all, distinct all)
+  reconstructed muons per generated pair (0..5+): reference [71, 122, 199, 7, 1, 0] | frozen G [71, 122, 199, 7, 1, 0] | successor [71, 122, 199, 7, 1, 0] | unmatched 2x2 [ref kept][def kept]: G [[0, 1], [0, 1]], successor [[1, 0], [0, 1]]
+era_2023
+  0-0.1      | duplicates     1: removed by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%) | distinct     0: kept by reference 0, frozen G 0, successor 0
+  0.1-1      | duplicates    10: removed by reference 10 (100.00%), frozen G 10 (100.00%), successor 10 (100.00%) | distinct     1: kept by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%)
+  1-10       | duplicates    85: removed by reference 84 (98.82%), frozen G 84 (98.82%), successor 84 (98.82%) | distinct     6: kept by reference 6 (100.00%), frozen G 6 (100.00%), successor 6 (100.00%)
+  10-30      | duplicates   121: removed by reference 114 (94.21%), frozen G 114 (94.21%), successor 114 (94.21%) | distinct    22: kept by reference 22 (100.00%), frozen G 22 (100.00%), successor 22 (100.00%)
+  30-60      | duplicates    68: removed by reference 61 (89.71%), frozen G 61 (89.71%), successor 61 (89.71%) | distinct    22: kept by reference 20 (90.91%), frozen G 20 (90.91%), successor 20 (90.91%)
+  60-110     | duplicates     7: removed by reference 2 (28.57%), frozen G 2 (28.57%), successor 2 (28.57%) | distinct    46: kept by reference 44 (95.65%), frozen G 44 (95.65%), successor 44 (95.65%)
+  110-300    | duplicates     2: removed by reference 1 (50.00%), frozen G 1 (50.00%), successor 1 (50.00%) | distinct    21: kept by reference 21 (100.00%), frozen G 21 (100.00%), successor 21 (100.00%)
+  all        | duplicates   294: removed by reference 273 (92.86%), frozen G 273 (92.86%), successor 273 (92.86%) | distinct   118: kept by reference 114 (96.61%), frozen G 114 (96.61%), successor 114 (96.61%)
+  G3d by the letter: frozen G met (2 tests: duplicates all, distinct all) | successor met (2 tests: duplicates all, distinct all)
+  reconstructed muons per generated pair (0..5+): reference [78, 110, 200, 12, 0, 0] | frozen G [78, 110, 200, 12, 0, 0] | successor [78, 110, 200, 12, 0, 0] | unmatched 2x2 [ref kept][def kept]: G [[2, 1], [0, 0]], successor [[2, 1], [0, 0]]
+era_2023BPix
+  0-0.1      | duplicates     7: removed by reference 7 (100.00%), frozen G 7 (100.00%), successor 7 (100.00%) | distinct     0: kept by reference 0, frozen G 0, successor 0
+  0.1-1      | duplicates    10: removed by reference 10 (100.00%), frozen G 10 (100.00%), successor 10 (100.00%) | distinct     2: kept by reference 2 (100.00%), frozen G 2 (100.00%), successor 2 (100.00%)
+  1-10       | duplicates    80: removed by reference 78 (97.50%), frozen G 78 (97.50%), successor 78 (97.50%) | distinct     6: kept by reference 5 (83.33%), frozen G 5 (83.33%), successor 5 (83.33%)
+  10-30      | duplicates   124: removed by reference 123 (99.19%), frozen G 123 (99.19%), successor 123 (99.19%) | distinct    23: kept by reference 23 (100.00%), frozen G 23 (100.00%), successor 23 (100.00%)
+  30-60      | duplicates    81: removed by reference 74 (91.36%), frozen G 74 (91.36%), successor 74 (91.36%) | distinct    23: kept by reference 22 (95.65%), frozen G 22 (95.65%), successor 22 (95.65%)
+  60-110     | duplicates    14: removed by reference 11 (78.57%), frozen G 11 (78.57%), successor 11 (78.57%) | distinct    50: kept by reference 49 (98.00%), frozen G 49 (98.00%), successor 49 (98.00%)
+  110-300    | duplicates     2: removed by reference 1 (50.00%), frozen G 1 (50.00%), successor 1 (50.00%) | distinct    30: kept by reference 30 (100.00%), frozen G 30 (100.00%), successor 30 (100.00%)
+  all        | duplicates   318: removed by reference 304 (95.60%), frozen G 304 (95.60%), successor 304 (95.60%) | distinct   134: kept by reference 131 (97.76%), frozen G 131 (97.76%), successor 131 (97.76%)
+  G3d by the letter: frozen G met (2 tests: duplicates all, distinct all) | successor met (2 tests: duplicates all, distinct all)
+  reconstructed muons per generated pair (0..5+): reference [60, 125, 206, 11, 1, 0] | frozen G [60, 125, 206, 11, 1, 0] | successor [60, 125, 206, 11, 1, 0] | unmatched 2x2 [ref kept][def kept]: G [[0, 0], [0, 1]], successor [[0, 0], [0, 1]]
+era_2024
+  0.1-1      | duplicates     7: removed by reference 7 (100.00%), frozen G 7 (100.00%), successor 7 (100.00%) | distinct     0: kept by reference 0, frozen G 0, successor 0
+  1-10       | duplicates   114: removed by reference 114 (100.00%), frozen G 114 (100.00%), successor 114 (100.00%) | distinct     7: kept by reference 7 (100.00%), frozen G 7 (100.00%), successor 7 (100.00%)
+  10-30      | duplicates   111: removed by reference 106 (95.50%), frozen G 107 (96.40%), successor 107 (96.40%) | distinct    24: kept by reference 24 (100.00%), frozen G 24 (100.00%), successor 24 (100.00%)
+  30-60      | duplicates    87: removed by reference 79 (90.80%), frozen G 79 (90.80%), successor 79 (90.80%) | distinct    30: kept by reference 28 (93.33%), frozen G 28 (93.33%), successor 28 (93.33%)
+  60-110     | duplicates     8: removed by reference 3 (37.50%), frozen G 3 (37.50%), successor 3 (37.50%) | distinct    42: kept by reference 42 (100.00%), frozen G 42 (100.00%), successor 42 (100.00%)
+  110-300    | duplicates     2: removed by reference 1 (50.00%), frozen G 1 (50.00%), successor 1 (50.00%) | distinct    18: kept by reference 18 (100.00%), frozen G 18 (100.00%), successor 18 (100.00%)
+  all        | duplicates   329: removed by reference 310 (94.22%), frozen G 311 (94.53%), successor 311 (94.53%) | distinct   121: kept by reference 119 (98.35%), frozen G 119 (98.35%), successor 119 (98.35%)
+  G3d by the letter: frozen G met (2 tests: duplicates all, distinct all) | successor met (2 tests: duplicates all, distinct all)
+  reconstructed muons per generated pair (0..5+): reference [69, 115, 203, 13, 0, 0] | frozen G [69, 115, 204, 12, 0, 0] | successor [69, 115, 204, 12, 0, 0] | unmatched 2x2 [ref kept][def kept]: G [[0, 0], [0, 3]], successor [[0, 0], [0, 3]]
+POOLED
+  0-0.1      | duplicates    14: removed by reference 14 (100.00%), frozen G 14 (100.00%), successor 14 (100.00%) | distinct     0: kept by reference 0, frozen G 0, successor 0
+  0.1-1      | duplicates    75: removed by reference 75 (100.00%), frozen G 75 (100.00%), successor 75 (100.00%) | distinct     5: kept by reference 5 (100.00%), frozen G 5 (100.00%), successor 5 (100.00%)
+  1-10       | duplicates   628: removed by reference 620 (98.73%), frozen G 620 (98.73%), successor 620 (98.73%) | distinct    40: kept by reference 38 (95.00%), frozen G 38 (95.00%), successor 38 (95.00%)
+  10-30      | duplicates   786: removed by reference 764 (97.20%), frozen G 765 (97.33%), successor 765 (97.33%) | distinct   140: kept by reference 137 (97.86%), frozen G 137 (97.86%), successor 137 (97.86%)
+  30-60      | duplicates   493: removed by reference 443 (89.86%), frozen G 444 (90.06%), successor 444 (90.06%) | distinct   183: kept by reference 171 (93.44%), frozen G 171 (93.44%), successor 171 (93.44%)
+  60-110     | duplicates    55: removed by reference 32 (58.18%), frozen G 33 (60.00%), successor 33 (60.00%) | distinct   305: kept by reference 301 (98.69%), frozen G 301 (98.69%), successor 301 (98.69%)
+  110-300    | duplicates    11: removed by reference 6 (54.55%), frozen G 5 (45.45%), successor 5 (45.45%) | distinct   117: kept by reference 117 (100.00%), frozen G 117 (100.00%), successor 117 (100.00%)
+  300-700    | duplicates     0: removed by reference 0, frozen G 0, successor 0 | distinct     1: kept by reference 1 (100.00%), frozen G 1 (100.00%), successor 1 (100.00%)
+  all        | duplicates  2062: removed by reference 1954 (94.76%), frozen G 1956 (94.86%), successor 1956 (94.86%) | distinct   791: kept by reference 770 (97.35%), frozen G 770 (97.35%), successor 770 (97.35%)
+  G3d on the pooled sample: frozen G met (4 tests: duplicates 1-10, duplicates 10-30, duplicates all, distinct all) | successor met (4 tests: duplicates 1-10, duplicates 10-30, duplicates all, distinct all)
+  pooled, with intervals: P(removed | duplicate) reference 1954/2062 = 94.76% [93.71, 95.68], frozen G 1956/2062 = 94.86% [93.82, 95.77], successor 1956/2062 = 94.86% [93.82, 95.77]
+  pooled, with intervals: P(kept | distinct) reference 770/791 = 97.35% [95.97, 98.35], frozen G 770/791 = 97.35% [95.97, 98.35], successor 770/791 = 97.35% [95.97, 98.35]
+--- processor yields (G4), raw events: reference with the corrected segment count | frozen G | successor
+S1: >=2 LJs 157 | 157 | 157; 4mu 88 | 87 | 87 (G within 2%, successor within 2%); 2mu2e 0 | 0 | 0 (G no events, successor no events); base cutflow steps that differ: none
+era_2024: >=2 LJs 100 | 100 | 100; 4mu 48 | 48 | 48 (G within 2%, successor within 2%); 2mu2e 1 | 1 | 1 (G within 2%, successor within 2%); base cutflow steps that differ: none
+POOLED over 2 files: >=2 LJs 257 | 257 | 257; 4mu 136 | 135 | 135 (G within 2%, successor within 2%); 2mu2e 1 | 1 | 1 (G within 2%, successor within 2%)
+--- processor yields: not available for ['era_2022', 'era_2022EE', 'era_2023', 'era_2023BPix']
+===== group dev_data (data): Muon_2022D Muon0_2023C
+--- decisions of cut 'all' against the reference, selected DSA muons, no eta-phi veto
+sample | events (reference file, g2 file, used) | definition | selected | ref kept, def removed | ref removed, def kept | agreement | G3a | G3b: reference-removed also removed | G3f: N(def)/N(ref) | counts vs g_vs_ref.py
+Muon_2022D | 22065, 22065, 22065 | frozen G | 15254 | 7 | 46 | 15201/15254 = 99.65% [99.55, 99.74] | information | 14641/14687 = 99.69% [99.58, 99.77]  pass | 210/180 = 1.167 +- 0.037  band (pass <= 198, fail > 270) | same
+Muon_2022D | 22065, 22065, 22065 | successor | 15254 | 7 | 35 | 15212/15254 = 99.72% [99.63, 99.80] | information | 14652/14687 = 99.76% [99.67, 99.83]  pass | 199/180 = 1.106 +- 0.032  band (pass <= 198, fail > 270) | same
+Muon0_2023C | 23556, 23556, 23556 | frozen G | 14998 | 13 | 52 | 14933/14998 = 99.57% [99.45, 99.67] | information | 14309/14361 = 99.64% [99.53, 99.73]  pass | 262/236 = 1.110 +- 0.031  band (pass <= 259, fail > 354) | same
+Muon0_2023C | 23556, 23556, 23556 | successor | 14998 | 14 | 41 | 14943/14998 = 99.63% [99.52, 99.72] | information | 14320/14361 = 99.71% [99.61, 99.80]  pass | 251/236 = 1.064 +- 0.028  pass (<= 259) | same
+POOLED |  | frozen G | 30252 | 20 | 98 | 30134/30252 = 99.61% [99.53, 99.68] | information | 28950/29048 = 99.66% [99.59, 99.73]  pass | 472/416 = 1.135 +- 0.024  band (pass <= 457, fail > 624) | 
+POOLED |  | successor | 30252 | 21 | 76 | 30155/30252 = 99.68% [99.61, 99.74] | information | 28972/29048 = 99.74% [99.67, 99.79]  pass | 450/416 = 1.082 +- 0.021  pass (<= 457) | 
+--- frozen G against the successor on the same muons
+Muon_2022D | G kept, successor removed 11 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 11 and 0 | N(G) - N(successor) = 11, uncertainty sqrt(11) = 3.3, more than twice the uncertainty: yes
+Muon0_2023C | G kept, successor removed 12 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 11 and 0 | N(G) - N(successor) = 11, uncertainty sqrt(11) = 3.3, more than twice the uncertainty: yes
+POOLED | G kept, successor removed 23 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 22 and 0 | N(G) - N(successor) = 22, uncertainty sqrt(22) = 4.7, more than twice the uncertainty: yes
+===== group dev_data24 (data99): Muon0_2024D
+--- decisions of cut 'all' against the reference, selected DSA muons, no eta-phi veto
+sample | events (reference file, g2 file, used) | definition | selected | ref kept, def removed | ref removed, def kept | agreement | G3a | G3b: reference-removed also removed | G3f: N(def)/N(ref) | counts vs g_vs_ref.py
+Muon0_2024D | 10476, 10476, 10476 | frozen G | 7051 | 2 | 19 | 7030/7051 = 99.70% [99.55, 99.82] | pass | 6658/6677 = 99.72% [99.56, 99.83]  pass | 107/96 = 1.115 +- 0.040  not evaluated (N(ref) < 100) | same
+Muon0_2024D | 10476, 10476, 10476 | successor | 7051 | 3 | 13 | 7035/7051 = 99.77% [99.63, 99.87] | pass | 6664/6677 = 99.81% [99.67, 99.90]  pass | 101/96 = 1.052 +- 0.035  not evaluated (N(ref) < 100) | same
+POOLED |  | frozen G | 7051 | 2 | 19 | 7030/7051 = 99.70% [99.55, 99.82] | pass | 6658/6677 = 99.72% [99.56, 99.83]  pass | 107/96 = 1.115 +- 0.040  not evaluated (N(ref) < 100) | 
+POOLED |  | successor | 7051 | 3 | 13 | 7035/7051 = 99.77% [99.63, 99.87] | pass | 6664/6677 = 99.81% [99.67, 99.90]  pass | 101/96 = 1.052 +- 0.035  not evaluated (N(ref) < 100) | 
+--- frozen G against the successor on the same muons
+Muon0_2024D | G kept, successor removed 7 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 6 and 0 | N(G) - N(successor) = 6, uncertainty sqrt(6) = 2.4, more than twice the uncertainty: yes
+POOLED | G kept, successor removed 7 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 6 and 0 | N(G) - N(successor) = 6, uncertainty sqrt(6) = 2.4, more than twice the uncertainty: yes

@@ -1,0 +1,3 @@
+Muon0 2024 MINIAOD valid=24 anystatus=24
+/DoubleMuon/Run2018*/MINIAOD valid=41 anystatus=46
+/Muon/Run2022*/MINIAOD valid=25 anystatus=35

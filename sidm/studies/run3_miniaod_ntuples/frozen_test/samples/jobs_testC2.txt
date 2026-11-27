@@ -1,0 +1,1 @@
+TP2 mc Run3_2024 150X_mcRun3_2024_realistic_v2 1 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4t/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96_2024_L002_MINIAODSIM.root SIDMNANO

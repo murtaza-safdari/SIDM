@@ -1,0 +1,12 @@
+== aod_nano.root events 300 missing []
+   GenPart rows 7029 all-zero vertex 0
+   status-1 muons from pdgId 32     n   952  lxy cm q10 2.8058 q50 18.7380 q90 76.2477  frac > 0.1 cm 0.994
+   status-1 muons, any mother       n  1290  lxy cm q10 0.8057 q50 16.1144 q90 69.0365  frac > 0.1 cm 0.935
+   pdgId 32                         n   600  lxy cm q10 0.0318 q50 0.0329 q90 0.0341  frac > 0.1 cm 0.000
+   pdgId counts of mothers of status-1 muons: {-431: 2, -421: 18, -411: 26, -13: 125, 13: 125, 32: 952, 223: 4, 411: 20, 421: 13, 431: 3, 4122: 2}
+== S1_production_ws20.root events 300 missing []
+   GenPart rows 7029 all-zero vertex 0
+   status-1 muons from pdgId 32     n   952  lxy cm q10 2.8058 q50 18.7380 q90 76.2477  frac > 0.1 cm 0.994
+   status-1 muons, any mother       n  1290  lxy cm q10 0.8057 q50 16.1144 q90 69.0365  frac > 0.1 cm 0.935
+   pdgId 32                         n   600  lxy cm q10 0.0318 q50 0.0329 q90 0.0341  frac > 0.1 cm 0.000
+   pdgId counts of mothers of status-1 muons: {-431: 2, -421: 18, -411: 26, -13: 125, 13: 125, 32: 952, 223: 4, 411: 20, 421: 13, 431: 3, 4122: 2}

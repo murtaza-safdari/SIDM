@@ -1,0 +1,434 @@
+{
+ "data_totals": {
+  "2022|DoubleMuon": {
+   "n": 3,
+   "ev": 5601222,
+   "files": 91,
+   "size": 253373561267,
+   "size_disk": 253373561267,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 216427338857
+  },
+  "2022|Muon": {
+   "n": 2,
+   "ev": 213769720,
+   "files": 2769,
+   "size": 9719639137704,
+   "size_disk": 9719639137704,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 9719639137704
+  },
+  "2022|EGamma": {
+   "n": 4,
+   "ev": 363758953,
+   "files": 4701,
+   "size": 16754545063484,
+   "size_disk": 16754545063484,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 4637957215956
+  },
+  "2022EE|Muon": {
+   "n": 3,
+   "ev": 667355457,
+   "files": 9853,
+   "size": 34732214047978,
+   "size_disk": 34732214047978,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 10904668687976
+  },
+  "2022EE|EGamma": {
+   "n": 3,
+   "ev": 689463164,
+   "files": 10495,
+   "size": 36860768689634,
+   "size_disk": 36860768689634,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 36860768689634
+  },
+  "2023|Muon0": {
+   "n": 5,
+   "ev": 248192191,
+   "files": 3929,
+   "size": 13014713365807,
+   "size_disk": 13014713365807,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 12092906159444
+  },
+  "2023|Muon1": {
+   "n": 5,
+   "ev": 248043327,
+   "files": 3858,
+   "size": 13001231769146,
+   "size_disk": 13001231769146,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 13001231769146
+  },
+  "2023|EGamma0": {
+   "n": 5,
+   "ev": 290704687,
+   "files": 4716,
+   "size": 15658062810299,
+   "size_disk": 15658062810299,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 15658062810299
+  },
+  "2023|EGamma1": {
+   "n": 5,
+   "ev": 290507584,
+   "files": 4679,
+   "size": 15649251816086,
+   "size_disk": 15649251816086,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 15649251816086
+  },
+  "2023BPix|Muon0": {
+   "n": 2,
+   "ev": 121674449,
+   "files": 1920,
+   "size": 6386477196825,
+   "size_disk": 6386477196825,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 6386477196825
+  },
+  "2023BPix|Muon1": {
+   "n": 2,
+   "ev": 121745621,
+   "files": 1859,
+   "size": 6390005246894,
+   "size_disk": 6390005246894,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 5232561068766
+  },
+  "2023BPix|EGamma0": {
+   "n": 2,
+   "ev": 128549857,
+   "files": 2089,
+   "size": 6945898524556,
+   "size_disk": 6945898524556,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 6945898524556
+  },
+  "2023BPix|EGamma1": {
+   "n": 2,
+   "ev": 128503830,
+   "files": 2073,
+   "size": 6937131097144,
+   "size_disk": 6937131097144,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 6937131097144
+  },
+  "2024|Muon0": {
+   "n": 8,
+   "ev": 1769207546,
+   "files": 29597,
+   "size": 101135965960761,
+   "size_disk": 101135965960761,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 101135965960761
+  },
+  "2024|Muon1": {
+   "n": 8,
+   "ev": 1771669235,
+   "files": 28288,
+   "size": 101256341124365,
+   "size_disk": 101256341124365,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 101256341124365
+  },
+  "2024|EGamma0": {
+   "n": 8,
+   "ev": 2523792969,
+   "files": 39874,
+   "size": 145714207983200,
+   "size_disk": 145714207983200,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 145714207983200
+  },
+  "2024|EGamma1": {
+   "n": 8,
+   "ev": 2516185680,
+   "files": 40123,
+   "size": 145473231743573,
+   "size_disk": 145473231743573,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 145473231743573
+  }
+ },
+ "mc_totals": {
+  "2022": {
+   "n": 36,
+   "ev": 978166883,
+   "files": 24131,
+   "size": 66166093977088,
+   "size_disk": 66166093977088,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 46503510894340
+  },
+  "2022EE": {
+   "n": 33,
+   "ev": 3248455599,
+   "files": 74020,
+   "size": 219943200319230,
+   "size_disk": 219943200319230,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 87650259672287
+  },
+  "2023": {
+   "n": 28,
+   "ev": 1463461280,
+   "files": 34479,
+   "size": 111003261333101,
+   "size_disk": 111003261333101,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 73134788738156
+  },
+  "2023BPix": {
+   "n": 30,
+   "ev": 733664071,
+   "files": 18263,
+   "size": 55297075571045,
+   "size_disk": 55297075571045,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 31136230306728
+  },
+  "2024": {
+   "n": 50,
+   "ev": 9061155059,
+   "files": 261931,
+   "size": 793922548088683,
+   "size_disk": 793922548088683,
+   "size_tape_only": 0,
+   "size_partial": 0,
+   "n_tape_only": 0,
+   "n_partial": 0,
+   "size_us_disk": 793922548088683
+  }
+ },
+ "exonano_counts": {
+  "prod/global|mc|central|RunIISummer20UL18NanoAODv15|TTALPto2Mu": [
+   1,
+   10000
+  ],
+  "prod/global|mc|central|Run3Summer22EENanoAODv12|TTALPto2Mu": [
+   1,
+   9907
+  ],
+  "prod/global|mc|central|Run3Summer22NanoAODv12|TTALPto2Mu": [
+   1,
+   9875
+  ],
+  "prod/global|mc|central|RunIII2024Summer24NanoAODv15|TTALPto2Mu": [
+   35,
+   53321838
+  ],
+  "prod/global|mc|central|Run3Summer23BPixNanoAODv12|TTALPto2Mu": [
+   1,
+   10021
+  ],
+  "prod/global|mc|central|Run3Summer23NanoAODv12|TTALPto2Mu": [
+   1,
+   10005
+  ],
+  "prod/phys03|mc|jongyeob|RunIII2024Summer24DRPremix|GGJJ": [
+   3,
+   6092000
+  ],
+  "prod/phys03|mc|jongyeob|RunIII2024Summer24DRPremix|GJ": [
+   21,
+   17117929
+  ],
+  "prod/phys03|mc|jhkim|RunIII2024Summer24DRPremix|QCD": [
+   15,
+   696242671
+  ],
+  "prod/phys03|mc|jongyeob|RunIII2024Summer24DRPremix|QCD": [
+   54,
+   1520409250
+  ],
+  "prod/phys03|mc|jongyeob|CRAB|QCD": [
+   22,
+   1046232733
+  ],
+  "prod/phys03|mc|jongyeob|CRAB|Run3": [
+   450,
+   12671000
+  ],
+  "prod/phys03|mc|jhkim|CRAB|Run3": [
+   3,
+   408100
+  ],
+  "prod/phys03|mc|jongyeob|CRAB|SMS": [
+   45,
+   1745034
+  ],
+  "prod/phys03|mc|jongyeob|RunIII2024Summer24DRPremix|Zto2Nu": [
+   4,
+   401295
+  ]
+ },
+ "llpnano_mc_background_run3": {
+  "Run3Summer22DRPremix|DYJetsToLL_M-50": [
+   1,
+   9925,
+   30436913
+  ],
+  "Run3Summer22DRPremix|QCD_PT-*_MuEnrichedPt5": [
+   12,
+   310053900,
+   1744030536687
+  ],
+  "Run3Summer22DRPremix|TTto2L2Nu": [
+   1,
+   23848747,
+   117242878416
+  ],
+  "Run3Summer22DRPremix|TTto4Q": [
+   1,
+   22539878,
+   95013645049
+  ],
+  "Run3Summer22DRPremix|TTtoLNu2Q": [
+   2,
+   430064728,
+   1855560576577
+  ],
+  "Run3Summer22EEDRPremix|DYJetsToLL_M-50": [
+   2,
+   10120,
+   30734491
+  ],
+  "Run3Summer22EEDRPremix|QCD_PT-*_MuEnrichedPt5": [
+   12,
+   910050345,
+   4937558855390
+  ],
+  "Run3Summer22EEDRPremix|TTto2L2Nu": [
+   2,
+   171480524,
+   816326724825
+  ],
+  "Run3Summer22EEDRPremix|TTto4Q": [
+   1,
+   74852992,
+   312762087550
+  ],
+  "Run3Summer22EEDRPremix|TTtoLNu2Q": [
+   1,
+   267928657,
+   1126377712706
+  ],
+  "Run3Summer23BPixDRPremix|DYJetsToLL_M-50": [
+   1,
+   21434,
+   72704583
+  ],
+  "Run3Summer23BPixDRPremix|QCD_PT-*_MuEnrichedPt5": [
+   12,
+   428059035,
+   2631706081931
+  ],
+  "Run3Summer23BPixDRPremix|TTto2L2Nu": [
+   2,
+   36302000,
+   194458494617
+  ],
+  "Run3Summer23BPixDRPremix|TTto4Q": [
+   1,
+   22646000,
+   102453036124
+  ],
+  "Run3Summer23BPixDRPremix|TTtoLNu2Q": [
+   2,
+   207090000,
+   953812657527
+  ],
+  "Run3Summer23DRPremix|DYJetsToLL_M-50": [
+   1,
+   20127,
+   65225152
+  ],
+  "Run3Summer23DRPremix|QCD_PT-*_MuEnrichedPt5": [
+   12,
+   600956269,
+   3615520856552
+  ],
+  "Run3Summer23DRPremix|TTto2L2Nu": [
+   1,
+   48173000,
+   257501520081
+  ],
+  "Run3Summer23DRPremix|TTto4Q": [
+   1,
+   45873999,
+   207146906908
+  ],
+  "Run3Summer23DRPremix|TTtoLNu2Q": [
+   1,
+   147034000,
+   663245658927
+  ]
+ }
+}

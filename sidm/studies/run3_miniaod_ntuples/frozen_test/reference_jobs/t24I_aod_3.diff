@@ -1,0 +1,19 @@
+7,8c7,8
+<     fileNames = cms.untracked.vstring('root://cmsxrootd.fnal.gov//store/data/Run2024D/Muon0/AOD/2024CDEReprocessing-v1/2560000/00a7b7bb-821b-4f23-8fc1-464457b94371.root'),
+<     lumisToProcess = cms.untracked.VLuminosityBlockRange("380624:617-380624:617"),
+---
+>     fileNames = cms.untracked.vstring('root://cmsxrootd.fnal.gov//store/data/Run2024I/Muon0/AOD/PromptReco-v1/000/386/604/00000/17edb9fd-40cb-4b54-b72d-049bffa25ad7.root'),
+>     lumisToProcess = cms.untracked.VLuminosityBlockRange("386604:223-386604:223"),
+18104c18104
+<     numberOfThreads = cms.untracked.uint32(2),
+---
+>     numberOfThreads = cms.untracked.uint32(1),
+58873c58873
+<     fileName = cms.untracked.string('file:s3_aod_2.root'),
+---
+>     fileName = cms.untracked.string('file:t24I_aod_3.root'),
+65459a65460,65463
+> 
+> # event range of this job (the lumi is split over four jobs)
+> process.source.skipEvents = cms.untracked.uint32(6000)
+> process.maxEvents.input = cms.untracked.int32(-1)

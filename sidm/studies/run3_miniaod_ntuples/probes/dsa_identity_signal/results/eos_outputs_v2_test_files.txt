@@ -1,0 +1,10 @@
+/eos/uscms/store/user/lpcmetx/SIDM/run3_samplegen/outputs_v2/test/2022/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2022_t000.root
+/eos/uscms/store/user/lpcmetx/SIDM/run3_samplegen/outputs_v2/test/2022/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2022_t000_MINIAODSIM.root
+/eos/uscms/store/user/lpcmetx/SIDM/run3_samplegen/outputs_v2/test/2022EE/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2022EE_t000.root
+/eos/uscms/store/user/lpcmetx/SIDM/run3_samplegen/outputs_v2/test/2022EE/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2022EE_t000_MINIAODSIM.root
+/eos/uscms/store/user/lpcmetx/SIDM/run3_samplegen/outputs_v2/test/2023/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2023_t000.root
+/eos/uscms/store/user/lpcmetx/SIDM/run3_samplegen/outputs_v2/test/2023/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2023_t000_MINIAODSIM.root
+/eos/uscms/store/user/lpcmetx/SIDM/run3_samplegen/outputs_v2/test/2023BPix/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2023BPix_t000.root
+/eos/uscms/store/user/lpcmetx/SIDM/run3_samplegen/outputs_v2/test/2023BPix/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2023BPix_t000_MINIAODSIM.root
+/eos/uscms/store/user/lpcmetx/SIDM/run3_samplegen/outputs_v2/test/2024/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2024_t000.root
+/eos/uscms/store/user/lpcmetx/SIDM/run3_samplegen/outputs_v2/test/2024/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2024_t000_MINIAODSIM.root

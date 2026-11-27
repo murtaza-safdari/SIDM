@@ -1,0 +1,91 @@
+{
+ "tag": "T23D_G2",
+ "ref_files": [
+  "/uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon0_2023D__250121_103246_output_346.root",
+  "/uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon0_2023D__250121_103246_output_347.root",
+  "/uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon0_2023D__250121_103246_output_350.root"
+ ],
+ "g_files": [
+  "T23D_g2.root"
+ ],
+ "ref_nseg_ceil6": false,
+ "ref_columns": [
+  "DSAMuon",
+  "",
+  "Muon"
+ ],
+ "g_columns": [
+  "DSAMuon",
+  "G2_",
+  "Muon"
+ ],
+ "ref_mu_outer": [
+  "outerEta",
+  "outerPhi"
+ ],
+ "g_mu_outer": [
+  "g2OuterEta",
+  "g2OuterPhi"
+ ],
+ "events_ref": 29836,
+ "events_g": 29836,
+ "dup_keys_ref": 0,
+ "dup_keys_g": 0,
+ "events_common": 29836,
+ "events_dsa_count_differs": 0,
+ "dsa_rows": 93115,
+ "dsa_rows_identical_pt_eta_phi": 93115,
+ "dsa_rows_close_1e-3": 93115,
+ "selection_differs_rows": 0,
+ "good_pf_noveto_ref": 34347,
+ "good_pf_noveto_g": 34347,
+ "noveto_all_selected": {
+  "n": 20405,
+  "kept_both": 829,
+  "kept_ref_removed_g": 8,
+  "removed_ref_kept_g": 36,
+  "removed_both": 19532,
+  "kept_ref": 837,
+  "kept_g": 865,
+  "kept_near_ref": 292,
+  "kept_near_g": 308,
+  "kept_near_ref_by_g_near": 292,
+  "near_flag_differs": 0,
+  "agreement": 0.997844,
+  "g3b_removed_also_removed": 0.99816,
+  "g3f_ratio": 1.0548
+ },
+ "discordant_listed": 44,
+ "veto_outside_dsa_region": {
+  "n": 19889,
+  "kept_both": 880,
+  "kept_ref_removed_g": 7,
+  "removed_ref_kept_g": 36,
+  "removed_both": 18966,
+  "kept_ref": 887,
+  "kept_g": 916,
+  "kept_near_ref": 285,
+  "kept_near_g": 302,
+  "kept_near_ref_by_g_near": 285,
+  "near_flag_differs": 0,
+  "agreement": 0.997838,
+  "g3b_removed_also_removed": 0.998105,
+  "g3f_ratio": 1.0596
+ },
+ "veto_all_selected": {
+  "n": 20405,
+  "kept_both": 1348,
+  "kept_ref_removed_g": 7,
+  "removed_ref_kept_g": 36,
+  "removed_both": 19014,
+  "kept_ref": 1355,
+  "kept_g": 1384,
+  "kept_near_ref": 298,
+  "kept_near_g": 315,
+  "kept_near_ref_by_g_near": 298,
+  "near_flag_differs": 0,
+  "agreement": 0.997893,
+  "g3b_removed_also_removed": 0.99811,
+  "g3f_ratio": 1.057
+ }
+}

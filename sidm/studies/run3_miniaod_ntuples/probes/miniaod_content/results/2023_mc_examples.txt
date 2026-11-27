@@ -1,0 +1,135 @@
+event 1:1:16  displaced SA-only muon pt=232.57 eta=0.351 phi=3.075 q=-1; standalone track pt=232.57; hitPattern DT=41 CSC=0 RPC=5 stations=4; extra=available
+  recHits of the displaced standalone track (valid muon hits):
+    RPC      rawId=637567769  RPC 637567769              local x= -85.8333 y=   0.0000
+    DT       rawId=576585728  DT W+1 MB1 S07             local x=  88.5359 y= -38.7340
+    RPC      rawId=637569817  RPC 637569817              local x=  83.3810 y=   0.0000
+    RPC      rawId=637600569  RPC 637600569              local x= -34.4444 y=   0.0000
+    DT       rawId=580780032  DT W+1 MB2 S07             local x=  32.0981 y=  -9.3712
+    RPC      rawId=637633369  RPC 637633369              local x=  -1.7619 y=   0.0000
+    DT       rawId=584974336  DT W+1 MB3 S07             local x=  81.0574 y=  27.9508
+    RPC      rawId=637633401  RPC 637633401              local x= -57.7500 y=   0.0000
+    DT       rawId=589168640  DT W+1 MB4 S07             local x= 159.2589 y=   0.0000
+  nearest slimmedMuons[0] dR=0.222 pt=21.92 eta=0.507 phi=2.917 type=standalone_only matchesValid=True nMatchedStations=4
+    match rawId=576585728 DT W+1 MB1 S07             track x=  89.3248 y= -38.6563  segments: (x=88.5359 y=-38.7340 segRef)
+    match rawId=580780032 DT W+1 MB2 S07             track x=  32.3901 y=   4.0504  segments: (x=32.0981 y=-9.3712 segRef)
+    match rawId=584974336 DT W+1 MB3 S07             track x=  81.2114 y=  59.4629  segments: (x=81.0574 y=27.9508 segRef)
+    match rawId=589168640 DT W+1 MB4 S07             track x= 159.7981 y= 113.1097  segments: (x=159.2589 y=0.0000 segRef)
+    match rawId=637567769 RPC 637567769              track x= -87.0506 y= -15.0481  segments: none
+    match rawId=637569817 RPC 637569817              track x=  84.0320 y= -33.4296  segments: none
+    match rawId=637600569 RPC 637600569              track x= -34.9864 y=   0.9970  segments: none
+    match rawId=637633369 RPC 637633369              track x=  -1.6682 y=   7.5620  segments: none
+    match rawId=637633401 RPC 637633401              track x= -55.6515 y= -46.2357  segments: none
+    match rawId=637635385 RPC 637635385              track x=  35.9343 y=  45.5023  segments: none
+  -> DSA segments from recHits: DT=4 CSC=0; shared with slimmedMuons[0] by the DSAMuonTableProducer rule: DT=4 CSC=0
+  displaced muon's own chamber matches: DT W+1 MB1 S07(1 seg); DT W+1 MB2 S07(1 seg); DT W+1 MB3 S07(1 seg); DT W+1 MB4 S07(1 seg); RPC 637567769(0 seg); RPC 637569817(0 seg); RPC 637569849(0 seg); RPC 637600569(0 seg); RPC 637633369(0 seg); RPC 637633401(0 seg); RPC 637635385(0 seg)
+
+event 1:1:16  displaced SA-only muon pt=121.15 eta=1.223 phi=2.611 q=1; standalone track pt=121.15; hitPattern DT=11 CSC=12 RPC=3 stations=3; extra=available
+  recHits of the displaced standalone track (valid muon hits):
+    RPC      rawId=637633181  RPC 637633181              local x= -10.3000 y=   0.0000
+    DT       rawId=576356352  DT W+2 MB1 S06             local x=  12.4963 y=  64.8970
+    RPC      rawId=637645098  RPC 637645098              local x= -23.3415 y=   0.0000
+    CSC      rawId=604021888  CSC ME+2/2 ch16 L0         local x=  22.2243 y=  44.6193
+    CSC      rawId=604025984  CSC ME+3/2 ch16 L0         local x= -19.9387 y= 128.4003
+    RPC      rawId=637579594  RPC 637579594              local x=  18.2533 y=   0.0000
+  nearest slimmedMuons[1] dR=0.264 pt=12.25 eta=1.195 phi=2.874 type=standalone_only matchesValid=True nMatchedStations=3
+    match rawId=576356352 DT W+2 MB1 S06             track x=  12.5006 y=  65.2392  segments: (x=12.4964 y=65.9215 segRef), (x=12.4963 y=64.8970 segRef)
+    match rawId=604021888 CSC ME+2/2 ch16 L0         track x=  22.2438 y=  44.8066  segments: (x=22.2243 y=44.6193 segRef)
+    match rawId=604025984 CSC ME+3/2 ch16 L0         track x= -19.8694 y= 129.6381  segments: (x=-19.9387 y=128.4003 segRef), (x=-20.4560 y=143.8364 segRef), (x=-22.4339 y=143.5522 segRef)
+    match rawId=637579594 RPC 637579594              track x=  19.4983 y=   3.2258  segments: none
+    match rawId=637633181 RPC 637633181              track x= -10.3524 y=  20.6724  segments: none
+    match rawId=637635229 RPC 637635229              track x=   7.0157 y= -33.6513  segments: none
+    match rawId=637645066 RPC 637645066              track x=  24.2375 y= -28.8709  segments: none
+    match rawId=637645098 RPC 637645098              track x= -22.8069 y=  20.1080  segments: none
+  -> DSA segments from recHits: DT=1 CSC=2; shared with slimmedMuons[1] by the DSAMuonTableProducer rule: DT=1 CSC=2
+  displaced muon's own chamber matches: DT W+2 MB1 S06(2 seg); CSC ME+2/2 ch16 L0(1 seg); CSC ME+3/2 ch16 L0(3 seg); RPC 637579594(0 seg); RPC 637633181(0 seg); RPC 637635229(0 seg); RPC 637645066(0 seg); RPC 637645098(0 seg)
+
+event 1:1:5  displaced SA-only muon pt=99.20 eta=-0.495 phi=-2.830 q=-1; standalone track pt=99.20; hitPattern DT=23 CSC=0 RPC=4 stations=3; extra=available
+  recHits of the displaced standalone track (valid muon hits):
+    RPC      rawId=637567917  RPC 637567917              local x=  63.3778 y=   0.0000
+    DT       rawId=580943872  DT W-2 MB2 S08             local x= -63.7854 y=-100.2612
+    RPC      rawId=637569965  RPC 637569965              local x= -69.3810 y=   0.0000
+    RPC      rawId=637567949  RPC 637567949              local x=  44.0476 y=   0.0000
+    DT       rawId=585138176  DT W-2 MB3 S08             local x=-126.3833 y= -44.4603
+    RPC      rawId=637637485  RPC 637637485              local x= -68.0625 y=   0.0000
+  nearest slimmedMuons[1] dR=0.258 pt=31.37 eta=-0.717 phi=-2.698 type=standalone_only matchesValid=True nMatchedStations=3
+    match rawId=576782336 DT W-1 MB1 S08             track x=-106.7976 y=  73.2473  segments: none
+    match rawId=580943872 DT W-2 MB2 S08             track x= -62.2616 y=-127.9452  segments: (x=-63.7854 y=-100.2612 segRef)
+    match rawId=585138176 DT W-2 MB3 S08             track x=-126.0364 y= -44.4882  segments: (x=-126.3833 y=-44.4603 segRef)
+    match rawId=589070336 DT W-2 MB4 S07             track x= 170.8413 y=  65.0349  segments: (x=170.8038 y=0.0000 segRef)
+    match rawId=589332480 DT W-2 MB4 S08             track x=-209.6715 y=  36.6736  segments: none
+    match rawId=637567949 RPC 637567949              track x=  44.3923 y=  -6.0042  segments: none
+    match rawId=637569965 RPC 637569965              track x= -68.4288 y=  31.1366  segments: none
+    match rawId=637633425 RPC 637633425              track x= 101.7858 y=  -0.6149  segments: none
+    match rawId=637633457 RPC 637633457              track x=  62.3080 y= -45.0877  segments: none
+    match rawId=637635473 RPC 637635473              track x=-104.2670 y= -28.3786  segments: none
+    match rawId=637637485 RPC 637637485              track x= -68.5721 y=   6.2558  segments: none
+  -> DSA segments from recHits: DT=2 CSC=0; shared with slimmedMuons[1] by the DSAMuonTableProducer rule: DT=2 CSC=0
+  displaced muon's own chamber matches: DT W-1 MB1 S08(0 seg); DT W-2 MB2 S08(1 seg); DT W-2 MB3 S08(1 seg); DT W-2 MB4 S07(1 seg); DT W-2 MB4 S08(0 seg); RPC 637567917(0 seg); RPC 637567949(0 seg); RPC 637569965(0 seg); RPC 637633425(0 seg); RPC 637637485(0 seg)
+
+event 1:1:2  displaced SA-only muon pt=385.23 eta=-0.423 phi=1.621 q=1; standalone track pt=385.23; hitPattern DT=29 CSC=0 RPC=3 stations=3; extra=available
+  recHits of the displaced standalone track (valid muon hits):
+    RPC      rawId=637567409  RPC 637567409              local x= -31.6889 y=   0.0000
+    DT       rawId=579928064  DT W-1 MB2 S04             local x=  36.9254 y= -99.9097
+    RPC      rawId=637569457  RPC 637569457              local x=  35.4286 y=   0.0000
+    DT       rawId=584122368  DT W-1 MB3 S04             local x=  -2.2598 y= -53.9664
+    RPC      rawId=637575665  RPC 637575665              local x=  61.6667 y=   0.0000
+    DT       rawId=590675968  DT W-1 MB4 S13             local x=-136.6688 y=   0.0000
+  nearest slimmedMuons[0] dR=0.045 pt=101.09 eta=-0.420 phi=1.575 type=standalone_only matchesValid=True nMatchedStations=3
+    match rawId=579928064 DT W-1 MB2 S04             track x=  36.9191 y= -99.7226  segments: (x=36.9254 y=-99.9097 segRef), (x=36.9254 y=-96.9108 segRef)
+    match rawId=584122368 DT W-1 MB3 S04             track x=  -2.2977 y= -53.9173  segments: (x=-2.2598 y=-53.9664 segRef)
+    match rawId=590675968 DT W-1 MB4 S13             track x=-136.9427 y=  -9.2070  segments: (x=-136.6688 y=0.0000 segRef)
+    match rawId=637567409 RPC 637567409              track x= -32.7662 y=  24.4510  segments: none
+    match rawId=637567441 RPC 637567441              track x= -75.7606 y=  -2.1537  segments: none
+    match rawId=637569457 RPC 637569457              track x=  34.9182 y=  29.2301  segments: none
+    match rawId=637571537 RPC 637571537              track x=  74.2394 y=  -2.1537  segments: none
+    match rawId=637575665 RPC 637575665              track x=  62.5364 y= -46.6705  segments: none
+    match rawId=637632917 RPC 637632917              track x=  26.2628 y= -67.1382  segments: none
+  -> DSA segments from recHits: DT=3 CSC=0; shared with slimmedMuons[0] by the DSAMuonTableProducer rule: DT=3 CSC=0
+  displaced muon's own chamber matches: DT W-1 MB2 S04(2 seg); DT W-1 MB3 S04(1 seg); DT W-1 MB4 S13(1 seg); RPC 637567409(0 seg); RPC 637567441(0 seg); RPC 637569457(0 seg); RPC 637571537(0 seg); RPC 637575665(0 seg); RPC 637632917(0 seg)
+
+event 1:1:1  displaced SA-only muon pt=194.04 eta=0.301 phi=-2.154 q=-1; standalone track pt=194.04; hitPattern DT=34 CSC=0 RPC=5 stations=3; extra=available
+  recHits of the displaced standalone track (valid muon hits):
+    RPC      rawId=637568021  RPC 637568021              local x=  80.1111 y=   0.0000
+    DT       rawId=577077248  DT W+0 MB1 S09             local x= -81.7718 y= -42.9809
+    RPC      rawId=637570069  RPC 637570069              local x= -77.2500 y=   0.0000
+    RPC      rawId=637568053  RPC 637568053              local x=  28.9333 y=   0.0000
+    DT       rawId=581271552  DT W+0 MB2 S09             local x= -24.5677 y= -67.8274
+    RPC      rawId=637570101  RPC 637570101              local x= -29.5238 y=   0.0000
+    RPC      rawId=637568085  RPC 637568085              local x=  -5.2857 y=   0.0000
+    DT       rawId=585465856  DT W+0 MB3 S09             local x= -72.5436 y=-100.2001
+  nearest slimmedMuons[0] dR=0.204 pt=22.66 eta=0.162 phi=-2.304 type=standalone_only matchesValid=True nMatchedStations=3
+    match rawId=577077248 DT W+0 MB1 S09             track x= -83.2284 y= -69.7327  segments: (x=-81.7718 y=-42.9809 segRef)
+    match rawId=581271552 DT W+0 MB2 S09             track x= -25.1457 y= -82.9631  segments: (x=-24.5677 y=-67.8274 segRef)
+    match rawId=585465856 DT W+0 MB3 S09             track x= -72.6945 y=-100.2040  segments: (x=-72.5436 y=-100.2001 segRef)
+    match rawId=589660160 DT W+0 MB4 S09             track x= -61.6700 y=-117.1028  segments: none
+    match rawId=637568021 RPC 637568021              track x=  81.2177 y=   3.9684  segments: none
+    match rawId=637568053 RPC 637568053              track x=  27.9774 y=  -2.7931  segments: none
+    match rawId=637568085 RPC 637568085              track x=  -6.6727 y=  34.6745  segments: none
+    match rawId=637568117 RPC 637568117              track x=  60.8442 y=  51.7471  segments: none
+    match rawId=637570069 RPC 637570069              track x= -77.6855 y=   9.6663  segments: none
+    match rawId=637570101 RPC 637570101              track x= -28.4484 y=  22.9105  segments: none
+  -> DSA segments from recHits: DT=3 CSC=0; shared with slimmedMuons[0] by the DSAMuonTableProducer rule: DT=3 CSC=0
+  displaced muon's own chamber matches: DT W+0 MB1 S09(1 seg); DT W+0 MB2 S09(1 seg); DT W+0 MB3 S09(1 seg); RPC 637568021(0 seg); RPC 637568053(0 seg); RPC 637568085(0 seg); RPC 637570069(0 seg); RPC 637570101(0 seg)
+
+event 1:1:13  displaced SA-only muon pt=496.60 eta=1.370 phi=-2.307 q=-1; standalone track pt=496.60; hitPattern DT=0 CSC=24 RPC=4 stations=4; extra=available
+  recHits of the displaced standalone track (valid muon hits):
+    CSC      rawId=604018368  CSC ME+1/2 ch24 L0         local x=  -0.9825 y= -43.7700
+    RPC      rawId=637653382  RPC 637653382              local x=   0.0000 y=   0.0000
+    RPC      rawId=637620646  RPC 637620646              local x=   3.3443 y=   0.0000
+    CSC      rawId=604021952  CSC ME+2/2 ch24 L0         local x=  -3.3372 y=-130.0118
+    CSC      rawId=604026048  CSC ME+3/2 ch24 L0         local x=   5.6794 y= -57.1650
+    RPC      rawId=637587910  RPC 637587910              local x=  -6.3777 y=   0.0000
+    CSC      rawId=604030144  CSC ME+4/2 ch24 L0         local x=   7.3905 y=  -9.2581
+    RPC      rawId=637653482  RPC 637653482              local x=   7.2942 y=   0.0000
+  nearest slimmedMuons[0] dR=0.091 pt=27.91 eta=1.373 phi=-2.216 type=standalone_only matchesValid=True nMatchedStations=4
+    match rawId=604018368 CSC ME+1/2 ch24 L0         track x=  -0.9833 y= -43.8239  segments: (x=-0.9825 y=-43.7700 segRef)
+    match rawId=604021952 CSC ME+2/2 ch24 L0         track x=  -3.3193 y=-129.4801  segments: (x=-3.3372 y=-130.0118 segRef), (x=-5.2521 y=-130.0502 segRef)
+    match rawId=604026048 CSC ME+3/2 ch24 L0         track x=   5.7195 y= -57.7263  segments: (x=5.6794 y=-57.1650 segRef)
+    match rawId=604030144 CSC ME+4/2 ch24 L0         track x=   7.3853 y=  -9.1672  segments: (x=7.3905 y=-9.2581 segRef)
+    match rawId=637587910 RPC 637587910              track x=  -6.1294 y=  14.3803  segments: none
+    match rawId=637620646 RPC 637620646              track x=   2.8219 y= -25.6460  segments: none
+    match rawId=637653382 RPC 637653382              track x=   1.1548 y=  14.1872  segments: none
+    match rawId=637653414 RPC 637653414              track x=   2.8219 y=  26.2539  segments: none
+    match rawId=637653482 RPC 637653482              track x=   7.7977 y=  -3.2755  segments: none
+  -> DSA segments from recHits: DT=0 CSC=4; shared with slimmedMuons[0] by the DSAMuonTableProducer rule: DT=0 CSC=4
+  displaced muon's own chamber matches: CSC ME+1/2 ch24 L0(1 seg); CSC ME+2/2 ch24 L0(2 seg); CSC ME+3/2 ch24 L0(1 seg); CSC ME+4/2 ch24 L0(1 seg); RPC 637587910(0 seg); RPC 637620646(0 seg); RPC 637653382(0 seg); RPC 637653414(0 seg); RPC 637653482(0 seg)

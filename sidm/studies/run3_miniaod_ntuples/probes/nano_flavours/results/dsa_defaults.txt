@@ -1,0 +1,36 @@
+data: 300 events, 923 DSAMuon rows; events with nMuon>0 0.970
+   frac nSegments>0 0.0000 +- 0.0000   frac muonMatch1>0 0.0000 +- 0.0000   frac muonMatch1 in {0,-1} 1.0000 +- 0.0000   frac outerEta==-999 1.0000 +- 0.0000   frac trkNumHits==0 0.0823 +- 0.0090
+mc: 300 events, 670 DSAMuon rows; events with nMuon>0 0.833
+   frac nSegments>0 0.0000 +- 0.0000   frac muonMatch1>0 0.0000 +- 0.0000   frac muonMatch1 in {0,-1} 1.0000 +- 0.0000   frac outerEta==-999 1.0000 +- 0.0000   frac trkNumHits==0 0.0597 +- 0.0092
+v2: 500 events, 2037 DSAMuon rows; events with nMuon>0 0.914
+   frac nSegments>0 0.4983 +- 0.0111   frac muonMatch1>0 0.6446 +- 0.0106   frac muonMatch1 in {0,-1} 0.3554 +- 0.0106   frac outerEta==-999 0.0000 +- 0.0000   frac trkNumHits==0 0.0221 +- 0.0033
+EXO-added columns with a single value in a MiniAOD-based output (entries, distinct values, value) per file:
+   DSAMuon_muonMatch5 {'data': (923, 2, -1.0), 'mc': (670, 1, -1.0), 'v2': (2037, 2, -1.0)}
+   DSAMuon_muonMatch5idx {'data': (923, 2, -1.0), 'mc': (670, 1, -1.0), 'v2': (2037, 4, -1.0)}
+   DSAMuon_nCSCSegments {'data': (923, 1, 0.0), 'mc': (670, 1, 0.0), 'v2': (2037, 5, 0.0)}
+   DSAMuon_nDTSegments {'data': (923, 1, 0.0), 'mc': (670, 1, 0.0), 'v2': (2037, 5, 0.0)}
+   DSAMuon_nSegments {'data': (923, 1, 0.0), 'mc': (670, 1, 0.0), 'v2': (2037, 5, 0.0)}
+   DSAMuon_outerEta {'data': (923, 1, -999.0), 'mc': (670, 1, -999.0), 'v2': (2037, 2037, -3.7843503952026367)}
+   DSAMuon_outerPhi {'data': (923, 1, -999.0), 'mc': (670, 1, -999.0), 'v2': (2037, 2036, -3.1406350135803223)}
+   DispJetElectronTrk_IVF_trackelid {'data': (116, 3, 0.0), 'mc': (6, 1, 0.0), 'v2': (27, 1, 0.0)}
+   DispJetElectronTrk_IVF_trackvtxid {'data': (116, 4, 0.0), 'mc': (6, 1, 0.0), 'v2': (27, 1, 0.0)}
+   DispJetElectronVtx_IVF_elid {'data': (30, 3, 0.0), 'mc': (2, 1, 0.0), 'v2': (11, 1, 0.0)}
+   DispJetElectron_idx {'data': (44, 3, 0.0), 'mc': (11, 1, 0.0), 'v2': (28, 2, 0.0)}
+   ElectronVertexRefittedTracks_chi2 {'data': (26, 1, 0.0), 'mc': (4, 1, 0.0), 'v2': (4, 1, 0.0)}
+   ElectronVertexRefittedTracks_ndof {'data': (26, 1, 0.0), 'mc': (4, 1, 0.0), 'v2': (4, 1, 0.0)}
+   ElectronVertexRefittedTracks_normChi2 {'data': (26, 1, nan), 'mc': (4, 1, nan), 'v2': (4, 1, nan)}
+   ElectronVertex_dcaStatus {'data': (13, 1, 1.0), 'mc': (2, 1, 1.0), 'v2': (2, 1, 1.0)}
+   ElectronVertex_hitsInFrontOfVert1 {'data': (13, 3, 0.0), 'mc': (2, 1, 0.0), 'v2': (2, 1, 0.0)}
+   ElectronVertex_hitsInFrontOfVert2 {'data': (13, 2, 0.0), 'mc': (2, 1, 0.0), 'v2': (2, 1, 0.0)}
+   ElectronVertex_isValid {'data': (13, 1, 1.0), 'mc': (2, 1, 1.0), 'v2': (2, 1, 1.0)}
+   ElectronVertex_missHitsAfterVert1 {'data': (13, 4, 0.0), 'mc': (2, 1, 0.0), 'v2': (2, 1, 0.0)}
+   ElectronVertex_ndof {'data': (13, 1, 1.0), 'mc': (2, 1, 1.0), 'v2': (2, 1, 1.0)}
+   ElectronVertex_originalElectronIdx1 {'data': (13, 2, 0.0), 'mc': (2, 1, 0.0), 'v2': (2, 1, 0.0)}
+   ElectronVertex_originalElectronIdx2 {'data': (13, 2, 1.0), 'mc': (2, 1, 1.0), 'v2': (2, 1, 1.0)}
+   ElectronVertex_refittedTrackIdx1 {'data': (13, 3, 0.0), 'mc': (2, 1, 0.0), 'v2': (2, 1, 0.0)}
+   ElectronVertex_refittedTrackIdx2 {'data': (13, 3, 1.0), 'mc': (2, 1, 1.0), 'v2': (2, 1, 1.0)}
+   ElectronVertex_t {'data': (13, 1, 0.0), 'mc': (2, 1, 0.0), 'v2': (2, 1, 0.0)}
+   ElectronVertex_tErr {'data': (13, 1, 0.0), 'mc': (2, 1, 0.0), 'v2': (2, 1, 0.0)}
+   Muon_jetFatIdx {'data': (536, 3, -1.0), 'mc': (443, 1, -1.0), 'v2': (1505, 2, -1.0)}
+   Muon_trkNumPixelHits {'data': (536, 1, -1.0), 'mc': (443, 1, -1.0), 'v2': (1505, 1, -1.0)}
+   Muon_trkNumTrkLayers {'data': (536, 1, -1.0), 'mc': (443, 1, -1.0), 'v2': (1505, 1, -1.0)}

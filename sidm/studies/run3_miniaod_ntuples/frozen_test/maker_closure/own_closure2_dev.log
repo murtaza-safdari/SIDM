@@ -1,0 +1,106 @@
+== S1: maker 1 file(s), 2110 branches; evaluator 45 branches
+events: maker 300 (distinct 300), evaluator 300 (distinct 300)
+joined 300; maker only 0; evaluator only 0
+events with unequal DSA or PF muon counts: 0
+DSA muons 1279 (pt > 10 and |eta| < 2.4: 860); DSA kinematics unequal 0; PF muons 962, PF pt unequal 0
+slots or nSegments unequal to the successor columns: 0 (selected 0)
+control, unequal to the fixed-window columns:        76 (selected 7)
+evaluator: DSA outer direction of G against G2 columns, largest difference 0
+evaluator: PF outer direction, G columns unequal to successor columns for 0 PF muons
+outer direction, maker against evaluator: DSA unequal 1, largest 1.19e-07, above 1e-6: 0, NaN on one side only 0; PF unequal 1, largest 4.66e-10, above 1e-6: 0, NaN on one side only 0
+dR_outer over 4336 (DSA muon, slot) pairs: on the other side of 0.1 with the maker's directions: 0; closest evaluator dR_outer to 0.1: 3.36e-05; slot index outside the PF list: 0
+RESULT S1: equal
+rc=0
+== s2a: maker 1 file(s), 2125 branches; evaluator 45 branches
+events: maker 3973 (distinct 3973), evaluator 3973 (distinct 3973)
+joined 3973; maker only 0; evaluator only 0
+events with unequal DSA or PF muon counts: 0
+DSA muons 13240 (pt > 10 and |eta| < 2.4: 7477); DSA kinematics unequal 0; PF muons 8761, PF pt unequal 0
+slots or nSegments unequal to the successor columns: 0 (selected 0)
+control, unequal to the fixed-window columns:        796 (selected 40)
+evaluator: DSA outer direction of G against G2 columns, largest difference 0
+evaluator: PF outer direction, G columns unequal to successor columns for 0 PF muons
+outer direction, maker against evaluator: DSA unequal 39, largest 2.38e-07, above 1e-6: 0, NaN on one side only 0; PF unequal 10, largest 1.19e-07, above 1e-6: 0, NaN on one side only 0
+dR_outer over 32699 (DSA muon, slot) pairs: on the other side of 0.1 with the maker's directions: 0; closest evaluator dR_outer to 0.1: 3.71e-05; slot index outside the PF list: 0
+RESULT s2a: equal
+rc=0
+== s2b: maker 1 file(s), 2125 branches; evaluator 45 branches
+events: maker 4178 (distinct 4178), evaluator 4178 (distinct 4178)
+joined 4178; maker only 0; evaluator only 0
+events with unequal DSA or PF muon counts: 0
+DSA muons 11419 (pt > 10 and |eta| < 2.4: 5689); DSA kinematics unequal 0; PF muons 6956, PF pt unequal 0
+slots or nSegments unequal to the successor columns: 0 (selected 0)
+control, unequal to the fixed-window columns:        736 (selected 30)
+evaluator: DSA outer direction of G against G2 columns, largest difference 0
+evaluator: PF outer direction, G columns unequal to successor columns for 0 PF muons
+outer direction, maker against evaluator: DSA unequal 31, largest 2.38e-07, above 1e-6: 0, NaN on one side only 0; PF unequal 4, largest 1.19e-07, above 1e-6: 0, NaN on one side only 0
+dR_outer over 22677 (DSA muon, slot) pairs: on the other side of 0.1 with the maker's directions: 0; closest evaluator dR_outer to 0.1: 1.48e-05; slot index outside the PF list: 0
+RESULT s2b: equal
+rc=0
+== Muon0_2024D: maker 1 file(s), 2736 branches; evaluator 45 branches
+events: maker 10476 (distinct 10476), evaluator 10476 (distinct 10476)
+joined 10476; maker only 0; evaluator only 0
+events with unequal DSA or PF muon counts: 0
+DSA muons 27024 (pt > 10 and |eta| < 2.4: 12999); DSA kinematics unequal 0; PF muons 16741, PF pt unequal 0
+slots or nSegments unequal to the successor columns: 0 (selected 0)
+control, unequal to the fixed-window columns:        2093 (selected 108)
+evaluator: DSA outer direction of G against G2 columns, largest difference 0
+evaluator: PF outer direction, G columns unequal to successor columns for 0 PF muons
+outer direction, maker against evaluator: DSA unequal 114, largest 2.38e-07, above 1e-6: 0, NaN on one side only 0; PF unequal 24, largest 2.38e-07, above 1e-6: 0, NaN on one side only 0
+dR_outer over 48952 (DSA muon, slot) pairs: on the other side of 0.1 with the maker's directions: 0; closest evaluator dR_outer to 0.1: 3.14e-05; slot index outside the PF list: 0
+RESULT Muon0_2024D: equal
+rc=0
+== Muon_2022D: maker 2 file(s), 1857 branches; evaluator 45 branches
+events: maker 22065 (distinct 22065), evaluator 22065 (distinct 22065)
+joined 22065; maker only 0; evaluator only 0
+events with unequal DSA or PF muon counts: 0
+DSA muons 60191 (pt > 10 and |eta| < 2.4: 27966); DSA kinematics unequal 0; PF muons 38192, PF pt unequal 0
+slots or nSegments unequal to the successor columns: 0 (selected 0)
+control, unequal to the fixed-window columns:        5519 (selected 278)
+evaluator: DSA outer direction of G against G2 columns, largest difference 0
+evaluator: PF outer direction, G columns unequal to successor columns for 0 PF muons
+outer direction, maker against evaluator: DSA unequal 199, largest 4.77e-07, above 1e-6: 0, NaN on one side only 0; PF unequal 57, largest 2.38e-07, above 1e-6: 0, NaN on one side only 0
+dR_outer over 116183 (DSA muon, slot) pairs: on the other side of 0.1 with the maker's directions: 0; closest evaluator dR_outer to 0.1: 1.24e-06; slot index outside the PF list: 0
+RESULT Muon_2022D: equal
+rc=0
+== Muon0_2023C: maker 2 file(s), 1935 branches; evaluator 45 branches
+events: maker 23556 (distinct 23556), evaluator 23556 (distinct 23556)
+joined 23556; maker only 0; evaluator only 0
+events with unequal DSA or PF muon counts: 0
+DSA muons 69490 (pt > 10 and |eta| < 2.4: 30319); DSA kinematics unequal 0; PF muons 43783, PF pt unequal 0
+slots or nSegments unequal to the successor columns: 0 (selected 0)
+control, unequal to the fixed-window columns:        6264 (selected 281)
+evaluator: DSA outer direction of G against G2 columns, largest difference 0
+evaluator: PF outer direction, G columns unequal to successor columns for 0 PF muons
+outer direction, maker against evaluator: DSA unequal 281, largest 2.38e-07, above 1e-6: 0, NaN on one side only 0; PF unequal 71, largest 2.38e-07, above 1e-6: 0, NaN on one side only 0
+dR_outer over 143489 (DSA muon, slot) pairs: on the other side of 0.1 with the maker's directions: 0; closest evaluator dR_outer to 0.1: 7.98e-06; slot index outside the PF list: 0
+RESULT Muon0_2023C: equal
+rc=0
+== controls (each must end NOT equal, rc=1)
+== Muon_2022D_control_window_scale_30: maker 2 file(s), 1857 branches; evaluator 45 branches
+events: maker 22065 (distinct 22065), evaluator 22065 (distinct 22065)
+joined 22065; maker only 0; evaluator only 0
+events with unequal DSA or PF muon counts: 0
+DSA muons 60191 (pt > 10 and |eta| < 2.4: 27966); DSA kinematics unequal 0; PF muons 38192, PF pt unequal 0
+slots or nSegments unequal to the successor columns: 1257 (selected 207)
+control, unequal to the fixed-window columns:        6163 (selected 453)
+evaluator: DSA outer direction of G against G2 columns, largest difference 0
+evaluator: PF outer direction, G columns unequal to successor columns for 0 PF muons
+outer direction, maker against evaluator: DSA unequal 199, largest 4.77e-07, above 1e-6: 0, NaN on one side only 0; PF unequal 57, largest 2.38e-07, above 1e-6: 0, NaN on one side only 0
+dR_outer over 116183 (DSA muon, slot) pairs: on the other side of 0.1 with the maker's directions: 0; closest evaluator dR_outer to 0.1: 1.24e-06; slot index outside the PF list: 0
+RESULT Muon_2022D_control_window_scale_30: NOT equal (slots or nSegments)
+rc=1
+== Muon_2022D_control_one_file_left_out: maker 1 file(s), 1857 branches; evaluator 45 branches
+events: maker 11033 (distinct 11033), evaluator 22065 (distinct 22065)
+joined 11033; maker only 0; evaluator only 11032
+events with unequal DSA or PF muon counts: 0
+DSA muons 30124 (pt > 10 and |eta| < 2.4: 13972); DSA kinematics unequal 0; PF muons 19040, PF pt unequal 0
+slots or nSegments unequal to the successor columns: 0 (selected 0)
+control, unequal to the fixed-window columns:        2756 (selected 141)
+evaluator: DSA outer direction of G against G2 columns, largest difference 0
+evaluator: PF outer direction, G columns unequal to successor columns for 0 PF muons
+outer direction, maker against evaluator: DSA unequal 100, largest 4.77e-07, above 1e-6: 0, NaN on one side only 0; PF unequal 29, largest 2.38e-07, above 1e-6: 0, NaN on one side only 0
+dR_outer over 57964 (DSA muon, slot) pairs: on the other side of 0.1 with the maker's directions: 0; closest evaluator dR_outer to 0.1: 4.19e-05; slot index outside the PF list: 0
+RESULT Muon_2022D_control_one_file_left_out: NOT equal (evaluator-only events)
+rc=1
+OWN CLOSURE 2 DEV END 21:35:02

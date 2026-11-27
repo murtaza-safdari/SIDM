@@ -1,0 +1,116 @@
+TP1 event 2, DSA 3: pT 115.35, (eta, phi) (0.267, 2.562)
+  generated muons within 0.5 of the DSA direction: pT 55.0 (0.272, 2.578) Lxy 19.5 cm, dR 0.02; pT 155.0 (0.266, 2.570) Lxy 19.5 cm, dR 0.01
+  reference nSeg 2 -> removed
+      PF muon 2 (pT    6.17, good 1): shared 1, fraction 0.50, dR_outer 0.068 -> fails
+      PF muon 1 (pT    6.32, good 1): shared 0, fraction 0.00, dR_outer 3.140 -> passes
+      PF muon 0 (pT   55.73, good 1): shared 0, fraction 0.00, dR_outer 0.063 -> passes
+  G         nSeg 2 -> kept
+      PF muon 2 (pT    6.17, good 1): shared 1, fraction 0.50, dR_outer 0.156 -> passes
+      PF muon 1 (pT    6.32, good 1): shared 0, fraction 0.00, dR_outer 3.136 -> passes
+      PF muon 0 (pT   55.73, good 1): shared 0, fraction 0.00, dR_outer 0.061 -> passes
+      segments of PF muon 2 in DSA hit stations, (dx, dy) cm, * = inside G's window: DT1 (-0.07, -0.15)*; DT1 (18.57, -0.16)
+TA1 event 68, DSA 1: pT 13.00, (eta, phi) (1.836, -1.752)
+  generated muons within 0.5 of the DSA direction: pT 119.8 (1.840, -1.609) Lxy 21.6 cm, dR 0.14; pT 217.5 (1.840, -1.609) Lxy 21.6 cm, dR 0.14
+  reference nSeg 3 -> kept
+      PF muon 1 (pT  120.88, good 1): shared 1, fraction 0.33, dR_outer 0.055 -> passes
+      PF muon 2 (pT   87.60, good 1): shared 0, fraction 0.00, dR_outer 3.650 -> passes
+      PF muon 0 (pT  204.84, good 1): shared 0, fraction 0.00, dR_outer 3.612 -> passes
+  G         nSeg 3 -> removed
+      PF muon 1 (pT  120.88, good 1): shared 2, fraction 0.67, dR_outer 0.033 -> fails
+      PF muon 2 (pT   87.60, good 1): shared 0, fraction 0.00, dR_outer 3.638 -> passes
+      PF muon 0 (pT  204.84, good 1): shared 0, fraction 0.00, dR_outer 3.600 -> passes
+      segments of PF muon 1 in DSA hit stations, (dx, dy) cm, * = inside G's window: CSC1 (-2.02, -1.63)*; CSC1 (0.00, -0.72)*; CSC2 (-3.75, -0.07); CSC2 (-4.01, -4.47); CSC2 (-3.47, 8.65); CSC2 (-4.61, 7.41); CSC2 (-1.99, 4.34)*; CSC3 (3.68, -0.52)
+TA1 event 137, DSA 3: pT 57.38, (eta, phi) (-0.236, -2.115)
+  generated muons within 0.5 of the DSA direction: pT 142.5 (-0.340, -2.156) Lxy 29.0 cm, dR 0.11; pT 261.0 (-0.340, -2.156) Lxy 29.0 cm, dR 0.11
+  reference nSeg 3 -> removed
+      PF muon 0 (pT  157.72, good 1): shared 3, fraction 1.00, dR_outer 0.107 -> fails
+      PF muon 2 (pT    6.02, good 1): shared 0, fraction 0.00, dR_outer 1.990 -> passes
+      PF muon 1 (pT   75.74, good 1): shared 0, fraction 0.00, dR_outer 3.439 -> passes
+  G         nSeg 3 -> kept
+      PF muon 0 (pT  157.72, good 1): shared 2, fraction 0.67, dR_outer 0.137 -> passes
+      PF muon 2 (pT    6.02, good 1): shared 0, fraction 0.00, dR_outer 1.963 -> passes
+      PF muon 1 (pT   75.74, good 1): shared 0, fraction 0.00, dR_outer 3.441 -> passes
+      segments of PF muon 0 in DSA hit stations, (dx, dy) cm, * = inside G's window: DT1 (0.09, -0.00)*; DT2 (0.17, 8.15); DT4 (0.07, nan)*
+TA1 event 176, DSA 2: pT 139.27, (eta, phi) (-1.726, -1.551)
+  generated muons within 0.5 of the DSA direction: pT 112.0 (-1.723, -1.539) Lxy 60.0 cm, dR 0.01; pT 346.0 (-1.723, -1.539) Lxy 60.0 cm, dR 0.01
+  reference nSeg 3 -> kept
+      PF muon 2 (pT   67.36, good 1): shared 1, fraction 0.33, dR_outer 0.009 -> passes
+      PF muon 1 (pT   96.37, good 1): shared 0, fraction 0.00, dR_outer 3.305 -> passes
+      PF muon 0 (pT  297.91, good 0): shared 0, fraction 0.00, dR_outer 3.274 -> passes (ignored: PF muon not good)
+  G         nSeg 3 -> removed
+      PF muon 2 (pT   67.36, good 1): shared 2, fraction 0.67, dR_outer 0.009 -> fails
+      PF muon 1 (pT   96.37, good 1): shared 0, fraction 0.00, dR_outer 3.305 -> passes
+      PF muon 0 (pT  297.91, good 0): shared 0, fraction 0.00, dR_outer 3.274 -> passes (ignored: PF muon not good)
+      segments of PF muon 2 in DSA hit stations, (dx, dy) cm, * = inside G's window: CSC1 (-0.03, -0.29)*; CSC1 (1.67, -1.24)*; CSC1 (1.76, -4.09)*; CSC1 (0.20, -6.69); CSC1 (0.83, -7.42); CSC1 (0.50, -3.82)*; CSC2 (3.23, 0.01); CSC2 (2.78, -3.38)*; CSC4 (-4.22, -0.09)
+TB1 event 36, DSA 1: pT 12.43, (eta, phi) (0.401, 0.468)
+  generated muons within 0.5 of the DSA direction: pT 163.5 (0.406, 0.791) Lxy 47.6 cm, dR 0.32; pT 301.0 (0.406, 0.791) Lxy 47.6 cm, dR 0.32
+  reference nSeg 3 -> removed
+      PF muon 0 (pT  123.83, good 1): shared 3, fraction 1.00, dR_outer 0.027 -> fails
+      PF muon 1 (pT    6.00, good 1): shared 0, fraction 0.00, dR_outer 2.588 -> passes
+  G         nSeg 3 -> kept
+      PF muon 0 (pT  123.83, good 1): shared 1, fraction 0.33, dR_outer 0.083 -> passes
+      PF muon 1 (pT    6.00, good 1): shared 0, fraction 0.00, dR_outer 2.749 -> passes
+      segments of PF muon 0 in DSA hit stations, (dx, dy) cm, * = inside G's window: DT1 (0.05, -0.10)*; DT3 (-4.20, 1.17); DT4 (-11.48, nan)
+TB1 event 189, DSA 1: pT 67.16, (eta, phi) (-1.902, 2.090)
+  generated muons within 0.5 of the DSA direction: pT 60.8 (-1.891, 2.055) Lxy 37.8 cm, dR 0.04; pT 177.0 (-1.891, 2.055) Lxy 37.8 cm, dR 0.04
+  reference nSeg 4 -> kept
+      PF muon 0 (pT  105.83, good 1): shared 1, fraction 0.25, dR_outer 0.032 -> passes
+      PF muon 1 (pT    5.17, good 1): shared 0, fraction 0.00, dR_outer 4.488 -> passes
+  G         nSeg 4 -> removed
+      PF muon 0 (pT  105.83, good 1): shared 2, fraction 0.50, dR_outer 0.027 -> fails
+      PF muon 1 (pT    5.17, good 1): shared 0, fraction 0.00, dR_outer 4.499 -> passes
+      segments of PF muon 0 in DSA hit stations, (dx, dy) cm, * = inside G's window: CSC1 (0.01, 0.40)*; CSC1 (2.65, -1.13)*; CSC2 (2.04, -0.30)*; CSC2 (4.78, -0.30); CSC3 (-5.63, -0.68); CSC4 (-6.66, 0.39)
+TP2 event 123, DSA 1: pT 186.91, (eta, phi) (-1.335, -1.219)
+  generated muons within 0.5 of the DSA direction: pT 223.0 (-1.340, -1.227) Lxy 53.1 cm, dR 0.01; pT 241.0 (-1.336, -1.227) Lxy 53.1 cm, dR 0.01
+  reference nSeg 4 -> kept
+      PF muon 0 (pT  353.51, good 1): shared 1, fraction 0.25, dR_outer 0.003 -> passes
+      PF muon 1 (pT  191.37, good 1): shared 0, fraction 0.00, dR_outer 3.128 -> passes
+  G         nSeg 4 -> removed
+      PF muon 0 (pT  353.51, good 1): shared 2, fraction 0.50, dR_outer 0.003 -> fails
+      PF muon 1 (pT  191.37, good 1): shared 0, fraction 0.00, dR_outer 3.130 -> passes
+      segments of PF muon 0 in DSA hit stations, (dx, dy) cm, * = inside G's window: CSC1 (-3.79, -0.05); CSC1 (-0.00, -0.05)*; CSC2 (-2.82, 0.07)*; CSC2 (-5.03, 0.66); CSC3 (5.81, 0.37); CSC4 (6.33, -0.33)
+TP2 event 143, DSA 1: pT 168.67, (eta, phi) (-0.288, -1.869)
+  generated muons within 0.5 of the DSA direction: pT 353.0 (-0.279, -1.879) Lxy 53.4 cm, dR 0.01; pT 155.5 (-0.278, -1.875) Lxy 53.4 cm, dR 0.01
+  reference nSeg 2 -> removed
+      PF muon 2 (pT   43.60, good 0): shared 2, fraction 1.00, dR_outer 0.009 -> fails (ignored: PF muon not good)
+      PF muon 0 (pT  392.98, good 1): shared 1, fraction 0.50, dR_outer 0.033 -> fails
+      PF muon 1 (pT   94.31, good 1): shared 0, fraction 0.00, dR_outer 2.872 -> passes
+  G         nSeg 2 -> kept
+      PF muon 2 (pT   43.60, good 0): shared 2, fraction 1.00, dR_outer 0.018 -> fails (ignored: PF muon not good)
+      PF muon 0 (pT  392.98, good 1): shared 1, fraction 0.50, dR_outer 0.138 -> passes
+      PF muon 1 (pT   94.31, good 1): shared 0, fraction 0.00, dR_outer 2.870 -> passes
+      segments of PF muon 0 in DSA hit stations, (dx, dy) cm, * = inside G's window: DT3 (0.01, -0.01)*
+      segments of PF muon 2 in DSA hit stations, (dx, dy) cm, * = inside G's window: DT3 (0.01, -0.01)*; DT4 (0.02, nan)*
+TA2 event 43, DSA 0: pT 26.36, (eta, phi) (1.642, -0.706)
+  generated muons within 0.5 of the DSA direction: pT 216.5 (1.645, -0.621) Lxy 59.8 cm, dR 0.09; pT 257.0 (1.645, -0.623) Lxy 59.8 cm, dR 0.08
+  reference nSeg 4 -> kept
+      PF muon 2 (pT   51.95, good 1): shared 1, fraction 0.25, dR_outer 0.014 -> passes
+      PF muon 1 (pT  154.95, good 1): shared 0, fraction 0.00, dR_outer 3.211 -> passes
+      PF muon 0 (pT  285.26, good 0): shared 0, fraction 0.00, dR_outer 3.207 -> passes (ignored: PF muon not good)
+  G         nSeg 5 -> removed
+      PF muon 2 (pT   51.95, good 1): shared 2, fraction 0.40, dR_outer 0.024 -> fails
+      PF muon 1 (pT  154.95, good 1): shared 0, fraction 0.00, dR_outer 3.210 -> passes
+      PF muon 0 (pT  285.26, good 0): shared 0, fraction 0.00, dR_outer 3.183 -> passes (ignored: PF muon not good)
+      segments of PF muon 2 in DSA hit stations, (dx, dy) cm, * = inside G's window: CSC1 (1.12, 0.36)*; CSC2 (2.35, -179.78); CSC3 (-1.71, -0.20)*
+TA2 event 131, DSA 0: pT 13.42, (eta, phi) (1.930, 0.740)
+  generated muons within 0.5 of the DSA direction: pT 74.5 (1.914, 0.826) Lxy 6.6 cm, dR 0.09; pT 45.5 (1.918, 0.828) Lxy 6.6 cm, dR 0.09
+  reference nSeg 4 -> kept
+      PF muon 2 (pT   46.50, good 1): shared 3, fraction 0.75, dR_outer 0.382 -> passes
+      PF muon 1 (pT   60.19, good 1): shared 0, fraction 0.00, dR_outer 4.370 -> passes
+      PF muon 0 (pT  181.97, good 0): shared 0, fraction 0.00, dR_outer 4.381 -> passes (ignored: PF muon not good)
+  G         nSeg 4 -> removed
+      PF muon 2 (pT   46.50, good 1): shared 4, fraction 1.00, dR_outer 0.023 -> fails
+      PF muon 1 (pT   60.19, good 1): shared 0, fraction 0.00, dR_outer 4.481 -> passes
+      PF muon 0 (pT  181.97, good 0): shared 0, fraction 0.00, dR_outer 4.461 -> passes (ignored: PF muon not good)
+      segments of PF muon 2 in DSA hit stations, (dx, dy) cm, * = inside G's window: CSC1 (0.00, 0.02)*; CSC1 (0.44, -17.38); CSC2 (-0.30, 0.09)*; CSC3 (-0.06, 0.61)*; CSC4 (-0.07, -1.97)*; CSC4 (1.12, -3.48)*
+TA2 event 190, DSA 1: pT 20.79, (eta, phi) (-1.795, 1.413)
+  generated muons within 0.5 of the DSA direction: pT 346.0 (-1.797, 1.492) Lxy 36.9 cm, dR 0.08; pT 134.5 (-1.797, 1.496) Lxy 36.9 cm, dR 0.08
+  reference nSeg 3 -> kept
+      PF muon 1 (pT   91.16, good 1): shared 1, fraction 0.33, dR_outer 0.030 -> passes
+      PF muon 0 (pT  109.96, good 1): shared 0, fraction 0.00, dR_outer 3.157 -> passes
+  G         nSeg 3 -> removed
+      PF muon 1 (pT   91.16, good 1): shared 3, fraction 1.00, dR_outer 0.018 -> fails
+      PF muon 0 (pT  109.96, good 1): shared 0, fraction 0.00, dR_outer 3.149 -> passes
+      segments of PF muon 1 in DSA hit stations, (dx, dy) cm, * = inside G's window: CSC1 (-1.06, -0.59)*; CSC1 (-0.00, -0.51)*; CSC1 (-2.09, -4.00)*; CSC2 (2.72, -0.02)*; CSC2 (1.09, -0.18)*; CSC3 (-2.75, 0.01)*
+
+control: 11 of 11 muons reproduce the recorded reference and G decisions

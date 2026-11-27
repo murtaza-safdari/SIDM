@@ -1,0 +1,43 @@
+== DY2022_maker_vs_centralNanoAODv15: events A 743, B 757860, common 743; B entries read 743
+branches: A 2128, B 2025, common (without the three keys) 2022, only A 103, only B 0
+  only A by prefix: DSAMuon 46, GenPart 6, Muon 44, TrackGenJetAK4Njets10 1, TrackGenJetAK4Njets2 1, TrackGenJetAK4Njets5 1, TrackGenJetSoftActivityHT10 1, TrackGenJetSoftActivityHT2 1, TrackGenJetSoftActivityHT5 1, nDSAMuon 1
+compared 2022 branches, 1793938 values: equal 1985, unequal 37
+  unequal by prefix: CorrT1METJet 1, FatJet 13, GenIsolatedPhoton 1, GenProton 5, Jet 11, TrackGenJetAK4 3, boostedTau 1, nGenProton 1, nTrackGenJetAK4 1
+  CorrT1METJet_area: values, differing 11 of 1213, largest |a-b| 0.03979
+  FatJet_particleNet_QCD: values, differing 2 of 8, largest |a-b| 0.0004883
+  FatJet_particleNet_QCD0HF: values, differing 2 of 8, largest |a-b| 0.0009766
+  FatJet_particleNet_QCD1HF: values, differing 1 of 8, largest |a-b| 0.002075
+  FatJet_particleNet_QCD2HF: values, differing 1 of 8, largest |a-b| 3.052e-05
+  FatJet_particleNet_WVsQCD: values, differing 2 of 8, largest |a-b| 0.001404
+  FatJet_particleNet_XbbVsQCD: values, differing 2 of 8, largest |a-b| 4.196e-05
+  FatJet_particleNet_XccVsQCD: values, differing 2 of 8, largest |a-b| 9.155e-05
+  FatJet_particleNet_XggVsQCD: values, differing 2 of 8, largest |a-b| 0.0004883
+  FatJet_particleNet_XqqVsQCD: values, differing 2 of 8, largest |a-b| 0.001587
+  FatJet_particleNet_XteVsQCD: values, differing 2 of 8, largest |a-b| 1.863e-08
+  FatJet_particleNet_XtmVsQCD: values, differing 2 of 8, largest |a-b| 1.071e-07
+  FatJet_particleNet_XttVsQCD: values, differing 2 of 8, largest |a-b| 1.08e-07
+  FatJet_particleNet_massCorr: values, differing 2 of 8, largest |a-b| 0.001953
+  GenIsolatedPhoton_mass: values, differing 5 of 19, largest |a-b| 7.001e-08
+  GenProton_isPU: structure, differing -1 of -1, largest |a-b| nan
+  GenProton_px: structure, differing -1 of -1, largest |a-b| nan
+  GenProton_py: structure, differing -1 of -1, largest |a-b| nan
+  GenProton_pz: structure, differing -1 of -1, largest |a-b| nan
+  GenProton_vz: structure, differing -1 of -1, largest |a-b| nan
+  Jet_PNetRegPtRawCorr: values, differing 48 of 1992, largest |a-b| 0.01465
+  Jet_PNetRegPtRawCorrNeutrino: values, differing 20 of 1992, largest |a-b| 0.006836
+  Jet_PNetRegPtRawRes: values, differing 80 of 1992, largest |a-b| 0.006836
+  Jet_area: values, differing 25 of 1992, largest |a-b| 0.07959
+  Jet_btagPNetB: values, differing 89 of 1992, largest |a-b| 0.02075
+  Jet_btagPNetCvB: values, differing 73 of 1992, largest |a-b| 0.021
+  Jet_btagPNetCvL: values, differing 72 of 1992, largest |a-b| 0.02795
+  Jet_btagPNetCvNotB: values, differing 90 of 1992, largest |a-b| 0.02795
+  Jet_btagPNetQvG: values, differing 90 of 1992, largest |a-b| 0.01514
+  Jet_btagPNetTauVJet: values, differing 99 of 1992, largest |a-b| 0.01318
+  Jet_mass: values, differing 1 of 1992, largest |a-b| 1.643e-06
+  TrackGenJetAK4_eta: structure, differing -1 of -1, largest |a-b| nan
+  TrackGenJetAK4_phi: structure, differing -1 of -1, largest |a-b| nan
+  TrackGenJetAK4_pt: structure, differing -1 of -1, largest |a-b| nan
+  boostedTau_rawBoostedDeepTauRunIIv2p0VSmu: values, differing 1 of 115, largest |a-b| 1.192e-07
+  nGenProton: values, differing 466 of 743, largest |a-b| 5
+  nTrackGenJetAK4: values, differing 635 of 743, largest |a-b| 8
+Muon_ branches in common 77, unequal 0

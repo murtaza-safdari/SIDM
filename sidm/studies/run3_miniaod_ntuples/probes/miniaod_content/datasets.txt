@@ -1,0 +1,9 @@
+2024 data /Muon0/Run2024F-MINIv6NANOv15-v1/MINIAOD
+2024 data_prompt /Muon0/Run2024F-PromptReco-v1/MINIAOD
+2024 mc /HTo2LongLivedTo2Mu2Jets_Par-MH-1000-MFF-150-Ctau-1000mm_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v4/MINIAODSIM
+2023 data /Muon0/Run2023C-22Sep2023_v4-v1/MINIAOD
+2023 mc /HTo2LongLivedTo2mu2jets_MH-1000_MFF-150_CTau-1000mm_TuneCP5_13p6TeV_pythia8/Run3Summer23MiniAODv4-130X_mcRun3_2023_realistic_v15-v2/MINIAODSIM
+2022 data /Muon/Run2022D-22Sep2023-v1/MINIAOD
+2022 mc /HTo2LongLivedTo2mu2jets_MH-1000_MFF-150_CTau-1000mm_TuneCP5_13p6TeV_pythia8/Run3Summer22EEMiniAODv4-130X_mcRun3_2022_realistic_postEE_v6-v2/MINIAODSIM
+2018 data /DoubleMuon/Run2018D-UL2018_MiniAODv2-v1/MINIAOD
+2018 mc /DYJetsToMuMu_M-50_TuneCP5_13TeV-amcatnloFXFX-pythia8/RunIISummer20UL18MiniAODv2-106X_upgrade2018_realistic_v16_L1v1-v2/MINIAODSIM

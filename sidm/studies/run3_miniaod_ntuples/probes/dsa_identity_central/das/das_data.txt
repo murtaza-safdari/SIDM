@@ -1,0 +1,89 @@
+### query: dataset=/Muon0/Run2024*/AOD
+AOD /Muon0/Run2024A-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon0/Run2024B-PromptReco-v1/AOD | sites: T1_DE_KIT_Disk T1_FR_CCIN2P3_Tape T1_IT_CNAF_Disk T1_RU_JINR_Disk T2_ES_CIEMAT T2_FR_IPHC 
+AOD /Muon0/Run2024C-2024CDEReprocessing-v1/AOD | sites: T1_DE_KIT_Disk T1_FR_CCIN2P3_Disk T1_IT_CNAF_Disk T1_IT_CNAF_Tape T1_US_FNAL_Disk T2_BR_SPRACE T2_CH_CERN T2_CH_CSCS T2_CN_Beijing T2_DE_DESY T2_DE_RWTH T2_ES_CIEMAT T2_FR_GRIF T2_FR_GRIF_LLR T2_IT_Bari T2_IT_Legnaro T2_IT_Pisa T2_KR_KISTI T2_UK_London_IC T2_UK_SGrid_RALPP T2_US_Wisconsin 
+    MINIAOD child /Muon0/Run2024C-MINIv6NANOv15-v1/MINIAOD | sites: T1_DE_KIT_Disk T1_RU_JINR_Tape T1_US_FNAL_Disk T2_ES_CIEMAT 
+AOD /Muon0/Run2024C-ECAL_CC_HCAL_DI-v1/AOD | sites: T1_FR_CCIN2P3_Tape T2_RU_ITEP 
+AOD /Muon0/Run2024C-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Disk T1_FR_CCIN2P3_Tape 
+AOD /Muon0/Run2024D-2024CDEReprocessing-v1/AOD | sites: T1_DE_KIT_Disk T1_FR_CCIN2P3_Disk T1_RU_JINR_Disk T1_UK_RAL_Disk T1_UK_RAL_Tape T1_US_FNAL_Disk T2_AT_Vienna T2_BE_UCL T2_DE_DESY T2_ES_IFCA T2_FI_HIP T2_FR_IPHC T2_IT_Bari T2_IT_Pisa T2_KR_KISTI T2_RU_JINR T2_UK_London_Brunel T2_UK_SGrid_RALPP T2_US_Wisconsin 
+    MINIAOD child /Muon0/Run2024D-MINIv6NANOv15-v1/MINIAOD | sites: T1_IT_CNAF_Disk T1_RU_JINR_Tape T1_US_FNAL_Disk 
+AOD /Muon0/Run2024D-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Tape T1_UK_RAL_Disk 
+AOD /Muon0/Run2024E-2024CDEReprocessing-v1/AOD | sites: T1_DE_KIT_Disk T1_FR_CCIN2P3_Tape 
+    MINIAOD child /Muon0/Run2024E-MINIv6NANOv15-v1/MINIAOD | sites: T1_DE_KIT_Tape T1_IT_CNAF_Disk T2_US_Wisconsin 
+AOD /Muon0/Run2024E-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Tape T2_DE_RWTH 
+AOD /Muon0/Run2024E-PromptReco-v2/AOD | sites: T1_DE_KIT_Disk T1_FR_CCIN2P3_Tape 
+AOD /Muon0/Run2024F-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Disk T1_FR_CCIN2P3_Tape 
+    MINIAOD child /Muon0/Run2024F-MINIv6NANOv15-v1/MINIAOD | sites: T1_FR_CCIN2P3_Disk T1_FR_CCIN2P3_Tape T1_US_FNAL_Disk 
+AOD /Muon0/Run2024G-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Disk T1_FR_CCIN2P3_Disk_Test T1_FR_CCIN2P3_Tape 
+    MINIAOD child /Muon0/Run2024G-MINIv6NANOv15-v1/MINIAOD | sites: T1_DE_KIT_Tape T1_IT_CNAF_Disk T1_US_FNAL_Disk T2_FR_IPHC T2_IT_Rome T3_KR_KISTI 
+AOD /Muon0/Run2024H-PromptReco-v1/AOD | sites: T1_DE_KIT_Disk T1_FR_CCIN2P3_Tape T1_PL_NCBJ_Disk T1_PL_NCBJ_Disk_Test 
+    MINIAOD child /Muon0/Run2024H-MINIv6NANOv15-v1/MINIAOD | sites: T1_DE_KIT_Tape T1_IT_CNAF_Disk T2_US_MIT 
+AOD /Muon0/Run2024I-PromptReco-v1/AOD | sites: T1_DE_KIT_Disk T1_ES_PIC_Disk T1_FR_CCIN2P3_Tape T1_PL_NCBJ_Disk T1_RU_JINR_Disk T1_UK_RAL_Disk T1_US_FNAL_Disk T2_AT_Vienna T2_BE_IIHE T2_BE_UCL T2_CH_CERN T2_DE_DESY T2_DE_RWTH T2_ES_CIEMAT T2_FR_GRIF T2_FR_IPHC T2_HU_Budapest T2_PL_Cyfronet T2_TR_METU T2_UA_KIPT T2_UK_London_Brunel 
+    MINIAOD child /Muon0/Run2024I-MINIv6NANOv15-v1/MINIAOD | sites: T1_DE_KIT_Tape T2_IT_Bari T2_US_Vanderbilt 
+AOD /Muon0/Run2024I-PromptReco-v2/AOD | sites: T1_FR_CCIN2P3_Tape T2_BE_IIHE 
+    MINIAOD child /Muon0/Run2024I-MINIv6NANOv15_v2-v1/MINIAOD | sites: T1_IT_CNAF_Disk T1_RU_JINR_Tape T1_US_FNAL_Disk 
+AOD /Muon0/Run2024J-PromptReco-v1/AOD | sites: T0_CH_CERN_Tape 
+### query: dataset=/Muon0/Run2023*/AOD
+AOD /Muon0/Run2023A-EXODisappTrk-PromptReco-v2/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon0/Run2023A-PromptReco-v2/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon0/Run2023B-EXODisappTrk-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon0/Run2023B-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Tape T1_UK_RAL_Disk 
+    MINIAOD child /Muon0/Run2023B-18Sep2023-v2/MINIAOD | sites: T1_DE_KIT_Tape T2_DE_DESY 
+    MINIAOD child /Muon0/Run2023B-22Sep2023-v1/MINIAOD | sites: T1_ES_PIC_Disk T1_IT_CNAF_Tape T2_UK_London_IC 
+AOD /Muon0/Run2023C-EXODisappTrk-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon0/Run2023C-EXODisappTrk-PromptReco-v2/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon0/Run2023C-EXODisappTrk-PromptReco-v3/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon0/Run2023C-EXODisappTrk-PromptReco-v4/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon0/Run2023C-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Disk T1_FR_CCIN2P3_Tape 
+    MINIAOD child /Muon0/Run2023C-22Sep2023-v2/MINIAOD | sites: WARNING: No site records found in Rucio, will look-up original sites in DBS 
+    MINIAOD child /Muon0/Run2023C-22Sep2023_v1-v1/MINIAOD | sites: T1_DE_KIT_Disk T1_FR_CCIN2P3_Disk T1_FR_CCIN2P3_Tape T1_IT_CNAF_Disk T1_RU_JINR_Disk T2_DE_DESY T2_FI_HIP T2_IT_Bari T2_IT_Legnaro T2_IT_Pisa T2_TR_METU T2_UK_SGrid_RALPP T2_US_MIT 
+AOD /Muon0/Run2023C-PromptReco-v2/AOD | sites: T1_FR_CCIN2P3_Disk T1_FR_CCIN2P3_Tape 
+    MINIAOD child /Muon0/Run2023C-22Sep2023-v4/MINIAOD | sites: WARNING: No site records found in Rucio, will look-up original sites in DBS 
+    MINIAOD child /Muon0/Run2023C-22Sep2023_v2-v1/MINIAOD | sites: T1_DE_KIT_Disk T1_FR_CCIN2P3_Disk T1_IT_CNAF_Disk T1_UK_RAL_Tape T1_US_FNAL_Disk T2_CH_CSCS T2_DE_DESY T2_DE_RWTH T2_FI_HIP T2_IT_Bari T2_IT_Legnaro T2_UK_SGrid_RALPP T2_US_MIT 
+AOD /Muon0/Run2023C-PromptReco-v3/AOD | sites: T1_ES_PIC_Disk T1_FR_CCIN2P3_Disk T1_FR_CCIN2P3_Tape T1_RU_JINR_Disk T2_DE_RWTH T2_FR_GRIF T2_HU_Budapest T2_IT_Legnaro T2_KR_KISTI T2_RU_JINR T2_UK_London_Brunel T2_UK_London_IC 
+    MINIAOD child /Muon0/Run2023C-22Sep2023-v1/MINIAOD | sites: WARNING: No site records found in Rucio, will look-up original sites in DBS 
+    MINIAOD child /Muon0/Run2023C-22Sep2023_v3-v1/MINIAOD | sites: T1_DE_KIT_Disk T1_FR_CCIN2P3_Disk T1_IT_CNAF_Disk T1_IT_CNAF_Tape T1_RU_JINR_Disk T2_DE_DESY T2_DE_RWTH T2_FI_HIP T2_IT_Bari T2_IT_Pisa T2_IT_Rome T2_TR_METU T2_UK_SGrid_RALPP T2_US_MIT 
+AOD /Muon0/Run2023C-PromptReco-v4/AOD | sites: T1_DE_KIT_Disk T1_FR_CCIN2P3_Tape T1_IT_CNAF_Disk T1_RU_JINR_Disk T1_US_FNAL_Disk T2_AT_Vienna T2_BE_UCL T2_CH_CERN T2_DE_DESY T2_FR_GRIF_IRFU T2_FR_GRIF_LLR T2_IT_Bari T2_IT_Legnaro T2_IT_Pisa T2_IT_Rome T2_PT_NCG_Lisbon T2_RU_JINR T2_UK_London_Brunel T2_UK_London_IC T2_US_MIT 
+    MINIAOD child /Muon0/Run2023C-22Sep2023-v3/MINIAOD | sites: WARNING: No site records found in Rucio, will look-up original sites in DBS 
+    MINIAOD child /Muon0/Run2023C-22Sep2023_v4-v1/MINIAOD | sites: T1_DE_KIT_Disk T1_DE_KIT_Tape T1_FR_CCIN2P3_Disk T1_IT_CNAF_Disk T1_US_FNAL_Disk T2_CH_CSCS T2_DE_DESY T2_DE_RWTH T2_HU_Budapest T2_IT_Bari T2_IT_Legnaro T2_IT_Pisa T2_TR_METU T2_UK_London_IC T2_UK_SGrid_RALPP T2_US_MIT 
+AOD /Muon0/Run2023D-EXODisappTrk-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon0/Run2023D-EXODisappTrk-PromptReco-v2/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon0/Run2023D-PromptReco-v1/AOD | sites: T1_ES_PIC_Disk T1_FR_CCIN2P3_Disk T1_FR_CCIN2P3_Tape T1_IT_CNAF_Disk T1_PL_NCBJ_Disk T1_RU_JINR_Disk T2_AT_Vienna T2_BE_IIHE T2_BE_UCL T2_CH_CERN T2_DE_DESY T2_ES_CIEMAT T2_ES_IFCA T2_FI_HIP T2_FR_GRIF T2_FR_IPHC T2_HU_Budapest T2_IT_Legnaro T2_IT_Pisa T2_KR_KISTI T2_PL_Cyfronet T2_RU_JINR T2_TR_METU T2_UK_London_Brunel T2_UK_London_IC 
+    MINIAOD child /Muon0/Run2023D-22Sep2023_v1-v1/MINIAOD | sites: T1_DE_KIT_Disk T1_FR_CCIN2P3_Disk T1_IT_CNAF_Disk T1_UK_RAL_Disk T1_UK_RAL_Tape T1_US_FNAL_Disk T2_DE_DESY T2_FI_HIP T2_IT_Bari T2_IT_Legnaro T2_IT_Rome T2_TR_METU T2_UK_SGrid_RALPP T2_US_MIT 
+AOD /Muon0/Run2023D-PromptReco-v2/AOD | sites: T1_FR_CCIN2P3_Tape T1_IT_CNAF_Disk T3_KR_UOS 
+    MINIAOD child /Muon0/Run2023D-22Sep2023_v2-v1/MINIAOD | sites: T1_DE_KIT_Tape T1_FR_CCIN2P3_Disk T1_US_FNAL_Disk 
+### query: dataset=/Muon/Run2022*/AOD
+AOD /Muon/Run2022C-02Nov22_pilot-v2/AOD | sites: T0_CH_CERN_Tape 
+AOD /Muon/Run2022C-10Dec2022-v1/AOD | sites: T1_DE_KIT_Tape 
+AOD /Muon/Run2022C-16Jun2023-v1/AOD | sites: T0_CH_CERN_Tape 
+AOD /Muon/Run2022C-27Jun2023-v1/AOD | sites: T0_CH_CERN_Tape T2_US_Florida 
+    MINIAOD child /Muon/Run2022C-18Sep2023-v2/MINIAOD | sites: T1_IT_CNAF_Disk 
+    MINIAOD child /Muon/Run2022C-18Sep2023-v3/MINIAOD | sites: T1_DE_KIT_Tape T1_US_FNAL_Disk 
+    MINIAOD child /Muon/Run2022C-22Sep2023-v1/MINIAOD | sites: T1_FR_CCIN2P3_Disk T1_IT_CNAF_Tape T2_US_Vanderbilt 
+AOD /Muon/Run2022C-EXODisappTrk-10Dec2022-v1/AOD | sites: T1_DE_KIT_Tape 
+AOD /Muon/Run2022C-EXODisappTrk-27Jun2023-v1/AOD | sites: T0_CH_CERN_Tape 
+AOD /Muon/Run2022C-PromptReco-v1/AOD | sites: T1_US_FNAL_Tape 
+AOD /Muon/Run2022D-10Dec2022-v1/AOD | sites: T0_CH_CERN_Tape 
+AOD /Muon/Run2022D-16Jun2023-v1/AOD | sites: T0_CH_CERN_Tape 
+AOD /Muon/Run2022D-27Jun2023-v2/AOD | sites: T0_CH_CERN_Tape T1_DE_KIT_Disk T1_FR_CCIN2P3_Disk T1_PL_NCBJ_Disk T1_RU_JINR_Disk T1_UK_RAL_Disk T1_US_FNAL_Disk T2_AT_Vienna T2_BE_IIHE T2_CH_CERN T2_DE_RWTH T2_ES_CIEMAT T2_ES_IFCA T2_FR_GRIF T2_FR_IPHC T2_IT_Rome T2_KR_KISTI T2_RU_JINR T2_UA_KIPT T2_UK_London_Brunel T2_UK_London_IC 
+    MINIAOD child /Muon/Run2022D-22Sep2023-v1/MINIAOD | sites: T1_DE_KIT_Disk T1_FR_CCIN2P3_Disk T1_IT_CNAF_Disk T1_IT_CNAF_Tape T2_CH_CSCS T2_DE_DESY T2_DE_RWTH T2_IT_Bari T2_UK_SGrid_RALPP T2_US_Florida T2_US_MIT 
+AOD /Muon/Run2022D-EXODisappTrk-10Dec2022-v1/AOD | sites: T0_CH_CERN_Tape 
+AOD /Muon/Run2022D-EXODisappTrk-27Jun2023-v2/AOD | sites: T0_CH_CERN_Tape 
+AOD /Muon/Run2022D-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon/Run2022D-PromptReco-v2/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon/Run2022D-PromptReco-v3/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon/Run2022E-10Dec2022-v2/AOD | sites: T0_CH_CERN_Tape 
+AOD /Muon/Run2022E-16Jun2023-v1/AOD | sites: T0_CH_CERN_Tape 
+AOD /Muon/Run2022E-27Jun2023-v1/AOD | sites: T1_UK_RAL_Tape T3_KR_UOS 
+    MINIAOD child /Muon/Run2022E-22Sep2023-v1/MINIAOD | sites: T1_DE_KIT_Disk T1_FR_CCIN2P3_Disk T1_IT_CNAF_Disk T1_UK_RAL_Tape T2_DE_DESY T2_FI_HIP T2_IT_Bari T2_IT_Legnaro T2_US_MIT 
+AOD /Muon/Run2022E-EXODisappTrk-10Dec2022-v2/AOD | sites: T0_CH_CERN_Tape 
+AOD /Muon/Run2022E-EXODisappTrk-27Jun2023-v1/AOD | sites: T1_UK_RAL_Tape 
+AOD /Muon/Run2022E-EXODisappTrk-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon/Run2022E-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon/Run2022F-EXODisappTrk-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon/Run2022F-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Disk T1_FR_CCIN2P3_Tape 
+    MINIAOD child /Muon/Run2022F-22Sep2023-v1/MINIAOD | sites: WARNING: No site records found in Rucio, will look-up original sites in DBS 
+    MINIAOD child /Muon/Run2022F-22Sep2023-v2/MINIAOD | sites: T1_FR_CCIN2P3_Disk T1_FR_CCIN2P3_Tape T2_DE_DESY T2_TR_METU 
+AOD /Muon/Run2022G-EXODisappTrk-PromptReco-v1/AOD | sites: T1_FR_CCIN2P3_Tape 
+AOD /Muon/Run2022G-PromptReco-v1/AOD | sites: T1_DE_KIT_Disk T1_FR_CCIN2P3_Tape 
+    MINIAOD child /Muon/Run2022G-22Sep2023-v1/MINIAOD | sites: T1_DE_KIT_Tape T1_FR_CCIN2P3_Disk T2_US_Vanderbilt 

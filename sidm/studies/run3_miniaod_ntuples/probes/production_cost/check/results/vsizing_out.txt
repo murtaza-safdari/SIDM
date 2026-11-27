@@ -1,0 +1,18 @@
+data2024  d24_std       ev=3,549,585,373 files=58,189 TB=202.9 cpu_h=25,949 days@500(r=1.10)=2.54
+data2024  d24_lean      ev=3,549,585,373 files=58,189 TB=202.9 cpu_h=30,205 days@500(r=1.10)=2.93
+data2024  d24_trigC     ev=3,549,585,373 files=58,189 TB=202.9 cpu_h=6,460 days@500(r=1.10)=0.75
+data2024  d24_trigD     ev=3,549,585,373 files=58,189 TB=202.9 cpu_h=8,576 days@500(r=1.10)=0.95
+data2024  d24_trigN     ev=3,549,585,373 files=58,189 TB=202.9 cpu_h=4,658 days@500(r=1.10)=0.59
+bkg2024   tt24_std      ev=9,061,155,059 files=261,931 TB=793.9 cpu_h=130,406 days@500(r=1.10)=12.68
+bkg2024   tt24_lean     ev=9,061,155,059 files=261,931 TB=793.9 cpu_h=135,421 days@500(r=1.10)=13.14
+bkg2024   qcd24_lean    ev=9,061,155,059 files=261,931 TB=793.9 cpu_h=114,995 days@500(r=1.10)=11.27
+bkg2024   tt24_trigC_w  ev=9,061,155,059 files=261,931 TB=793.9 cpu_h=34,232 days@500(r=1.10)=3.87
+bkg2024   tt24_trigD_w  ev=9,061,155,059 files=261,931 TB=793.9 cpu_h=34,432 days@500(r=1.10)=3.88
+bkg2024   tt24_trigN_w  ev=9,061,155,059 files=261,931 TB=793.9 cpu_h=20,404 days@500(r=1.10)=2.60
+
+unfiltered     cpu_h=165,626 files=320,120  days@500 r=1.10:16.1d r=1.50:21.6d r=2.00:28.5d r=3.00:42.3d  slots for 14 d @r=1.10: 574
+(c) both       cpu_h=40,692 files=320,120  days@500 r=1.10:4.6d r=1.50:6.0d r=2.00:7.7d r=3.00:11.1d  slots for 14 d @r=1.10: 165
+(d) both       cpu_h=43,008 files=320,120  days@500 r=1.10:4.8d r=1.50:6.3d r=2.00:8.1d r=3.00:11.6d  slots for 14 d @r=1.10: 173
+(c) data only  cpu_h=141,881 files=320,120  days@500 r=1.10:13.9d r=1.50:18.6d r=2.00:24.5d r=3.00:36.4d  slots for 14 d @r=1.10: 496
+
+2024 data+bkg input 996.8 TB; sustained rate for 14 days 0.824 GB/s

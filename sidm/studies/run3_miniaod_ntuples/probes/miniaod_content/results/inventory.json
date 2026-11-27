@@ -1,0 +1,2898 @@
+[
+ {
+  "era": "2024",
+  "tag": "data",
+  "dataset": "/Muon0/Run2024F-MINIv6NANOv15-v1/MINIAOD",
+  "lfn": "/store/data/Run2024F/Muon0/MINIAOD/MINIv6NANOv15-v1/2520000/e3bbfc84-bf19-41d1-a8fd-d343831da14b.root",
+  "size": 490817818,
+  "nevents": 7617,
+  "nfiles_in_dataset": 7457,
+  "process_history": [
+   {
+    "process": "LHC",
+    "release": "CMSSW_14_0_11_MULTIARCHS"
+   },
+   {
+    "process": "HLT",
+    "release": "CMSSW_14_0_11_MULTIARCHS"
+   },
+   {
+    "process": "RECO",
+    "release": "CMSSW_14_0_11"
+   },
+   {
+    "process": "PAT",
+    "release": "CMSSW_15_0_2"
+   }
+  ],
+  "globaltags": {
+   "HLT": "140X_dataRun3_HLT_v3",
+   "RECO": "140X_dataRun3_Prompt_v4",
+   "PAT": "150X_dataRun3_v2"
+  },
+  "n_products": 107,
+  "relevant_products": [
+   {
+    "type": "BXVector<l1t::Muon>",
+    "label": "gmtStage2Digis",
+    "instance": "Muon",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::BeamSpot",
+    "label": "offlineBeamSpot",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::CSCHaloData",
+    "label": "CSCHaloData",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<CTPPSLocalTrackLite>",
+    "label": "ctppsLocalTrackLiteProducer",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Conversion>",
+    "label": "gsfTracksOpenConversions",
+    "instance": "gsfTracksOpenConversions",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedGlobalMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedStandAloneMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::Association<vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEBRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEERecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedESRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedHBHEHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HFRecHit,edm::StrictWeakOrdering<HFRecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HORecHit,edm::StrictWeakOrdering<HORecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<CTPPSLocalTrackLite>",
+    "label": "ctppsLocalTrackLiteProducer",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::IsolatedTrack>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "packedPFCandidates",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "eleTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::GsfTrack>",
+    "label": "reducedEgamma",
+    "instance": "reducedGsfTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedKshortVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedLambdaVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedSecondaryVertices",
+    "instance": "",
+    "process": "PAT"
+   }
+  ]
+ },
+ {
+  "era": "2024",
+  "tag": "data_prompt",
+  "dataset": "/Muon0/Run2024F-PromptReco-v1/MINIAOD",
+  "lfn": "/store/data/Run2024F/Muon0/MINIAOD/PromptReco-v1/000/383/173/00000/406f00b2-db38-4a1b-a741-fc074bba5446.root",
+  "size": 3892341591,
+  "nevents": 60711,
+  "nfiles_in_dataset": 7800,
+  "process_history": [
+   {
+    "process": "LHC",
+    "release": "CMSSW_14_0_11_MULTIARCHS"
+   },
+   {
+    "process": "HLT",
+    "release": "CMSSW_14_0_11_MULTIARCHS"
+   },
+   {
+    "process": "RECO",
+    "release": "CMSSW_14_0_11"
+   }
+  ],
+  "globaltags": {
+   "HLT": "140X_dataRun3_HLT_v3",
+   "RECO": "140X_dataRun3_Prompt_v4"
+  },
+  "n_products": 102,
+  "relevant_products": [
+   {
+    "type": "BXVector<l1t::Muon>",
+    "label": "gmtStage2Digis",
+    "instance": "Muon",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::Association<vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEBRecHits",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEERecHits",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedESRecHits",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedHBHEHits",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::SortedCollection<HFRecHit,edm::StrictWeakOrdering<HFRecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::SortedCollection<HORecHit,edm::StrictWeakOrdering<HORecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::BeamSpot",
+    "label": "offlineBeamSpot",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::CSCHaloData",
+    "label": "CSCHaloData",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<CTPPSLocalTrackLite>",
+    "label": "ctppsLocalTrackLiteProducer",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<pat::IsolatedTrack>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "packedPFCandidates",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "eleTracks",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Conversion>",
+    "label": "gsfTracksOpenConversions",
+    "instance": "gsfTracksOpenConversions",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::GsfTrack>",
+    "label": "reducedEgamma",
+    "instance": "reducedGsfTracks",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedGlobalMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedStandAloneMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedKshortVertices",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedLambdaVertices",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedSecondaryVertices",
+    "instance": "",
+    "process": "RECO"
+   }
+  ]
+ },
+ {
+  "era": "2024",
+  "tag": "data_prompt_run383033",
+  "dataset": "/Muon0/Run2024F-PromptReco-v1/MINIAOD",
+  "lfn": "/store/data/Run2024F/Muon0/MINIAOD/PromptReco-v1/000/383/033/00000/86d73850-14c7-466a-971d-290e96594044.root",
+  "size": 23616211,
+  "nevents": 2078,
+  "nfiles_in_dataset": 7800,
+  "process_history": [
+   {
+    "process": "LHC",
+    "release": "CMSSW_14_0_11_MULTIARCHS"
+   },
+   {
+    "process": "HLT",
+    "release": "CMSSW_14_0_11_MULTIARCHS"
+   },
+   {
+    "process": "RECO",
+    "release": "CMSSW_14_0_11"
+   }
+  ],
+  "globaltags": {
+   "HLT": "140X_dataRun3_HLT_v3",
+   "RECO": "140X_dataRun3_Prompt_v4"
+  },
+  "n_products": 102,
+  "relevant_products": [
+   {
+    "type": "BXVector<l1t::Muon>",
+    "label": "gmtStage2Digis",
+    "instance": "Muon",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::Association<vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEBRecHits",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEERecHits",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedESRecHits",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedHBHEHits",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::SortedCollection<HFRecHit,edm::StrictWeakOrdering<HFRecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::SortedCollection<HORecHit,edm::StrictWeakOrdering<HORecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::BeamSpot",
+    "label": "offlineBeamSpot",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::CSCHaloData",
+    "label": "CSCHaloData",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<CTPPSLocalTrackLite>",
+    "label": "ctppsLocalTrackLiteProducer",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<pat::IsolatedTrack>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "packedPFCandidates",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "eleTracks",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Conversion>",
+    "label": "gsfTracksOpenConversions",
+    "instance": "gsfTracksOpenConversions",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::GsfTrack>",
+    "label": "reducedEgamma",
+    "instance": "reducedGsfTracks",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedGlobalMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedStandAloneMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedKshortVertices",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedLambdaVertices",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedSecondaryVertices",
+    "instance": "",
+    "process": "RECO"
+   }
+  ]
+ },
+ {
+  "era": "2024",
+  "tag": "mc",
+  "dataset": "/HTo2LongLivedTo2Mu2Jets_Par-MH-1000-MFF-150-Ctau-1000mm_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v4/MINIAODSIM",
+  "lfn": "/store/mc/RunIII2024Summer24MiniAODv6/HTo2LongLivedTo2Mu2Jets_Par-MH-1000-MFF-150-Ctau-1000mm_TuneCP5_13p6TeV_pythia8/MINIAODSIM/150X_mcRun3_2024_realistic_v2-v4/2580000/cd137019-fc57-4422-91a2-25501938437b.root",
+  "size": 206346671,
+  "nevents": 2000,
+  "nfiles_in_dataset": 8,
+  "process_history": [
+   {
+    "process": "SIM",
+    "release": "CMSSW_14_0_25"
+   },
+   {
+    "process": "HLT",
+    "release": "CMSSW_14_0_25"
+   },
+   {
+    "process": "RECO",
+    "release": "CMSSW_14_0_25"
+   },
+   {
+    "process": "PAT",
+    "release": "CMSSW_15_0_22"
+   },
+   {
+    "process": "PAT",
+    "release": "CMSSW_15_0_22"
+   }
+  ],
+  "globaltags": {
+   "SIM": "140X_mcRun3_2024_realistic_v26",
+   "HLT": "140X_mcRun3_2024_realistic_v26",
+   "RECO": "140X_mcRun3_2024_realistic_v26",
+   "PAT": "150X_mcRun3_2024_realistic_v2"
+  },
+  "n_products": 130,
+  "relevant_products": [
+   {
+    "type": "vector<Run3ScoutingMuon>",
+    "label": "hltScoutingMuonPackerNoVtx",
+    "instance": "",
+    "process": "HLT"
+   },
+   {
+    "type": "vector<Run3ScoutingMuon>",
+    "label": "hltScoutingMuonPackerVtx",
+    "instance": "",
+    "process": "HLT"
+   },
+   {
+    "type": "vector<Run3ScoutingTrack>",
+    "label": "hltScoutingTrackPacker",
+    "instance": "",
+    "process": "HLT"
+   },
+   {
+    "type": "vector<Run3ScoutingVertex>",
+    "label": "hltScoutingMuonPackerNoVtx",
+    "instance": "displacedVtx",
+    "process": "HLT"
+   },
+   {
+    "type": "vector<Run3ScoutingVertex>",
+    "label": "hltScoutingMuonPackerVtx",
+    "instance": "displacedVtx",
+    "process": "HLT"
+   },
+   {
+    "type": "vector<Run3ScoutingVertex>",
+    "label": "hltScoutingPrimaryVertexPacker",
+    "instance": "primaryVtx",
+    "process": "HLT"
+   },
+   {
+    "type": "BXVector<l1t::Muon>",
+    "label": "gmtStage2Digis",
+    "instance": "Muon",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::BeamSpot",
+    "label": "offlineBeamSpot",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::CSCHaloData",
+    "label": "CSCHaloData",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<CTPPSLocalTrackLite>",
+    "label": "ctppsLocalTrackLiteProducer",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Conversion>",
+    "label": "gsfTracksOpenConversions",
+    "instance": "gsfTracksOpenConversions",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedGlobalMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedStandAloneMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::Association<vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::Association<vector<reco::GenParticle>",
+    "label": "lostTracksToGenAssociation",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEBRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEERecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedESRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedHBHEHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HFRecHit,edm::StrictWeakOrdering<HFRecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HORecHit,edm::StrictWeakOrdering<HORecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::IsolatedTrack>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "packedPFCandidates",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "eleTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::GsfTrack>",
+    "label": "reducedEgamma",
+    "instance": "reducedGsfTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedKshortVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedLambdaVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedSecondaryVertices",
+    "instance": "",
+    "process": "PAT"
+   }
+  ]
+ },
+ {
+  "era": "2023",
+  "tag": "data",
+  "dataset": "/Muon0/Run2023C-22Sep2023_v4-v1/MINIAOD",
+  "lfn": "/store/data/Run2023C/Muon0/MINIAOD/22Sep2023_v4-v1/50000/9431c306-045f-4a5f-9841-a433b4637005.root",
+  "size": 136378079,
+  "nevents": 2137,
+  "nfiles_in_dataset": 2210,
+  "process_history": [
+   {
+    "process": "LHC",
+    "release": "CMSSW_13_0_6"
+   },
+   {
+    "process": "HLT",
+    "release": "CMSSW_13_0_6"
+   },
+   {
+    "process": "RECO",
+    "release": "CMSSW_13_0_6"
+   },
+   {
+    "process": "PAT",
+    "release": "CMSSW_13_0_13"
+   }
+  ],
+  "globaltags": {
+   "HLT": "130X_dataRun3_HLT_v2",
+   "RECO": "130X_dataRun3_Prompt_v3",
+   "PAT": "130X_dataRun3_PromptAnalysis_v1"
+  },
+  "n_products": 106,
+  "relevant_products": [
+   {
+    "type": "BXVector<l1t::Muon>",
+    "label": "gmtStage2Digis",
+    "instance": "Muon",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::BeamSpot",
+    "label": "offlineBeamSpot",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::CSCHaloData",
+    "label": "CSCHaloData",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<CTPPSLocalTrackLite>",
+    "label": "ctppsLocalTrackLiteProducer",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Conversion>",
+    "label": "gsfTracksOpenConversions",
+    "instance": "gsfTracksOpenConversions",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedGlobalMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedStandAloneMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::Association<vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEBRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEERecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedESRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedHBHEHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HFRecHit,edm::StrictWeakOrdering<HFRecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HORecHit,edm::StrictWeakOrdering<HORecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<CTPPSLocalTrackLite>",
+    "label": "ctppsLocalTrackLiteProducer",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::IsolatedTrack>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "packedPFCandidates",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "eleTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::GsfTrack>",
+    "label": "reducedEgamma",
+    "instance": "reducedGsfTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedKshortVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedLambdaVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedSecondaryVertices",
+    "instance": "",
+    "process": "PAT"
+   }
+  ]
+ },
+ {
+  "era": "2023",
+  "tag": "mc",
+  "dataset": "/HTo2LongLivedTo2mu2jets_MH-1000_MFF-150_CTau-1000mm_TuneCP5_13p6TeV_pythia8/Run3Summer23MiniAODv4-130X_mcRun3_2023_realistic_v15-v2/MINIAODSIM",
+  "lfn": "/store/mc/Run3Summer23MiniAODv4/HTo2LongLivedTo2mu2jets_MH-1000_MFF-150_CTau-1000mm_TuneCP5_13p6TeV_pythia8/MINIAODSIM/130X_mcRun3_2023_realistic_v15-v2/2580000/4db6cb7f-0163-4edf-85b4-0c8da40cefeb.root",
+  "size": 182595499,
+  "nevents": 2000,
+  "nfiles_in_dataset": 11,
+  "process_history": [
+   {
+    "process": "SIM",
+    "release": "CMSSW_13_0_25"
+   },
+   {
+    "process": "HLT",
+    "release": "CMSSW_13_0_25"
+   },
+   {
+    "process": "RECO",
+    "release": "CMSSW_13_0_25"
+   },
+   {
+    "process": "PAT",
+    "release": "CMSSW_13_0_25"
+   }
+  ],
+  "globaltags": {
+   "SIM": "130X_mcRun3_2023_realistic_v15",
+   "HLT": "130X_mcRun3_2023_realistic_v15",
+   "RECO": "130X_mcRun3_2023_realistic_v15",
+   "PAT": "130X_mcRun3_2023_realistic_v15"
+  },
+  "n_products": 117,
+  "relevant_products": [
+   {
+    "type": "BXVector<l1t::Muon>",
+    "label": "gmtStage2Digis",
+    "instance": "Muon",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::BeamSpot",
+    "label": "offlineBeamSpot",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::CSCHaloData",
+    "label": "CSCHaloData",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<CTPPSLocalTrackLite>",
+    "label": "ctppsLocalTrackLiteProducer",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Conversion>",
+    "label": "gsfTracksOpenConversions",
+    "instance": "gsfTracksOpenConversions",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedGlobalMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedStandAloneMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::Association<vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::Association<vector<reco::GenParticle>",
+    "label": "lostTracksToGenAssociation",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEBRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEERecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedESRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedHBHEHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HFRecHit,edm::StrictWeakOrdering<HFRecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HORecHit,edm::StrictWeakOrdering<HORecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::IsolatedTrack>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "packedPFCandidates",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "eleTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::GsfTrack>",
+    "label": "reducedEgamma",
+    "instance": "reducedGsfTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedKshortVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedLambdaVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedSecondaryVertices",
+    "instance": "",
+    "process": "PAT"
+   }
+  ]
+ },
+ {
+  "era": "2022",
+  "tag": "data",
+  "dataset": "/Muon/Run2022D-22Sep2023-v1/MINIAOD",
+  "lfn": "/store/data/Run2022D/Muon/MINIAOD/22Sep2023-v1/2520000/c6f0b3be-d1b6-4042-b8b9-b953aadc6b95.root",
+  "size": 1203663021,
+  "nevents": 23903,
+  "nfiles_in_dataset": 1001,
+  "process_history": [
+   {
+    "process": "LHC",
+    "release": "CMSSW_12_4_6"
+   },
+   {
+    "process": "HLT",
+    "release": "CMSSW_12_4_6"
+   },
+   {
+    "process": "RECO",
+    "release": "CMSSW_12_4_14_patch1"
+   },
+   {
+    "process": "PAT",
+    "release": "CMSSW_13_0_13"
+   }
+  ],
+  "globaltags": {
+   "HLT": "124X_dataRun3_HLT_v4",
+   "RECO": "124X_dataRun3_v15",
+   "PAT": "130X_dataRun3_v2"
+  },
+  "n_products": 106,
+  "relevant_products": [
+   {
+    "type": "BXVector<l1t::Muon>",
+    "label": "gmtStage2Digis",
+    "instance": "Muon",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::BeamSpot",
+    "label": "offlineBeamSpot",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::CSCHaloData",
+    "label": "CSCHaloData",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<CTPPSLocalTrackLite>",
+    "label": "ctppsLocalTrackLiteProducer",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Conversion>",
+    "label": "gsfTracksOpenConversions",
+    "instance": "gsfTracksOpenConversions",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedGlobalMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedStandAloneMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::Association<vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEBRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEERecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedESRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedHBHEHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HFRecHit,edm::StrictWeakOrdering<HFRecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HORecHit,edm::StrictWeakOrdering<HORecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<CTPPSLocalTrackLite>",
+    "label": "ctppsLocalTrackLiteProducer",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::IsolatedTrack>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "packedPFCandidates",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "eleTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::GsfTrack>",
+    "label": "reducedEgamma",
+    "instance": "reducedGsfTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedKshortVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedLambdaVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedSecondaryVertices",
+    "instance": "",
+    "process": "PAT"
+   }
+  ]
+ },
+ {
+  "era": "2022",
+  "tag": "mc",
+  "dataset": "/HTo2LongLivedTo2mu2jets_MH-1000_MFF-150_CTau-1000mm_TuneCP5_13p6TeV_pythia8/Run3Summer22EEMiniAODv4-130X_mcRun3_2022_realistic_postEE_v6-v2/MINIAODSIM",
+  "lfn": "/store/mc/Run3Summer22EEMiniAODv4/HTo2LongLivedTo2mu2jets_MH-1000_MFF-150_CTau-1000mm_TuneCP5_13p6TeV_pythia8/MINIAODSIM/130X_mcRun3_2022_realistic_postEE_v6-v2/2540000/99936a42-146a-4627-8f58-ba32ac3f9569.root",
+  "size": 1195395427,
+  "nevents": 19170,
+  "nfiles_in_dataset": 5,
+  "process_history": [
+   {
+    "process": "SIM",
+    "release": "CMSSW_12_4_11_patch3"
+   },
+   {
+    "process": "HLT",
+    "release": "CMSSW_12_4_11_patch3"
+   },
+   {
+    "process": "RECO",
+    "release": "CMSSW_12_4_11_patch3"
+   },
+   {
+    "process": "PAT",
+    "release": "CMSSW_13_0_13"
+   }
+  ],
+  "globaltags": {
+   "SIM": "124X_mcRun3_2022_realistic_postEE_v1",
+   "HLT": "124X_mcRun3_2022_realistic_postEE_v1",
+   "RECO": "124X_mcRun3_2022_realistic_postEE_v1",
+   "PAT": "130X_mcRun3_2022_realistic_postEE_v6"
+  },
+  "n_products": 117,
+  "relevant_products": [
+   {
+    "type": "BXVector<l1t::Muon>",
+    "label": "gmtStage2Digis",
+    "instance": "Muon",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::BeamSpot",
+    "label": "offlineBeamSpot",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::CSCHaloData",
+    "label": "CSCHaloData",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<CTPPSLocalTrackLite>",
+    "label": "ctppsLocalTrackLiteProducer",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Conversion>",
+    "label": "gsfTracksOpenConversions",
+    "instance": "gsfTracksOpenConversions",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedGlobalMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedStandAloneMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedTracks",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::Association<vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::Association<vector<reco::GenParticle>",
+    "label": "lostTracksToGenAssociation",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEBRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEERecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedESRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedHBHEHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HFRecHit,edm::StrictWeakOrdering<HFRecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HORecHit,edm::StrictWeakOrdering<HORecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::IsolatedTrack>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedDisplacedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "packedPFCandidates",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "eleTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::GsfTrack>",
+    "label": "reducedEgamma",
+    "instance": "reducedGsfTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedDisplacedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVerticesWithBS",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedKshortVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedLambdaVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedSecondaryVertices",
+    "instance": "",
+    "process": "PAT"
+   }
+  ]
+ },
+ {
+  "era": "2018",
+  "tag": "data",
+  "dataset": "/DoubleMuon/Run2018D-UL2018_MiniAODv2-v1/MINIAOD",
+  "lfn": "/store/data/Run2018D/DoubleMuon/MINIAOD/UL2018_MiniAODv2-v1/40000/9F3B77F2-4BC0-714A-8505-ADD6172C8148.root",
+  "size": 363468595,
+  "nevents": 8139,
+  "nfiles_in_dataset": 2030,
+  "process_history": [
+   {
+    "process": "LHC",
+    "release": "CMSSW_10_1_9_patch1"
+   },
+   {
+    "process": "HLT",
+    "release": "CMSSW_10_1_9_patch1"
+   },
+   {
+    "process": "RECO",
+    "release": "CMSSW_10_6_4_patch1"
+   },
+   {
+    "process": "PAT",
+    "release": "CMSSW_10_6_20"
+   }
+  ],
+  "globaltags": {
+   "HLT": "101X_dataRun2_HLT_v7",
+   "RECO": "106X_dataRun2_v26",
+   "PAT": "106X_dataRun2_v33"
+  },
+  "n_products": 101,
+  "relevant_products": [
+   {
+    "type": "BXVector<l1t::Muon>",
+    "label": "gmtStage2Digis",
+    "instance": "Muon",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::BeamSpot",
+    "label": "offlineBeamSpot",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::CSCHaloData",
+    "label": "CSCHaloData",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<CTPPSLocalTrackLite>",
+    "label": "ctppsLocalTrackLiteProducer",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<l1extra::L1MuonParticle>",
+    "label": "l1extraParticles",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Conversion>",
+    "label": "gsfTracksOpenConversions",
+    "instance": "gsfTracksOpenConversions",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedStandAloneMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::Association<vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEBRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEERecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedESRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedHBHEHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HFRecHit,edm::StrictWeakOrdering<HFRecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HORecHit,edm::StrictWeakOrdering<HORecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<pat::HcalDepthEnergyFractions>",
+    "label": "packedPFCandidates",
+    "instance": "hcalDepthEnergyFractions",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<CTPPSLocalTrackLite>",
+    "label": "ctppsLocalTrackLiteProducer",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::IsolatedTrack>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "packedPFCandidates",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "eleTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::GsfTrack>",
+    "label": "reducedEgamma",
+    "instance": "reducedGsfTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedKshortVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedLambdaVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedSecondaryVertices",
+    "instance": "",
+    "process": "PAT"
+   }
+  ]
+ },
+ {
+  "era": "2018",
+  "tag": "mc",
+  "dataset": "/DYJetsToMuMu_M-50_TuneCP5_13TeV-amcatnloFXFX-pythia8/RunIISummer20UL18MiniAODv2-106X_upgrade2018_realistic_v16_L1v1-v2/MINIAODSIM",
+  "lfn": "/store/mc/RunIISummer20UL18MiniAODv2/DYJetsToMuMu_M-50_TuneCP5_13TeV-amcatnloFXFX-pythia8/MINIAODSIM/106X_upgrade2018_realistic_v16_L1v1-v2/130000/15B7ADE1-6E5D-9A40-A60F-EA7874DD14E7.root",
+  "size": 103033280,
+  "nevents": 2007,
+  "nfiles_in_dataset": 2615,
+  "process_history": [
+   {
+    "process": "GEN",
+    "release": "CMSSW_10_6_48"
+   },
+   {
+    "process": "SIM",
+    "release": "CMSSW_10_6_47"
+   },
+   {
+    "process": "DIGI2RAW",
+    "release": "CMSSW_10_6_47"
+   },
+   {
+    "process": "HLT",
+    "release": "CMSSW_10_2_20_UL"
+   },
+   {
+    "process": "RECO",
+    "release": "CMSSW_10_6_47"
+   },
+   {
+    "process": "PAT",
+    "release": "CMSSW_10_6_47_patch1"
+   }
+  ],
+  "globaltags": {
+   "GEN": "106X_upgrade2018_realistic_v4",
+   "SIM": "106X_upgrade2018_realistic_v11_L1v1",
+   "DIGI2RAW": "106X_upgrade2018_realistic_v11_L1v1",
+   "HLT": "102X_upgrade2018_realistic_v15",
+   "RECO": "106X_upgrade2018_realistic_v11_L1v1",
+   "PAT": "106X_upgrade2018_realistic_v16_L1v1"
+  },
+  "n_products": 115,
+  "relevant_products": [
+   {
+    "type": "BXVector<l1t::Muon>",
+    "label": "gmtStage2Digis",
+    "instance": "Muon",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::BeamSpot",
+    "label": "offlineBeamSpot",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "reco::CSCHaloData",
+    "label": "CSCHaloData",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<CTPPSLocalTrackLite>",
+    "label": "ctppsLocalTrackLiteProducer",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<l1extra::L1MuonParticle>",
+    "label": "l1extraParticles",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Conversion>",
+    "label": "gsfTracksOpenConversions",
+    "instance": "gsfTracksOpenConversions",
+    "process": "RECO"
+   },
+   {
+    "type": "vector<reco::Track>",
+    "label": "displacedStandAloneMuons",
+    "instance": "",
+    "process": "RECO"
+   },
+   {
+    "type": "edm::Association<vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::OwnVector<TrackingRecHit,edm::ClonePolicy<TrackingRecHit>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCSegment,edm::ClonePolicy<CSCSegment>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::RangeMap<DTChamberId,edm::OwnVector<DTRecSegment4D,edm::ClonePolicy<DTRecSegment4D>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEBRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedEERecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<EcalRecHit,edm::StrictWeakOrdering<EcalRecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedESRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "reducedEgamma",
+    "instance": "reducedHBHEHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HBHERecHit,edm::StrictWeakOrdering<HBHERecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HFRecHit,edm::StrictWeakOrdering<HFRecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::SortedCollection<HORecHit,edm::StrictWeakOrdering<HORecHit>",
+    "label": "slimmedHcalRecHits",
+    "instance": "reducedHcalRecHits",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<float>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edm::ValueMap<pat::HcalDepthEnergyFractions>",
+    "label": "packedPFCandidates",
+    "instance": "hcalDepthEnergyFractions",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiPixelCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "edmNew::DetSetVector<SiStripCluster>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::IsolatedTrack>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::Muon>",
+    "label": "slimmedMuons",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "packedPFCandidates",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<pat::PackedCandidate>",
+    "label": "lostTracks",
+    "instance": "eleTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::DeDxHitInfo>",
+    "label": "isolatedTracks",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::GsfTrack>",
+    "label": "reducedEgamma",
+    "instance": "reducedGsfTracks",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::TrackExtra>",
+    "label": "slimmedMuonTrackExtras",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::Vertex>",
+    "label": "offlineSlimmedPrimaryVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedKshortVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedLambdaVertices",
+    "instance": "",
+    "process": "PAT"
+   },
+   {
+    "type": "vector<reco::VertexCompositePtrCandidate>",
+    "label": "slimmedSecondaryVertices",
+    "instance": "",
+    "process": "PAT"
+   }
+  ]
+ }
+]

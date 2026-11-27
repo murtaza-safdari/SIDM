@@ -1,0 +1,82 @@
+## object level (all events of the file)
+tag       events miss tdiff  <nMu> <nDSA> <nEle> <nPho> <npvG>  f0npvG  DSArows slots>=1  noPF  L2Mu23 L2Mu23C  L2Mu25 L2Mu25C      OR  not-built
+d22C       27687   16     0   1.65   2.53   0.22   0.24   27.3  0.0031    69910    41793     0  0.0386  0.0310  0.0478  0.0321  0.0669  genAs,genAs_toE,genAs_toMu,genEs,genMus,gens,pileup,rho_PFIso,weight
+d22D       25450   16     0   1.76   2.84   0.23   0.25   32.3  0.0007    72234    39237     0  0.0361  0.0279  0.0453  0.0282  0.0615  genAs,genAs_toE,genAs_toMu,genEs,genMus,gens,pileup,rho_PFIso,weight
+d22E       24305   16     0   1.63   2.43   0.21   0.22   24.5  0.0012    58954    35917     0  0.0377  0.0306  0.0478  0.0305  0.0650  genAs,genAs_toE,genAs_toMu,genEs,genMus,gens,pileup,rho_PFIso,weight
+d22F       42729   16     0   1.75   2.72   0.23   0.25   31.1  0.0007   116231    65517     0  0.0354  0.0268  0.0446  0.0274  0.0605  genAs,genAs_toE,genAs_toMu,genEs,genMus,gens,pileup,rho_PFIso,weight
+d22G        9648   16     0   1.83   2.93   0.22   0.23   33.9  0.0004    28303    15322     0  0.0333  0.0229  0.0450  0.0235  0.0604  genAs,genAs_toE,genAs_toMu,genEs,genMus,gens,pileup,rho_PFIso,weight
+d23C0      13601   16     0   1.84   2.95   0.26   0.26   40.5  0.0024    40144    21478     0  0.0314  0.0236  0.0376  0.0240  0.0532  genAs,genAs_toE,genAs_toMu,genEs,genMus,gens,pileup,rho_PFIso,weight
+d23C1      11941   16     0   1.89   3.00   0.26   0.26   41.2  0.0020    35780    18992     0  0.0333  0.0262  0.0389  0.0263  0.0560  genAs,genAs_toE,genAs_toMu,genEs,genMus,gens,pileup,rho_PFIso,weight
+d23D0      17648   16     0   1.52   1.84   0.23   0.22   34.0  0.0525    32421    25293     0  0.0350  0.0394  0.0398  0.0393  0.0669  genAs,genAs_toE,genAs_toMu,genEs,genMus,gens,pileup,rho_PFIso,weight
+q22         7943    0     0   1.25   1.81   0.61   0.74   28.2  0.0000    14350     8417     0  0.0014  0.0020  0.0010  0.0015  0.0023  rho_PFIso
+q22EE       7975    0     0   1.26   1.84   0.61   0.73   28.3  0.0000    14646     8435     0  0.0016  0.0013  0.0014  0.0011  0.0026  rho_PFIso
+q23         6179    0     0   1.30   2.12   0.62   0.77   36.7  0.0000    13118     6683     0  0.0011  0.0013  0.0010  0.0013  0.0018  rho_PFIso
+t22         8388    0     0   1.22   1.82   1.31   1.40   28.3  0.0000    15285     9331     0  0.0724  0.0622  0.0703  0.0585  0.0844  rho_PFIso
+t22EE       8508    0     0   1.23   1.83   1.30   1.39   28.5  0.0000    15579     9429     0  0.0681  0.0582  0.0710  0.0595  0.0824  rho_PFIso
+t23         6000    0     0   1.33   2.13   1.26   1.41   36.9  0.0000    12798     7007     0  0.0737  0.0630  0.0753  0.0622  0.0872  rho_PFIso
+t23BPj      6000    0     0   1.31   2.13   1.26   1.42   37.0  0.0000    12781     6880     0  0.0745  0.0632  0.0762  0.0632  0.0895  rho_PFIso
+ref2018    55057   59    20   2.27   3.14   0.26   0.29   28.0  0.0019   172658   116219     0  0.1477  0.1206  0.1767  0.1241  0.2369  genAs,genAs_toE,genAs_toMu,genEs,genMus,gens,pileup,weight
+
+ref2018 columns missing (59): Electron_fsrPhotonIdx Electron_genPartFlav Electron_genPartIdx Electron_mvaHZZIso Electron_mvaIso Electron_mvaIso_WP80 Electron_mvaIso_WP90 Electron_mvaNoIso Electron_mvaNoIso_WP80 Electron_mvaNoIso_WP90 Electron_seediEtaOriX Electron_seediPhiOriY Electron_svIdx GenPart_genPartIdxMother GenPart_pdgId GenPart_px GenPart_py GenPart_pz GenPart_status GenPart_vx GenPart_vy Muon_bsConstrainedChi2 Muon_bsConstrainedPt Muon_bsConstrainedPtErr Muon_genPartFlav Muon_genPartIdx Muon_mvaMuID Muon_mvaMuID_WP Muon_svIdx Photon_ecalPFClusterIso Photon_energyRaw Photon_esEffSigmaRR Photon_esEnergyOverRawE Photon_etaWidth Photon_genPartFlav Photon_genPartIdx Photon_haloTaggerMVAVal Photon_hasConversionTracks Photon_hcalPFClusterIso Photon_hoe_PUcorr Photon_pfChargedIso Photon_pfChargedIsoPFPV Photon_pfChargedIsoWorstVtx Photon_pfPhoIso03 Photon_pfRelIso03_all_quadratic Photon_pfRelIso03_chg_quadratic Photon_phiWidth Photon_s4 Photon_seediEtaOriX Photon_seediPhiOriY Photon_sieip Photon_sipip Photon_trkSumPtHollowConeDR03 Photon_trkSumPtSolidConeDR04 Photon_x_calo Photon_y_calo Photon_z_calo genWeight nGenPart
+ref2018 type differs from ref: {'Electron_cutBased': ['int32_t[]', 'uint8_t[]'], 'Electron_jetIdx': ['int32_t[]', 'int16_t[]'], 'Electron_photonIdx': ['int32_t[]', 'int16_t[]'], 'Electron_tightCharge': ['int32_t[]', 'uint8_t[]'], 'Muon_fsrPhotonIdx': ['int32_t[]', 'int16_t[]'], 'Muon_jetIdx': ['int32_t[]', 'int16_t[]'], 'Muon_nStations': ['int32_t[]', 'uint8_t[]'], 'Muon_nTrackerLayers': ['int32_t[]', 'uint8_t[]'], 'Muon_tightCharge': ['int32_t[]', 'uint8_t[]'], 'PV_npvsGood': ['int32_t', 'uint8_t'], 'Photon_cutBased': ['int32_t[]', 'uint8_t[]'], 'Photon_electronIdx': ['int32_t[]', 'int16_t[]'], 'Photon_jetIdx': ['int32_t[]', 'int16_t[]'], 'nBS': ['uint32_t', 'int32_t'], 'nDSAMuon': ['uint32_t', 'int32_t'], 'nElectron': ['uint32_t', 'int32_t'], 'nFsrPhoton': ['uint32_t', 'int32_t'], 'nJet': ['uint32_t', 'int32_t'], 'nMuon': ['uint32_t', 'int32_t'], 'nPhoton': ['uint32_t', 'int32_t']}
+
+## DSA segment identities and cross-cleaning inputs (pop = all DSA rows / preselected rows)
+
+### all
+tag         nDSA | CSC>=1   =D+C   =2D  f(=2D) | CSConly  =2D | nSeg0 | m>nSeg |  M1>=1  <0.34 .34-.5 .5-.75  .75-1     =1  >1  f(=1) | idx>=5 idx>=nMu idx<0 rowsNmu>5 | outer(0,0/-5/-999/nonfin)
+d22C       69910 |  39035  39035  1445  0.0370 |   34952    0 |  6639 |      0 |  39407    537     54   1918    850  36048   0  0.915 |      0        0     0       317 | 0/0/0/0
+d22D       72234 |  41023  41023  1383  0.0337 |   37214    0 |  6973 |      0 |  36339    553     59   1901    707  33119   0  0.911 |      0        0     0       572 | 0/0/0/0
+d22E       58954 |  33382  33382  1289  0.0386 |   29821    0 |  4687 |      0 |  34024    417     50   1483    611  31463   0  0.925 |      0        0     0       263 | 0/0/0/0
+d22F      116231 |  66649  66649  2205  0.0331 |   60193    0 | 10205 |      0 |  61219    958     86   3512   1354  55309   0  0.903 |      0        0     0       729 | 0/0/0/0
+d22G       28303 |  16490  16490   531  0.0322 |   15001    0 |  2527 |      0 |  14123    229     24    747    333  12790   0  0.906 |      0        0     0       233 | 0/0/0/0
+d23C0      40144 |  22675  22675   672  0.0296 |   20588    0 |  3738 |      0 |  19640    316     37   1122    409  17756   0  0.904 |      0        0     0       387 | 0/0/0/0
+d23C1      35780 |  20194  20194   639  0.0316 |   18260    0 |  3476 |      0 |  17325    268     42   1127    392  15496   0  0.894 |      0        0     0       364 | 0/0/0/0
+d23D0      32421 |  17181  17181   770  0.0448 |   14864    0 |  1194 |      0 |  23901    284     18   1006    490  22103   0  0.925 |      0        0     0       323 | 0/0/0/0
+q22        14350 |   7989   7989   281  0.0352 |    7062    0 |   990 |      0 |   7654    175     13    475    223   6768   0  0.884 |      0        0     0        10 | 0/0/0/0
+q22EE      14646 |   8238   8238   301  0.0365 |    7298    0 |  1028 |      0 |   7716    185     10    496    235   6790   0  0.880 |      0        0     0        24 | 0/0/0/0
+q23        13118 |   7376   7376   220  0.0298 |    6664    0 |  1123 |      0 |   6096    167     12    387    191   5339   0  0.876 |      0        0     0        29 | 0/0/0/0
+t22        15285 |   8082   8082   272  0.0337 |    7147    0 |  1121 |      0 |   8920     85      7    309    135   8384   0  0.940 |      0        0     0        65 | 0/0/0/0
+t22EE      15579 |   8540   8540   349  0.0409 |    7533    0 |  1033 |      0 |   9016     90      8    317    115   8486   0  0.941 |      0        0     0        70 | 0/0/0/0
+t23        12798 |   7153   7153   223  0.0312 |    6434    0 |  1020 |      0 |   6601     67      9    257    105   6163   0  0.934 |      0        0     0       107 | 0/0/0/0
+t23BPj     12781 |   6999   6999   238  0.0340 |    6299    0 |  1132 |      0 |   6526     83      9    269    104   6061   0  0.929 |      0        0     0        78 | 0/0/0/0
+ref2018   172658 |  95885  95885  3593  0.0375 |   85604    0 | 11443 |      0 | 108888   1648    167   5528   2609  98936   0  0.909 |      0        0     0      1551 | 0/0/0/0
+exosig      1794 |   1065   1065  1065  1.0000 |     664  664 |   729 |    332 |   1076     49     10    631     28     26 332  0.024 |      0        0     0        27 | 0/0/0/0
+
+### preselected
+tag         nDSA | CSC>=1   =D+C   =2D  f(=2D) | CSConly  =2D | nSeg0 | m>nSeg |  M1>=1  <0.34 .34-.5 .5-.75  .75-1     =1  >1  f(=1) | idx>=5 idx>=nMu idx<0 rowsNmu>5 | outer(0,0/-5/-999/nonfin)
+d22C       19585 |  10376  10376   780  0.0752 |    8039    0 |     0 |      0 |  19240     38      2    187     87  18926   0  0.984 |      0        0     0        43 | 0/0/0/0
+d22D       17608 |   8953   8953   731  0.0816 |    6776    0 |     0 |      0 |  17329     54      4    167     91  17013   0  0.982 |      0        0     0        93 | 0/0/0/0
+d22E       17194 |   8960   8960   737  0.0823 |    6798    0 |     0 |      0 |  16929     38      3    120     67  16701   0  0.987 |      0        0     0        36 | 0/0/0/0
+d22F       27902 |  13489  13489  1054  0.0781 |    9949    0 |     0 |      0 |  27417     79      4    259    141  26934   0  0.982 |      0        0     0       134 | 0/0/0/0
+d22G        6466 |   3189   3189   257  0.0806 |    2375    0 |     0 |      0 |   6366     24      1     56     35   6250   0  0.982 |      0        0     0        34 | 0/0/0/0
+d23C0       8752 |   4196   4196   317  0.0755 |    3068    0 |     0 |      0 |   8563     29      1     70     64   8399   0  0.981 |      0        0     0        74 | 0/0/0/0
+d23C1       7551 |   3573   3573   295  0.0826 |    2536    0 |     0 |      0 |   7381     14      3     85     43   7236   0  0.980 |      0        0     0        69 | 0/0/0/0
+d23D0      13099 |   6256   6256   410  0.0655 |    4842    0 |     0 |      0 |  12257     46      1    114     82  12014   0  0.980 |      0        0     0        93 | 0/0/0/0
+q22         2774 |   1321   1321    93  0.0704 |     991    0 |     0 |      0 |   2643     15      0     37     16   2575   0  0.974 |      0        0     0         2 | 0/0/0/0
+q22EE       2797 |   1349   1349   105  0.0778 |    1027    0 |     0 |      0 |   2672     13      0     41     23   2595   0  0.971 |      0        0     0         5 | 0/0/0/0
+q23         2155 |   1037   1037    81  0.0781 |     775    0 |     0 |      0 |   2056     10      1     27     10   2008   0  0.977 |      0        0     0         7 | 0/0/0/0
+t22         5540 |   2463   2463   189  0.0767 |    1801    0 |     0 |      0 |   5500     10      0     21      8   5461   0  0.993 |      0        0     0        25 | 0/0/0/0
+t22EE       5587 |   2555   2555   213  0.0834 |    1881    0 |     0 |      0 |   5535      7      0     22     14   5492   0  0.992 |      0        0     0        29 | 0/0/0/0
+t23         3977 |   1823   1823   139  0.0762 |    1352    0 |     0 |      0 |   3930      8      0     12      6   3904   0  0.993 |      0        0     0        40 | 0/0/0/0
+t23BPj      3949 |   1731   1731   126  0.0728 |    1277    0 |     0 |      0 |   3904      5      0     12     11   3876   0  0.993 |      0        0     0        31 | 0/0/0/0
+ref2018    46719 |  23130  23130  1845  0.0798 |   17758    0 |     0 |      0 |  46016    131      2    430    205  45248   0  0.983 |      0        0     0       351 | 0/0/0/0
+exosig       889 |    670    670   670  1.0000 |     219  219 |   219 |    182 |    723     23      6    472     23     17 182  0.024 |      0        0     0        11 | 0/0/0/0
+
+## Muon outerEta/outerPhi placeholders
+d22C {'n_muon': 45709, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+d22D {'n_muon': 44852, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+d22E {'n_muon': 39579, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+d22F {'n_muon': 74903, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+d22G {'n_muon': 17647, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+d23C0 {'n_muon': 25088, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+d23C1 {'n_muon': 22519, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+d23D0 {'n_muon': 26878, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+q22 {'n_muon': 9907, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+q22EE {'n_muon': 10012, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+q23 {'n_muon': 8032, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+t22 {'n_muon': 10256, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+t22EE {'n_muon': 10434, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+t23 {'n_muon': 7982, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+t23BPj {'n_muon': 7838, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+ref2018 {'n_muon': 125083, '-5,-5': 16180, 'both==0': 0, '-999': 0, 'nonfinite': 0}
+exosig {'n_muon': 1260, '-5,-5': 0, 'both==0': 0, '-999': 0, 'nonfinite': 0}

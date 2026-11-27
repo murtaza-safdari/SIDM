@@ -1,0 +1,18 @@
+t1000_aod_746 local start cmslpc338 18:10:03
+t1000_aod_753 local start cmslpc338 18:21:29
+t1000_aod_746 local exit 0 cmslpc338 18:31:36 12081676
+t1000_aod_752 local start cmslpc338 18:31:36
+t1000_aod_753 local exit 0 cmslpc338 18:41:55 11789378
+t1000_aod_775 local start cmslpc338 18:41:55
+t1000_aod_752 local exit 0 cmslpc338 18:52:19 11834018
+LOCAL SLOT A END cmslpc338 18:52:19
+t24I_aod_0 local start cmslpc337 19:01:53
+t24I_aod_2 local start cmslpc337 19:01:53
+t1000_aod_775 local exit 0 cmslpc338 19:03:18 11873212
+LOCAL SLOT B END cmslpc338 19:03:18
+t24I_aod_2 local exit 0 cmslpc337 19:44:48 15892545
+t24I_aod_3 skipped: condor output exists 19:44:48
+LOCAL SLOT D END cmslpc337 19:44:48
+t24I_aod_0 local exit 0 cmslpc337 19:45:17 15824997
+t24I_aod_1 skipped: condor output exists 19:45:17
+LOCAL SLOT C END cmslpc337 19:45:17

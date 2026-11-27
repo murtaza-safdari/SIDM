@@ -1,0 +1,18 @@
+runner start cmslpc337 2026-11-24_14:53:47
+4Mu_1000_0.25_2.0_L000 exit 0 15:12:54 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-2p0_2024_L000.root adler32=c99e7dfb size=3984921
+4Mu_1000_1.2_0.96_L000 exit 0 15:32:21 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96_2024_L000.root adler32=b65a1a5f size=4943986
+STOP file found, leaving 15:32:21
+runner end 2026-11-24_15:32:21
+runner 2 start cmslpc337 2026-11-24_15:32:44
+4Mu_1000_0.25_0.2_L000 exit 0 15:52:11 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-0p2_2024_L000.root adler32=8e71acc5 size=4744662
+2Mu2E_1000_0.25_0.2_L000 exit 0 16:14:58 SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-0p2_2024_L000.root adler32=40a1fad8 size=4168362
+2Mu2E_1000_0.25_2.0_L000 exit 0 16:35:49 SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-2p0_2024_L000.root adler32=cbeecdc9 size=3910069
+4Mu_500_0.25_4.0_L000 exit 0 16:53:53 SIDM_BsTo2DpTo4Mu_MBs-500_MDp-0p25_ctau-4p0_2024_L000.root adler32=b9ac7e30 size=3979122
+runner 2 end 2026-11-24_16:53:53
+runner 3 start cmslpc337 2026-11-24_16:54:22
+4Mu_1000_1.2_0.96_L001 exit 0 17:14:32 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96_2024_L001.root adler32=52aabef8 size=4901392
+4Mu_1000_0.25_0.2_L001 exit 0 17:33:25 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-0p2_2024_L001.root adler32=03807708 size=4760425
+2Mu2E_1000_0.25_0.2_L001 exit 0 17:56:22 SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-0p2_2024_L001.root adler32=bec6067b size=4155791
+4Mu_1000_1.2_0.96_L002 exit 0 18:15:15 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96_2024_L002.root adler32=ec2c1b4f size=4955674
+4Mu_1000_0.25_0.2_L002 exit 0 18:33:08 SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-0p2_2024_L002.root adler32=5f12663c size=4792147
+runner 3 end 2026-11-24_18:33:08

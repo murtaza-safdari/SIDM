@@ -1,0 +1,8 @@
+q22     GenPart rows   624444  all-zero vertex 0.0000  status-1 muons 106870  median vx,vy,vz 0.1008,-0.0151,1.149 cm  frac(dxy from GenVtx > 1 mm) 0.9757  GenVtx median x,y,z 0.1006,-0.0150,1.320
+q22EE   GenPart rows   626904  all-zero vertex 0.0000  status-1 muons 107529  median vx,vy,vz 0.0998,-0.0167,1.180 cm  frac(dxy from GenVtx > 1 mm) 0.9768  GenVtx median x,y,z 0.1006,-0.0150,1.247
+q23     GenPart rows   486402  all-zero vertex 0.0000  status-1 muons  83573  median vx,vy,vz 0.0453,-0.0182,-0.065 cm  frac(dxy from GenVtx > 1 mm) 0.9767  GenVtx median x,y,z 0.0458,-0.0170,-0.144
+t22     GenPart rows   430672  all-zero vertex 0.0000  status-1 muons  11569  median vx,vy,vz 0.1006,-0.0150,1.283 cm  frac(dxy from GenVtx > 1 mm) 0.3272  GenVtx median x,y,z 0.1006,-0.0150,1.282
+t22EE   GenPart rows   436431  all-zero vertex 0.0000  status-1 muons  11827  median vx,vy,vz 0.1006,-0.0150,1.286 cm  frac(dxy from GenVtx > 1 mm) 0.3362  GenVtx median x,y,z 0.1006,-0.0150,1.286
+t23     GenPart rows   308066  all-zero vertex 0.0000  status-1 muons   8409  median vx,vy,vz 0.0458,-0.0170,0.020 cm  frac(dxy from GenVtx > 1 mm) 0.3269  GenVtx median x,y,z 0.0459,-0.0170,-0.040
+t23BPj  GenPart rows   307110  all-zero vertex 0.0000  status-1 muons   8323  median vx,vy,vz 0.0459,-0.0169,-0.152 cm  frac(dxy from GenVtx > 1 mm) 0.3311  GenVtx median x,y,z 0.0458,-0.0169,-0.112
+exosig  GenPart rows    12573  all-zero vertex 0.0000  status-1 muons   2184  median vx,vy,vz 0.1030,-0.0153,1.410 cm  frac(dxy from GenVtx > 1 mm) 0.9281  GenVtx median x,y,z 0.1007,-0.0150,1.440

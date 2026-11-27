@@ -1,0 +1,212 @@
+{
+ "pair": "Muon0_2023C",
+ "common": 23556,
+ "only_stored": 0,
+ "only_mini": 0,
+ "assertions": {
+  "A1 common events >= 20000": {
+   "pass": true,
+   "detail": "23556"
+  },
+  "A2 event sets equal": {
+   "pass": true,
+   "detail": "only stored 0, only MiniAOD 0"
+  },
+  "A3 equal DSA multiplicity per event": {
+   "pass": true,
+   "detail": "23556/23556 (100.0000%) events; rows stored 69490, MiniAOD 69490"
+  },
+  "A4 DSA rows identical in order (charge, pt, eta, phi)": {
+   "pass": true,
+   "detail": "69490/69490 (100.0000%); float32-exact pt, eta, phi 69490/69490 (100.0000%)"
+  },
+  "A5 DSA hit counts equal; MiniAOD trkNumHits = DT+CSC+RPC+GEM": {
+   "pass": true,
+   "detail": "counts equal 69490/69490 (100.0000%); sum rule 69490/69490 (100.0000%)"
+  },
+  "A6 displacedID recomputed from MiniAOD equals stored": {
+   "pass": true,
+   "detail": "69490/69490 (100.0000%)"
+  },
+  "A12 DSA selection decision equal except threshold crossers": {
+   "pass": true,
+   "detail": "differ 0 of 69490, of which threshold crossers 0"
+  },
+  "A7 n(Muon) == n(selected slimmedMuons) per event": {
+   "pass": true,
+   "detail": "23556/23556 (100.0000%) events; Muon rows 43783, slimmedMuons 155581, selected 43783"
+  },
+  "A8 Muon rows identical in order (charge, pt, eta, phi)": {
+   "pass": true,
+   "detail": "43783/43783 (100.0000%)"
+  },
+  "A9 Muon ID bits and type flags equal": {
+   "pass": true,
+   "detail": "43783/43783 (100.0000%); per flag looseId 43783, mediumId 43783, tightId 43783, softId 43783, isGlobal 43783, isTracker 43783, isStandalone 43783, isPFcand 43783"
+  },
+  "A10 Muon trkNumDTHits, trkNumCSCHits equal": {
+   "pass": true,
+   "detail": "43783/43783 (100.0000%)"
+  },
+  "A11 good-PF decision equal except threshold crossers": {
+   "pass": true,
+   "detail": "without veto: good stored 26802, MiniAOD 26802, differ 0, crossers 0; with veto: good stored 26210, MiniAOD 26210, differ 0, crossers 0"
+  }
+ },
+ "dsa_other_columns": {
+  "ptErr": {
+   "float32_equal": 69490,
+   "rel_1e-4": 69490,
+   "n": 69490
+  },
+  "normChi2": {
+   "float32_equal": 69490,
+   "rel_1e-4": 69490,
+   "n": 69490
+  },
+  "chi2": {
+   "float32_equal": 69490,
+   "rel_1e-4": 69490,
+   "n": 69490
+  },
+  "ndof": {
+   "float32_equal": 69490,
+   "rel_1e-4": 69490,
+   "n": 69490
+  },
+  "dxy": {
+   "float32_equal": 69490,
+   "rel_1e-4": 69490,
+   "n": 69490
+  },
+  "dz": {
+   "float32_equal": 69490,
+   "rel_1e-4": 69490,
+   "n": 69490
+  }
+ },
+ "ref_rows_common": 69490,
+ "ref_selected_common": 14998,
+ "classes": {
+  "dsa_rows_with_extra": 0,
+  "rows": 69490,
+  "dsa_same_as_slimmedMuon_SA": 0,
+  "ambiguous_sdm": 0,
+  "sa_key_equals_dsa_row": 14860,
+  "with_sdm": 41060,
+  "tables": {
+   "all DSA rows": {
+    "n": 69490,
+    "S": 2847,
+    "S0": 2105,
+    "T": 36108,
+    "N": 28430,
+    "?": 0
+   },
+   "selected": {
+    "n": 14998,
+    "S": 305,
+    "S0": 3,
+    "T": 14690,
+    "N": 0,
+    "?": 0
+   },
+   "selected, near good PF (no veto)": {
+    "n": 14538,
+    "S": 158,
+    "S0": 2,
+    "T": 14378,
+    "N": 0,
+    "?": 0
+   },
+   "selected, far (no veto)": {
+    "n": 460,
+    "S": 147,
+    "S0": 1,
+    "T": 312,
+    "N": 0,
+    "?": 0
+   },
+   "selected, removed (no veto)": {
+    "n": 14361,
+    "S": 124,
+    "S0": 2,
+    "T": 14235,
+    "N": 0,
+    "?": 0
+   },
+   "selected, kept (no veto)": {
+    "n": 637,
+    "S": 181,
+    "S0": 1,
+    "T": 455,
+    "N": 0,
+    "?": 0
+   },
+   "selected, kept, near (no veto)": {
+    "n": 236,
+    "S": 35,
+    "S0": 1,
+    "T": 200,
+    "N": 0,
+    "?": 0
+   },
+   "selected, removed, near (no veto)": {
+    "n": 14302,
+    "S": 123,
+    "S0": 1,
+    "T": 14178,
+    "N": 0,
+    "?": 0
+   },
+   "selected outside veto, kept, near (veto)": {
+    "n": 235,
+    "S": 33,
+    "S0": 1,
+    "T": 201,
+    "N": 0,
+    "?": 0
+   }
+  }
+ },
+ "segment_matches": {
+  "all slimmedMuons": {
+   "muons": 155581,
+   "with_chamber_match": 154104,
+   "with_segment_match": 147077,
+   "chamber_matches": 1044323,
+   "segment_matches": 372749,
+   "seg_pos_filled": 372749,
+   "seg_dir_filled": 372749,
+   "seg_hasZed": 350799,
+   "seg_hasPhi": 372580,
+   "seg_dtref_nonnull": 80868,
+   "seg_cscref_nonnull": 291881,
+   "seg_ref_available": 16432,
+   "dt_seg": 80868,
+   "csc_seg": 291881
+  },
+  "good PF muons (MiniAOD values, no veto)": {
+   "muons": 26802,
+   "with_chamber_match": 26802,
+   "with_segment_match": 26387,
+   "chamber_matches": 258045,
+   "segment_matches": 112961,
+   "seg_pos_filled": 112961,
+   "seg_dir_filled": 112961,
+   "seg_hasZed": 99675,
+   "seg_hasPhi": 112933,
+   "seg_dtref_nonnull": 52933,
+   "seg_cscref_nonnull": 60028,
+   "seg_ref_available": 11623,
+   "dt_seg": 52933,
+   "csc_seg": 60028
+  },
+  "slimmedDisplacedMuons": {
+   "muons": 51813,
+   "with_segment_match": 50276,
+   "segment_matches": 186036,
+   "seg_pos_filled": 186036
+  }
+ }
+}

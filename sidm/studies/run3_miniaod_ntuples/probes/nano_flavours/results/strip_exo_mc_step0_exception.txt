@@ -1,0 +1,17 @@
+----- Begin Fatal Exception 24-Nov-2026 09:44:32 CST-----------------------
+An exception of category 'ProductNotFound' occurred while
+   [0] Processing  Event run: 1 lumi: 195032 event: 503375042 stream: 0
+   [1] Running path 'NANOAODSIMoutput_step'
+   [2] Prefetching for module NanoAODOutputModule/'NANOAODSIMoutput'
+   [3] Calling method for module cscMDSshowerTableProducer/'cscMDSshowerTable'
+Exception Message:
+Principal::getByToken: Found zero products matching all criteria
+Looking for type: edm::RangeMap<CSCDetId,edm::OwnVector<CSCRecHit2D,edm::ClonePolicy<CSCRecHit2D> >,edm::ClonePolicy<CSCRecHit2D> >
+Looking for module label: csc2DRecHits
+Looking for productInstanceName: 
+
+   Additional Info:
+      [a] If you wish to continue processing events after a ProductNotFound exception,
+add "TryToContinue = cms.untracked.vstring('ProductNotFound')" to the "options" PSet in the configuration.
+
+----- End Fatal Exception

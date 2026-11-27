@@ -1,0 +1,1 @@
+/store/mc/RunIII2024Summer24MiniAODv6/QCD_Bin-PT-50to80_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/MINIAODSIM/150X_mcRun3_2024_realistic_v2-v2/130000/00045f22-18e3-4cb0-95c5-c8684856f79b.root

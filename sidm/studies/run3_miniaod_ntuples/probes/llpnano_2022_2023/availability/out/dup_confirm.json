@@ -1,0 +1,114 @@
+[
+ {
+  "dataset": "/Muon0/lrygaard-LLPnanoAODv1_LLPminiAODv1_Run2023C-PromptReco-v4-00000000000000000000000000000000/USER",
+  "files": [
+   "/store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_LLPminiAODv1_Run2023C-PromptReco-v4/250207_104351/0008/output_8703.root",
+   "/store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_LLPminiAODv1_Run2023C-PromptReco-v4/250207_104351/0001/output_1229.root"
+  ],
+  "n_files_in_component": 2,
+  "dbs_private_events": 23360,
+  "dbs_aod_events": 11680,
+  "per_file": {
+   "/store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_LLPminiAODv1_Run2023C-PromptReco-v4/250207_104351/0008/output_8703.root": {
+    "entries": 11680,
+    "distinct_triplets": 11680,
+    "lumis": 2
+   },
+   "/store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_LLPminiAODv1_Run2023C-PromptReco-v4/250207_104351/0001/output_1229.root": {
+    "entries": 11680,
+    "distinct_triplets": 11680,
+    "lumis": 2
+   }
+  },
+  "distinct_events_read": 11680,
+  "events_in_2plus_files": 11680,
+  "extra_copies": 11680
+ },
+ {
+  "dataset": "/Muon0/lrygaard-LLPnanoAODv1_LLPminiAODv1_Run2023C-PromptReco-v4-00000000000000000000000000000000/USER",
+  "files": [
+   "/store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_LLPminiAODv1_Run2023C-PromptReco-v4/250207_104351/0008/output_8708.root",
+   "/store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_LLPminiAODv1_Run2023C-PromptReco-v4/250207_104351/0001/output_1230.root"
+  ],
+  "n_files_in_component": 2,
+  "dbs_private_events": 23724,
+  "dbs_aod_events": 11862,
+  "per_file": {
+   "/store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_LLPminiAODv1_Run2023C-PromptReco-v4/250207_104351/0008/output_8708.root": {
+    "entries": 11862,
+    "distinct_triplets": 11862,
+    "lumis": 2
+   },
+   "/store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_LLPminiAODv1_Run2023C-PromptReco-v4/250207_104351/0001/output_1230.root": {
+    "entries": 11862,
+    "distinct_triplets": 11862,
+    "lumis": 2
+   }
+  },
+  "distinct_events_read": 11862,
+  "events_in_2plus_files": 11862,
+  "extra_copies": 11862
+ },
+ {
+  "dataset": "/Muon1/lrygaard-LLPnanoAODv1_Run2023D-PromptReco-v1-00000000000000000000000000000000/USER",
+  "files": [
+   "/store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v1/250121_103729/0006/output_6343.root",
+   "/store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v1/250219_110542/0001/output_1673.root",
+   "/store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v1/250219_110542/0001/output_1672.root"
+  ],
+  "n_files_in_component": 3,
+  "dbs_private_events": 42862,
+  "dbs_aod_events": 21431,
+  "per_file": {
+   "/store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v1/250121_103729/0006/output_6343.root": {
+    "entries": 21431,
+    "distinct_triplets": 21431,
+    "lumis": 10
+   },
+   "/store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v1/250219_110542/0001/output_1673.root": {
+    "entries": 16113,
+    "distinct_triplets": 16113,
+    "lumis": 9
+   },
+   "/store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v1/250219_110542/0001/output_1672.root": {
+    "entries": 5318,
+    "distinct_triplets": 5318,
+    "lumis": 1
+   }
+  },
+  "distinct_events_read": 21431,
+  "events_in_2plus_files": 21431,
+  "extra_copies": 21431
+ },
+ {
+  "dataset": "/Muon1/lrygaard-LLPnanoAODv1_Run2023D-PromptReco-v1-00000000000000000000000000000000/USER",
+  "files": [
+   "/store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v1/250121_103729/0006/output_6418.root",
+   "/store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v1/250219_110542/0001/output_1778.root",
+   "/store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v1/250219_110542/0001/output_1779.root"
+  ],
+  "n_files_in_component": 3,
+  "dbs_private_events": 24306,
+  "dbs_aod_events": 12153,
+  "per_file": {
+   "/store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v1/250121_103729/0006/output_6418.root": {
+    "entries": 12153,
+    "distinct_triplets": 12153,
+    "lumis": 2
+   },
+   "/store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v1/250219_110542/0001/output_1778.root": {
+    "entries": 6153,
+    "distinct_triplets": 6153,
+    "lumis": 1
+   },
+   "/store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v1/250219_110542/0001/output_1779.root": {
+    "entries": 6000,
+    "distinct_triplets": 6000,
+    "lumis": 1
+   }
+  },
+  "distinct_events_read": 12153,
+  "events_in_2plus_files": 12153,
+  "extra_copies": 12153
+ }
+]

@@ -1,0 +1,86 @@
+T1000 definition G: events 4183; reference files 4; nseg_ceil6 False
+control, Muon tables: events with a different number of muons 0; muons with pT differing by more than 1e-3 0
+control, decisions: selected 3900; muons where the per-slot recomputation differs from decide() on either side: 0; discordant 8
+===== 1:746:1092856 DSA 4: pt 13.21 eta 1.955 phi 3.088 | kept by reference 0, by definition 1 | good PF muon within 0.4: 1 | Muon tables aligned 1
+  ref: nSeg 3 DSA outer (1.952,2.995)
+       slot 1: shared 2 PF muon 2 good 1 pT 10.39 outer (1.950,2.987) fraction 0.67 dR_outer 0.008 ok 0
+       slot 2: shared 0 PF muon 1 good 0 pT 16.28 outer (1.961,2.919) fraction 0.00 dR_outer 0.077 ok 1  (not a good PF muon: ignored)
+       slot 3: shared 0 PF muon 0 good 1 pT 58.91 outer (0.247,-2.171) fraction 0.00 dR_outer 2.038 ok 1
+  def: nSeg 3 DSA outer (1.954,2.996)
+       slot 1: shared 2 PF muon 2 good 1 pT 10.39 outer (1.962,2.888) fraction 0.67 dR_outer 0.109 ok 1
+       slot 2: shared 0 PF muon 1 good 0 pT 16.28 outer (1.972,2.920) fraction 0.00 dR_outer 0.078 ok 1  (not a good PF muon: ignored)
+       slot 3: shared 0 PF muon 0 good 1 pT 58.91 outer (0.245,-2.172) fraction 0.00 dR_outer 2.041 ok 1
+  definition's decision with the reference's: pf -> 0 | dsa -> 1 | cnt -> 1 | pf+dsa -> 0 | pf+cnt -> 0 | dsa+cnt -> 1 | pf+dsa+cnt -> 0
+  smallest substitution that gives the reference's decision: PF outer direction
+===== 1:746:1092937 DSA 0: pt 14.01 eta 0.497 phi -0.830 | kept by reference 0, by definition 1 | good PF muon within 0.4: 1 | Muon tables aligned 1
+  ref: nSeg 4 DSA outer (0.498,-1.051)
+       slot 1: shared 2 PF muon 1 good 1 pT 17.52 outer (0.499,-1.051) fraction 0.50 dR_outer 0.001 ok 0
+       slot 2: shared 2 PF muon 0 good 0 pT 19.69 outer (0.657,-0.966) fraction 0.50 dR_outer 0.180 ok 1  (not a good PF muon: ignored)
+       slot 3: shared 0 PF muon 3 good 1 pT 9.34 outer (0.641,-1.604) fraction 0.00 dR_outer 0.571 ok 1
+       slot 4: shared 0 PF muon 2 good 1 pT 12.17 outer (0.162,-0.364) fraction 0.00 dR_outer 0.765 ok 1
+  def: nSeg 4 DSA outer (0.494,-1.045)
+       slot 1: shared 2 PF muon 1 good 1 pT 17.52 outer (0.388,-1.074) fraction 0.50 dR_outer 0.110 ok 1
+       slot 2: shared 2 PF muon 0 good 0 pT 19.69 outer (0.657,-0.966) fraction 0.50 dR_outer 0.181 ok 1  (not a good PF muon: ignored)
+       slot 3: shared 0 PF muon 3 good 1 pT 9.34 outer (0.650,-1.633) fraction 0.00 dR_outer 0.608 ok 1
+       slot 4: shared 0 PF muon 2 good 1 pT 12.17 outer (0.142,-0.365) fraction 0.00 dR_outer 0.766 ok 1
+  definition's decision with the reference's: pf -> 0 | dsa -> 1 | cnt -> 1 | pf+dsa -> 0 | pf+cnt -> 0 | dsa+cnt -> 1 | pf+dsa+cnt -> 0
+  smallest substitution that gives the reference's decision: PF outer direction
+===== 1:752:1101719 DSA 0: pt 24.77 eta 1.403 phi -0.063 | kept by reference 0, by definition 1 | good PF muon within 0.4: 1 | Muon tables aligned 1
+  ref: nSeg 4 DSA outer (1.410,0.015)
+       slot 1: shared 3 PF muon 1 good 1 pT 13.19 outer (1.410,0.015) fraction 0.75 dR_outer 0.000 ok 0
+       slot 2: shared 0 PF muon 0 good 1 pT 32.39 outer (1.497,-0.085) fraction 0.00 dR_outer 0.132 ok 1
+  def: nSeg 4 DSA outer (1.410,0.013)
+       slot 1: shared 3 PF muon 1 good 1 pT 13.19 outer (1.521,-0.054) fraction 0.75 dR_outer 0.130 ok 1
+       slot 2: shared 0 PF muon 0 good 1 pT 32.39 outer (1.491,-0.062) fraction 0.00 dR_outer 0.111 ok 1
+  definition's decision with the reference's: pf -> 0 | dsa -> 1 | cnt -> 1 | pf+dsa -> 0 | pf+cnt -> 0 | dsa+cnt -> 1 | pf+dsa+cnt -> 0
+  smallest substitution that gives the reference's decision: PF outer direction
+===== 1:752:1101987 DSA 1: pt 30.12 eta 1.236 phi 2.235 | kept by reference 1, by definition 0 | good PF muon within 0.4: 1 | Muon tables aligned 1
+  ref: nSeg 5 DSA outer (1.239,2.158)
+       slot 1: shared 2 PF muon 1 good 1 pT 11.58 outer (1.178,2.401) fraction 0.40 dR_outer 0.250 ok 1
+       slot 2: shared 0 PF muon 0 good 1 pT 21.22 outer (1.233,2.136) fraction 0.00 dR_outer 0.023 ok 1
+  def: nSeg 5 DSA outer (1.240,2.157)
+       slot 1: shared 2 PF muon 1 good 1 pT 11.58 outer (1.180,2.154) fraction 0.40 dR_outer 0.060 ok 0
+       slot 2: shared 0 PF muon 0 good 1 pT 21.22 outer (1.258,2.163) fraction 0.00 dR_outer 0.019 ok 1
+  definition's decision with the reference's: pf -> 1 | dsa -> 0 | cnt -> 0 | pf+dsa -> 1 | pf+cnt -> 1 | dsa+cnt -> 0 | pf+dsa+cnt -> 1
+  smallest substitution that gives the reference's decision: PF outer direction
+===== 1:752:1102348 DSA 0: pt 29.72 eta 0.657 phi -1.133 | kept by reference 0, by definition 1 | good PF muon within 0.4: 1 | Muon tables aligned 1
+  ref: nSeg 4 DSA outer (0.658,-1.025)
+       slot 1: shared 3 PF muon 1 good 1 pT 29.82 outer (0.653,-1.026) fraction 0.75 dR_outer 0.005 ok 0
+       slot 2: shared 0 PF muon 2 good 0 pT 4.60 outer (0.274,-2.331) fraction 0.00 dR_outer 1.361 ok 1  (not a good PF muon: ignored)
+       slot 3: shared 0 PF muon 0 good 1 pT 100.61 outer (2.240,0.763) fraction 0.00 dR_outer 2.387 ok 1
+  def: nSeg 4 DSA outer (0.657,-1.032)
+       slot 1: shared 3 PF muon 1 good 1 pT 29.82 outer (0.542,-1.033) fraction 0.75 dR_outer 0.115 ok 1
+       slot 2: shared 0 PF muon 2 good 0 pT 4.60 outer (0.321,-2.271) fraction 0.00 dR_outer 1.283 ok 1  (not a good PF muon: ignored)
+       slot 3: shared 0 PF muon 0 good 1 pT 100.61 outer (2.239,0.760) fraction 0.00 dR_outer 2.391 ok 1
+  definition's decision with the reference's: pf -> 0 | dsa -> 1 | cnt -> 1 | pf+dsa -> 0 | pf+cnt -> 0 | dsa+cnt -> 1 | pf+dsa+cnt -> 0
+  smallest substitution that gives the reference's decision: PF outer direction
+===== 1:753:1103361 DSA 1: pt 76.32 eta -0.198 phi -1.410 | kept by reference 0, by definition 1 | good PF muon within 0.4: 1 | Muon tables aligned 1
+  ref: nSeg 3 DSA outer (-0.198,-1.450)
+       slot 1: shared 2 PF muon 0 good 1 pT 13.24 outer (-0.246,-1.450) fraction 0.67 dR_outer 0.048 ok 0
+       slot 2: shared 0 PF muon 1 good 0 pT 3.40 outer (-0.019,1.577) fraction 0.00 dR_outer 3.033 ok 1  (not a good PF muon: ignored)
+  def: nSeg 3 DSA outer (-0.198,-1.450)
+       slot 1: shared 2 PF muon 0 good 1 pT 13.24 outer (-0.385,-1.443) fraction 0.67 dR_outer 0.188 ok 1
+       slot 2: shared 0 PF muon 1 good 0 pT 3.40 outer (-0.020,1.584) fraction 0.00 dR_outer 3.039 ok 1  (not a good PF muon: ignored)
+  definition's decision with the reference's: pf -> 0 | dsa -> 1 | cnt -> 1 | pf+dsa -> 0 | pf+cnt -> 0 | dsa+cnt -> 1 | pf+dsa+cnt -> 0
+  smallest substitution that gives the reference's decision: PF outer direction
+===== 1:775:1135899 DSA 0: pt 17.98 eta 1.141 phi -0.087 | kept by reference 0, by definition 1 | good PF muon within 0.4: 1 | Muon tables aligned 1
+  ref: nSeg 4 DSA outer (1.164,0.063)
+       slot 1: shared 3 PF muon 1 good 1 pT 11.95 outer (1.177,0.064) fraction 0.75 dR_outer 0.013 ok 0
+       slot 2: shared 0 PF muon 0 good 0 pT 17.65 outer (0.904,-0.164) fraction 0.00 dR_outer 0.345 ok 1  (not a good PF muon: ignored)
+  def: nSeg 4 DSA outer (1.161,0.059)
+       slot 1: shared 3 PF muon 1 good 1 pT 11.95 outer (1.089,-0.014) fraction 0.75 dR_outer 0.102 ok 1
+       slot 2: shared 0 PF muon 0 good 0 pT 17.65 outer (0.974,0.262) fraction 0.00 dR_outer 0.276 ok 1  (not a good PF muon: ignored)
+  definition's decision with the reference's: pf -> 0 | dsa -> 1 | cnt -> 1 | pf+dsa -> 0 | pf+cnt -> 0 | dsa+cnt -> 1 | pf+dsa+cnt -> 0
+  smallest substitution that gives the reference's decision: PF outer direction
+===== 1:775:1136088 DSA 1: pt 44.26 eta -1.046 phi -2.398 | kept by reference 0, by definition 1 | good PF muon within 0.4: 1 | Muon tables aligned 1
+  ref: nSeg 2 DSA outer (-1.041,-2.340)
+       slot 1: shared 1 PF muon 0 good 1 pT 13.36 outer (-1.054,-2.337) fraction 0.50 dR_outer 0.014 ok 0
+       slot 2: shared 0 PF muon 2 good 0 pT 3.69 outer (0.865,-1.656) fraction 0.00 dR_outer 2.024 ok 1  (not a good PF muon: ignored)
+       slot 3: shared 0 PF muon 1 good 1 pT 7.50 outer (-1.257,-2.029) fraction 0.00 dR_outer 0.379 ok 1
+  def: nSeg 2 DSA outer (-1.040,-2.340)
+       slot 1: shared 1 PF muon 0 good 1 pT 13.36 outer (-1.128,-2.226) fraction 0.50 dR_outer 0.143 ok 1
+       slot 2: shared 0 PF muon 2 good 0 pT 3.69 outer (0.864,-1.659) fraction 0.00 dR_outer 2.023 ok 1  (not a good PF muon: ignored)
+       slot 3: shared 0 PF muon 1 good 1 pT 7.50 outer (-1.130,-2.286) fraction 0.00 dR_outer 0.105 ok 1
+  definition's decision with the reference's: pf -> 0 | dsa -> 1 | cnt -> 1 | pf+dsa -> 0 | pf+cnt -> 0 | dsa+cnt -> 1 | pf+dsa+cnt -> 0
+  smallest substitution that gives the reference's decision: PF outer direction
+===== summary: PF outer direction: 8

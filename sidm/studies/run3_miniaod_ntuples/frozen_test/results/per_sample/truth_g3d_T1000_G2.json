@@ -1,0 +1,398 @@
+{
+ "tag": "T1000_G2",
+ "ref_files": [
+  "/uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t1000_aod_746.root",
+  "/uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out/t1000_aod_752.root",
+  "/uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t1000_aod_753.root",
+  "/uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t1000_aod_775.root"
+ ],
+ "g_files": [
+  "T1000_g2.root"
+ ],
+ "ref_nseg_ceil6": false,
+ "events": 4183,
+ "selected_dsa": 3900,
+ "match_dr": 0.3,
+ "unmatched_2x2_[refkept][gkept]": [
+  [
+   31,
+   0
+  ],
+  [
+   0,
+   84
+  ]
+ ],
+ "generated_pairs": 4243,
+ "reco_muons_per_generated_pair_0..5+": {
+  "ref": [
+   2658,
+   977,
+   542,
+   58,
+   5,
+   3
+  ],
+  "g": [
+   2657,
+   975,
+   543,
+   60,
+   5,
+   3
+  ]
+ },
+ "bins": [
+  {
+   "lxy": [
+    0.0,
+    0.1
+   ],
+   "dup_n": 1023,
+   "dup_removed_ref": 1017,
+   "dup_removed_g": 1017,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 0,
+   "dist_n": 5,
+   "dist_kept_ref": 5,
+   "dist_kept_g": 5,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": [
+    0.9941,
+    0.9906,
+    0.9965
+   ],
+   "P_removed_dup_g": [
+    0.9941,
+    0.9906,
+    0.9965
+   ],
+   "P_kept_dist_ref": [
+    1.0,
+    0.692,
+    1.0
+   ],
+   "P_kept_dist_g": [
+    1.0,
+    0.692,
+    1.0
+   ]
+  },
+  {
+   "lxy": [
+    0.1,
+    1.0
+   ],
+   "dup_n": 531,
+   "dup_removed_ref": 527,
+   "dup_removed_g": 527,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 0,
+   "dist_n": 10,
+   "dist_kept_ref": 10,
+   "dist_kept_g": 10,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": [
+    0.9925,
+    0.9866,
+    0.9961
+   ],
+   "P_removed_dup_g": [
+    0.9925,
+    0.9866,
+    0.9961
+   ],
+   "P_kept_dist_ref": [
+    1.0,
+    0.8318,
+    1.0
+   ],
+   "P_kept_dist_g": [
+    1.0,
+    0.8318,
+    1.0
+   ]
+  },
+  {
+   "lxy": [
+    1.0,
+    10.0
+   ],
+   "dup_n": 283,
+   "dup_removed_ref": 277,
+   "dup_removed_g": 277,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 0,
+   "dist_n": 7,
+   "dist_kept_ref": 7,
+   "dist_kept_g": 7,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": [
+    0.9788,
+    0.9663,
+    0.9872
+   ],
+   "P_removed_dup_g": [
+    0.9788,
+    0.9663,
+    0.9872
+   ],
+   "P_kept_dist_ref": [
+    1.0,
+    0.7687,
+    1.0
+   ],
+   "P_kept_dist_g": [
+    1.0,
+    0.7687,
+    1.0
+   ]
+  },
+  {
+   "lxy": [
+    10.0,
+    30.0
+   ],
+   "dup_n": 87,
+   "dup_removed_ref": 86,
+   "dup_removed_g": 86,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 0,
+   "dist_n": 15,
+   "dist_kept_ref": 15,
+   "dist_kept_g": 15,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": [
+    0.9885,
+    0.9626,
+    0.998
+   ],
+   "P_removed_dup_g": [
+    0.9885,
+    0.9626,
+    0.998
+   ],
+   "P_kept_dist_ref": [
+    1.0,
+    0.8845,
+    1.0
+   ],
+   "P_kept_dist_g": [
+    1.0,
+    0.8845,
+    1.0
+   ]
+  },
+  {
+   "lxy": [
+    30.0,
+    60.0
+   ],
+   "dup_n": 114,
+   "dup_removed_ref": 99,
+   "dup_removed_g": 97,
+   "dup_refrem_gkept": 2,
+   "dup_refkept_grem": 0,
+   "dist_n": 73,
+   "dist_kept_ref": 73,
+   "dist_kept_g": 73,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": [
+    0.8684,
+    0.8288,
+    0.9007
+   ],
+   "P_removed_dup_g": [
+    0.8509,
+    0.8098,
+    0.8851
+   ],
+   "P_kept_dist_ref": [
+    1.0,
+    0.9751,
+    1.0
+   ],
+   "P_kept_dist_g": [
+    1.0,
+    0.9751,
+    1.0
+   ]
+  },
+  {
+   "lxy": [
+    60.0,
+    110.0
+   ],
+   "dup_n": 42,
+   "dup_removed_ref": 20,
+   "dup_removed_g": 20,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 0,
+   "dist_n": 251,
+   "dist_kept_ref": 242,
+   "dist_kept_g": 242,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": [
+    0.4762,
+    0.3891,
+    0.5646
+   ],
+   "P_removed_dup_g": [
+    0.4762,
+    0.3891,
+    0.5646
+   ],
+   "P_kept_dist_ref": [
+    0.9641,
+    0.9482,
+    0.9758
+   ],
+   "P_kept_dist_g": [
+    0.9641,
+    0.9482,
+    0.9758
+   ]
+  },
+  {
+   "lxy": [
+    110.0,
+    300.0
+   ],
+   "dup_n": 83,
+   "dup_removed_ref": 34,
+   "dup_removed_g": 33,
+   "dup_refrem_gkept": 2,
+   "dup_refkept_grem": 1,
+   "dist_n": 781,
+   "dist_kept_ref": 771,
+   "dist_kept_g": 771,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": [
+    0.4096,
+    0.3512,
+    0.4705
+   ],
+   "P_removed_dup_g": [
+    0.3976,
+    0.3396,
+    0.4583
+   ],
+   "P_kept_dist_ref": [
+    0.9872,
+    0.9818,
+    0.9912
+   ],
+   "P_kept_dist_g": [
+    0.9872,
+    0.9818,
+    0.9912
+   ]
+  },
+  {
+   "lxy": [
+    300.0,
+    700.0
+   ],
+   "dup_n": 26,
+   "dup_removed_ref": 5,
+   "dup_removed_g": 5,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 0,
+   "dist_n": 454,
+   "dist_kept_ref": 443,
+   "dist_kept_g": 446,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 3,
+   "P_removed_dup_ref": [
+    0.1923,
+    0.1119,
+    0.3015
+   ],
+   "P_removed_dup_g": [
+    0.1923,
+    0.1119,
+    0.3015
+   ],
+   "P_kept_dist_ref": [
+    0.9758,
+    0.9662,
+    0.9829
+   ],
+   "P_kept_dist_g": [
+    0.9824,
+    0.9738,
+    0.9885
+   ]
+  },
+  {
+   "lxy": [
+    700.0,
+    1000000000.0
+   ],
+   "dup_n": 0,
+   "dup_removed_ref": 0,
+   "dup_removed_g": 0,
+   "dup_refrem_gkept": 0,
+   "dup_refkept_grem": 0,
+   "dist_n": 0,
+   "dist_kept_ref": 0,
+   "dist_kept_g": 0,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 0,
+   "P_removed_dup_ref": null,
+   "P_removed_dup_g": null,
+   "P_kept_dist_ref": null,
+   "P_kept_dist_g": null
+  },
+  {
+   "lxy": "all",
+   "dup_n": 2189,
+   "dup_removed_ref": 2065,
+   "dup_removed_g": 2062,
+   "dup_refrem_gkept": 4,
+   "dup_refkept_grem": 1,
+   "dist_n": 1596,
+   "dist_kept_ref": 1566,
+   "dist_kept_g": 1569,
+   "dist_refkept_grem": 0,
+   "dist_refrem_gkept": 3,
+   "P_removed_dup_ref": [
+    0.9434,
+    0.938,
+    0.9483
+   ],
+   "P_removed_dup_g": [
+    0.942,
+    0.9365,
+    0.947
+   ],
+   "P_kept_dist_ref": [
+    0.9812,
+    0.9772,
+    0.9846
+   ],
+   "P_kept_dist_g": [
+    0.9831,
+    0.9792,
+    0.9863
+   ]
+  }
+ ],
+ "total_2x2_[refkept][gkept]": [
+  [
+   2119,
+   7
+  ],
+  [
+   1,
+   1773
+  ]
+ ]
+}

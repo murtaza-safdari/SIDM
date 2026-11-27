@@ -1,0 +1,1 @@
+1:1:189 pt 67.16 eta -1.902 phi 2.090 keep ref/g 1/0 near 1 nSeg 4.0/4.0 m1 1.0/2.0 idx1 0.0/0.0 outerEta -1.898/-1.902 outerPhi 2.068/2.070

@@ -1,0 +1,9 @@
+T24I all four jobs have an output 19:45:23
+T24I reference line written 19:45:43: t24I_aod_0:local t24I_aod_1:condor t24I_aod_2:local t24I_aod_3:condor
+ref file /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out/t24I_aod_1.root 15735930 19:31:27
+ref file /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out/t24I_aod_3.root 15616361 19:30:59
+ref file /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t24I_aod_0.root 15824997 19:45:17
+ref file /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t24I_aod_2.root 15892545 19:44:48
+report exit 0 19:46:13
+reference files unchanged during the reading
+T24I READ END 19:46:13

@@ -1,0 +1,89 @@
+{
+ "tag": "T22F_G2",
+ "ref_files": [
+  "/uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon_2022F__250113_161013_output_13.root"
+ ],
+ "g_files": [
+  "T22F_g2.root"
+ ],
+ "ref_nseg_ceil6": false,
+ "ref_columns": [
+  "DSAMuon",
+  "",
+  "Muon"
+ ],
+ "g_columns": [
+  "DSAMuon",
+  "G2_",
+  "Muon"
+ ],
+ "ref_mu_outer": [
+  "outerEta",
+  "outerPhi"
+ ],
+ "g_mu_outer": [
+  "g2OuterEta",
+  "g2OuterPhi"
+ ],
+ "events_ref": 45201,
+ "events_g": 45201,
+ "dup_keys_ref": 0,
+ "dup_keys_g": 0,
+ "events_common": 45201,
+ "events_dsa_count_differs": 0,
+ "dsa_rows": 136228,
+ "dsa_rows_identical_pt_eta_phi": 136228,
+ "dsa_rows_close_1e-3": 136228,
+ "selection_differs_rows": 0,
+ "good_pf_noveto_ref": 51305,
+ "good_pf_noveto_g": 51305,
+ "noveto_all_selected": {
+  "n": 28787,
+  "kept_both": 1102,
+  "kept_ref_removed_g": 14,
+  "removed_ref_kept_g": 76,
+  "removed_both": 27595,
+  "kept_ref": 1116,
+  "kept_g": 1178,
+  "kept_near_ref": 345,
+  "kept_near_g": 386,
+  "kept_near_ref_by_g_near": 345,
+  "near_flag_differs": 0,
+  "agreement": 0.996874,
+  "g3b_removed_also_removed": 0.997253,
+  "g3f_ratio": 1.1188
+ },
+ "discordant_listed": 60,
+ "veto_outside_dsa_region": {
+  "n": 28064,
+  "kept_both": 1162,
+  "kept_ref_removed_g": 14,
+  "removed_ref_kept_g": 71,
+  "removed_both": 26817,
+  "kept_ref": 1176,
+  "kept_g": 1233,
+  "kept_near_ref": 333,
+  "kept_near_g": 370,
+  "kept_near_ref_by_g_near": 333,
+  "near_flag_differs": 0,
+  "agreement": 0.996971,
+  "g3b_removed_also_removed": 0.997359,
+  "g3f_ratio": 1.1111
+ },
+ "veto_all_selected": {
+  "n": 28787,
+  "kept_both": 1808,
+  "kept_ref_removed_g": 14,
+  "removed_ref_kept_g": 72,
+  "removed_both": 26893,
+  "kept_ref": 1822,
+  "kept_g": 1880,
+  "kept_near_ref": 350,
+  "kept_near_g": 388,
+  "kept_near_ref_by_g_near": 350,
+  "near_flag_differs": 0,
+  "agreement": 0.997013,
+  "g3b_removed_also_removed": 0.99733,
+  "g3f_ratio": 1.1086
+ }
+}

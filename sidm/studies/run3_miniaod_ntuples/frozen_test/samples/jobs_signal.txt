@@ -1,0 +1,8 @@
+S1 mc Run3_2024 150X_mcRun3_2024_realistic_v2 1 /uscms_data/d3/murtazas/miniaod_probe/C1/out/miniv6.root -
+P1 mc Run3_2024 150X_mcRun3_2024_realistic_v2 1 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-2p0_2024_L000_MINIAODSIM.root SIDMNANO
+P2 mc Run3_2024 150X_mcRun3_2024_realistic_v2 1 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96_2024_L000_MINIAODSIM.root SIDMNANO
+era_2022 mc Run3 130X_mcRun3_2022_realistic_v5 1 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/era/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2022_t000_MINIAODSIM.root SIDMNANO
+era_2022EE mc Run3 130X_mcRun3_2022_realistic_postEE_v6 1 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/era/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2022EE_t000_MINIAODSIM.root SIDMNANO
+era_2023 mc Run3_2023 130X_mcRun3_2023_realistic_v15 1 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/era/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2023_t000_MINIAODSIM.root SIDMNANO
+era_2023BPix mc Run3_2023 130X_mcRun3_2023_realistic_postBPix_v6 1 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/era/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2023BPix_t000_MINIAODSIM.root SIDMNANO
+era_2024 mc Run3_2024 150X_mcRun3_2024_realistic_v2 1 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2024_t000_MINIAODSIM.root SIDMNANO

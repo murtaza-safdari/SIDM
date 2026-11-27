@@ -1,0 +1,4 @@
+Terminated
+/store/user/lrygaard/ttalps/Muon/LLPnanoAODv1_Run2022C-27Jun2023-v1/250128_093557/0000/output_1.root 80526428 666.34 0.12 rc=143 locate: xrootd-redic.pi.infn.it:1094 Manager ReadWrite  xrootd-cms-redir-int.cr.cnaf.infn.it:1094 Manager ReadWrite  
+/store/user/lrygaard/ttalps/Muon/LLPnanoAODv1_Run2022F-PromptReco-v1/250113_161013/0004/output_4668.root 149017024 14.28 10.44 rc=0 locate: xrootd-redic.pi.infn.it:1094 Manager ReadWrite  xrootd-cms-redir-int.cr.cnaf.infn.it:1094 Manager ReadWrite  
+/store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v1/250121_103729/0004/output_4244.root 44485126 7.74 5.75 rc=0 locate: xrootd-redic.pi.infn.it:1094 Manager ReadWrite  xrootd-cms-redir-int.cr.cnaf.infn.it:1094 Manager ReadWrite  

@@ -1,0 +1,14 @@
+| file | events | two muons > 26 GeV | cosAlpha | >=2 LJs | 4mu | 2mu2e |
+|---|---|---|---|---|---|---|
+| `p1` (4mu, 1000 GeV, 0.25 GeV, 2.0 mm) | 200 | 42 | 39 | 23 | 0 | 0 |
+| `4Mu_1000GeV_1p2GeV_0p96mm` (4mu, 1000 GeV, 1.2 GeV, 0.96 mm) | 200 | 148 | 130 | 109 | 37 -> 39 | 2 -> 3 |
+| `4Mu_1000GeV_0p25GeV_0p2mm` (4mu, 1000 GeV, 0.25 GeV, 0.2 mm) | 200 | 139 -> 140 | 134 -> 135 | 104 | 23 -> 21 | 0 |
+| `2Mu2E_1000GeV_0p25GeV_0p2mm` (2mu2e, 1000 GeV, 0.25 GeV, 0.2 mm) | 200 | 38 -> 37 | 38 -> 37 | 32 -> 31 | 0 | 30 -> 29 |
+| `2Mu2E_1000GeV_0p25GeV_2p0mm` (2mu2e, 1000 GeV, 0.25 GeV, 2.0 mm) | 200 | 11 | 11 | 3 | 0 | 3 |
+| `4Mu_500GeV_0p25GeV_4p0mm` (4mu, 500 GeV, 0.25 GeV, 4.0 mm) | 200 | 59 -> 60 | 56 -> 57 | 30 | 4 | 0 |
+| `S1` (4mu, 200 GeV, 1.2 GeV, 4.8 mm; the 300-event sample of `../dsa_identity_signal/`) | 300 | 181 -> 180 | 174 -> 173 | 158 -> 157 | 87 -> 88 | 0 |
+| `t000` (4mu, 200 GeV, 1.2 GeV, 4.8 mm; 2024 test file of the signal production) | 200 | 116 | 111 | 100 | 49 -> 48 | 1 |
+| sum of the eight files | 1700 | 734 | 693 | 559 -> 557 | 200 | 36 |
+
+largest change of one step in one file: 2 events
+selected events, both channels, as produced: 4mu 200, 2mu2e 36; with the corrected count: 4mu 200, 2mu2e 36

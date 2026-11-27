@@ -1,0 +1,15 @@
+/Muon0/Run2024I-PromptReco-v1/AOD: 500 of 12805 files on T1_US_FNAL_Disk; /Muon0/Run2024I-MINIv6NANOv15_v2-v1/MINIAOD: 1847 of 1847 files on T1_US_FNAL_Disk
+  example MINIAOD file on FNAL disk: /store/data/Run2024I/Muon0/MINIAOD/MINIv6NANOv15_v2-v1/120000/01ab20fa-acdb-4792-a42a-d4b181a6aeef.root
+  its parent AOD file: /store/data/Run2024I/Muon0/AOD/PromptReco-v2/000/386/863/00000/04ca6fbb-7822-4c94-aa29-8dedfb2a1128.root | sites: T1_FR_CCIN2P3_Tape T2_BE_IIHE 
+  its parent AOD file: /store/data/Run2024I/Muon0/AOD/PromptReco-v2/000/386/863/00000/0f4c1519-bea4-4dec-afd3-4866febd5534.root | sites: T1_FR_CCIN2P3_Tape T2_BE_IIHE 
+  its parent AOD file: /store/data/Run2024I/Muon0/AOD/PromptReco-v2/000/386/863/00000/1f1443f2-868c-4bd9-aa1d-08d13bb64202.root | sites: T1_FR_CCIN2P3_Tape T2_BE_IIHE 
+  its parent AOD file: /store/data/Run2024I/Muon0/AOD/PromptReco-v2/000/386/863/00000/20ad0e66-1b55-44cf-9e05-d2f228bff54a.root | sites: T1_FR_CCIN2P3_Tape T2_BE_IIHE 
+  its parent AOD file: /store/data/Run2024I/Muon0/AOD/PromptReco-v2/000/386/863/00000/34cc106f-d7a5-4a6f-a774-567126e006b4.root | sites: T1_FR_CCIN2P3_Tape T2_BE_IIHE 
+  its parent AOD file: /store/data/Run2024I/Muon0/AOD/PromptReco-v2/000/386/863/00000/64511d84-f066-4a87-bbf2-e4d411b09f0d.root | sites: T1_FR_CCIN2P3_Tape T2_BE_IIHE 
+  its parent AOD file: /store/data/Run2024I/Muon0/AOD/PromptReco-v2/000/386/863/00000/7d280049-416a-40b1-b934-7674bbb916ef.root | sites: T1_FR_CCIN2P3_Tape T2_BE_IIHE 
+/Muon0/Run2024D-2024CDEReprocessing-v1/AOD: 64 of 4889 files on T1_US_FNAL_Disk; /Muon0/Run2024D-MINIv6NANOv15-v1/MINIAOD: 1962 of 1962 files on T1_US_FNAL_Disk
+  example MINIAOD file on FNAL disk: /store/data/Run2024D/Muon0/MINIAOD/MINIv6NANOv15-v1/110000/002d66ac-4818-414b-b6e0-a6e8c01e7afa.root
+  its parent AOD file: /store/data/Run2024D/Muon0/AOD/2024CDEReprocessing-v1/140000/149fe9f0-1231-472d-ac0a-fae23708e704.root | sites: T1_RU_JINR_Disk T1_UK_RAL_Tape T2_IT_Pisa 
+  its parent AOD file: /store/data/Run2024D/Muon0/AOD/2024CDEReprocessing-v1/140000/32ebdc9f-3a2c-4012-9e66-98debc62489e.root | sites: T1_RU_JINR_Disk T1_UK_RAL_Tape T2_IT_Pisa 
+  its parent AOD file: /store/data/Run2024D/Muon0/AOD/2024CDEReprocessing-v1/140000/fbe58d84-ae9a-4357-8d0e-b6085b667415.root | sites: T1_RU_JINR_Disk T1_UK_RAL_Tape T2_IT_Pisa 
+  its parent AOD file: /store/data/Run2024D/Muon0/AOD/2024CDEReprocessing-v1/140000/fc770adb-2fbe-4a02-813d-d863f0c7937f.root | sites: T1_RU_JINR_Disk T1_UK_RAL_Tape T2_IT_Pisa 

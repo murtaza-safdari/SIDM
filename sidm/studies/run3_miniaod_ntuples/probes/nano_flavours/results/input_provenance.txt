@@ -1,0 +1,33 @@
+Release and global tag of each process in the provenance of the two input files (edmProvDump).
+== inputs/prov_data_Muon0_2024F_300ev.txt
+Process: LHC [1]
+  version: '"CMSSW_14_0_9_patch2_MULTIARCHS"'
+Process: HLT [1]
+  version: '"CMSSW_14_0_9_patch2_MULTIARCHS"'
+Process: RECO [1]
+  version: '"CMSSW_14_0_9"'
+Process: PAT [1]
+  version: '"CMSSW_15_0_2"'
+ESSource: GlobalTag HLT
+  globaltag: string tracked  = '140X_dataRun3_HLT_v3'
+ESSource: GlobalTag RECO
+  globaltag: string tracked  = '140X_dataRun3_Prompt_v4'
+ESSource: GlobalTag PAT
+  globaltag: string tracked  = '150X_dataRun3_v2'
+== inputs/prov_mc_DYto2Mu0J_2024_300ev.txt
+Process: SIM [1]
+  version: '"CMSSW_14_0_19"'
+Process: HLT [1]
+  version: '"CMSSW_14_0_19"'
+Process: RECO [1]
+  version: '"CMSSW_14_0_19"'
+Process: PAT [1]
+  version: '"CMSSW_15_0_2"'
+ESSource: GlobalTag SIM
+  globaltag: string tracked  = '140X_mcRun3_2024_realistic_v26'
+ESSource: GlobalTag HLT
+  globaltag: string tracked  = '140X_mcRun3_2024_realistic_v26'
+ESSource: GlobalTag RECO
+  globaltag: string tracked  = '140X_mcRun3_2024_realistic_v26'
+ESSource: GlobalTag PAT
+  globaltag: string tracked  = '150X_mcRun3_2024_realistic_v2'

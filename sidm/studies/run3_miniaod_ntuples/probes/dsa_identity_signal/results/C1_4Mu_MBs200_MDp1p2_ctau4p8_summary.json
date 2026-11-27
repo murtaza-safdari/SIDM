@@ -1,0 +1,141 @@
+{
+ "events": {
+  "aod": 300,
+  "nano": 300,
+  "mini_miniv6": 300,
+  "mini_mini16": 300,
+  "common": 300
+ },
+ "C0": {
+  "aod_dsa": 1279,
+  "retrieved": 1279,
+  "frac": [
+   1.0,
+   0.0014383872368362027,
+   0.0
+  ],
+  "nano_idx_equal": 1279,
+  "nano_rows_without_aod": 0,
+  "nano_rows": 1279
+ },
+ "aod_dispmu": {
+  "k": 1279,
+  "n": 1279
+ },
+ "pat_filter_pred": {
+  "keep": 1018,
+  "drop:inner&SA_pt<3.5": 70,
+  "drop:SAonly_nseg<2": 88,
+  "drop:SAonly_pt<3.5": 103
+ },
+ "miniv6": {
+  "sub": {
+   "MiniAOD recoTracks displacedStandAloneMuons | AOD DSA": [
+    1.0,
+    0.0014383872368362027,
+    0.0,
+    1279,
+    1279
+   ],
+   "MiniAOD recoTracks displacedStandAloneMuons | nano DSAMuon rows": [
+    1.0,
+    0.0014383872368362027,
+    0.0,
+    1279,
+    1279
+   ],
+   "MiniAOD slimmedDisplacedMuons outer track | AOD DSA": [
+    0.7959343236903831,
+    0.01189616769641011,
+    0.011417577840007964,
+    1018,
+    1279
+   ],
+   "MiniAOD slimmedDisplacedMuons outer track | nano DSAMuon rows": [
+    0.7959343236903831,
+    0.01189616769641011,
+    0.011417577840007964,
+    1018,
+    1279
+   ]
+  },
+  "miss_classes": {
+   "in_AOD_displacedMuons:drop:inner&SA_pt<3.5:mm1=0": 60,
+   "in_AOD_displacedMuons:drop:SAonly_nseg<2:mm1=0": 80,
+   "in_AOD_displacedMuons:drop:SAonly_pt<3.5:mm1=0": 95,
+   "in_AOD_displacedMuons:drop:inner&SA_pt<3.5:mm1>0": 10,
+   "in_AOD_displacedMuons:drop:SAonly_pt<3.5:mm1>0": 8,
+   "in_AOD_displacedMuons:drop:SAonly_nseg<2:mm1>0": 8
+  },
+  "reverse": {
+   "mini_dsa_tracks": 1279,
+   "pat": 1101,
+   "pat_outer_is_aod_dsa:GLTKSA:standAloneMuon": 690,
+   "pat_no_outer_track:TK": 83,
+   "pat_outer_is_aod_dsa:SA:standAloneMuon": 252,
+   "pat_outer_is_aod_dsa:GLSA:standAloneMuon": 41,
+   "pat_outer_is_aod_dsa:TKSA:standAloneMuon": 35
+  },
+  "signal": {
+   "gen": 1200,
+   "with_dsa": 872,
+   "dsa_retrieved_pat": 865,
+   "dsa_retrieved_trk": 872
+  }
+ },
+ "mini16": {
+  "sub": {
+   "MiniAOD recoTracks displacedStandAloneMuons | AOD DSA": [
+    1.0,
+    0.0014383872368362027,
+    0.0,
+    1279,
+    1279
+   ],
+   "MiniAOD recoTracks displacedStandAloneMuons | nano DSAMuon rows": [
+    1.0,
+    0.0014383872368362027,
+    0.0,
+    1279,
+    1279
+   ],
+   "MiniAOD slimmedDisplacedMuons outer track | AOD DSA": [
+    0.7959343236903831,
+    0.01189616769641011,
+    0.011417577840007964,
+    1018,
+    1279
+   ],
+   "MiniAOD slimmedDisplacedMuons outer track | nano DSAMuon rows": [
+    0.7959343236903831,
+    0.01189616769641011,
+    0.011417577840007964,
+    1018,
+    1279
+   ]
+  },
+  "miss_classes": {
+   "in_AOD_displacedMuons:drop:inner&SA_pt<3.5:mm1=0": 60,
+   "in_AOD_displacedMuons:drop:SAonly_nseg<2:mm1=0": 80,
+   "in_AOD_displacedMuons:drop:SAonly_pt<3.5:mm1=0": 95,
+   "in_AOD_displacedMuons:drop:inner&SA_pt<3.5:mm1>0": 10,
+   "in_AOD_displacedMuons:drop:SAonly_pt<3.5:mm1>0": 8,
+   "in_AOD_displacedMuons:drop:SAonly_nseg<2:mm1>0": 8
+  },
+  "reverse": {
+   "mini_dsa_tracks": 1279,
+   "pat": 1101,
+   "pat_outer_is_aod_dsa:GLTKSA:standAloneMuon": 690,
+   "pat_no_outer_track:TK": 83,
+   "pat_outer_is_aod_dsa:SA:standAloneMuon": 252,
+   "pat_outer_is_aod_dsa:GLSA:standAloneMuon": 41,
+   "pat_outer_is_aod_dsa:TKSA:standAloneMuon": 35
+  },
+  "signal": {
+   "gen": 1200,
+   "with_dsa": 872,
+   "dsa_retrieved_pat": 865,
+   "dsa_retrieved_trk": 872
+  }
+ }
+}

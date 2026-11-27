@@ -1,0 +1,27 @@
+{
+ "MiniAOD recoTracks displacedStandAloneMuons": [
+  1.0,
+  0.0021509251276815577,
+  0.0,
+  855,
+  855
+ ],
+ "MiniAOD slimmedDisplacedMuons outer track": [
+  0.7812865497076024,
+  0.015057822459496939,
+  0.014373106794044466,
+  668,
+  855
+ ],
+ "miss_classes": {
+  "nseg_corr<2:mm1=0": 59,
+  "pt<3.5:mm1=0": 102,
+  "pt<3.5:mm1>0": 19,
+  "nseg_corr<2:mm1>0": 6,
+  "pt<3.5:mm1>0:loose": 1
+ },
+ "reverse": {
+  "pat": 716,
+  "pat_no_outer_track": 48
+ }
+}

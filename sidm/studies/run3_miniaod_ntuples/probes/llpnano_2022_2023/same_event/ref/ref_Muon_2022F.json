@@ -1,0 +1,113 @@
+{
+ "pair": "Muon_2022F",
+ "files": [
+  "nano/Muon_2022F__250113_161013_output_13.root"
+ ],
+ "events": 45201,
+ "source": "run3-miniaod-ntuples@27598a2d0980a2312b0f70319fe54a23df2e95a3",
+ "selected": 28787,
+ "selected_in_veto": 723,
+ "noveto": {
+  "kept_near": 345,
+  "kept_far": 771,
+  "removed_near": 27562,
+  "removed_far": 109,
+  "kept_near_five": 6,
+  "removed_near_five": 0,
+  "n": 28787
+ },
+ "veto": {
+  "kept_near": 333,
+  "kept_far": 843,
+  "removed_near": 26785,
+  "removed_far": 103,
+  "kept_near_five": 6,
+  "removed_near_five": 0,
+  "n": 28064
+ },
+ "veto_inside": {
+  "kept_near": 17,
+  "kept_far": 629,
+  "removed_near": 74,
+  "removed_far": 3,
+  "kept_near_five": 0,
+  "removed_near_five": 0,
+  "n": 723
+ },
+ "placeholders": {
+  "DSA_outerEta": {
+   "n": 28787,
+   "eq_-999": 0,
+   "eq_-5": 0,
+   "eq_-1": 0,
+   "eq_0": 0,
+   "nonfinite": 0,
+   "abs_gt_10": 0
+  },
+  "DSA_outerPhi": {
+   "n": 28787,
+   "eq_-999": 0,
+   "eq_-5": 0,
+   "eq_-1": 0,
+   "eq_0": 0,
+   "nonfinite": 0,
+   "abs_gt_10": 0
+  },
+  "DSA_nSegments": {
+   "n": 28787,
+   "eq_-999": 0,
+   "eq_-5": 0,
+   "eq_-1": 0,
+   "eq_0": 0,
+   "nonfinite": 0,
+   "abs_gt_10": 0
+  },
+  "DSA_muonMatch1idx": {
+   "n": 28787,
+   "eq_-999": 0,
+   "eq_-5": 0,
+   "eq_-1": 107,
+   "eq_0": 21016,
+   "nonfinite": 0,
+   "abs_gt_10": 0
+  },
+  "DSA_muonMatch5idx": {
+   "n": 28787,
+   "eq_-999": 0,
+   "eq_-5": 0,
+   "eq_-1": 28039,
+   "eq_0": 476,
+   "nonfinite": 0,
+   "abs_gt_10": 0
+  },
+  "Muon_outerEta": {
+   "n": 83421,
+   "eq_-999": 0,
+   "eq_-5": 0,
+   "eq_-1": 0,
+   "eq_0": 0,
+   "nonfinite": 0,
+   "abs_gt_10": 0
+  },
+  "Muon_outerPhi": {
+   "n": 83421,
+   "eq_-999": 0,
+   "eq_-5": 0,
+   "eq_-1": 0,
+   "eq_0": 0,
+   "nonfinite": 0,
+   "abs_gt_10": 0
+  },
+  "Muon_eta": {
+   "n": 83421,
+   "eq_-999": 0,
+   "eq_-5": 0,
+   "eq_-1": 0,
+   "eq_0": 0,
+   "nonfinite": 0,
+   "abs_gt_10": 0
+  }
+ },
+ "numMatch_gt_nSegments": 0,
+ "nSegments0_numMatch_ge1": 0
+}

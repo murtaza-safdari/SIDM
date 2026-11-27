@@ -1,0 +1,13 @@
+===== group data24_two (data): Muon0_2024D T24I
+--- decisions of cut 'all' against the reference, selected DSA muons, no eta-phi veto
+sample | events (reference file, g2 file, used) | definition | selected | ref kept, def removed | ref removed, def kept | agreement | G3a | G3b: reference-removed also removed | G3f: N(def)/N(ref) | counts vs g_vs_ref.py
+Muon0_2024D | 10476, 10476, 10476 | frozen G | 7051 | 2 | 19 | 7030/7051 = 99.70% [99.55, 99.82] | information | 6658/6677 = 99.72% [99.56, 99.83]  pass | 107/96 = 1.115 +- 0.040  not evaluated (N(ref) < 100) | same
+Muon0_2024D | 10476, 10476, 10476 | successor | 7051 | 3 | 13 | 7035/7051 = 99.77% [99.63, 99.87] | information | 6664/6677 = 99.81% [99.67, 99.90]  pass | 101/96 = 1.052 +- 0.035  not evaluated (N(ref) < 100) | same
+T24I | 7900, 7900, 7900 | frozen G | 5101 | 0 | 11 | 5090/5101 = 99.78% [99.61, 99.89] | information | 4825/4836 = 99.77% [99.59, 99.89]  pass | 67/62 = 1.081 +- 0.036  not evaluated (N(ref) < 100) | same
+T24I | 7900, 7900, 7900 | successor | 5101 | 0 | 9 | 5092/5101 = 99.82% [99.67, 99.92] | information | 4827/4836 = 99.81% [99.65, 99.91]  pass | 65/62 = 1.048 +- 0.028  not evaluated (N(ref) < 100) | same
+POOLED |  | frozen G | 12152 | 2 | 30 | 12120/12152 = 99.74% [99.63, 99.82] | information | 11483/11513 = 99.74% [99.63, 99.82]  pass | 174/158 = 1.101 +- 0.028  band (pass <= 173, fail > 237) | 
+POOLED |  | successor | 12152 | 3 | 22 | 12127/12152 = 99.79% [99.70, 99.87] | information | 11491/11513 = 99.81% [99.71, 99.88]  pass | 166/158 = 1.051 +- 0.024  pass (<= 173) | 
+--- frozen G against the successor on the same muons
+Muon0_2024D | G kept, successor removed 7 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 6 and 0 | N(G) - N(successor) = 6, uncertainty sqrt(6) = 2.4, more than twice the uncertainty: yes
+T24I | G kept, successor removed 2 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 2 and 0 | N(G) - N(successor) = 2, uncertainty sqrt(2) = 1.4, more than twice the uncertainty: no
+POOLED | G kept, successor removed 9 | G removed, successor kept 0 | of these with a good PF muon within 0.4: 8 and 0 | N(G) - N(successor) = 8, uncertainty sqrt(8) = 2.8, more than twice the uncertainty: yes

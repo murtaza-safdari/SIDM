@@ -1,0 +1,1 @@
+/store/user/lrygaard/ttalps/Muon/LLPnanoAODv1_Run2022C-27Jun2023-v1/250128_093557/0000/output_1.root 80526428 8.78 9.17 rc=0 locate: xrootd-redic.pi.infn.it:1094 Manager ReadWrite  xrootd-cms-redir-int.cr.cnaf.infn.it:1094 Manager ReadWrite  

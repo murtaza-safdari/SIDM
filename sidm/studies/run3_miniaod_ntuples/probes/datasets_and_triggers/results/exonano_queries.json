@@ -1,0 +1,152 @@
+[
+ {
+  "instance": "prod/global",
+  "query": "dataset=/*/*EXONano*/NANOAOD",
+  "n": 0
+ },
+ {
+  "instance": "prod/global",
+  "query": "dataset=/*/*ExoNano*/NANOAOD",
+  "n": 0
+ },
+ {
+  "instance": "prod/global",
+  "query": "dataset=/*/*EXONANO*/NANOAOD",
+  "n": 0
+ },
+ {
+  "instance": "prod/global",
+  "query": "dataset=/*/*exonano*/NANOAOD",
+  "n": 0
+ },
+ {
+  "instance": "prod/global",
+  "query": "dataset=/*/*ExoNANO*/NANOAOD",
+  "n": 0
+ },
+ {
+  "instance": "prod/global",
+  "query": "dataset=/*/*EXONano*/NANOAODSIM",
+  "n": 40
+ },
+ {
+  "instance": "prod/global",
+  "query": "dataset=/*/*ExoNano*/NANOAODSIM",
+  "n": 0
+ },
+ {
+  "instance": "prod/global",
+  "query": "dataset=/*/*EXONANO*/NANOAODSIM",
+  "n": 0
+ },
+ {
+  "instance": "prod/global",
+  "query": "dataset=/*/*exonano*/NANOAODSIM",
+  "n": 0
+ },
+ {
+  "instance": "prod/global",
+  "query": "dataset=/*/*ExoNANO*/NANOAODSIM",
+  "n": 0
+ },
+ {
+  "instance": "prod/global",
+  "query": "dataset=/*/*EXONano*/USER",
+  "n": 0
+ },
+ {
+  "instance": "prod/global",
+  "query": "dataset=/*/*ExoNano*/USER",
+  "n": 0
+ },
+ {
+  "instance": "prod/global",
+  "query": "dataset=/*/*EXONANO*/USER",
+  "n": 0
+ },
+ {
+  "instance": "prod/global",
+  "query": "dataset=/*/*exonano*/USER",
+  "n": 0
+ },
+ {
+  "instance": "prod/global",
+  "query": "dataset=/*/*ExoNANO*/USER",
+  "n": 0
+ },
+ {
+  "instance": "prod/phys03",
+  "query": "dataset=/*/*EXONano*/USER",
+  "n": 572
+ },
+ {
+  "instance": "prod/phys03",
+  "query": "dataset=/*/*ExoNano*/USER",
+  "n": 0
+ },
+ {
+  "instance": "prod/phys03",
+  "query": "dataset=/*/*EXONANO*/USER",
+  "n": 45
+ },
+ {
+  "instance": "prod/phys03",
+  "query": "dataset=/*/*exonano*/USER",
+  "n": 0
+ },
+ {
+  "instance": "prod/phys03",
+  "query": "dataset=/*/*ExoNANO*/USER",
+  "n": 0
+ },
+ {
+  "instance": "prod/phys03",
+  "query": "dataset=/*/*EXONano*/NANOAOD",
+  "n": 0
+ },
+ {
+  "instance": "prod/phys03",
+  "query": "dataset=/*/*ExoNano*/NANOAOD",
+  "n": 0
+ },
+ {
+  "instance": "prod/phys03",
+  "query": "dataset=/*/*EXONANO*/NANOAOD",
+  "n": 0
+ },
+ {
+  "instance": "prod/phys03",
+  "query": "dataset=/*/*exonano*/NANOAOD",
+  "n": 0
+ },
+ {
+  "instance": "prod/phys03",
+  "query": "dataset=/*/*ExoNANO*/NANOAOD",
+  "n": 0
+ },
+ {
+  "instance": "prod/phys03",
+  "query": "dataset=/*/*EXONano*/NANOAODSIM",
+  "n": 0
+ },
+ {
+  "instance": "prod/phys03",
+  "query": "dataset=/*/*ExoNano*/NANOAODSIM",
+  "n": 0
+ },
+ {
+  "instance": "prod/phys03",
+  "query": "dataset=/*/*EXONANO*/NANOAODSIM",
+  "n": 0
+ },
+ {
+  "instance": "prod/phys03",
+  "query": "dataset=/*/*exonano*/NANOAODSIM",
+  "n": 0
+ },
+ {
+  "instance": "prod/phys03",
+  "query": "dataset=/*/*ExoNANO*/NANOAODSIM",
+  "n": 0
+ }
+]

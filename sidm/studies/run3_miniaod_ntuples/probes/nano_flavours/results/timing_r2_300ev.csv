@@ -1,0 +1,5 @@
+config,events_read,events_written,threads,streams,TotalJobCPU_s,TotalInitCPU_s,TotalLoopCPU_s,cpu_per_event_loop_s,cpu_per_event_job_s,AvgEventCPU_s,TotalJobTime_s,peak_rss_MB,file_bytes,bytes_per_event_file,events_tree_zip_bytes,bytes_per_event_events_tree,n_branches
+std_data,300,300,1,1,29.1539,15.0763,14.0776,0.0469,0.0972,nan,47.1734,1738.14,4052878,13510,965221,3217,2664
+exo_data_stripped,300,300,1,1,295.52,13.9993,281.52,0.9384,0.9851,nan,302.303,1802.63,4523336,15078,1412283,4708,2945
+std_mc,300,300,1,1,37.0244,19.6511,17.3733,0.0579,0.1234,nan,43.9922,2016.52,3184936,10616,876702,2922,2013
+exo_mc_stripped,300,300,1,1,181.776,15.469,166.307,0.5544,0.6059,nan,197.237,1948.32,3532886,11776,1201846,4006,2303

@@ -1,0 +1,90 @@
+== /Muon/lrygaard-LLPnanoAODv1_Run2022C-27Jun2023-v1-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":305037683661,"max_ldate":1744656634,"median_cdate":1744176639,"median_ldate":1744176639,"nblocks":200,"nevents":104593955,"nfiles":5219,"nlumis":19159,"num_block":200,"num_event":104593955,"num_file":5219,"num_lumi":19159}]
+== /Muon/lrygaard-LLPnanoAODv1_Run2022D-27Jun2023-v2-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":221417026249,"max_ldate":1737054579,"median_cdate":1736831423,"median_ldate":1736831423,"nblocks":188,"nevents":75468381,"nfiles":3067,"nlumis":12639,"num_block":188,"num_event":75468381,"num_file":3067,"num_lumi":12639}]
+== /Muon/lrygaard-LLPnanoAODv1_Run2022D-27Jun2023_v2-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":0,"max_ldate":null,"median_cdate":null,"median_ldate":null,"nblocks":123,"nevents":0,"nfiles":0,"nlumis":0,"num_block":123,"num_event":0,"num_file":0,"num_lumi":0}]
+== /Muon/lrygaard-LLPnanoAODv1_LLPminiAODv1_Run2022E-27Jun2023-v1-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":418583352384,"max_ldate":1744122710,"median_cdate":1737225599,"median_ldate":1737225599,"nblocks":269,"nevents":141414819,"nfiles":6287,"nlumis":24237,"num_block":269,"num_event":141414819,"num_file":6287,"num_lumi":24237}]
+== /Muon/lrygaard-LLPnanoAODv1_Run2022F-PromptReco-v1-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":1374683294531,"max_ldate":1738289956,"median_cdate":1737520877,"median_ldate":1737520877,"nblocks":612,"nevents":449855711,"nfiles":9334,"nlumis":58918,"num_block":612,"num_event":449855711,"num_file":9334,"num_lumi":58918}]
+== /Muon/lrygaard-LLPnanoAODv1_Run2022G-PromptReco-v1-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":267485641691,"max_ldate":1737942172,"median_cdate":1737328152,"median_ldate":1737328152,"nblocks":294,"nevents":76689396,"nfiles":7745,"nlumis":8816,"num_block":294,"num_event":76689396,"num_file":7745,"num_lumi":8816}]
+== /Muon0/lrygaard-LLPnanoAODv1_Run2023C-PromptReco-v1-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":180961813769,"max_ldate":1740107352,"median_cdate":1738738235,"median_ldate":1738738235,"nblocks":880,"nevents":54706223,"nfiles":6747,"nlumis":17420,"num_block":880,"num_event":54706223,"num_file":6747,"num_lumi":17420}]
+== /Muon0/lrygaard-LLPnanoAODv1_Run2023C-PromptReco-v2-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":57525926952,"max_ldate":1739736142,"median_cdate":1737613629,"median_ldate":1737613629,"nblocks":143,"nevents":17063451,"nfiles":2356,"nlumis":3902,"num_block":143,"num_event":17063451,"num_file":2356,"num_lumi":3902}]
+== /Muon0/lrygaard-LLPnanoAODv1_Run2023C-PromptReco-v3-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":69462723123,"max_ldate":1739608190,"median_cdate":1737985376,"median_ldate":1737985376,"nblocks":486,"nevents":20015377,"nfiles":3016,"nlumis":4997,"num_block":486,"num_event":20015377,"num_file":3016,"num_lumi":4997}]
+== /Muon0/lrygaard-LLPnanoAODv1_LLPminiAODv1_Run2023C-PromptReco-v4-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":451142016423,"max_ldate":1740839293,"median_cdate":1738969772,"median_ldate":1738969772,"nblocks":170,"nevents":139071024,"nfiles":9673,"nlumis":35855,"num_block":170,"num_event":139071024,"num_file":9673,"num_lumi":35855}]
+== /Muon0/lrygaard-LLPnanoAODv1_Run2023D-PromptReco-v1-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":334650293525,"max_ldate":1740118148,"median_cdate":1738630197,"median_ldate":1738630197,"nblocks":883,"nevents":100009662,"nfiles":7317,"nlumis":25425,"num_block":883,"num_event":100009662,"num_file":7317,"num_lumi":25425}]
+== /Muon0/lrygaard-LLPnanoAODv1_Run2023D-PromptReco-v2-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":76860742558,"max_ldate":1739031985,"median_cdate":1737961990,"median_ldate":1737961990,"nblocks":208,"nevents":21424967,"nfiles":2805,"nlumis":4562,"num_block":208,"num_event":21424967,"num_file":2805,"num_lumi":4562}]
+== /Muon1/lrygaard-LLPnanoAODv1_Run2023C-PromptReco-v1-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":180884019524,"max_ldate":1740803381,"median_cdate":1738900425,"median_ldate":1738900425,"nblocks":926,"nevents":54676952,"nfiles":6742,"nlumis":17418,"num_block":926,"num_event":54676952,"num_file":6742,"num_lumi":17418}]
+== /Muon1/lrygaard-LLPnanoAODv1_Run2023C-PromptReco-v2-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":57546105702,"max_ldate":1738090003,"median_cdate":1737689218.5,"median_ldate":1737689218.5,"nblocks":276,"nevents":17059895,"nfiles":2362,"nlumis":3903,"num_block":276,"num_event":17059895,"num_file":2362,"num_lumi":3903}]
+== /Muon1/lrygaard-LLPnanoAODv1_Run2023C-PromptReco-v3-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":69420411847,"max_ldate":1738830056,"median_cdate":1737949364,"median_ldate":1737949364,"nblocks":388,"nevents":20010429,"nfiles":3010,"nlumis":4993,"num_block":388,"num_event":20010429,"num_file":3010,"num_lumi":4993}]
+== /Muon1/lrygaard-LLPnanoAODv1_LLPminiAODv1_Run2023C-PromptReco-v4-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":450561896843,"max_ldate":1744372965,"median_cdate":1739120243,"median_ldate":1739120243,"nblocks":147,"nevents":138879160,"nfiles":9641,"nlumis":36149,"num_block":147,"num_event":138879160,"num_file":9641,"num_lumi":36149}]
+== /Muon1/lrygaard-LLPnanoAODv1_Run2023D-PromptReco-v1-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":348928830444,"max_ldate":1744904606,"median_cdate":1739813626,"median_ldate":1739813626,"nblocks":1105,"nevents":103669683,"nfiles":8187,"nlumis":25551,"num_block":1105,"num_event":103669683,"num_file":8187,"num_lumi":25551}]
+== /Muon1/lrygaard-LLPnanoAODv1_Run2023D-PromptReco-v2-00000000000000000000000000000000/USER
+-- site
+WARNING: No site records found in Rucio, will look-up original sites in DBS
+-- summary
+[{"file_size":77417149524,"max_ldate":1740141773,"median_cdate":1739985678,"median_ldate":1739985678,"nblocks":120,"nevents":21374138,"nfiles":3049,"nlumis":4592,"num_block":120,"num_event":21374138,"num_file":3049,"num_lumi":4592}]

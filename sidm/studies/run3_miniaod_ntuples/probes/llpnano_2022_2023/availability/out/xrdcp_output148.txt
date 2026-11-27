@@ -1,0 +1,1 @@
+/store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_Run2023D-PromptReco-v2/250207_143447/0000/output_148.root 44879650 7.5 5.99 rc=0 locate: xrootd-redic.pi.infn.it:1094 Manager ReadWrite  xrootd-cms-redir-int.cr.cnaf.infn.it:1094 Manager ReadWrite  

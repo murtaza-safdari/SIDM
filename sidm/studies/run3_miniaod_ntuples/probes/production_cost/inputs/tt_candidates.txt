@@ -1,0 +1,3 @@
+/store/mc/RunIII2024Summer24MiniAODv6/TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/MINIAODSIM/150X_mcRun3_2024_realistic_v2_ext1-v2/2520000/c99745b4-241e-4e04-84fb-02db348f1918.root   20000   2148249709  
+/store/mc/RunIII2024Summer24MiniAODv6/TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/MINIAODSIM/150X_mcRun3_2024_realistic_v2_ext1-v2/2520000/34ebe68b-c045-4262-8a69-c353de07814a.root   20000   2150994797  
+/store/mc/RunIII2024Summer24MiniAODv6/TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/MINIAODSIM/150X_mcRun3_2024_realistic_v2_ext1-v2/2520000/31b4fa41-f4ba-4e6d-a6ef-b15e7567abf2.root   20000   2151367081  

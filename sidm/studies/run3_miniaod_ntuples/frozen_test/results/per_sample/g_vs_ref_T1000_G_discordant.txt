@@ -1,0 +1,8 @@
+1:746:1092856 pt 13.21 eta 1.955 phi 3.088 keep ref/g 0/1 near 1 nSeg 3.0/3.0 m1 2.0/2.0 idx1 2.0/2.0 outerEta 1.952/1.954 outerPhi 2.995/2.996
+1:746:1092937 pt 14.01 eta 0.497 phi -0.830 keep ref/g 0/1 near 1 nSeg 4.0/4.0 m1 2.0/2.0 idx1 1.0/1.0 outerEta 0.498/0.494 outerPhi -1.051/-1.045
+1:752:1101719 pt 24.77 eta 1.403 phi -0.063 keep ref/g 0/1 near 1 nSeg 4.0/4.0 m1 3.0/3.0 idx1 1.0/1.0 outerEta 1.410/1.410 outerPhi 0.015/0.013
+1:752:1101987 pt 30.12 eta 1.236 phi 2.235 keep ref/g 1/0 near 1 nSeg 5.0/5.0 m1 2.0/2.0 idx1 1.0/1.0 outerEta 1.239/1.240 outerPhi 2.158/2.157
+1:752:1102348 pt 29.72 eta 0.657 phi -1.133 keep ref/g 0/1 near 1 nSeg 4.0/4.0 m1 3.0/3.0 idx1 1.0/1.0 outerEta 0.658/0.657 outerPhi -1.025/-1.032
+1:753:1103361 pt 76.32 eta -0.198 phi -1.410 keep ref/g 0/1 near 1 nSeg 3.0/3.0 m1 2.0/2.0 idx1 0.0/0.0 outerEta -0.198/-0.198 outerPhi -1.450/-1.450
+1:775:1135899 pt 17.98 eta 1.141 phi -0.087 keep ref/g 0/1 near 1 nSeg 4.0/4.0 m1 3.0/3.0 idx1 1.0/1.0 outerEta 1.164/1.161 outerPhi 0.063/0.059
+1:775:1136088 pt 44.26 eta -1.046 phi -2.398 keep ref/g 0/1 near 1 nSeg 2.0/2.0 m1 1.0/1.0 idx1 0.0/0.0 outerEta -1.041/-1.040 outerPhi -2.340/-2.340

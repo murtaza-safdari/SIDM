@@ -1,0 +1,10 @@
+7,8c7,8
+<     fileNames = cms.untracked.vstring('root://cmsxrootd.fnal.gov//store/mc/RunIII2024Summer24DRPremix/TTALPto2Mu_Fil-MuVtxR7Z10-MuFromALP_Par-ctau-1e3mm-MALP-7_TuneCP5_13p6TeV_madgraph-pythia8/AODSIM/140X_mcRun3_2024_realistic_v26-v2/2520000/9cacf281-9cb2-416e-ad37-6e636b974eac.root'),
+<     lumisToProcess = cms.untracked.VLuminosityBlockRange("1:539-1:539", "1:555-1:555"),
+---
+>     fileNames = cms.untracked.vstring('root://cmsxrootd.fnal.gov//store/mc/RunIII2024Summer24DRPremix/TTALPto2Mu_Fil-MuVtxR7Z10-MuFromALP_Par-ctau-1e3mm-MALP-7_TuneCP5_13p6TeV_madgraph-pythia8/AODSIM/140X_mcRun3_2024_realistic_v26-v2/2520000/11fde2db-f17f-432b-9287-886e4f53fa33.root'),
+>     lumisToProcess = cms.untracked.VLuminosityBlockRange("1:752-1:752"),
+62348c62348
+<     fileName = cms.untracked.string('file:s2b_aod_1.root'),
+---
+>     fileName = cms.untracked.string('file:t1000_aod_752.root'),

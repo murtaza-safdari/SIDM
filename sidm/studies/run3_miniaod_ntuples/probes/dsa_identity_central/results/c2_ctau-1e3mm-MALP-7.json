@@ -1,0 +1,1935 @@
+{
+ "inputs": {
+  "nano": "data/nano_ctau-1e3mm-MALP-7_1526d8aa.root",
+  "mini": "root://cmsxrootd.fnal.gov//store/mc/RunIII2024Summer24MiniAODv6/TTALPto2Mu_Fil-MuVtxR7Z10-MuFromALP_Par-ctau-1e3mm-MALP-7_TuneCP5_13p6TeV_madgraph-pythia8/MINIAODSIM/150X_mcRun3_2024_realistic_v2-v2/2520000/86c23577-85f4-463a-9b2f-72ef4e56e7e6.root",
+  "aod": "root://cmsxrootd.fnal.gov//store/mc/RunIII2024Summer24DRPremix/TTALPto2Mu_Fil-MuVtxR7Z10-MuFromALP_Par-ctau-1e3mm-MALP-7_TuneCP5_13p6TeV_madgraph-pythia8/AODSIM/140X_mcRun3_2024_realistic_v26-v2/2520000/9cacf281-9cb2-416e-ad37-6e636b974eac.root",
+  "lumis": "539,555,589,625",
+  "out": "results/c2_ctau-1e3mm-MALP-7",
+  "maxevents": -1
+ },
+ "criterion": {
+  "identity_tol": 0.0001,
+  "loose_dR": 0.05
+ },
+ "n_events": 4178,
+ "n_nano_rows": 11419,
+ "tally": {
+  "aod_dsa": {
+   "SIDM_presel|fail (pT>10, |eta|<2.4, displacedID>0)": {
+    "n": 7518,
+    "identity": 7518,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.00024485164890275524,
+     0.0
+    ]
+   },
+   "SIDM_presel|pass, muonMatch1!=0": {
+    "n": 3325,
+    "identity": 3325,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0005535369956853886,
+     0.0
+    ]
+   },
+   "SIDM_presel|pass, muonMatch1==0": {
+    "n": 576,
+    "identity": 576,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0031911129821140527,
+     0.0
+    ]
+   },
+   "abseta|[0,0.9)": {
+    "n": 4821,
+    "identity": 4821,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0003818022441157698,
+     0.0
+    ]
+   },
+   "abseta|[0.9,1.2)": {
+    "n": 1339,
+    "identity": 1339,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0013739768817776499,
+     0.0
+    ]
+   },
+   "abseta|[1.2,2.4)": {
+    "n": 4879,
+    "identity": 4879,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.00037726435674789727,
+     0.0
+    ]
+   },
+   "abseta|[2.4,inf)": {
+    "n": 380,
+    "identity": 380,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.004833072657327242,
+     0.0
+    ]
+   },
+   "all|all": {
+    "n": 11419,
+    "identity": 11419,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.00016121128762958126,
+     0.0
+    ]
+   },
+   "gen_lxy_cm|[0,1)": {
+    "n": 13,
+    "identity": 13,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.13204632044290787,
+     0.0
+    ]
+   },
+   "gen_lxy_cm|[1,10)": {
+    "n": 92,
+    "identity": 92,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.01981219505506937,
+     0.0
+    ]
+   },
+   "gen_lxy_cm|[10,100)": {
+    "n": 862,
+    "identity": 862,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.002133475069312163,
+     0.0
+    ]
+   },
+   "gen_lxy_cm|[100,300)": {
+    "n": 1211,
+    "identity": 1211,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0015190928154794614,
+     0.0
+    ]
+   },
+   "gen_lxy_cm|[300,700)": {
+    "n": 766,
+    "identity": 766,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.002400534585764391,
+     0.0
+    ]
+   },
+   "gen_lxy_cm|[700,inf)": {
+    "n": 34,
+    "identity": 34,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0527077713561106,
+     0.0
+    ]
+   },
+   "gen_lxy_cm|no ALP-muon match": {
+    "n": 8441,
+    "identity": 8441,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.00021808071807438711,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[0,1)": {
+    "n": 10,
+    "identity": 10,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.16814905712102313,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[1,10)": {
+    "n": 48,
+    "identity": 48,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.03762836244452761,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[10,100)": {
+    "n": 550,
+    "identity": 550,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0033417132678381645,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[100,300)": {
+    "n": 886,
+    "identity": 886,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0020757434420225485,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[300,700)": {
+    "n": 483,
+    "identity": 483,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0038043807425374165,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[700,inf)": {
+    "n": 14,
+    "identity": 14,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.12322198329299583,
+     0.0
+    ]
+   },
+   "muonMatch1|==0": {
+    "n": 4973,
+    "identity": 4973,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.00037013459891521716,
+     0.0
+    ]
+   },
+   "muonMatch1|>0": {
+    "n": 6446,
+    "identity": 6446,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.00028556581063132747,
+     0.0
+    ]
+   },
+   "muonMatch1_frac>2/3|no": {
+    "n": 6368,
+    "identity": 6368,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0002890631274664601,
+     0.0
+    ]
+   },
+   "muonMatch1_frac>2/3|yes": {
+    "n": 5051,
+    "identity": 5051,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.00036441984191937227,
+     0.0
+    ]
+   },
+   "pt|[0,5)": {
+    "n": 3733,
+    "identity": 3733,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0004930528252514721,
+     0.0
+    ]
+   },
+   "pt|[10,20)": {
+    "n": 2644,
+    "identity": 2644,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.000696058733219318,
+     0.0
+    ]
+   },
+   "pt|[100,inf)": {
+    "n": 486,
+    "identity": 486,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0037809413625192745,
+     0.0
+    ]
+   },
+   "pt|[20,30)": {
+    "n": 888,
+    "identity": 888,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.002071073188762873,
+     0.0
+    ]
+   },
+   "pt|[30,50)": {
+    "n": 976,
+    "identity": 976,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0018845131510193402,
+     0.0
+    ]
+   },
+   "pt|[5,10)": {
+    "n": 1874,
+    "identity": 1874,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0009819189326625288,
+     0.0
+    ]
+   },
+   "pt|[50,100)": {
+    "n": 818,
+    "identity": 818,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.002248105029993841,
+     0.0
+    ]
+   }
+  },
+  "mini_dsa": {
+   "SIDM_presel|fail (pT>10, |eta|<2.4, displacedID>0)": {
+    "n": 7518,
+    "identity": 7518,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.00024485164890275524,
+     0.0
+    ]
+   },
+   "SIDM_presel|pass, muonMatch1!=0": {
+    "n": 3325,
+    "identity": 3325,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0005535369956853886,
+     0.0
+    ]
+   },
+   "SIDM_presel|pass, muonMatch1==0": {
+    "n": 576,
+    "identity": 576,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0031911129821140527,
+     0.0
+    ]
+   },
+   "abseta|[0,0.9)": {
+    "n": 4821,
+    "identity": 4821,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0003818022441157698,
+     0.0
+    ]
+   },
+   "abseta|[0.9,1.2)": {
+    "n": 1339,
+    "identity": 1339,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0013739768817776499,
+     0.0
+    ]
+   },
+   "abseta|[1.2,2.4)": {
+    "n": 4879,
+    "identity": 4879,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.00037726435674789727,
+     0.0
+    ]
+   },
+   "abseta|[2.4,inf)": {
+    "n": 380,
+    "identity": 380,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.004833072657327242,
+     0.0
+    ]
+   },
+   "all|all": {
+    "n": 11419,
+    "identity": 11419,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.00016121128762958126,
+     0.0
+    ]
+   },
+   "gen_lxy_cm|[0,1)": {
+    "n": 13,
+    "identity": 13,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.13204632044290787,
+     0.0
+    ]
+   },
+   "gen_lxy_cm|[1,10)": {
+    "n": 92,
+    "identity": 92,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.01981219505506937,
+     0.0
+    ]
+   },
+   "gen_lxy_cm|[10,100)": {
+    "n": 862,
+    "identity": 862,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.002133475069312163,
+     0.0
+    ]
+   },
+   "gen_lxy_cm|[100,300)": {
+    "n": 1211,
+    "identity": 1211,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0015190928154794614,
+     0.0
+    ]
+   },
+   "gen_lxy_cm|[300,700)": {
+    "n": 766,
+    "identity": 766,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.002400534585764391,
+     0.0
+    ]
+   },
+   "gen_lxy_cm|[700,inf)": {
+    "n": 34,
+    "identity": 34,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0527077713561106,
+     0.0
+    ]
+   },
+   "gen_lxy_cm|no ALP-muon match": {
+    "n": 8441,
+    "identity": 8441,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.00021808071807438711,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[0,1)": {
+    "n": 10,
+    "identity": 10,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.16814905712102313,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[1,10)": {
+    "n": 48,
+    "identity": 48,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.03762836244452761,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[10,100)": {
+    "n": 550,
+    "identity": 550,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0033417132678381645,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[100,300)": {
+    "n": 886,
+    "identity": 886,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0020757434420225485,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[300,700)": {
+    "n": 483,
+    "identity": 483,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0038043807425374165,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[700,inf)": {
+    "n": 14,
+    "identity": 14,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.12322198329299583,
+     0.0
+    ]
+   },
+   "muonMatch1|==0": {
+    "n": 4973,
+    "identity": 4973,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.00037013459891521716,
+     0.0
+    ]
+   },
+   "muonMatch1|>0": {
+    "n": 6446,
+    "identity": 6446,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.00028556581063132747,
+     0.0
+    ]
+   },
+   "muonMatch1_frac>2/3|no": {
+    "n": 6368,
+    "identity": 6368,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0002890631274664601,
+     0.0
+    ]
+   },
+   "muonMatch1_frac>2/3|yes": {
+    "n": 5051,
+    "identity": 5051,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.00036441984191937227,
+     0.0
+    ]
+   },
+   "pt|[0,5)": {
+    "n": 3733,
+    "identity": 3733,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0004930528252514721,
+     0.0
+    ]
+   },
+   "pt|[10,20)": {
+    "n": 2644,
+    "identity": 2644,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.000696058733219318,
+     0.0
+    ]
+   },
+   "pt|[100,inf)": {
+    "n": 486,
+    "identity": 486,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0037809413625192745,
+     0.0
+    ]
+   },
+   "pt|[20,30)": {
+    "n": 888,
+    "identity": 888,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.002071073188762873,
+     0.0
+    ]
+   },
+   "pt|[30,50)": {
+    "n": 976,
+    "identity": 976,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0018845131510193402,
+     0.0
+    ]
+   },
+   "pt|[5,10)": {
+    "n": 1874,
+    "identity": 1874,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0009819189326625288,
+     0.0
+    ]
+   },
+   "pt|[50,100)": {
+    "n": 818,
+    "identity": 818,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.002248105029993841,
+     0.0
+    ]
+   }
+  },
+  "mini_sdm_sa": {
+   "SIDM_presel|fail (pT>10, |eta|<2.4, displacedID>0)": {
+    "n": 7518,
+    "identity": 3853,
+    "loose_only": 4,
+    "frac": [
+     0.5125033253524873,
+     0.005832574880968222,
+     0.005829210545707619
+    ]
+   },
+   "SIDM_presel|pass, muonMatch1!=0": {
+    "n": 3325,
+    "identity": 3325,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0005535369956853886,
+     0.0
+    ]
+   },
+   "SIDM_presel|pass, muonMatch1==0": {
+    "n": 576,
+    "identity": 576,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0031911129821140527,
+     0.0
+    ]
+   },
+   "abseta|[0,0.9)": {
+    "n": 4821,
+    "identity": 3950,
+    "loose_only": 3,
+    "frac": [
+     0.8193320887782618,
+     0.005712019866334406,
+     0.0055770811625015515
+    ]
+   },
+   "abseta|[0.9,1.2)": {
+    "n": 1339,
+    "identity": 1079,
+    "loose_only": 0,
+    "frac": [
+     0.8058252427184466,
+     0.011416892754843588,
+     0.010944526380365804
+    ]
+   },
+   "abseta|[1.2,2.4)": {
+    "n": 4879,
+    "identity": 2605,
+    "loose_only": 1,
+    "frac": [
+     0.5339208854273416,
+     0.00725049413519796,
+     0.007236391532034592
+    ]
+   },
+   "abseta|[2.4,inf)": {
+    "n": 380,
+    "identity": 120,
+    "loose_only": 0,
+    "frac": [
+     0.3157894736842105,
+     0.024618722260565662,
+     0.025640071372030837
+    ]
+   },
+   "all|all": {
+    "n": 11419,
+    "identity": 7754,
+    "loose_only": 4,
+    "frac": [
+     0.6790436990979946,
+     0.004428197488196672,
+     0.004396525977282351
+    ]
+   },
+   "gen_lxy_cm|[0,1)": {
+    "n": 13,
+    "identity": 12,
+    "loose_only": 0,
+    "frac": [
+     0.9230769230769231,
+     0.15541525124386113,
+     0.06372220814140994
+    ]
+   },
+   "gen_lxy_cm|[1,10)": {
+    "n": 92,
+    "identity": 83,
+    "loose_only": 0,
+    "frac": [
+     0.9021739130434783,
+     0.04147295491227865,
+     0.03127227624656803
+    ]
+   },
+   "gen_lxy_cm|[10,100)": {
+    "n": 862,
+    "identity": 834,
+    "loose_only": 0,
+    "frac": [
+     0.9675174013921114,
+     0.007224121954619966,
+     0.006035855460671646
+    ]
+   },
+   "gen_lxy_cm|[100,300)": {
+    "n": 1211,
+    "identity": 1172,
+    "loose_only": 2,
+    "frac": [
+     0.967795210569777,
+     0.005910898401416564,
+     0.005075747733376268
+    ]
+   },
+   "gen_lxy_cm|[300,700)": {
+    "n": 766,
+    "identity": 705,
+    "loose_only": 0,
+    "frac": [
+     0.9203655352480418,
+     0.011022390370573842,
+     0.00985243543134351
+    ]
+   },
+   "gen_lxy_cm|[700,inf)": {
+    "n": 34,
+    "identity": 25,
+    "loose_only": 0,
+    "frac": [
+     0.7352941176470589,
+     0.0971009611847754,
+     0.08090346502792434
+    ]
+   },
+   "gen_lxy_cm|no ALP-muon match": {
+    "n": 8441,
+    "identity": 4923,
+    "loose_only": 2,
+    "frac": [
+     0.5832247364056391,
+     0.005435141439829927,
+     0.005415206062622024
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[0,1)": {
+    "n": 10,
+    "identity": 10,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.16814905712102313,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[1,10)": {
+    "n": 48,
+    "identity": 48,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.03762836244452761,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[10,100)": {
+    "n": 550,
+    "identity": 550,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0033417132678381645,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[100,300)": {
+    "n": 886,
+    "identity": 886,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0020757434420225485,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[300,700)": {
+    "n": 483,
+    "identity": 483,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0038043807425374165,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[700,inf)": {
+    "n": 14,
+    "identity": 14,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.12322198329299583,
+     0.0
+    ]
+   },
+   "muonMatch1|==0": {
+    "n": 4973,
+    "identity": 2020,
+    "loose_only": 3,
+    "frac": [
+     0.40619344460084456,
+     0.007045035287055412,
+     0.00708330156436815
+    ]
+   },
+   "muonMatch1|>0": {
+    "n": 6446,
+    "identity": 5734,
+    "loose_only": 1,
+    "frac": [
+     0.8895439031957804,
+     0.004043399495543776,
+     0.00392014478401892
+    ]
+   },
+   "muonMatch1_frac>2/3|no": {
+    "n": 6368,
+    "identity": 2894,
+    "loose_only": 3,
+    "frac": [
+     0.45445979899497485,
+     0.00631041176843522,
+     0.0063248931783772
+    ]
+   },
+   "muonMatch1_frac>2/3|yes": {
+    "n": 5051,
+    "identity": 4860,
+    "loose_only": 1,
+    "frac": [
+     0.9621857058008315,
+     0.002878526955606975,
+     0.002688783103959591
+    ]
+   },
+   "pt|[0,5)": {
+    "n": 3733,
+    "identity": 1274,
+    "loose_only": 0,
+    "frac": [
+     0.34128047147066704,
+     0.007849962926156362,
+     0.00793645243209079
+    ]
+   },
+   "pt|[10,20)": {
+    "n": 2644,
+    "identity": 1832,
+    "loose_only": 3,
+    "frac": [
+     0.6928895612708018,
+     0.00923316126774687,
+     0.009084212393596247
+    ]
+   },
+   "pt|[100,inf)": {
+    "n": 486,
+    "identity": 475,
+    "loose_only": 0,
+    "frac": [
+     0.977366255144033,
+     0.008943088237288732,
+     0.00668189154158183
+    ]
+   },
+   "pt|[20,30)": {
+    "n": 888,
+    "identity": 873,
+    "loose_only": 1,
+    "frac": [
+     0.9831081081081081,
+     0.005521290762844244,
+     0.004292200753061914
+    ]
+   },
+   "pt|[30,50)": {
+    "n": 976,
+    "identity": 964,
+    "loose_only": 0,
+    "frac": [
+     0.9877049180327869,
+     0.00463226415903939,
+     0.003488313323362191
+    ]
+   },
+   "pt|[5,10)": {
+    "n": 1874,
+    "identity": 1526,
+    "loose_only": 0,
+    "frac": [
+     0.8143009605122732,
+     0.009420761761601892,
+     0.009075473707837012
+    ]
+   },
+   "pt|[50,100)": {
+    "n": 818,
+    "identity": 810,
+    "loose_only": 0,
+    "frac": [
+     0.9902200488997555,
+     0.004787677622977493,
+     0.0033773937694923095
+    ]
+   }
+  },
+  "mini_sdm_p4": {
+   "SIDM_presel|fail (pT>10, |eta|<2.4, displacedID>0)": {
+    "n": 7518,
+    "identity": 1207,
+    "loose_only": 473,
+    "frac": [
+     0.16054801808991753,
+     0.004254499352055213,
+     0.004346214639177892
+    ]
+   },
+   "SIDM_presel|pass, muonMatch1!=0": {
+    "n": 3325,
+    "identity": 852,
+    "loose_only": 1820,
+    "frac": [
+     0.2562406015037594,
+     0.007645512440671437,
+     0.00779501996220211
+    ]
+   },
+   "SIDM_presel|pass, muonMatch1==0": {
+    "n": 576,
+    "identity": 374,
+    "loose_only": 40,
+    "frac": [
+     0.6493055555555556,
+     0.021003421669873457,
+     0.02046294840799101
+    ]
+   },
+   "abseta|[0,0.9)": {
+    "n": 4821,
+    "identity": 1526,
+    "loose_only": 1148,
+    "frac": [
+     0.3165318398672475,
+     0.006763256392958383,
+     0.006840537125468782
+    ]
+   },
+   "abseta|[0.9,1.2)": {
+    "n": 1339,
+    "identity": 366,
+    "loose_only": 314,
+    "frac": [
+     0.27333831217326365,
+     0.012374372214393137,
+     0.012723147749532537
+    ]
+   },
+   "abseta|[1.2,2.4)": {
+    "n": 4879,
+    "identity": 523,
+    "loose_only": 870,
+    "frac": [
+     0.10719409715105555,
+     0.004449051885150504,
+     0.0046137785175818236
+    ]
+   },
+   "abseta|[2.4,inf)": {
+    "n": 380,
+    "identity": 18,
+    "loose_only": 1,
+    "frac": [
+     0.04736842105263158,
+     0.010904646588948477,
+     0.01357043770450176
+    ]
+   },
+   "all|all": {
+    "n": 11419,
+    "identity": 2433,
+    "loose_only": 2333,
+    "frac": [
+     0.21306594272703389,
+     0.0038501346936965497,
+     0.0039009618615068464
+    ]
+   },
+   "gen_lxy_cm|[0,1)": {
+    "n": 13,
+    "identity": 0,
+    "loose_only": 7,
+    "frac": [
+     0.0,
+     0.0,
+     0.1320463204429079
+    ]
+   },
+   "gen_lxy_cm|[1,10)": {
+    "n": 92,
+    "identity": 4,
+    "loose_only": 48,
+    "frac": [
+     0.043478260869565216,
+     0.020693365128822337,
+     0.03304316341901101
+    ]
+   },
+   "gen_lxy_cm|[10,100)": {
+    "n": 862,
+    "identity": 373,
+    "loose_only": 216,
+    "frac": [
+     0.43271461716937354,
+     0.017364162139885064,
+     0.017525526864121455
+    ]
+   },
+   "gen_lxy_cm|[100,300)": {
+    "n": 1211,
+    "identity": 803,
+    "loose_only": 46,
+    "frac": [
+     0.6630883567299752,
+     0.014128304582564422,
+     0.013850912310706676
+    ]
+   },
+   "gen_lxy_cm|[300,700)": {
+    "n": 766,
+    "identity": 523,
+    "loose_only": 29,
+    "frac": [
+     0.6827676240208878,
+     0.017705216053827577,
+     0.01720989024619901
+    ]
+   },
+   "gen_lxy_cm|[700,inf)": {
+    "n": 34,
+    "identity": 4,
+    "loose_only": 12,
+    "frac": [
+     0.11764705882352941,
+     0.05543810979299903,
+     0.08329127415589557
+    ]
+   },
+   "gen_lxy_cm|no ALP-muon match": {
+    "n": 8441,
+    "identity": 726,
+    "loose_only": 1975,
+    "frac": [
+     0.08600876673379931,
+     0.0030610373034390265,
+     0.0031610257957819243
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[0,1)": {
+    "n": 10,
+    "identity": 0,
+    "loose_only": 7,
+    "frac": [
+     0.0,
+     0.0,
+     0.16814905712102302
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[1,10)": {
+    "n": 48,
+    "identity": 0,
+    "loose_only": 37,
+    "frac": [
+     0.0,
+     0.0,
+     0.03762836244452744
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[10,100)": {
+    "n": 550,
+    "identity": 215,
+    "loose_only": 194,
+    "frac": [
+     0.39090909090909093,
+     0.02148876501510233,
+     0.02190232367565975
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[100,300)": {
+    "n": 886,
+    "identity": 607,
+    "loose_only": 37,
+    "frac": [
+     0.6851015801354402,
+     0.016376479695779045,
+     0.015943831870347536
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[300,700)": {
+    "n": 483,
+    "identity": 366,
+    "loose_only": 18,
+    "frac": [
+     0.7577639751552795,
+     0.021073492769077218,
+     0.019950899544730394
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[700,inf)": {
+    "n": 14,
+    "identity": 0,
+    "loose_only": 12,
+    "frac": [
+     0.0,
+     0.0,
+     0.12322198329299583
+    ]
+   },
+   "muonMatch1|==0": {
+    "n": 4973,
+    "identity": 1159,
+    "loose_only": 60,
+    "frac": [
+     0.23305851598632615,
+     0.006040711652741698,
+     0.006149855334085019
+    ]
+   },
+   "muonMatch1|>0": {
+    "n": 6446,
+    "identity": 1274,
+    "loose_only": 2273,
+    "frac": [
+     0.19764194849519082,
+     0.004989641845839526,
+     0.005084912894975008
+    ]
+   },
+   "muonMatch1_frac>2/3|no": {
+    "n": 6368,
+    "identity": 1545,
+    "loose_only": 104,
+    "frac": [
+     0.24261934673366833,
+     0.005408955450333486,
+     0.005490964936350512
+    ]
+   },
+   "muonMatch1_frac>2/3|yes": {
+    "n": 5051,
+    "identity": 888,
+    "loose_only": 2229,
+    "frac": [
+     0.17580677093644823,
+     0.005389366280310365,
+     0.0055200917210302125
+    ]
+   },
+   "pt|[0,5)": {
+    "n": 3733,
+    "identity": 395,
+    "loose_only": 70,
+    "frac": [
+     0.10581301901955532,
+     0.005060054695854438,
+     0.0052768324775713665
+    ]
+   },
+   "pt|[10,20)": {
+    "n": 2644,
+    "identity": 406,
+    "loose_only": 562,
+    "frac": [
+     0.1535552193645991,
+     0.007065319633872497,
+     0.00733439060880231
+    ]
+   },
+   "pt|[100,inf)": {
+    "n": 486,
+    "identity": 205,
+    "loose_only": 171,
+    "frac": [
+     0.4218106995884774,
+     0.023237352803790967,
+     0.023573464728750215
+    ]
+   },
+   "pt|[20,30)": {
+    "n": 888,
+    "identity": 264,
+    "loose_only": 411,
+    "frac": [
+     0.2972972972972973,
+     0.015656629554429147,
+     0.016129600295949398
+    ]
+   },
+   "pt|[30,50)": {
+    "n": 976,
+    "identity": 327,
+    "loose_only": 469,
+    "frac": [
+     0.3350409836065574,
+     0.015438507966901382,
+     0.015787780700749432
+    ]
+   },
+   "pt|[5,10)": {
+    "n": 1874,
+    "identity": 538,
+    "loose_only": 244,
+    "frac": [
+     0.2870864461045891,
+     0.010598370606142604,
+     0.010831325563285588
+    ]
+   },
+   "pt|[50,100)": {
+    "n": 818,
+    "identity": 298,
+    "loose_only": 406,
+    "frac": [
+     0.3643031784841076,
+     0.017254909586206957,
+     0.017598479919128163
+    ]
+   }
+  },
+  "mini_sdm_any": {
+   "SIDM_presel|fail (pT>10, |eta|<2.4, displacedID>0)": {
+    "n": 7518,
+    "identity": 3853,
+    "loose_only": 7,
+    "frac": [
+     0.5125033253524873,
+     0.005832574880968222,
+     0.005829210545707619
+    ]
+   },
+   "SIDM_presel|pass, muonMatch1!=0": {
+    "n": 3325,
+    "identity": 3325,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0005535369956853886,
+     0.0
+    ]
+   },
+   "SIDM_presel|pass, muonMatch1==0": {
+    "n": 576,
+    "identity": 576,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0031911129821140527,
+     0.0
+    ]
+   },
+   "abseta|[0,0.9)": {
+    "n": 4821,
+    "identity": 3950,
+    "loose_only": 4,
+    "frac": [
+     0.8193320887782618,
+     0.005712019866334406,
+     0.0055770811625015515
+    ]
+   },
+   "abseta|[0.9,1.2)": {
+    "n": 1339,
+    "identity": 1079,
+    "loose_only": 0,
+    "frac": [
+     0.8058252427184466,
+     0.011416892754843588,
+     0.010944526380365804
+    ]
+   },
+   "abseta|[1.2,2.4)": {
+    "n": 4879,
+    "identity": 2605,
+    "loose_only": 3,
+    "frac": [
+     0.5339208854273416,
+     0.00725049413519796,
+     0.007236391532034592
+    ]
+   },
+   "abseta|[2.4,inf)": {
+    "n": 380,
+    "identity": 120,
+    "loose_only": 0,
+    "frac": [
+     0.3157894736842105,
+     0.024618722260565662,
+     0.025640071372030837
+    ]
+   },
+   "all|all": {
+    "n": 11419,
+    "identity": 7754,
+    "loose_only": 7,
+    "frac": [
+     0.6790436990979946,
+     0.004428197488196672,
+     0.004396525977282351
+    ]
+   },
+   "gen_lxy_cm|[0,1)": {
+    "n": 13,
+    "identity": 12,
+    "loose_only": 0,
+    "frac": [
+     0.9230769230769231,
+     0.15541525124386113,
+     0.06372220814140994
+    ]
+   },
+   "gen_lxy_cm|[1,10)": {
+    "n": 92,
+    "identity": 83,
+    "loose_only": 0,
+    "frac": [
+     0.9021739130434783,
+     0.04147295491227865,
+     0.03127227624656803
+    ]
+   },
+   "gen_lxy_cm|[10,100)": {
+    "n": 862,
+    "identity": 834,
+    "loose_only": 0,
+    "frac": [
+     0.9675174013921114,
+     0.007224121954619966,
+     0.006035855460671646
+    ]
+   },
+   "gen_lxy_cm|[100,300)": {
+    "n": 1211,
+    "identity": 1172,
+    "loose_only": 2,
+    "frac": [
+     0.967795210569777,
+     0.005910898401416564,
+     0.005075747733376268
+    ]
+   },
+   "gen_lxy_cm|[300,700)": {
+    "n": 766,
+    "identity": 705,
+    "loose_only": 0,
+    "frac": [
+     0.9203655352480418,
+     0.011022390370573842,
+     0.00985243543134351
+    ]
+   },
+   "gen_lxy_cm|[700,inf)": {
+    "n": 34,
+    "identity": 25,
+    "loose_only": 0,
+    "frac": [
+     0.7352941176470589,
+     0.0971009611847754,
+     0.08090346502792434
+    ]
+   },
+   "gen_lxy_cm|no ALP-muon match": {
+    "n": 8441,
+    "identity": 4923,
+    "loose_only": 5,
+    "frac": [
+     0.5832247364056391,
+     0.005435141439829927,
+     0.005415206062622024
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[0,1)": {
+    "n": 10,
+    "identity": 10,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.16814905712102313,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[1,10)": {
+    "n": 48,
+    "identity": 48,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.03762836244452761,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[10,100)": {
+    "n": 550,
+    "identity": 550,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0033417132678381645,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[100,300)": {
+    "n": 886,
+    "identity": 886,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0020757434420225485,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[300,700)": {
+    "n": 483,
+    "identity": 483,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.0038043807425374165,
+     0.0
+    ]
+   },
+   "gen_lxy_cm, SIDM presel pass|[700,inf)": {
+    "n": 14,
+    "identity": 14,
+    "loose_only": 0,
+    "frac": [
+     1.0,
+     0.12322198329299583,
+     0.0
+    ]
+   },
+   "muonMatch1|==0": {
+    "n": 4973,
+    "identity": 2020,
+    "loose_only": 6,
+    "frac": [
+     0.40619344460084456,
+     0.007045035287055412,
+     0.00708330156436815
+    ]
+   },
+   "muonMatch1|>0": {
+    "n": 6446,
+    "identity": 5734,
+    "loose_only": 1,
+    "frac": [
+     0.8895439031957804,
+     0.004043399495543776,
+     0.00392014478401892
+    ]
+   },
+   "muonMatch1_frac>2/3|no": {
+    "n": 6368,
+    "identity": 2894,
+    "loose_only": 6,
+    "frac": [
+     0.45445979899497485,
+     0.00631041176843522,
+     0.0063248931783772
+    ]
+   },
+   "muonMatch1_frac>2/3|yes": {
+    "n": 5051,
+    "identity": 4860,
+    "loose_only": 1,
+    "frac": [
+     0.9621857058008315,
+     0.002878526955606975,
+     0.002688783103959591
+    ]
+   },
+   "pt|[0,5)": {
+    "n": 3733,
+    "identity": 1274,
+    "loose_only": 2,
+    "frac": [
+     0.34128047147066704,
+     0.007849962926156362,
+     0.00793645243209079
+    ]
+   },
+   "pt|[10,20)": {
+    "n": 2644,
+    "identity": 1832,
+    "loose_only": 4,
+    "frac": [
+     0.6928895612708018,
+     0.00923316126774687,
+     0.009084212393596247
+    ]
+   },
+   "pt|[100,inf)": {
+    "n": 486,
+    "identity": 475,
+    "loose_only": 0,
+    "frac": [
+     0.977366255144033,
+     0.008943088237288732,
+     0.00668189154158183
+    ]
+   },
+   "pt|[20,30)": {
+    "n": 888,
+    "identity": 873,
+    "loose_only": 1,
+    "frac": [
+     0.9831081081081081,
+     0.005521290762844244,
+     0.004292200753061914
+    ]
+   },
+   "pt|[30,50)": {
+    "n": 976,
+    "identity": 964,
+    "loose_only": 0,
+    "frac": [
+     0.9877049180327869,
+     0.00463226415903939,
+     0.003488313323362191
+    ]
+   },
+   "pt|[5,10)": {
+    "n": 1874,
+    "identity": 1526,
+    "loose_only": 0,
+    "frac": [
+     0.8143009605122732,
+     0.009420761761601892,
+     0.009075473707837012
+    ]
+   },
+   "pt|[50,100)": {
+    "n": 818,
+    "identity": 810,
+    "loose_only": 0,
+    "frac": [
+     0.9902200488997555,
+     0.004787677622977493,
+     0.0033773937694923095
+    ]
+   }
+  }
+ },
+ "loss_class": {
+  "removed by PAT DisplacedMuonFilter: STA+inner, both pT<3.5": 1106,
+  "removed by PAT DisplacedMuonFilter: STA+inner, both pT<3.5 | SIDM presel fail": 1106,
+  "removed by PAT DisplacedMuonFilter: STA-only <2 DT/CSC segments": 1321,
+  "removed by PAT DisplacedMuonFilter: STA-only <2 DT/CSC segments | SIDM presel fail": 1321,
+  "removed by PAT DisplacedMuonFilter: STA-only pT<3.5": 1231,
+  "removed by PAT DisplacedMuonFilter: STA-only pT<3.5 | SIDM presel fail": 1231,
+  "removed by PAT DisplacedMuonFilter: STA-only <2 DT/CSC segments (loose dR match exists)": 5,
+  "removed by PAT DisplacedMuonFilter: STA-only <2 DT/CSC segments (loose dR match exists) | SIDM presel fail": 5,
+  "removed by PAT DisplacedMuonFilter: STA+inner, both pT<3.5 (loose dR match exists)": 2,
+  "removed by PAT DisplacedMuonFilter: STA+inner, both pT<3.5 (loose dR match exists) | SIDM presel fail": 2
+ },
+ "loss_examples": [
+  {
+   "event": [
+    1,
+    539,
+    788710
+   ],
+   "pt": 2.027,
+   "eta": 1.858,
+   "muonMatch1": -1.0,
+   "nDTSegments": 0.0,
+   "trkNumCSCHits": 22.0,
+   "trkNumDTHits": 0.0,
+   "class": "removed by PAT DisplacedMuonFilter: STA+inner, both pT<3.5"
+  },
+  {
+   "event": [
+    1,
+    539,
+    788712
+   ],
+   "pt": 8.83,
+   "eta": 0.765,
+   "muonMatch1": 0.0,
+   "nDTSegments": 1.0,
+   "trkNumCSCHits": 0.0,
+   "trkNumDTHits": 11.0,
+   "class": "removed by PAT DisplacedMuonFilter: STA-only <2 DT/CSC segments"
+  },
+  {
+   "event": [
+    1,
+    539,
+    788713
+   ],
+   "pt": 0.839,
+   "eta": 2.198,
+   "muonMatch1": 0.0,
+   "nDTSegments": 0.0,
+   "trkNumCSCHits": 0.0,
+   "trkNumDTHits": 0.0,
+   "class": "removed by PAT DisplacedMuonFilter: STA-only pT<3.5"
+  },
+  {
+   "event": [
+    1,
+    539,
+    788714
+   ],
+   "pt": 3.328,
+   "eta": -2.167,
+   "muonMatch1": 0.0,
+   "nDTSegments": 0.0,
+   "trkNumCSCHits": 6.0,
+   "trkNumDTHits": 0.0,
+   "class": "removed by PAT DisplacedMuonFilter: STA-only pT<3.5"
+  },
+  {
+   "event": [
+    1,
+    539,
+    788717
+   ],
+   "pt": 2.039,
+   "eta": 2.114,
+   "muonMatch1": 2.0,
+   "nDTSegments": 0.0,
+   "trkNumCSCHits": 18.0,
+   "trkNumDTHits": 0.0,
+   "class": "removed by PAT DisplacedMuonFilter: STA+inner, both pT<3.5"
+  },
+  {
+   "event": [
+    1,
+    539,
+    788717
+   ],
+   "pt": 3.336,
+   "eta": -1.628,
+   "muonMatch1": 1.0,
+   "nDTSegments": 0.0,
+   "trkNumCSCHits": 23.0,
+   "trkNumDTHits": 0.0,
+   "class": "removed by PAT DisplacedMuonFilter: STA+inner, both pT<3.5"
+  },
+  {
+   "event": [
+    1,
+    539,
+    788719
+   ],
+   "pt": 2.969,
+   "eta": 1.743,
+   "muonMatch1": 2.0,
+   "nDTSegments": 0.0,
+   "trkNumCSCHits": 17.0,
+   "trkNumDTHits": 0.0,
+   "class": "removed by PAT DisplacedMuonFilter: STA+inner, both pT<3.5"
+  },
+  {
+   "event": [
+    1,
+    539,
+    788724
+   ],
+   "pt": 11.128,
+   "eta": 2.51,
+   "muonMatch1": 0.0,
+   "nDTSegments": 0.0,
+   "trkNumCSCHits": 0.0,
+   "trkNumDTHits": 0.0,
+   "class": "removed by PAT DisplacedMuonFilter: STA-only <2 DT/CSC segments"
+  },
+  {
+   "event": [
+    1,
+    539,
+    788724
+   ],
+   "pt": 3.352,
+   "eta": -2.224,
+   "muonMatch1": 4.0,
+   "nDTSegments": 0.0,
+   "trkNumCSCHits": 24.0,
+   "trkNumDTHits": 0.0,
+   "class": "removed by PAT DisplacedMuonFilter: STA+inner, both pT<3.5"
+  },
+  {
+   "event": [
+    1,
+    539,
+    788726
+   ],
+   "pt": 2.661,
+   "eta": 1.245,
+   "muonMatch1": 0.0,
+   "nDTSegments": 0.0,
+   "trkNumCSCHits": 10.0,
+   "trkNumDTHits": 0.0,
+   "class": "removed by PAT DisplacedMuonFilter: STA-only pT<3.5"
+  },
+  {
+   "event": [
+    1,
+    539,
+    788726
+   ],
+   "pt": 1.946,
+   "eta": -1.845,
+   "muonMatch1": 0.0,
+   "nDTSegments": 0.0,
+   "trkNumCSCHits": 21.0,
+   "trkNumDTHits": 0.0,
+   "class": "removed by PAT DisplacedMuonFilter: STA-only pT<3.5"
+  },
+  {
+   "event": [
+    1,
+    539,
+    788726
+   ],
+   "pt": 195.97,
+   "eta": -0.179,
+   "muonMatch1": 1.0,
+   "nDTSegments": 1.0,
+   "trkNumCSCHits": 0.0,
+   "trkNumDTHits": 8.0,
+   "class": "removed by PAT DisplacedMuonFilter: STA-only <2 DT/CSC segments"
+  },
+  {
+   "event": [
+    1,
+    539,
+    788729
+   ],
+   "pt": 1.689,
+   "eta": -2.123,
+   "muonMatch1": 0.0,
+   "nDTSegments": 0.0,
+   "trkNumCSCHits": 17.0,
+   "trkNumDTHits": 0.0,
+   "class": "removed by PAT DisplacedMuonFilter: STA-only pT<3.5"
+  },
+  {
+   "event": [
+    1,
+    539,
+    788730
+   ],
+   "pt": 2.091,
+   "eta": -2.378,
+   "muonMatch1": 0.0,
+   "nDTSegments": 0.0,
+   "trkNumCSCHits": 8.0,
+   "trkNumDTHits": 0.0,
+   "class": "removed by PAT DisplacedMuonFilter: STA-only pT<3.5"
+  },
+  {
+   "event": [
+    1,
+    539,
+    788732
+   ],
+   "pt": 2.949,
+   "eta": 1.289,
+   "muonMatch1": 3.0,
+   "nDTSegments": 0.0,
+   "trkNumCSCHits": 18.0,
+   "trkNumDTHits": 0.0,
+   "class": "removed by PAT DisplacedMuonFilter: STA+inner, both pT<3.5"
+  }
+ ],
+ "reverse": {
+  "AOD displacedMuons: PAT filter emulation keeps=False": 7656,
+  "AOD displacedMuons: PAT filter emulation keeps=True": 8915,
+  "AOD displacedMuons: total": 16571,
+  "AOD displacedStandAloneMuons track: total": 11419,
+  "MINI displacedStandAloneMuons track: TrackExtra available": 0,
+  "MINI displacedStandAloneMuons track: total": 11419,
+  "events compared": 4178,
+  "events where N(AOD DSA tracks) == nDSAMuon": 4178,
+  "events where N(MINI DSA tracks) == nDSAMuon": 4178,
+  "events where N(slimmedDisplacedMuons) == N(AOD displacedMuons kept by emulation)": 4178,
+  "slimmedDisplacedMuons global: standAloneMuon TrackExtra available": 0,
+  "slimmedDisplacedMuons global: standAloneMuon available": 4715,
+  "slimmedDisplacedMuons global: standAloneMuon non-null": 4715,
+  "slimmedDisplacedMuons global: total": 4715,
+  "slimmedDisplacedMuons standalone-only: standAloneMuon TrackExtra available": 2149,
+  "slimmedDisplacedMuons standalone-only: standAloneMuon available": 2483,
+  "slimmedDisplacedMuons standalone-only: standAloneMuon non-null": 2483,
+  "slimmedDisplacedMuons standalone-only: total": 2483,
+  "slimmedDisplacedMuons tracker (no global): no nano DSAMuon identity match": 1161,
+  "slimmedDisplacedMuons tracker (no global): total": 1161,
+  "slimmedDisplacedMuons tracker+standalone (not global): standAloneMuon TrackExtra available": 0,
+  "slimmedDisplacedMuons tracker+standalone (not global): standAloneMuon available": 556,
+  "slimmedDisplacedMuons tracker+standalone (not global): standAloneMuon non-null": 556,
+  "slimmedDisplacedMuons tracker+standalone (not global): total": 556
+ },
+ "column_check_mini_track_vs_nano": {
+  "pt": {
+   "n": 11419,
+   "equal_after_float32": 11419,
+   "max_rel_diff": 5.929917555955954e-08
+  },
+  "eta": {
+   "n": 11419,
+   "equal_after_float32": 11419,
+   "max_rel_diff": 5.939248666964142e-08
+  },
+  "phi": {
+   "n": 11419,
+   "equal_after_float32": 11419,
+   "max_rel_diff": 5.89556195382552e-08
+  },
+  "ptErr": {
+   "n": 11419,
+   "equal_after_float32": 11419,
+   "max_rel_diff": 5.911657557137359e-08
+  },
+  "normChi2": {
+   "n": 11419,
+   "equal_after_float32": 11419,
+   "max_rel_diff": 4.5372514754663464e-08
+  },
+  "dxy": {
+   "n": 11419,
+   "equal_after_float32": 11419,
+   "max_rel_diff": 5.9139632500531344e-08
+  },
+  "dz": {
+   "n": 11419,
+   "equal_after_float32": 11419,
+   "max_rel_diff": 5.859483682627607e-08
+  },
+  "trkNumPlanes": {
+   "n": 11419,
+   "equal_after_float32": 11419,
+   "max_rel_diff": 0.0
+  },
+  "trkNumHits": {
+   "n": 11419,
+   "equal_after_float32": 11419,
+   "max_rel_diff": 0.0
+  },
+  "trkNumDTHits": {
+   "n": 11419,
+   "equal_after_float32": 11419,
+   "max_rel_diff": 0.0
+  },
+  "trkNumCSCHits": {
+   "n": 11419,
+   "equal_after_float32": 11419,
+   "max_rel_diff": 0.0
+  }
+ }
+}

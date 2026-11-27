@@ -1,0 +1,14 @@
+{
+ "job": "d24_std",
+ "n_events": 20000,
+ "bytes_per_event_by_group": {
+  "everything else": [
+   1272.8,
+   2589
+  ],
+  "Muon": [
+   220.1,
+   75
+  ]
+ }
+}

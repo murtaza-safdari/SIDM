@@ -1,0 +1,1771 @@
+{
+ "sidm": "/uscms_data/d3/murtazas/miniaod_probe/R/B/pkg_patched/sidm/__init__.py",
+ "columns_file": "proc/columns_union.json",
+ "n_columns": 307,
+ "ref": "files/q22.root",
+ "d22C": {
+  "path": "files/d22C.root",
+  "n_events": 27687,
+  "columns_missing": [
+   "Electron_genPartFlav",
+   "Electron_genPartIdx",
+   "GenPart_genPartIdxMother",
+   "GenPart_pdgId",
+   "GenPart_px",
+   "GenPart_py",
+   "GenPart_pz",
+   "GenPart_status",
+   "GenPart_vx",
+   "GenPart_vy",
+   "Muon_genPartFlav",
+   "Muon_genPartIdx",
+   "Photon_genPartFlav",
+   "Photon_genPartIdx",
+   "genWeight",
+   "nGenPart"
+  ],
+  "columns_type_differs_from_ref": {},
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "AttributeError: no field named 'genWeight'",
+   "gens": "AttributeError: no field named 'GenPart'",
+   "genMus": "AttributeError: no field named 'GenPart'",
+   "genEs": "AttributeError: no field named 'GenPart'",
+   "genAs": "AttributeError: no field named 'GenPart'",
+   "genAs_toMu": "AttributeError: no field named 'GenPart'",
+   "genAs_toE": "AttributeError: no field named 'GenPart'",
+   "rho_PFIso": "AttributeError: no field named 'fixedGridRhoFastjetAll'",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "AttributeError: no field named 'Pileup'",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 1.6509192039585365,
+    "p50": 1.0,
+    "p90": 3.0,
+    "p99": 5.0,
+    "max": 10.0,
+    "frac0": 0.015314046303319248
+   },
+   "nDSAMuon": {
+    "mean": 2.5250117383609636,
+    "p50": 2.0,
+    "p90": 4.0,
+    "p99": 6.0,
+    "max": 14.0,
+    "frac0": 0.003684039440892838
+   },
+   "nElectron": {
+    "mean": 0.21688879257413227,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 2.0,
+    "max": 5.0,
+    "frac0": 0.8197710116661249
+   },
+   "nPhoton": {
+    "mean": 0.236428648824358,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 2.0,
+    "max": 8.0,
+    "frac0": 0.8164120345288403
+   },
+   "PV_npvs": {
+    "mean": 29.756708924766137,
+    "p50": 30.0,
+    "p90": 38.0,
+    "p99": 45.0,
+    "max": 58.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 27.269007115252645,
+    "p50": 27.0,
+    "p90": 35.0,
+    "p99": 42.0,
+    "max": 54.0,
+    "frac0": 0.003142268934879185
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 69910,
+   "slots": 129976,
+   "slots_numMatch_ge1": 41793,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.03861017806190631,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.030953154910246687,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.047820276664138406,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.032108931989742476,
+   "OR": 0.06692671650955322
+  }
+ },
+ "d22D": {
+  "path": "files/d22D.root",
+  "n_events": 25450,
+  "columns_missing": [
+   "Electron_genPartFlav",
+   "Electron_genPartIdx",
+   "GenPart_genPartIdxMother",
+   "GenPart_pdgId",
+   "GenPart_px",
+   "GenPart_py",
+   "GenPart_pz",
+   "GenPart_status",
+   "GenPart_vx",
+   "GenPart_vy",
+   "Muon_genPartFlav",
+   "Muon_genPartIdx",
+   "Photon_genPartFlav",
+   "Photon_genPartIdx",
+   "genWeight",
+   "nGenPart"
+  ],
+  "columns_type_differs_from_ref": {},
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "AttributeError: no field named 'genWeight'",
+   "gens": "AttributeError: no field named 'GenPart'",
+   "genMus": "AttributeError: no field named 'GenPart'",
+   "genEs": "AttributeError: no field named 'GenPart'",
+   "genAs": "AttributeError: no field named 'GenPart'",
+   "genAs_toMu": "AttributeError: no field named 'GenPart'",
+   "genAs_toE": "AttributeError: no field named 'GenPart'",
+   "rho_PFIso": "AttributeError: no field named 'fixedGridRhoFastjetAll'",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "AttributeError: no field named 'Pileup'",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 1.7623575638506876,
+    "p50": 2.0,
+    "p90": 3.0,
+    "p99": 5.0,
+    "max": 11.0,
+    "frac0": 0.015363457760314342
+   },
+   "nDSAMuon": {
+    "mean": 2.838271119842829,
+    "p50": 3.0,
+    "p90": 5.0,
+    "p99": 7.0,
+    "max": 21.0,
+    "frac0": 0.003693516699410609
+   },
+   "nElectron": {
+    "mean": 0.2287229862475442,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 2.0,
+    "max": 6.0,
+    "frac0": 0.8106876227897839
+   },
+   "nPhoton": {
+    "mean": 0.2480157170923379,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 2.0,
+    "max": 8.0,
+    "frac0": 0.8084479371316307
+   },
+   "PV_npvs": {
+    "mean": 35.08762278978389,
+    "p50": 35.0,
+    "p90": 44.0,
+    "p99": 52.0,
+    "max": 67.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 32.308722986247545,
+    "p50": 32.0,
+    "p90": 40.0,
+    "p99": 48.0,
+    "max": 60.0,
+    "frac0": 0.0007072691552062868
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 72234,
+   "slots": 141484,
+   "slots_numMatch_ge1": 39237,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.03611001964636542,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.02793713163064833,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.045265225933202355,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.02817288801571709,
+   "OR": 0.061532416502946954
+  }
+ },
+ "d22E": {
+  "path": "files/d22E.root",
+  "n_events": 24305,
+  "columns_missing": [
+   "Electron_genPartFlav",
+   "Electron_genPartIdx",
+   "GenPart_genPartIdxMother",
+   "GenPart_pdgId",
+   "GenPart_px",
+   "GenPart_py",
+   "GenPart_pz",
+   "GenPart_status",
+   "GenPart_vx",
+   "GenPart_vy",
+   "Muon_genPartFlav",
+   "Muon_genPartIdx",
+   "Photon_genPartFlav",
+   "Photon_genPartIdx",
+   "genWeight",
+   "nGenPart"
+  ],
+  "columns_type_differs_from_ref": {},
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "AttributeError: no field named 'genWeight'",
+   "gens": "AttributeError: no field named 'GenPart'",
+   "genMus": "AttributeError: no field named 'GenPart'",
+   "genEs": "AttributeError: no field named 'GenPart'",
+   "genAs": "AttributeError: no field named 'GenPart'",
+   "genAs_toMu": "AttributeError: no field named 'GenPart'",
+   "genAs_toE": "AttributeError: no field named 'GenPart'",
+   "rho_PFIso": "AttributeError: no field named 'fixedGridRhoFastjetAll'",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "AttributeError: no field named 'Pileup'",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 1.6284303641226086,
+    "p50": 1.0,
+    "p90": 3.0,
+    "p99": 4.0,
+    "max": 9.0,
+    "frac0": 0.012425426866899816
+   },
+   "nDSAMuon": {
+    "mean": 2.425591442090105,
+    "p50": 2.0,
+    "p90": 4.0,
+    "p99": 6.0,
+    "max": 25.0,
+    "frac0": 0.0033326476033737912
+   },
+   "nElectron": {
+    "mean": 0.2087224850853734,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 2.0,
+    "max": 5.0,
+    "frac0": 0.8257560172803949
+   },
+   "nPhoton": {
+    "mean": 0.21514091750668587,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 2.0,
+    "max": 6.0,
+    "frac0": 0.8331619008434479
+   },
+   "PV_npvs": {
+    "mean": 26.6670643900432,
+    "p50": 26.0,
+    "p90": 34.0,
+    "p99": 41.0,
+    "max": 52.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 24.50207776177741,
+    "p50": 24.0,
+    "p90": 32.0,
+    "p99": 38.95999999999913,
+    "max": 51.0,
+    "frac0": 0.0011931701296029624
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 58954,
+   "slots": 108319,
+   "slots_numMatch_ge1": 35917,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.037687718576424604,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.03061098539395186,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.047809092779263526,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.03052869779880683,
+   "OR": 0.0650483439621477
+  }
+ },
+ "d22F": {
+  "path": "files/d22F.root",
+  "n_events": 42729,
+  "columns_missing": [
+   "Electron_genPartFlav",
+   "Electron_genPartIdx",
+   "GenPart_genPartIdxMother",
+   "GenPart_pdgId",
+   "GenPart_px",
+   "GenPart_py",
+   "GenPart_pz",
+   "GenPart_status",
+   "GenPart_vx",
+   "GenPart_vy",
+   "Muon_genPartFlav",
+   "Muon_genPartIdx",
+   "Photon_genPartFlav",
+   "Photon_genPartIdx",
+   "genWeight",
+   "nGenPart"
+  ],
+  "columns_type_differs_from_ref": {},
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "AttributeError: no field named 'genWeight'",
+   "gens": "AttributeError: no field named 'GenPart'",
+   "genMus": "AttributeError: no field named 'GenPart'",
+   "genEs": "AttributeError: no field named 'GenPart'",
+   "genAs": "AttributeError: no field named 'GenPart'",
+   "genAs_toMu": "AttributeError: no field named 'GenPart'",
+   "genAs_toE": "AttributeError: no field named 'GenPart'",
+   "rho_PFIso": "AttributeError: no field named 'fixedGridRhoFastjetAll'",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "AttributeError: no field named 'Pileup'",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 1.7529780710992535,
+    "p50": 2.0,
+    "p90": 3.0,
+    "p99": 5.0,
+    "max": 13.0,
+    "frac0": 0.013854759062931498
+   },
+   "nDSAMuon": {
+    "mean": 2.7201900348709307,
+    "p50": 2.0,
+    "p90": 5.0,
+    "p99": 7.0,
+    "max": 19.0,
+    "frac0": 0.0044466287533057175
+   },
+   "nElectron": {
+    "mean": 0.23375225256851317,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 2.0,
+    "max": 5.0,
+    "frac0": 0.8074375716726345
+   },
+   "nPhoton": {
+    "mean": 0.2503451988111119,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 3.0,
+    "max": 7.0,
+    "frac0": 0.806056776428187
+   },
+   "PV_npvs": {
+    "mean": 33.93404947459571,
+    "p50": 33.0,
+    "p90": 44.0,
+    "p99": 53.0,
+    "max": 70.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 31.079243605045754,
+    "p50": 31.0,
+    "p90": 40.0,
+    "p99": 49.0,
+    "max": 65.0,
+    "frac0": 0.0007489058952935945
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 116231,
+   "slots": 226624,
+   "slots_numMatch_ge1": 65517,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.035385803552622344,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.026773385756746003,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.0445833040791968,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.027405275105899973,
+   "OR": 0.06052095766341361
+  }
+ },
+ "d22G": {
+  "path": "files/d22G.root",
+  "n_events": 9648,
+  "columns_missing": [
+   "Electron_genPartFlav",
+   "Electron_genPartIdx",
+   "GenPart_genPartIdxMother",
+   "GenPart_pdgId",
+   "GenPart_px",
+   "GenPart_py",
+   "GenPart_pz",
+   "GenPart_status",
+   "GenPart_vx",
+   "GenPart_vy",
+   "Muon_genPartFlav",
+   "Muon_genPartIdx",
+   "Photon_genPartFlav",
+   "Photon_genPartIdx",
+   "genWeight",
+   "nGenPart"
+  ],
+  "columns_type_differs_from_ref": {},
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "AttributeError: no field named 'genWeight'",
+   "gens": "AttributeError: no field named 'GenPart'",
+   "genMus": "AttributeError: no field named 'GenPart'",
+   "genEs": "AttributeError: no field named 'GenPart'",
+   "genAs": "AttributeError: no field named 'GenPart'",
+   "genAs_toMu": "AttributeError: no field named 'GenPart'",
+   "genAs_toE": "AttributeError: no field named 'GenPart'",
+   "rho_PFIso": "AttributeError: no field named 'fixedGridRhoFastjetAll'",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "AttributeError: no field named 'Pileup'",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 1.8290837479270314,
+    "p50": 2.0,
+    "p90": 3.0,
+    "p99": 5.0,
+    "max": 9.0,
+    "frac0": 0.015236318407960199
+   },
+   "nDSAMuon": {
+    "mean": 2.93356135986733,
+    "p50": 3.0,
+    "p90": 5.0,
+    "p99": 7.0,
+    "max": 11.0,
+    "frac0": 0.0036276948590381426
+   },
+   "nElectron": {
+    "mean": 0.21942371475953565,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 2.0,
+    "max": 4.0,
+    "frac0": 0.8165422885572139
+   },
+   "nPhoton": {
+    "mean": 0.226575456053068,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 2.0,
+    "max": 8.0,
+    "frac0": 0.8225538971807629
+   },
+   "PV_npvs": {
+    "mean": 36.93459784411277,
+    "p50": 37.0,
+    "p90": 45.0,
+    "p99": 54.0,
+    "max": 70.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 33.88826699834163,
+    "p50": 34.0,
+    "p90": 42.0,
+    "p99": 50.0,
+    "max": 64.0,
+    "frac0": 0.00041459369817578774
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 28303,
+   "slots": 57201,
+   "slots_numMatch_ge1": 15322,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.033271144278606966,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.022906301824212272,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.04498341625207297,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.023528192371475954,
+   "OR": 0.060427031509121064
+  }
+ },
+ "d23C0": {
+  "path": "files/d23C0.root",
+  "n_events": 13601,
+  "columns_missing": [
+   "Electron_genPartFlav",
+   "Electron_genPartIdx",
+   "GenPart_genPartIdxMother",
+   "GenPart_pdgId",
+   "GenPart_px",
+   "GenPart_py",
+   "GenPart_pz",
+   "GenPart_status",
+   "GenPart_vx",
+   "GenPart_vy",
+   "Muon_genPartFlav",
+   "Muon_genPartIdx",
+   "Photon_genPartFlav",
+   "Photon_genPartIdx",
+   "genWeight",
+   "nGenPart"
+  ],
+  "columns_type_differs_from_ref": {},
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "AttributeError: no field named 'genWeight'",
+   "gens": "AttributeError: no field named 'GenPart'",
+   "genMus": "AttributeError: no field named 'GenPart'",
+   "genEs": "AttributeError: no field named 'GenPart'",
+   "genAs": "AttributeError: no field named 'GenPart'",
+   "genAs_toMu": "AttributeError: no field named 'GenPart'",
+   "genAs_toE": "AttributeError: no field named 'GenPart'",
+   "rho_PFIso": "AttributeError: no field named 'fixedGridRhoFastjetAll'",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "AttributeError: no field named 'Pileup'",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 1.8445702521873393,
+    "p50": 2.0,
+    "p90": 3.0,
+    "p99": 5.0,
+    "max": 10.0,
+    "frac0": 0.029630174251893245
+   },
+   "nDSAMuon": {
+    "mean": 2.9515476803176237,
+    "p50": 3.0,
+    "p90": 5.0,
+    "p99": 7.0,
+    "max": 52.0,
+    "frac0": 0.007058304536431145
+   },
+   "nElectron": {
+    "mean": 0.26042202779207413,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 2.0,
+    "max": 5.0,
+    "frac0": 0.784354091610911
+   },
+   "nPhoton": {
+    "mean": 0.26446584809940443,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 3.0,
+    "max": 5.0,
+    "frac0": 0.7978089846334828
+   },
+   "PV_npvs": {
+    "mean": 44.10161017572237,
+    "p50": 44.0,
+    "p90": 54.0,
+    "p99": 64.0,
+    "max": 81.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 40.496728181751344,
+    "p50": 40.0,
+    "p90": 50.0,
+    "p99": 59.0,
+    "max": 72.0,
+    "frac0": 0.002426292184398206
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 40144,
+   "slots": 82468,
+   "slots_numMatch_ge1": 21478,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.03139475038600103,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.02360120579369164,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.03764429086096611,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.024042349827218586,
+   "OR": 0.05315785603999706
+  }
+ },
+ "d23C1": {
+  "path": "files/d23C1.root",
+  "n_events": 11941,
+  "columns_missing": [
+   "Electron_genPartFlav",
+   "Electron_genPartIdx",
+   "GenPart_genPartIdxMother",
+   "GenPart_pdgId",
+   "GenPart_px",
+   "GenPart_py",
+   "GenPart_pz",
+   "GenPart_status",
+   "GenPart_vx",
+   "GenPart_vy",
+   "Muon_genPartFlav",
+   "Muon_genPartIdx",
+   "Photon_genPartFlav",
+   "Photon_genPartIdx",
+   "genWeight",
+   "nGenPart"
+  ],
+  "columns_type_differs_from_ref": {},
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "AttributeError: no field named 'genWeight'",
+   "gens": "AttributeError: no field named 'GenPart'",
+   "genMus": "AttributeError: no field named 'GenPart'",
+   "genEs": "AttributeError: no field named 'GenPart'",
+   "genAs": "AttributeError: no field named 'GenPart'",
+   "genAs_toMu": "AttributeError: no field named 'GenPart'",
+   "genAs_toE": "AttributeError: no field named 'GenPart'",
+   "rho_PFIso": "AttributeError: no field named 'fixedGridRhoFastjetAll'",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "AttributeError: no field named 'Pileup'",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 1.8858554559919605,
+    "p50": 2.0,
+    "p90": 3.0,
+    "p99": 5.0,
+    "max": 9.0,
+    "frac0": 0.030566954191441252
+   },
+   "nDSAMuon": {
+    "mean": 2.9963989615610083,
+    "p50": 3.0,
+    "p90": 5.0,
+    "p99": 7.0,
+    "max": 15.0,
+    "frac0": 0.008625743237584792
+   },
+   "nElectron": {
+    "mean": 0.26002847332719203,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 2.0,
+    "max": 6.0,
+    "frac0": 0.7862825558998409
+   },
+   "nPhoton": {
+    "mean": 0.26429947240599616,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 3.0,
+    "max": 8.0,
+    "frac0": 0.7964994556569801
+   },
+   "PV_npvs": {
+    "mean": 45.05150322418558,
+    "p50": 45.0,
+    "p90": 55.0,
+    "p99": 65.0,
+    "max": 83.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 41.21614605141948,
+    "p50": 41.0,
+    "p90": 51.0,
+    "p99": 60.0,
+    "max": 73.0,
+    "frac0": 0.002009881919437233
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 35780,
+   "slots": 74944,
+   "slots_numMatch_ge1": 18992,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.03333054183066745,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.026212210032660582,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.03894146218909639,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.02629595511263713,
+   "OR": 0.05602545850431287
+  }
+ },
+ "d23D0": {
+  "path": "files/d23D0.root",
+  "n_events": 17648,
+  "columns_missing": [
+   "Electron_genPartFlav",
+   "Electron_genPartIdx",
+   "GenPart_genPartIdxMother",
+   "GenPart_pdgId",
+   "GenPart_px",
+   "GenPart_py",
+   "GenPart_pz",
+   "GenPart_status",
+   "GenPart_vx",
+   "GenPart_vy",
+   "Muon_genPartFlav",
+   "Muon_genPartIdx",
+   "Photon_genPartFlav",
+   "Photon_genPartIdx",
+   "genWeight",
+   "nGenPart"
+  ],
+  "columns_type_differs_from_ref": {},
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "AttributeError: no field named 'genWeight'",
+   "gens": "AttributeError: no field named 'GenPart'",
+   "genMus": "AttributeError: no field named 'GenPart'",
+   "genEs": "AttributeError: no field named 'GenPart'",
+   "genAs": "AttributeError: no field named 'GenPart'",
+   "genAs_toMu": "AttributeError: no field named 'GenPart'",
+   "genAs_toE": "AttributeError: no field named 'GenPart'",
+   "rho_PFIso": "AttributeError: no field named 'fixedGridRhoFastjetAll'",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "AttributeError: no field named 'Pileup'",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 1.5230054397098822,
+    "p50": 1.0,
+    "p90": 3.0,
+    "p99": 4.0,
+    "max": 16.0,
+    "frac0": 0.05349048050770626
+   },
+   "nDSAMuon": {
+    "mean": 1.8370920217588396,
+    "p50": 2.0,
+    "p90": 3.0,
+    "p99": 5.0,
+    "max": 61.0,
+    "frac0": 0.01705575702629193
+   },
+   "nElectron": {
+    "mean": 0.22540797824116046,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 2.0,
+    "max": 5.0,
+    "frac0": 0.8129533091568449
+   },
+   "nPhoton": {
+    "mean": 0.2179850407978241,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 2.0,
+    "max": 5.0,
+    "frac0": 0.8299524025385313
+   },
+   "PV_npvs": {
+    "mean": 36.831425657298276,
+    "p50": 37.0,
+    "p90": 50.0,
+    "p99": 60.0,
+    "max": 87.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 34.01960562103354,
+    "p50": 35.0,
+    "p90": 47.0,
+    "p99": 56.0,
+    "max": 78.0,
+    "frac0": 0.052527198549410695
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 32421,
+   "slots": 59225,
+   "slots_numMatch_ge1": 25293,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.03496146872166818,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.03938123300090662,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.039777878513145966,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.039267905711695375,
+   "OR": 0.06686310063463281
+  }
+ },
+ "q22": {
+  "path": "files/q22.root",
+  "n_events": 7943,
+  "columns_missing": [],
+  "columns_type_differs_from_ref": {},
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "OK",
+   "gens": "OK",
+   "genMus": "OK",
+   "genEs": "OK",
+   "genAs": "OK",
+   "genAs_toMu": "OK",
+   "genAs_toE": "OK",
+   "rho_PFIso": "AttributeError: no field named 'fixedGridRhoFastjetAll'",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "OK",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 1.2472617398967645,
+    "p50": 1.0,
+    "p90": 2.0,
+    "p99": 4.0,
+    "max": 7.0,
+    "frac0": 0.14641822988795167
+   },
+   "nDSAMuon": {
+    "mean": 1.8066221830542617,
+    "p50": 2.0,
+    "p90": 3.0,
+    "p99": 5.0,
+    "max": 8.0,
+    "frac0": 0.06798438876998615
+   },
+   "nElectron": {
+    "mean": 0.6123630869948382,
+    "p50": 0.0,
+    "p90": 2.0,
+    "p99": 3.0,
+    "max": 5.0,
+    "frac0": 0.5349364220067985
+   },
+   "nPhoton": {
+    "mean": 0.7361198539594611,
+    "p50": 1.0,
+    "p90": 2.0,
+    "p99": 3.0,
+    "max": 6.0,
+    "frac0": 0.4838222334130681
+   },
+   "PV_npvs": {
+    "mean": 30.610474631751227,
+    "p50": 30.0,
+    "p90": 42.0,
+    "p99": 52.0,
+    "max": 64.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 28.23051743673675,
+    "p50": 28.0,
+    "p90": 39.0,
+    "p99": 48.0,
+    "max": 59.0,
+    "frac0": 0.0
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 14350,
+   "slots": 21389,
+   "slots_numMatch_ge1": 8417,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.001384867178647866,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.0020143522598514416,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.0010071761299257208,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.0015107641948885811,
+   "OR": 0.0022661462923328716
+  }
+ },
+ "q22EE": {
+  "path": "files/q22EE.root",
+  "n_events": 7975,
+  "columns_missing": [],
+  "columns_type_differs_from_ref": {},
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "OK",
+   "gens": "OK",
+   "genMus": "OK",
+   "genEs": "OK",
+   "genAs": "OK",
+   "genAs_toMu": "OK",
+   "genAs_toE": "OK",
+   "rho_PFIso": "AttributeError: no field named 'fixedGridRhoFastjetAll'",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "OK",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 1.255423197492163,
+    "p50": 1.0,
+    "p90": 2.0,
+    "p99": 4.0,
+    "max": 8.0,
+    "frac0": 0.1374294670846395
+   },
+   "nDSAMuon": {
+    "mean": 1.836489028213166,
+    "p50": 2.0,
+    "p90": 3.0,
+    "p99": 5.0,
+    "max": 9.0,
+    "frac0": 0.05818181818181818
+   },
+   "nElectron": {
+    "mean": 0.6055172413793104,
+    "p50": 0.0,
+    "p90": 2.0,
+    "p99": 3.0,
+    "max": 6.0,
+    "frac0": 0.5421943573667711
+   },
+   "nPhoton": {
+    "mean": 0.7263949843260188,
+    "p50": 1.0,
+    "p90": 2.0,
+    "p99": 3.0,
+    "max": 6.0,
+    "frac0": 0.4920376175548589
+   },
+   "PV_npvs": {
+    "mean": 30.651912225705328,
+    "p50": 30.0,
+    "p90": 42.0,
+    "p99": 51.0,
+    "max": 68.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 28.266959247648902,
+    "p50": 28.0,
+    "p90": 39.0,
+    "p99": 48.0,
+    "max": 64.0,
+    "frac0": 0.0
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 14646,
+   "slots": 21636,
+   "slots_numMatch_ge1": 8435,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.0016300940438871473,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.0012539184952978057,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.001379310344827586,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.0011285266457680251,
+   "OR": 0.002633228840125392
+  }
+ },
+ "q23": {
+  "path": "files/q23.root",
+  "n_events": 6179,
+  "columns_missing": [],
+  "columns_type_differs_from_ref": {},
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "OK",
+   "gens": "OK",
+   "genMus": "OK",
+   "genEs": "OK",
+   "genAs": "OK",
+   "genAs_toMu": "OK",
+   "genAs_toE": "OK",
+   "rho_PFIso": "AttributeError: no field named 'fixedGridRhoFastjetAll'",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "OK",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 1.2998867130603657,
+    "p50": 1.0,
+    "p90": 2.0,
+    "p99": 4.0,
+    "max": 7.0,
+    "frac0": 0.1416086745428063
+   },
+   "nDSAMuon": {
+    "mean": 2.122997248745752,
+    "p50": 2.0,
+    "p90": 4.0,
+    "p99": 6.0,
+    "max": 9.0,
+    "frac0": 0.05114096132060204
+   },
+   "nElectron": {
+    "mean": 0.6190322058585531,
+    "p50": 0.0,
+    "p90": 2.0,
+    "p99": 3.0,
+    "max": 5.0,
+    "frac0": 0.5216054377731024
+   },
+   "nPhoton": {
+    "mean": 0.7697038355720991,
+    "p50": 1.0,
+    "p90": 2.0,
+    "p99": 3.0,
+    "max": 5.0,
+    "frac0": 0.4741867616119113
+   },
+   "PV_npvs": {
+    "mean": 39.39342935750121,
+    "p50": 40.0,
+    "p90": 52.0,
+    "p99": 62.220000000000255,
+    "max": 79.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 36.67292442142742,
+    "p50": 37.0,
+    "p90": 49.0,
+    "p99": 58.220000000000255,
+    "max": 74.0,
+    "frac0": 0.0
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 13118,
+   "slots": 20008,
+   "slots_numMatch_ge1": 6683,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.0011328693963424503,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.0012947078815342288,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.0009710309111506716,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.0012947078815342288,
+   "OR": 0.0017802233371095647
+  }
+ },
+ "t22": {
+  "path": "files/t22.root",
+  "n_events": 8388,
+  "columns_missing": [],
+  "columns_type_differs_from_ref": {},
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "OK",
+   "gens": "OK",
+   "genMus": "OK",
+   "genEs": "OK",
+   "genAs": "OK",
+   "genAs_toMu": "OK",
+   "genAs_toE": "OK",
+   "rho_PFIso": "AttributeError: no field named 'fixedGridRhoFastjetAll'",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "OK",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 1.2226990939437292,
+    "p50": 1.0,
+    "p90": 3.0,
+    "p99": 4.0,
+    "max": 7.0,
+    "frac0": 0.26990939437291367
+   },
+   "nDSAMuon": {
+    "mean": 1.8222460658082975,
+    "p50": 2.0,
+    "p90": 3.0,
+    "p99": 6.0,
+    "max": 10.0,
+    "frac0": 0.1413924654268002
+   },
+   "nElectron": {
+    "mean": 1.3054363376251787,
+    "p50": 1.0,
+    "p90": 3.0,
+    "p99": 4.0,
+    "max": 6.0,
+    "frac0": 0.23187887458273723
+   },
+   "nPhoton": {
+    "mean": 1.3999761564139246,
+    "p50": 1.0,
+    "p90": 3.0,
+    "p99": 4.0,
+    "max": 7.0,
+    "frac0": 0.21030042918454936
+   },
+   "PV_npvs": {
+    "mean": 30.727944682880306,
+    "p50": 31.0,
+    "p90": 42.0,
+    "p99": 52.0,
+    "max": 64.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 28.28361945636624,
+    "p50": 28.0,
+    "p90": 39.0,
+    "p99": 48.0,
+    "max": 59.0,
+    "frac0": 0.0
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 15285,
+   "slots": 26244,
+   "slots_numMatch_ge1": 9331,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.07236528373867429,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.06223175965665236,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.07033857892226991,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.05853600381497377,
+   "OR": 0.0844062947067239
+  }
+ },
+ "t22EE": {
+  "path": "files/t22EE.root",
+  "n_events": 8508,
+  "columns_missing": [],
+  "columns_type_differs_from_ref": {},
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "OK",
+   "gens": "OK",
+   "genMus": "OK",
+   "genEs": "OK",
+   "genAs": "OK",
+   "genAs_toMu": "OK",
+   "genAs_toE": "OK",
+   "rho_PFIso": "AttributeError: no field named 'fixedGridRhoFastjetAll'",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "OK",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 1.2263751763046544,
+    "p50": 1.0,
+    "p90": 3.0,
+    "p99": 4.0,
+    "max": 8.0,
+    "frac0": 0.2657498824635637
+   },
+   "nDSAMuon": {
+    "mean": 1.8311001410437235,
+    "p50": 2.0,
+    "p90": 4.0,
+    "p99": 6.0,
+    "max": 8.0,
+    "frac0": 0.13669487541137754
+   },
+   "nElectron": {
+    "mean": 1.3019511048425012,
+    "p50": 1.0,
+    "p90": 3.0,
+    "p99": 4.0,
+    "max": 6.0,
+    "frac0": 0.22743300423131171
+   },
+   "nPhoton": {
+    "mean": 1.3886929948283968,
+    "p50": 1.0,
+    "p90": 3.0,
+    "p99": 4.0,
+    "max": 9.0,
+    "frac0": 0.21661965209214856
+   },
+   "PV_npvs": {
+    "mean": 30.87846732487071,
+    "p50": 31.0,
+    "p90": 42.0,
+    "p99": 52.0,
+    "max": 66.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 28.45615890926187,
+    "p50": 28.0,
+    "p90": 39.0,
+    "p99": 48.0,
+    "max": 62.0,
+    "frac0": 0.0
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 15579,
+   "slots": 26823,
+   "slots_numMatch_ge1": 9429,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.06805359661495064,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.058180535966149506,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.07099200752233192,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.05947343676539727,
+   "OR": 0.08239304184297132
+  }
+ },
+ "t23": {
+  "path": "files/t23.root",
+  "n_events": 6000,
+  "columns_missing": [],
+  "columns_type_differs_from_ref": {},
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "OK",
+   "gens": "OK",
+   "genMus": "OK",
+   "genEs": "OK",
+   "genAs": "OK",
+   "genAs_toMu": "OK",
+   "genAs_toE": "OK",
+   "rho_PFIso": "AttributeError: no field named 'fixedGridRhoFastjetAll'",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "OK",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 1.3303333333333334,
+    "p50": 1.0,
+    "p90": 3.0,
+    "p99": 5.0,
+    "max": 7.0,
+    "frac0": 0.24616666666666667
+   },
+   "nDSAMuon": {
+    "mean": 2.133,
+    "p50": 2.0,
+    "p90": 4.0,
+    "p99": 6.0,
+    "max": 10.0,
+    "frac0": 0.104
+   },
+   "nElectron": {
+    "mean": 1.2566666666666666,
+    "p50": 1.0,
+    "p90": 3.0,
+    "p99": 4.0,
+    "max": 7.0,
+    "frac0": 0.24366666666666667
+   },
+   "nPhoton": {
+    "mean": 1.4131666666666667,
+    "p50": 1.0,
+    "p90": 3.0,
+    "p99": 5.0,
+    "max": 8.0,
+    "frac0": 0.21683333333333332
+   },
+   "PV_npvs": {
+    "mean": 39.61783333333333,
+    "p50": 40.0,
+    "p90": 52.0,
+    "p99": 63.0,
+    "max": 90.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 36.8685,
+    "p50": 37.0,
+    "p90": 49.0,
+    "p99": 58.0,
+    "max": 84.0,
+    "frac0": 0.0
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 12798,
+   "slots": 22762,
+   "slots_numMatch_ge1": 7007,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.07366666666666667,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.063,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.07533333333333334,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.06216666666666667,
+   "OR": 0.08716666666666667
+  }
+ },
+ "t23BPj": {
+  "path": "files/t23BPj.root",
+  "n_events": 6000,
+  "columns_missing": [],
+  "columns_type_differs_from_ref": {},
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "OK",
+   "gens": "OK",
+   "genMus": "OK",
+   "genEs": "OK",
+   "genAs": "OK",
+   "genAs_toMu": "OK",
+   "genAs_toE": "OK",
+   "rho_PFIso": "AttributeError: no field named 'fixedGridRhoFastjetAll'",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "OK",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 1.3063333333333333,
+    "p50": 1.0,
+    "p90": 3.0,
+    "p99": 5.0,
+    "max": 9.0,
+    "frac0": 0.25683333333333336
+   },
+   "nDSAMuon": {
+    "mean": 2.1301666666666668,
+    "p50": 2.0,
+    "p90": 4.0,
+    "p99": 6.0,
+    "max": 10.0,
+    "frac0": 0.1085
+   },
+   "nElectron": {
+    "mean": 1.261,
+    "p50": 1.0,
+    "p90": 3.0,
+    "p99": 4.0,
+    "max": 6.0,
+    "frac0": 0.24166666666666667
+   },
+   "nPhoton": {
+    "mean": 1.4218333333333333,
+    "p50": 1.0,
+    "p90": 3.0,
+    "p99": 4.0,
+    "max": 7.0,
+    "frac0": 0.209
+   },
+   "PV_npvs": {
+    "mean": 39.794333333333334,
+    "p50": 40.0,
+    "p90": 53.0,
+    "p99": 63.0,
+    "max": 82.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 36.970166666666664,
+    "p50": 37.0,
+    "p90": 49.0,
+    "p99": 58.0,
+    "max": 76.0,
+    "frac0": 0.0
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 12781,
+   "slots": 22415,
+   "slots_numMatch_ge1": 6880,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.0745,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.06316666666666666,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.07616666666666666,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.06316666666666666,
+   "OR": 0.0895
+  }
+ },
+ "ref2018": {
+  "path": "files/ref2018.root",
+  "n_events": 55057,
+  "columns_missing": [
+   "Electron_fsrPhotonIdx",
+   "Electron_genPartFlav",
+   "Electron_genPartIdx",
+   "Electron_mvaHZZIso",
+   "Electron_mvaIso",
+   "Electron_mvaIso_WP80",
+   "Electron_mvaIso_WP90",
+   "Electron_mvaNoIso",
+   "Electron_mvaNoIso_WP80",
+   "Electron_mvaNoIso_WP90",
+   "Electron_seediEtaOriX",
+   "Electron_seediPhiOriY",
+   "Electron_svIdx",
+   "GenPart_genPartIdxMother",
+   "GenPart_pdgId",
+   "GenPart_px",
+   "GenPart_py",
+   "GenPart_pz",
+   "GenPart_status",
+   "GenPart_vx",
+   "GenPart_vy",
+   "Muon_bsConstrainedChi2",
+   "Muon_bsConstrainedPt",
+   "Muon_bsConstrainedPtErr",
+   "Muon_genPartFlav",
+   "Muon_genPartIdx",
+   "Muon_mvaMuID",
+   "Muon_mvaMuID_WP",
+   "Muon_svIdx",
+   "Photon_ecalPFClusterIso",
+   "Photon_energyRaw",
+   "Photon_esEffSigmaRR",
+   "Photon_esEnergyOverRawE",
+   "Photon_etaWidth",
+   "Photon_genPartFlav",
+   "Photon_genPartIdx",
+   "Photon_haloTaggerMVAVal",
+   "Photon_hasConversionTracks",
+   "Photon_hcalPFClusterIso",
+   "Photon_hoe_PUcorr",
+   "Photon_pfChargedIso",
+   "Photon_pfChargedIsoPFPV",
+   "Photon_pfChargedIsoWorstVtx",
+   "Photon_pfPhoIso03",
+   "Photon_pfRelIso03_all_quadratic",
+   "Photon_pfRelIso03_chg_quadratic",
+   "Photon_phiWidth",
+   "Photon_s4",
+   "Photon_seediEtaOriX",
+   "Photon_seediPhiOriY",
+   "Photon_sieip",
+   "Photon_sipip",
+   "Photon_trkSumPtHollowConeDR03",
+   "Photon_trkSumPtSolidConeDR04",
+   "Photon_x_calo",
+   "Photon_y_calo",
+   "Photon_z_calo",
+   "genWeight",
+   "nGenPart"
+  ],
+  "columns_type_differs_from_ref": {
+   "Electron_cutBased": [
+    "int32_t[]",
+    "uint8_t[]"
+   ],
+   "Electron_jetIdx": [
+    "int32_t[]",
+    "int16_t[]"
+   ],
+   "Electron_photonIdx": [
+    "int32_t[]",
+    "int16_t[]"
+   ],
+   "Electron_tightCharge": [
+    "int32_t[]",
+    "uint8_t[]"
+   ],
+   "Muon_fsrPhotonIdx": [
+    "int32_t[]",
+    "int16_t[]"
+   ],
+   "Muon_jetIdx": [
+    "int32_t[]",
+    "int16_t[]"
+   ],
+   "Muon_nStations": [
+    "int32_t[]",
+    "uint8_t[]"
+   ],
+   "Muon_nTrackerLayers": [
+    "int32_t[]",
+    "uint8_t[]"
+   ],
+   "Muon_tightCharge": [
+    "int32_t[]",
+    "uint8_t[]"
+   ],
+   "PV_npvsGood": [
+    "int32_t",
+    "uint8_t"
+   ],
+   "Photon_cutBased": [
+    "int32_t[]",
+    "uint8_t[]"
+   ],
+   "Photon_electronIdx": [
+    "int32_t[]",
+    "int16_t[]"
+   ],
+   "Photon_jetIdx": [
+    "int32_t[]",
+    "int16_t[]"
+   ],
+   "nBS": [
+    "uint32_t",
+    "int32_t"
+   ],
+   "nDSAMuon": [
+    "uint32_t",
+    "int32_t"
+   ],
+   "nElectron": [
+    "uint32_t",
+    "int32_t"
+   ],
+   "nFsrPhoton": [
+    "uint32_t",
+    "int32_t"
+   ],
+   "nJet": [
+    "uint32_t",
+    "int32_t"
+   ],
+   "nMuon": [
+    "uint32_t",
+    "int32_t"
+   ],
+   "nPhoton": [
+    "uint32_t",
+    "int32_t"
+   ]
+  },
+  "objects": {
+   "pvs": "OK",
+   "bs": "OK",
+   "met": "OK",
+   "hlt": "OK",
+   "electrons": "OK",
+   "photons": "OK",
+   "muons": "OK",
+   "dsaMuons": "OK",
+   "weight": "AttributeError: no field named 'genWeight'",
+   "gens": "AttributeError: no field named 'GenPart'",
+   "genMus": "AttributeError: no field named 'GenPart'",
+   "genEs": "AttributeError: no field named 'GenPart'",
+   "genAs": "AttributeError: no field named 'GenPart'",
+   "genAs_toMu": "AttributeError: no field named 'GenPart'",
+   "genAs_toE": "AttributeError: no field named 'GenPart'",
+   "rho_PFIso": "OK",
+   "jets": "OK",
+   "flags": "OK",
+   "bjets": "OK",
+   "pileup": "AttributeError: no field named 'Pileup'",
+   "event_number": "OK"
+  },
+  "multiplicity": {
+   "nMuon": {
+    "mean": 2.2718818678823762,
+    "p50": 2.0,
+    "p90": 4.0,
+    "p99": 5.0,
+    "max": 11.0,
+    "frac0": 0.028134478812866664
+   },
+   "nDSAMuon": {
+    "mean": 3.1359863414279747,
+    "p50": 3.0,
+    "p90": 5.0,
+    "p99": 7.0,
+    "max": 40.0,
+    "frac0": 0.0026154712388978697
+   },
+   "nElectron": {
+    "mean": 0.26211017672593856,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 2.0,
+    "max": 6.0,
+    "frac0": 0.7869117460086819
+   },
+   "nPhoton": {
+    "mean": 0.2929872677407051,
+    "p50": 0.0,
+    "p90": 1.0,
+    "p99": 3.0,
+    "max": 7.0,
+    "frac0": 0.7810269357211617
+   },
+   "PV_npvs": {
+    "mean": 31.985996331075068,
+    "p50": 31.0,
+    "p90": 47.0,
+    "p99": 67.0,
+    "max": 113.0,
+    "frac0": 0.0
+   },
+   "PV_npvsGood": {
+    "mean": 27.95610004177489,
+    "p50": 27.0,
+    "p90": 40.0,
+    "p99": 53.0,
+    "max": 89.0,
+    "frac0": 0.001888951450315128
+   }
+  },
+  "matched_muons": {
+   "dsa_rows": 172658,
+   "slots": 420808,
+   "slots_numMatch_ge1": 116219,
+   "slots_none_pf": 0,
+   "slots_numMatch_ge1_and_none_pf": 0
+  },
+  "trigger_fractions": {
+   "HLT_DoubleL2Mu23NoVtx_2Cha": 0.14770147301887135,
+   "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 0.12062044789944966,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 0.17667144958860817,
+   "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 0.12414406887407596,
+   "OR": 0.23688177706740288
+  }
+ }
+}

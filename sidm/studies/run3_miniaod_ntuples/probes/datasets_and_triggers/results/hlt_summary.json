@@ -1,0 +1,546 @@
+[
+ {
+  "era": "2018 (reference)",
+  "dataset": "/DoubleMuon/Run2018D-UL2018_MiniAODv2-v1/MINIAOD",
+  "file": "/store/data/Run2018D/DoubleMuon/MINIAOD/UL2018_MiniAODv2-v1/260000/009E0FD3-353E-1948-BCC4-B083537994C7.root",
+  "hlt_release": "CMSSW_10_1_9_patch1",
+  "hlt_pset_id": "35855b30974db48a1527cdef5145ed74",
+  "menu": "/cdaq/physics/Run2018/2e34/v3.4.1/HLT/V1",
+  "n_paths": 719,
+  "n_datasets_in_menu": 67,
+  "n_doublel2mu_paths": 13,
+  "pds_with_any_doublel2mu": [
+   "DoubleMuon",
+   "OnlineMonitor"
+  ],
+  "pds_with_2018_analysis_paths": [
+   "DoubleMuon",
+   "OnlineMonitor"
+  ],
+  "fwlite": {
+   "n_events": 20,
+   "runs": [
+    321887
+   ],
+   "doublel2mu_in_event": [
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_NoL2Matched_v2",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v2",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_NoL2Matched_v2",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v2",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v2",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_NoL2Matched_v2",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v2",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v2",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_NoL2Matched_v2",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v2",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v2",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v2",
+    "HLT_DoubleL2Mu50_v2"
+   ],
+   "fired": {
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v2": 1,
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v2": 3,
+    "HLT_DoubleL2Mu50_v2": 1,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v2": 2,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_NoL2Matched_v2": 2,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v2": 1,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_NoL2Matched_v2": 1,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v2": 1,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v2": 4,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_NoL2Matched_v2": 5,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v2": 3,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_NoL2Matched_v2": 4,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v2": 4
+   },
+   "n_any_2018_analysis_path": 6
+  }
+ },
+ {
+  "era": "2022",
+  "dataset": "/DoubleMuon/Run2022C-22Sep2023-v1/MINIAOD",
+  "file": "/store/data/Run2022C/DoubleMuon/MINIAOD/22Sep2023-v1/40000/121d3973-c15a-449d-8d08-6ac85a2e9926.root",
+  "hlt_release": "CMSSW_12_4_3",
+  "hlt_pset_id": "0a0380353becd10ee1c828056eb0b7aa",
+  "menu": "/cdaq/physics/Run2022/2e34/v1.2.5/HLT/V3",
+  "n_paths": 865,
+  "n_datasets_in_menu": 100,
+  "n_doublel2mu_paths": 12,
+  "pds_with_any_doublel2mu": [
+   "DoubleMuon",
+   "OnlineMonitor"
+  ],
+  "pds_with_2018_analysis_paths": [
+   "DoubleMuon",
+   "OnlineMonitor"
+  ],
+  "fwlite": {
+   "n_events": 20,
+   "runs": [
+    356170
+   ],
+   "doublel2mu_in_event": [
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v2",
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v1",
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v1",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v3",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v3",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v3",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v3",
+    "HLT_DoubleL2Mu50_v3"
+   ],
+   "fired": {
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v3": 0,
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v3": 1,
+    "HLT_DoubleL2Mu50_v3": 4,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v3": 2,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v3": 1,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v3": 1,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v3": 2,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v3": 2,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v3": 2,
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v2": 2,
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v1": 0,
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v1": 0
+   },
+   "n_any_2018_analysis_path": 3
+  }
+ },
+ {
+  "era": "2022",
+  "dataset": "/DoubleMuon/Run2022C-22Sep2023-v1/MINIAOD",
+  "file": "/store/data/Run2022C/DoubleMuon/MINIAOD/22Sep2023-v1/40000/121d3973-c15a-449d-8d08-6ac85a2e9926.root",
+  "hlt_release": "CMSSW_12_4_3",
+  "hlt_pset_id": "1089f0dff07af5aa0e10ab300abbd414",
+  "menu": "/cdaq/physics/Run2022/2e34/v1.2.5/HLT/V1",
+  "n_paths": 865,
+  "n_datasets_in_menu": 100,
+  "n_doublel2mu_paths": 12,
+  "pds_with_any_doublel2mu": [
+   "DoubleMuon",
+   "OnlineMonitor"
+  ],
+  "pds_with_2018_analysis_paths": [
+   "DoubleMuon",
+   "OnlineMonitor"
+  ],
+  "fwlite": {
+   "n_events": 20,
+   "runs": [
+    356170
+   ],
+   "doublel2mu_in_event": [
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v2",
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v1",
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v1",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v3",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v3",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v3",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v3",
+    "HLT_DoubleL2Mu50_v3"
+   ],
+   "fired": {
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v3": 0,
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v3": 1,
+    "HLT_DoubleL2Mu50_v3": 4,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v3": 2,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v3": 1,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v3": 1,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v3": 2,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v3": 2,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v3": 2,
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v2": 2,
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v1": 0,
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v1": 0
+   },
+   "n_any_2018_analysis_path": 3
+  }
+ },
+ {
+  "era": "2022",
+  "dataset": "/Muon/Run2022D-22Sep2023-v1/MINIAOD",
+  "file": "/store/data/Run2022D/Muon/MINIAOD/22Sep2023-v1/2520000/c6f0b3be-d1b6-4042-b8b9-b953aadc6b95.root",
+  "hlt_release": "CMSSW_12_4_6",
+  "hlt_pset_id": "fe521d3c1f7c922300b3e2ffc516fce4",
+  "menu": "/cdaq/physics/Run2022/2e34/v1.3.6/HLT/V2",
+  "n_paths": 697,
+  "n_datasets_in_menu": 72,
+  "n_doublel2mu_paths": 16,
+  "pds_with_any_doublel2mu": [
+   "Muon",
+   "OnlineMonitor"
+  ],
+  "pds_with_2018_analysis_paths": [
+   "Muon",
+   "OnlineMonitor"
+  ],
+  "fwlite": {
+   "n_events": 20,
+   "runs": [
+    357898
+   ],
+   "doublel2mu_in_event": [
+    "HLT_DoubleL2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v1",
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v2",
+    "HLT_DoubleL2Mu12NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v1",
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v1",
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v1",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v3",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v3",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v3",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v3",
+    "HLT_DoubleL2Mu50_v3",
+    "HLT_DoubleL2Mu_L3Mu16NoVtx_VetoL3Mu0DxyMax0p1cm_v1",
+    "HLT_DoubleL2Mu_L3Mu18NoVtx_VetoL3Mu0DxyMax0p1cm_v1"
+   ],
+   "fired": {
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v3": 1,
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v3": 0,
+    "HLT_DoubleL2Mu50_v3": 1,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v3": 0,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v3": 0,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v3": 1,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v3": 1,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v3": 1,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v3": 2,
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v2": 0,
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v1": 0,
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v1": 0,
+    "HLT_DoubleL2Mu_L3Mu16NoVtx_VetoL3Mu0DxyMax0p1cm_v1": 0,
+    "HLT_DoubleL2Mu_L3Mu18NoVtx_VetoL3Mu0DxyMax0p1cm_v1": 0,
+    "HLT_DoubleL2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v1": 0,
+    "HLT_DoubleL2Mu12NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v1": 0
+   },
+   "n_any_2018_analysis_path": 2
+  }
+ },
+ {
+  "era": "2022EE",
+  "dataset": "/Muon/Run2022G-22Sep2023-v1/MINIAOD",
+  "file": "/store/data/Run2022G/Muon/MINIAOD/22Sep2023-v1/30000/002fd445-b611-496f-9972-0d6ab078d765.root",
+  "hlt_release": "CMSSW_12_4_10_patch3",
+  "hlt_pset_id": "d79320ffd6df763a7b587a30c6d192b1",
+  "menu": "/cdaq/physics/Run2022/2e34/v1.5.0/HLT/V12",
+  "n_paths": 746,
+  "n_datasets_in_menu": 72,
+  "n_doublel2mu_paths": 16,
+  "pds_with_any_doublel2mu": [
+   "Muon",
+   "OnlineMonitor"
+  ],
+  "pds_with_2018_analysis_paths": [
+   "Muon",
+   "OnlineMonitor"
+  ],
+  "fwlite": {
+   "n_events": 20,
+   "runs": [
+    362439
+   ],
+   "doublel2mu_in_event": [
+    "HLT_DoubleL2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v2",
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v3",
+    "HLT_DoubleL2Mu12NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v2",
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v2",
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v2",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v3",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v3",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v3",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v3",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v3",
+    "HLT_DoubleL2Mu50_v3",
+    "HLT_DoubleL2Mu_L3Mu16NoVtx_VetoL3Mu0DxyMax0p1cm_v2",
+    "HLT_DoubleL2Mu_L3Mu18NoVtx_VetoL3Mu0DxyMax0p1cm_v2"
+   ],
+   "fired": {
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v3": 0,
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v3": 0,
+    "HLT_DoubleL2Mu50_v3": 1,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v3": 0,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v3": 0,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v3": 0,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v3": 0,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v3": 0,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v3": 0,
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v3": 1,
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v2": 1,
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v2": 0,
+    "HLT_DoubleL2Mu_L3Mu16NoVtx_VetoL3Mu0DxyMax0p1cm_v2": 1,
+    "HLT_DoubleL2Mu_L3Mu18NoVtx_VetoL3Mu0DxyMax0p1cm_v2": 1,
+    "HLT_DoubleL2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v2": 0,
+    "HLT_DoubleL2Mu12NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v2": 0
+   },
+   "n_any_2018_analysis_path": 0
+  }
+ },
+ {
+  "era": "2023",
+  "dataset": "/Muon0/Run2023C-22Sep2023_v4-v1/MINIAOD",
+  "file": "/store/data/Run2023C/Muon0/MINIAOD/22Sep2023_v4-v1/30000/56f4d283-80df-4441-9239-3295d25c4aa4.root",
+  "hlt_release": "CMSSW_13_0_7",
+  "hlt_pset_id": "0366e834ae1b060409cc3780fc14bef8",
+  "menu": "/cdaq/physics/Run2023/2e34/v1.1.1/HLT/V8",
+  "n_paths": 752,
+  "n_datasets_in_menu": 74,
+  "n_doublel2mu_paths": 16,
+  "pds_with_any_doublel2mu": [
+   "Muon0",
+   "Muon1",
+   "OnlineMonitor"
+  ],
+  "pds_with_2018_analysis_paths": [
+   "Muon0",
+   "Muon1",
+   "OnlineMonitor"
+  ],
+  "fwlite": {
+   "n_events": 20,
+   "runs": [
+    368547
+   ],
+   "doublel2mu_in_event": [
+    "HLT_DoubleL2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v4",
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v5",
+    "HLT_DoubleL2Mu12NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v4",
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v4",
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v4",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v5",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v5",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v5",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v5",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v5",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v5",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v5",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v5",
+    "HLT_DoubleL2Mu50_v5",
+    "HLT_DoubleL2Mu_L3Mu16NoVtx_VetoL3Mu0DxyMax0p1cm_v4",
+    "HLT_DoubleL2Mu_L3Mu18NoVtx_VetoL3Mu0DxyMax0p1cm_v4"
+   ],
+   "fired": {
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v5": 1,
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v5": 2,
+    "HLT_DoubleL2Mu50_v5": 0,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v5": 1,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v5": 1,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v5": 1,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v5": 2,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v5": 1,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v5": 2,
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v5": 0,
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v4": 0,
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v4": 0,
+    "HLT_DoubleL2Mu_L3Mu16NoVtx_VetoL3Mu0DxyMax0p1cm_v4": 4,
+    "HLT_DoubleL2Mu_L3Mu18NoVtx_VetoL3Mu0DxyMax0p1cm_v4": 4,
+    "HLT_DoubleL2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v4": 1,
+    "HLT_DoubleL2Mu12NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v4": 0
+   },
+   "n_any_2018_analysis_path": 4
+  }
+ },
+ {
+  "era": "2023BPix",
+  "dataset": "/Muon0/Run2023D-22Sep2023_v2-v1/MINIAOD",
+  "file": "/store/data/Run2023D/Muon0/MINIAOD/22Sep2023_v2-v1/2530000/0046af0d-2102-4d8e-9505-875d0a9211b8.root",
+  "hlt_release": "CMSSW_13_0_10",
+  "hlt_pset_id": "c5471f8d1fa4dd51f2f16c66d5f44f84",
+  "menu": "/cdaq/physics/Run2023/2e34/v1.2.3/HLT/V4",
+  "n_paths": 787,
+  "n_datasets_in_menu": 74,
+  "n_doublel2mu_paths": 16,
+  "pds_with_any_doublel2mu": [
+   "Muon0",
+   "Muon1",
+   "OnlineMonitor"
+  ],
+  "pds_with_2018_analysis_paths": [
+   "Muon0",
+   "Muon1",
+   "OnlineMonitor"
+  ],
+  "fwlite": {
+   "n_events": 20,
+   "runs": [
+    370749
+   ],
+   "doublel2mu_in_event": [
+    "HLT_DoubleL2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v4",
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v5",
+    "HLT_DoubleL2Mu12NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v4",
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v4",
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v4",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v5",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v5",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v5",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v5",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v5",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v5",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v5",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v5",
+    "HLT_DoubleL2Mu50_v5",
+    "HLT_DoubleL2Mu_L3Mu16NoVtx_VetoL3Mu0DxyMax0p1cm_v4",
+    "HLT_DoubleL2Mu_L3Mu18NoVtx_VetoL3Mu0DxyMax0p1cm_v4"
+   ],
+   "fired": {
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v5": 0,
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v5": 0,
+    "HLT_DoubleL2Mu50_v5": 1,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v5": 0,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v5": 0,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v5": 0,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v5": 1,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v5": 0,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v5": 0,
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v5": 1,
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v4": 1,
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v4": 1,
+    "HLT_DoubleL2Mu_L3Mu16NoVtx_VetoL3Mu0DxyMax0p1cm_v4": 0,
+    "HLT_DoubleL2Mu_L3Mu18NoVtx_VetoL3Mu0DxyMax0p1cm_v4": 0,
+    "HLT_DoubleL2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v4": 1,
+    "HLT_DoubleL2Mu12NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v4": 1
+   },
+   "n_any_2018_analysis_path": 1
+  }
+ },
+ {
+  "era": "2024",
+  "dataset": "/Muon0/Run2024C-MINIv6NANOv15-v1/MINIAOD",
+  "file": "/store/data/Run2024C/Muon0/MINIAOD/MINIv6NANOv15-v1/2530000/00802afa-7a55-40cd-9f5a-846ad9e21a45.root",
+  "hlt_release": "CMSSW_14_0_5_patch1",
+  "hlt_pset_id": "fa836efb4a49816e4fdc267d5f0d3f34",
+  "menu": "/cdaq/physics/Run2024/2e34/v1.0.10/HLT/V4",
+  "n_paths": 794,
+  "n_datasets_in_menu": 80,
+  "n_doublel2mu_paths": 16,
+  "pds_with_any_doublel2mu": [
+   "Muon0",
+   "Muon1",
+   "OnlineMonitor"
+  ],
+  "pds_with_2018_analysis_paths": [
+   "Muon0",
+   "Muon1",
+   "OnlineMonitor"
+  ],
+  "fwlite": {
+   "n_events": 20,
+   "runs": [
+    379765
+   ],
+   "doublel2mu_in_event": [
+    "HLT_DoubleL2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v7",
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v8",
+    "HLT_DoubleL2Mu12NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v7",
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v7",
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v7",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v8",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v8",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v8",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v8",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v8",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v8",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v8",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v8",
+    "HLT_DoubleL2Mu50_v8",
+    "HLT_DoubleL2Mu_L3Mu16NoVtx_VetoL3Mu0DxyMax0p1cm_v7",
+    "HLT_DoubleL2Mu_L3Mu18NoVtx_VetoL3Mu0DxyMax0p1cm_v7"
+   ],
+   "fired": {
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v8": 1,
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v8": 0,
+    "HLT_DoubleL2Mu50_v8": 0,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v8": 1,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v8": 1,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v8": 1,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v8": 0,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v8": 0,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v8": 1,
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v8": 1,
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v7": 0,
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v7": 0,
+    "HLT_DoubleL2Mu_L3Mu16NoVtx_VetoL3Mu0DxyMax0p1cm_v7": 1,
+    "HLT_DoubleL2Mu_L3Mu18NoVtx_VetoL3Mu0DxyMax0p1cm_v7": 1,
+    "HLT_DoubleL2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v7": 2,
+    "HLT_DoubleL2Mu12NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v7": 1
+   },
+   "n_any_2018_analysis_path": 2
+  }
+ },
+ {
+  "era": "2024",
+  "dataset": "/Muon0/Run2024I-MINIv6NANOv15_v2-v1/MINIAOD",
+  "file": "/store/data/Run2024I/Muon0/MINIAOD/MINIv6NANOv15_v2-v1/120000/01ab20fa-acdb-4792-a42a-d4b181a6aeef.root",
+  "hlt_release": "CMSSW_14_0_15_patch1",
+  "hlt_pset_id": "f43f98c49b52ce63b918ba99ab49362d",
+  "menu": "/cdaq/physics/Run2024/2e34/v1.4.11/HLT/V3",
+  "n_paths": 849,
+  "n_datasets_in_menu": 90,
+  "n_doublel2mu_paths": 16,
+  "pds_with_any_doublel2mu": [
+   "Muon0",
+   "Muon1",
+   "OnlineMonitor"
+  ],
+  "pds_with_2018_analysis_paths": [
+   "Muon0",
+   "Muon1",
+   "OnlineMonitor"
+  ],
+  "fwlite": {
+   "n_events": 20,
+   "runs": [
+    386863
+   ],
+   "doublel2mu_in_event": [
+    "HLT_DoubleL2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v10",
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v11",
+    "HLT_DoubleL2Mu12NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v10",
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v10",
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v10",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v10",
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v10",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v10",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v10",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v10",
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v10",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v10",
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v10",
+    "HLT_DoubleL2Mu50_v10",
+    "HLT_DoubleL2Mu_L3Mu16NoVtx_VetoL3Mu0DxyMax0p1cm_v9",
+    "HLT_DoubleL2Mu_L3Mu18NoVtx_VetoL3Mu0DxyMax0p1cm_v9"
+   ],
+   "fired": {
+    "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4_v10": 0,
+    "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4_v10": 0,
+    "HLT_DoubleL2Mu50_v10": 0,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v10": 0,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_v10": 0,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v10": 0,
+    "HLT_DoubleL2Mu23NoVtx_2Cha_v10": 0,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_v10": 0,
+    "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v10": 0,
+    "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v11": 0,
+    "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v10": 0,
+    "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm_v10": 0,
+    "HLT_DoubleL2Mu_L3Mu16NoVtx_VetoL3Mu0DxyMax0p1cm_v9": 0,
+    "HLT_DoubleL2Mu_L3Mu18NoVtx_VetoL3Mu0DxyMax0p1cm_v9": 0,
+    "HLT_DoubleL2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v10": 0,
+    "HLT_DoubleL2Mu12NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm_v10": 0
+   },
+   "n_any_2018_analysis_path": 0
+  }
+ }
+]

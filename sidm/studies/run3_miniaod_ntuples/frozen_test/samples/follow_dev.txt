@@ -1,0 +1,14 @@
+S1 4Mu_200GeV_1p2GeV_4p8mm 2024 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/outG4/S1_asprod_corr.coffea
+P1 4Mu_1000GeV_0p25GeV_2p0mm 2024 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/outG4s4l/p1_asprod_corr.coffea
+P2 4Mu_1000GeV_1p2GeV_0p96mm 2024 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/outG4s4l/4Mu_1000GeV_1p2GeV_0p96mm_asprod_corr.coffea
+PA 4Mu_1000GeV_0p25GeV_0p2mm 2024 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/outG4s4l/4Mu_1000GeV_0p25GeV_0p2mm_asprod_corr.coffea
+PB 2Mu2E_1000GeV_0p25GeV_0p2mm 2024 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/outG4s4l/2Mu2E_1000GeV_0p25GeV_0p2mm_asprod_corr.coffea
+PC 2Mu2E_1000GeV_0p25GeV_2p0mm 2024 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/outG4s4l/2Mu2E_1000GeV_0p25GeV_2p0mm_asprod_corr.coffea
+PD 4Mu_500GeV_0p25GeV_4p0mm 2024 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/outG4s4l/4Mu_500GeV_0p25GeV_4p0mm_asprod_corr.coffea
+era_2022
+era_2022EE
+era_2023
+era_2023BPix
+era_2024 4Mu_200GeV_1p2GeV_4p8mm 2024 /uscms_data/d3/murtazas/miniaod_probe/verify/g4/outG4/t000_asprod_corr.coffea
+s2a
+s2b

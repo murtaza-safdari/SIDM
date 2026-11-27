@@ -1,0 +1,43 @@
+diff -ru -x __pycache__ pkg/sidm/configs/cross_sections.yaml pkg_patched/sidm/configs/cross_sections.yaml
+--- pkg/sidm/configs/cross_sections.yaml	2026-11-14 10:18:34.000000000 -0600
++++ pkg_patched/sidm/configs/cross_sections.yaml	2026-11-24 12:13:18.222480242 -0600
+@@ -150,4 +150,8 @@
+ 4Mu_1000GeV_5p0GeV_0p4mm: 0.0003416
+ 4Mu_1000GeV_5p0GeV_4p0mm: 0.0003416
+ 4Mu_1000GeV_5p0GeV_20p0mm: 0.0003416
+-4Mu_1000GeV_5p0GeV_40p0mm: 0.0003416
+\ No newline at end of file
++4Mu_1000GeV_5p0GeV_40p0mm: 0.0003416
++# SCRATCH ONLY (Run 3 processor-readiness test): placeholder 13.6 TeV entries so postprocess can scale; not real
++# cross sections.
++QCD_PT-120to170_MuEnrichedPt5_13p6TeV: 1.0
++TTto2L2Nu_13p6TeV: 1.0
+diff -ru -x __pycache__ pkg/sidm/configs/run_periods.yaml pkg_patched/sidm/configs/run_periods.yaml
+--- pkg/sidm/configs/run_periods.yaml	2026-11-14 10:18:34.000000000 -0600
++++ pkg_patched/sidm/configs/run_periods.yaml	2026-11-24 12:12:34.974418289 -0600
+@@ -15,3 +15,13 @@
+ #  lumi: 0000  # /pb -- TODO
+ #'2024':
+ #  lumi: 0000  # /pb -- TODO
++# SCRATCH ONLY (format-difference test): placeholder Run 3 lumis so postprocess can scale MC; cutflow fractions do
++# not depend on them. Not real luminosities.
++'2022':
++  lumi: 1.0
++'2022EE':
++  lumi: 1.0
++'2023':
++  lumi: 1.0
++'2023BPix':
++  lumi: 1.0
+diff -ru -x __pycache__ pkg/sidm/tools/sidm_processor.py pkg_patched/sidm/tools/sidm_processor.py
+--- pkg/sidm/tools/sidm_processor.py	2026-11-14 10:18:34.000000000 -0600
++++ pkg_patched/sidm/tools/sidm_processor.py	2026-11-24 12:12:14.586860570 -0600
+@@ -471,6 +471,8 @@
+         # these additional fields will be removed after clustering anyway
+         forms = {f: objs[collection][f] if f in objs[collection].fields else -1*shape for f in fields}
+         forms["part_type"] = objs[collection]["type"] if type_id is None else type_id*shape
++        if mass is None and "mass" not in objs[collection].fields:   # Run 3 nano has no Photon_mass
++            mass = 0.0
+         forms["mass"] = objs[collection]["mass"] if mass is None else mass*shape
+         if type_id == 8:
+             forms["trkNumPixelHits"] = 0*shape

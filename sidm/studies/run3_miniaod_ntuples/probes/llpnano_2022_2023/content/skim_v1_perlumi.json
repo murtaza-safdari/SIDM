@@ -1,0 +1,234 @@
+{
+ "d22C": {
+  "path": "files/d22C.root",
+  "aod": "/Muon/Run2022C-27Jun2023-v1/AOD",
+  "n_events": 27687,
+  "lumis_with_events": 6,
+  "lumis_in_LuminosityBlocks_tree": 6,
+  "lumis_in_tree_without_events": 0,
+  "das_lumi_rows": 330,
+  "lumis_equal": 2,
+  "lumis_fewer_than_aod": 1,
+  "lumis_more_than_aod": 2,
+  "lumis_not_in_aod_das": 1,
+  "events_in_equal_lumis": 9333,
+  "aod_events_in_nano_lumis": 23071,
+  "aod_events_in_tree_lumis": 23071,
+  "partial_examples": [
+   [
+    [
+     356563,
+     199
+    ],
+    4613,
+    4627,
+    [
+     "/store/data/Run2022C/Muon/AOD/27Jun2023-v1/25320000/fc045629-2b2a-4594-8356-8079b60682b8.root"
+    ]
+   ]
+  ],
+  "runs": [
+   356563
+  ]
+ },
+ "d22D": {
+  "path": "files/d22D.root",
+  "aod": "/Muon/Run2022D-27Jun2023-v2/AOD",
+  "n_events": 25450,
+  "lumis_with_events": 3,
+  "lumis_in_LuminosityBlocks_tree": 3,
+  "lumis_in_tree_without_events": 0,
+  "das_lumi_rows": 250,
+  "lumis_equal": 0,
+  "lumis_fewer_than_aod": 1,
+  "lumis_more_than_aod": 2,
+  "lumis_not_in_aod_das": 0,
+  "events_in_equal_lumis": 0,
+  "aod_events_in_nano_lumis": 25450,
+  "aod_events_in_tree_lumis": 25450,
+  "partial_examples": [
+   [
+    [
+     357542,
+     163
+    ],
+    8465,
+    8467,
+    [
+     "/store/data/Run2022D/Muon/AOD/27Jun2023-v2/80000/4146dead-76ca-4d90-9dbd-bd534bd2de9f.root"
+    ]
+   ]
+  ],
+  "runs": [
+   357542
+  ]
+ },
+ "d22E": {
+  "path": "files/d22E.root",
+  "aod": "/Muon/Run2022E-27Jun2023-v1/AOD",
+  "n_events": 24305,
+  "lumis_with_events": 4,
+  "lumis_in_LuminosityBlocks_tree": 4,
+  "lumis_in_tree_without_events": 0,
+  "das_lumi_rows": 2073,
+  "lumis_equal": 1,
+  "lumis_fewer_than_aod": 1,
+  "lumis_more_than_aod": 2,
+  "lumis_not_in_aod_das": 0,
+  "events_in_equal_lumis": 5886,
+  "aod_events_in_nano_lumis": 24305,
+  "aod_events_in_tree_lumis": 24305,
+  "partial_examples": [
+   [
+    [
+     359699,
+     204
+    ],
+    6494,
+    6503,
+    [
+     "/store/data/Run2022E/Muon/AOD/27Jun2023-v1/28210000/35448e94-42bd-44c1-96b6-bcc85df2a316.root"
+    ]
+   ]
+  ],
+  "runs": [
+   359699
+  ]
+ },
+ "d22G": {
+  "path": "files/d22G.root",
+  "aod": "/Muon/Run2022G-PromptReco-v1/AOD",
+  "n_events": 9648,
+  "lumis_with_events": 1,
+  "lumis_in_LuminosityBlocks_tree": 1,
+  "lumis_in_tree_without_events": 0,
+  "das_lumi_rows": 1389,
+  "lumis_equal": 1,
+  "lumis_fewer_than_aod": 0,
+  "lumis_more_than_aod": 0,
+  "lumis_not_in_aod_das": 0,
+  "events_in_equal_lumis": 9648,
+  "aod_events_in_nano_lumis": 9648,
+  "aod_events_in_tree_lumis": 9648,
+  "partial_examples": [],
+  "runs": [
+   362439
+  ]
+ },
+ "d23C0": {
+  "path": "files/d23C0.root",
+  "aod": "/Muon0/Run2023C-PromptReco-v4/AOD",
+  "n_events": 13601,
+  "lumis_with_events": 3,
+  "lumis_in_LuminosityBlocks_tree": 3,
+  "lumis_in_tree_without_events": 0,
+  "das_lumi_rows": 1504,
+  "lumis_equal": 3,
+  "lumis_fewer_than_aod": 0,
+  "lumis_more_than_aod": 0,
+  "lumis_not_in_aod_das": 0,
+  "events_in_equal_lumis": 13601,
+  "aod_events_in_nano_lumis": 13601,
+  "aod_events_in_tree_lumis": 13601,
+  "partial_examples": [],
+  "runs": [
+   368410
+  ]
+ },
+ "d23D0": {
+  "path": "files/d23D0.root",
+  "aod": "/Muon0/Run2023D-PromptReco-v1/AOD",
+  "n_events": 17648,
+  "lumis_with_events": 61,
+  "lumis_in_LuminosityBlocks_tree": 61,
+  "lumis_in_tree_without_events": 0,
+  "das_lumi_rows": 235,
+  "lumis_equal": 5,
+  "lumis_fewer_than_aod": 22,
+  "lumis_more_than_aod": 25,
+  "lumis_not_in_aod_das": 9,
+  "events_in_equal_lumis": 1542,
+  "aod_events_in_nano_lumis": 15322,
+  "aod_events_in_tree_lumis": 15322,
+  "partial_examples": [
+   [
+    [
+     369870,
+     263
+    ],
+    405,
+    415,
+    [
+     "/store/data/Run2023D/Muon0/AOD/PromptReco-v1/000/369/870/00000/eb084465-4973-4120-ab39-6e0d15f8af80.root"
+    ]
+   ],
+   [
+    [
+     369870,
+     266
+    ],
+    384,
+    385,
+    [
+     "/store/data/Run2023D/Muon0/AOD/PromptReco-v1/000/369/870/00000/eb084465-4973-4120-ab39-6e0d15f8af80.root"
+    ]
+   ],
+   [
+    [
+     369870,
+     269
+    ],
+    401,
+    404,
+    [
+     "/store/data/Run2023D/Muon0/AOD/PromptReco-v1/000/369/870/00000/eb084465-4973-4120-ab39-6e0d15f8af80.root"
+    ]
+   ],
+   [
+    [
+     369870,
+     273
+    ],
+    393,
+    400,
+    [
+     "/store/data/Run2023D/Muon0/AOD/PromptReco-v1/000/369/870/00000/eb084465-4973-4120-ab39-6e0d15f8af80.root"
+    ]
+   ],
+   [
+    [
+     369870,
+     69
+    ],
+    239,
+    243,
+    [
+     "/store/data/Run2023D/Muon0/AOD/PromptReco-v1/000/369/870/00000/fa502307-5a69-46d1-903f-adfe0f8a77ef.root"
+    ]
+   ]
+  ],
+  "runs": [
+   369870
+  ]
+ },
+ "d23C1": {
+  "path": "files/d23C1.root",
+  "aod": "/Muon1/Run2023C-PromptReco-v4/AOD",
+  "n_events": 11941,
+  "lumis_with_events": 2,
+  "lumis_in_LuminosityBlocks_tree": 2,
+  "lumis_in_tree_without_events": 0,
+  "das_lumi_rows": 497,
+  "lumis_equal": 2,
+  "lumis_fewer_than_aod": 0,
+  "lumis_more_than_aod": 0,
+  "lumis_not_in_aod_das": 0,
+  "events_in_equal_lumis": 11941,
+  "aod_events_in_nano_lumis": 11941,
+  "aod_events_in_tree_lumis": 11941,
+  "partial_examples": [],
+  "runs": [
+   367831
+  ]
+ }
+}

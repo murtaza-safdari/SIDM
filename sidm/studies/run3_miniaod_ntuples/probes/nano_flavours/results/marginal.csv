@@ -1,0 +1,5 @@
+config,events,marginal_cpu_s_per_event_loop,marginal_cpu_s_per_event_job,marginal_file_bytes_per_event,marginal_events_tree_bytes_per_event
+std_data,100->300,0.0314,0.0346,1620,1612
+exo_data_stripped,100->300,0.9574,0.9546,2893,2883
+std_mc,100->300,0.051,0.0691,1712,1704
+exo_mc_stripped,100->300,0.5173,0.5177,2592,2584

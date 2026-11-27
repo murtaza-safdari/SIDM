@@ -1,0 +1,23 @@
+== base
+  None                                                         raw 200
+  pass triggers                                                raw 143
+  PV filter                                                    raw 143
+  >=2 muons (pf or dsa) pT > 26 GeV                            raw 116
+  all cosAlpha(mu, mu) > -0.99                                 raw 111
+  >=2 LJs                                                      raw 100
+== 4mu
+  None                                                         raw 200
+  pass triggers                                                raw 143
+  PV filter                                                    raw 143
+  >=2 muons (pf or dsa) pT > 26 GeV                            raw 116
+  all cosAlpha(mu, mu) > -0.99                                 raw 111
+  >=2 LJs                                                      raw 100
+  4mu                                                          raw 48
+== 2mu2e
+  None                                                         raw 200
+  pass triggers                                                raw 143
+  PV filter                                                    raw 143
+  >=2 muons (pf or dsa) pT > 26 GeV                            raw 116
+  all cosAlpha(mu, mu) > -0.99                                 raw 111
+  >=2 LJs                                                      raw 100
+  2mu2e                                                        raw 1

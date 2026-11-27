@@ -1,0 +1,403 @@
+{
+ "job": "tt24_trigN_w",
+ "fjr_out_events": 0,
+ "fjr_events_read": 3000,
+ "NumberEvents": 3000.0,
+ "TotalLoopCPU": 22.8676,
+ "TotalLoopTime": 25.1522,
+ "TotalJobCPU": 39.6135,
+ "TotalJobTime": 43.242,
+ "TotalInitCPU": 16.7459,
+ "TotalInitTime": 18.0897,
+ "PeakValueRss": 1565.81,
+ "AvgEventTime": 0.000371725,
+ "NumberOfThreads": 1.0,
+ "TotalEventSetupTime": 0.0267879,
+ "ROOT-tfile-read-totalMegabytes": 326.943,
+ "Timing-tstoragefile-read-totalMsecs": 267.792,
+ "time_maxrss_MB": 1572.8984375,
+ "time_user": 38.0,
+ "time_sys": 1.8,
+ "events_total": 3000,
+ "events_passed": 3000,
+ "paths": {
+  "sidmWeightsPath": {
+   "executed": 3000,
+   "passed": 3000
+  },
+  "nanoAOD_step": {
+   "executed": 3000,
+   "passed": 0
+  },
+  "endjob_step": {
+   "executed": 3000,
+   "passed": 3000
+  },
+  "NANOAODSIMoutput_step": {
+   "executed": 3000,
+   "passed": 3000
+  }
+ },
+ "modules_watch": {
+  "sidmHLTFilter": {
+   "visited": 3000,
+   "executed": 3000,
+   "passed": 0
+  },
+  "genWeightsTable": {
+   "visited": 3000,
+   "executed": 3000,
+   "passed": 3000
+  },
+  "DSAmuonsSimpleTable": {
+   "visited": 0,
+   "executed": 0,
+   "passed": 0
+  },
+  "miniAODDSAMuonTable": {
+   "visited": 0,
+   "executed": 0,
+   "passed": 0
+  },
+  "miniAODMuonExtendedTable": {
+   "visited": 0,
+   "executed": 0,
+   "passed": 0
+  },
+  "muonTable": {
+   "visited": 0,
+   "executed": 0,
+   "passed": 0
+  },
+  "jetPuppiTable": {
+   "visited": 0,
+   "executed": 0,
+   "passed": 0
+  },
+  "finalMuons": {
+   "visited": 0,
+   "executed": 0,
+   "passed": 0
+  },
+  "triggerObjectTable": {
+   "visited": 0,
+   "executed": 0,
+   "passed": 0
+  },
+  "lheInfoTable": {
+   "visited": 0,
+   "executed": 0,
+   "passed": 0
+  },
+  "genParticleTable": {
+   "visited": 0,
+   "executed": 0,
+   "passed": 0
+  },
+  "slimmedMuonsWithUserData": {
+   "visited": 0,
+   "executed": 0,
+   "passed": 0
+  },
+  "TriggerResults": {
+   "visited": 3000,
+   "executed": 3000,
+   "passed": 3000
+  },
+  "NANOAODSIMoutput": {
+   "visited": 3000,
+   "executed": 3000,
+   "passed": 3000
+  }
+ },
+ "time_watch": {
+  "sidmHLTFilter": 2e-06,
+  "genWeightsTable": 0.000308,
+  "DSAmuonsSimpleTable": 0.0,
+  "miniAODDSAMuonTable": 0.0,
+  "miniAODMuonExtendedTable": 0.0,
+  "muonTable": 0.0,
+  "jetPuppiTable": 0.0,
+  "finalMuons": 0.0,
+  "triggerObjectTable": 0.0,
+  "lheInfoTable": 0.0,
+  "genParticleTable": 0.0,
+  "slimmedMuonsWithUserData": 0.0,
+  "TriggerResults": 1e-06,
+  "NANOAODSIMoutput": 0.0
+ },
+ "time_all": {
+  "DSAmuonsSimpleTable": 0.0,
+  "HTXSCategoryTable": 0.0,
+  "MEtoEDMConverter": 1e-06,
+  "NANOAODSIMoutput": 0.0,
+  "NANOAODSIMoutput_step": 1e-06,
+  "TriggerResults": 1e-06,
+  "ak4GenJetsChargedOnly": 0.0,
+  "basicJetsPuppiForMetForT1METNano": 0.0,
+  "beamSpotTable": 0.0,
+  "bitmapVIDForEle": 0.0,
+  "bitmapVIDForEleFall17V2": 0.0,
+  "bitmapVIDForEleHEEP": 0.0,
+  "bitmapVIDForPho": 0.0,
+  "bitmapVIDForPhoRun2": 0.0,
+  "boostedTauMCTable": 0.0,
+  "boostedTauTable": 0.0,
+  "boostedTausMCMatchHadTauForTable": 0.0,
+  "boostedTausMCMatchLepTauForTable": 0.0,
+  "caloMetTable": 0.0,
+  "categorizeGenTtbar": 0.0,
+  "chsForSATkJets": 0.0,
+  "corrT1METJetPuppiTable": 0.0,
+  "deepMetResolutionTuneTable": 0.0,
+  "deepMetResponseTuneTable": 0.0,
+  "egmGsfElectronIDs": 0.0,
+  "egmPhotonIDs": 0.0,
+  "electronMCTable": 0.0,
+  "electronMVAValueMapProducer": 0.0,
+  "electronPROMPTMVA": 0.0,
+  "electronTable": 0.0,
+  "electronTimeLifeInfoTable": 0.0,
+  "electronTimeLifeInfos": 0.0,
+  "electronsMCMatchForTable": 0.0,
+  "electronsMCMatchForTableAlt": 0.0,
+  "endjob_step": 1e-06,
+  "fatJetMCTable": 0.0,
+  "fatJetTable": 0.0,
+  "finalBoostedTaus": 0.0,
+  "finalElectrons": 0.0,
+  "finalGenParticles": 0.0,
+  "finalIsolatedTracks": 0.0,
+  "finalJetsAK8": 0.0,
+  "finalJetsAK8ConstituentsTable": 0.0,
+  "finalJetsAK8PFConstituents": 0.0,
+  "finalJetsPuppi": 0.0,
+  "finalLooseMuons": 0.0,
+  "finalLowPtElectrons": 0.0,
+  "finalMuons": 0.0,
+  "finalPFCandidates": 0.0,
+  "finalPhotons": 0.0,
+  "finalTaus": 0.0,
+  "fsrTable": 0.0,
+  "genFilterTable": 0.0,
+  "genIso": 0.0,
+  "genJetAK8FlavourAssociation": 0.0,
+  "genJetAK8FlavourTable": 0.0,
+  "genJetAK8Table": 0.0,
+  "genJetFlavourTable": 0.0,
+  "genJetTable": 0.0,
+  "genParticleTable": 0.0,
+  "genParticles2HepMC": 0.0,
+  "genParticles2HepMCHiggsVtx": 0.0,
+  "genParticlesForJetsCharged": 0.0,
+  "genProtonTable": 0.0,
+  "genSubJetAK8Table": 0.0,
+  "genTable": 0.0,
+  "genVertexT0Table": 0.0,
+  "genVertexTable": 0.0,
+  "genVisTauTable": 0.0,
+  "genVisTaus": 0.0,
+  "genWeightsTable": 0.000308,
+  "hOverEForPho": 0.0,
+  "hfJetPuppiShowerShapeforNanoAOD": 0.0,
+  "isFromLostTrackForIsoTk": 0.0,
+  "isoForEle": 0.0,
+  "isoForEleFall17V2": 0.0,
+  "isoForIsoTk": 0.0,
+  "isoForLowPtEle": 0.0,
+  "isoForMu": 0.0,
+  "isoForPho": 0.0,
+  "isoForPhoFall17V2": 0.0,
+  "isoTrackTable": 0.0,
+  "jetCorrFactorsAK8": 0.0,
+  "jetMCTable": 0.0,
+  "jetPuppiCorrFactorsNano": 0.0,
+  "jetPuppiTable": 0.0,
+  "l1bits": 0.0,
+  "lepInAK8JetVars": 0.0,
+  "leptonFSRphotons": 0.0,
+  "lheInfoTable": 0.0,
+  "linkedObjects": 0.0,
+  "lowPtElectronMCTable": 0.0,
+  "lowPtElectronTable": 0.0,
+  "lowPtElectronsMCMatchForTable": 0.0,
+  "lowPtElectronsMCMatchForTableAlt": 0.0,
+  "matchGenBHadron": 0.0,
+  "matchGenCHadron": 0.0,
+  "matchingElecPhoton": 0.0,
+  "matchingLowPtElecPhoton": 0.0,
+  "mergedGenParticles": 0.0,
+  "metMCTable": 0.0,
+  "miniAODDSAMuonTable": 0.0,
+  "miniAODMuonExtendedTable": 0.0,
+  "modifiedLowPtElectrons": 0.0,
+  "muonBSConstrain": 0.0,
+  "muonMCTable": 0.0,
+  "muonMVAID": 0.0,
+  "muonMVALowPt": 0.0,
+  "muonPNetScores": 0.0,
+  "muonPNetVariables": 0.0,
+  "muonPROMPTMVA": 0.0,
+  "muonTable": 0.0,
+  "muonTimeLifeInfoTable": 0.0,
+  "muonTimeLifeInfos": 0.0,
+  "muonsMCMatchForTable": 0.0,
+  "nanoAOD_step": 1e-06,
+  "nanoMetadata": 0.0,
+  "particleLevel": 0.0,
+  "patJetPartonsNano": 0.0,
+  "pfCandidatesTable": 0.0,
+  "pfmetTable": 0.0,
+  "photonMCTable": 0.0,
+  "photonMVAValueMapProducer": 0.0,
+  "photonTable": 0.0,
+  "photonsMCMatchForTable": 0.0,
+  "ptRatioRelForEle": 0.0,
+  "ptRatioRelForMu": 0.0,
+  "puTable": 0.0,
+  "puppiMetTable": 0.0,
+  "pvbsTable": 0.0,
+  "rawMetTable": 0.0,
+  "rawPuppiMetTable": 0.0,
+  "rhoTable": 0.0,
+  "rivetLeptonTable": 0.0,
+  "rivetMetTable": 0.0,
+  "rivetPhotonTable": 0.0,
+  "rivetProducerHTXS": 0.0,
+  "saJetTable": 0.0,
+  "saTable": 0.0,
+  "seedGainEle": 0.0,
+  "seedGainPho": 0.0,
+  "selectedFinalJetsAK8PFConstituents": 0.0,
+  "sidmHLTFilter": 2e-06,
+  "sidmWeightsPath": 1e-06,
+  "slimmedElectronsWithUserData": 0.0,
+  "slimmedMuonsUpdated": 0.0,
+  "slimmedMuonsWithUserData": 0.0,
+  "slimmedPhotonsWithUserData": 0.0,
+  "softActivityJets": 0.0,
+  "softActivityJets10": 0.0,
+  "softActivityJets2": 0.0,
+  "softActivityJets5": 0.0,
+  "subJetTable": 0.0,
+  "subjetMCTable": 0.0,
+  "svCandidateTable": 0.0,
+  "tauGenJetsForNano": 0.0,
+  "tauGenJetsSelectorAllHadronsForNano": 0.0,
+  "tauMCTable": 0.0,
+  "tauSignalCands": 0.0,
+  "tauSignalCandsTable": 0.0,
+  "tauSpinnerTable": 0.0,
+  "tauTable": 0.0,
+  "tauTimeLifeInfoTable": 0.0,
+  "tauTimeLifeInfos": 0.0,
+  "tausMCMatchHadTauForTable": 0.0,
+  "tausMCMatchLepTauForTable": 0.0,
+  "tautagger": 0.0,
+  "tautaggerForMatching": 0.0,
+  "trackGenJetAK4Table": 0.0,
+  "trackGenJetSoftActivityTable": 0.0,
+  "trackGenJetsAK4Pt10": 0.0,
+  "trackGenJetsAK4Pt2": 0.0,
+  "trackGenJetsAK4Pt5": 0.0,
+  "triggerObjectTable": 0.0,
+  "trkMetTable": 0.0,
+  "ttbarCategoryTable": 0.0,
+  "unpackedPatTrigger": 0.0,
+  "updatedJetsAK8": 0.0,
+  "updatedJetsAK8WithUserData": 0.0,
+  "updatedJetsPuppi": 0.0,
+  "updatedJetsPuppiWithUserData": 0.0,
+  "updatedLowPtElectrons": 0.0,
+  "updatedLowPtElectronsWithUserData": 0.0,
+  "vertexTable": 0.0
+ },
+ "n_modules_executed_eq_all": 9,
+ "n_modules": 184,
+ "size": 2242096,
+ "n_out": 0,
+ "n_branch": 5,
+ "ev_comp_bytes": 0,
+ "dsa_branches": [],
+ "muon_branches": 0,
+ "n_lumis": 3,
+ "lumis": [
+  [
+   1,
+   68661
+  ],
+  [
+   1,
+   68826
+  ],
+  [
+   1,
+   73035
+  ]
+ ],
+ "runs_entries": 1,
+ "runs_branches": [
+  "LHEPdfSumw",
+  "LHEScaleSumw",
+  "PSSumw",
+  "genEventCount",
+  "genEventSumw",
+  "genEventSumw2",
+  "nLHEPdfSumw",
+  "nLHEScaleSumw",
+  "nPSSumw",
+  "run"
+ ],
+ "runs": {
+  "genEventCount": [
+   3000
+  ],
+  "genEventSumw": [
+   241202.99860000002
+  ],
+  "genEventSumw2": [
+   19733527.785630003
+  ],
+  "LHEScaleSumw": [
+   [
+    1.124824149263292,
+    1.109325011517498,
+    1.1004322136980267
+   ]
+  ],
+  "LHEPdfSumw": [
+   [
+    1.00000123298633,
+    0.9997060086300271,
+    0.9978966820356935
+   ]
+  ],
+  "PSSumw": [
+   [
+    0.9974856847158485,
+    0.9931663084854939,
+    1.0038525003643513
+   ]
+  ],
+  "nLHEScaleSumw": [
+   9
+  ],
+  "nLHEPdfSumw": [
+   103
+  ],
+  "nPSSumw": [
+   4
+  ]
+ },
+ "loop_cpu_per_ev": 0.007622533333333333,
+ "job_cpu_per_ev": 0.013204500000000001,
+ "loop_wall_per_ev": 0.008384066666666667,
+ "bytes_per_in": 747.3653333333333,
+ "bytes_per_out": null,
+ "evbytes_per_out": null,
+ "read_bytes_per_in": 108981.0,
+ "node": [
+  "start cmslpc338.fnal.gov 2026-11-24 13:58:42 CST  13:58:42 up 13 days,  5:46,  0 users,  load average: 5.87, 5.94, 6.17",
+  "rc=0 end cmslpc338.fnal.gov 2026-11-24 13:59:26 CST  13:59:26 up 13 days,  5:47,  0 users,  load average: 5.70, 5.87, 6.14"
+ ]
+}

@@ -1,0 +1,17 @@
+d22C dsa 69910 trkCSC>=1: {'n': 39035, 'nSeg==nDT+nCSC': 39035, 'nSeg==2nDT': 1445, 'nCSC==nDT': 1445, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+d22D dsa 72234 trkCSC>=1: {'n': 41023, 'nSeg==nDT+nCSC': 41023, 'nSeg==2nDT': 1383, 'nCSC==nDT': 1383, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+d22E dsa 58954 trkCSC>=1: {'n': 33382, 'nSeg==nDT+nCSC': 33382, 'nSeg==2nDT': 1289, 'nCSC==nDT': 1289, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+d22F dsa 116231 trkCSC>=1: {'n': 66649, 'nSeg==nDT+nCSC': 66649, 'nSeg==2nDT': 2205, 'nCSC==nDT': 2205, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+d22G dsa 28303 trkCSC>=1: {'n': 16490, 'nSeg==nDT+nCSC': 16490, 'nSeg==2nDT': 531, 'nCSC==nDT': 531, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+d23C0 dsa 40144 trkCSC>=1: {'n': 22675, 'nSeg==nDT+nCSC': 22675, 'nSeg==2nDT': 672, 'nCSC==nDT': 672, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+d23C1 dsa 35780 trkCSC>=1: {'n': 20194, 'nSeg==nDT+nCSC': 20194, 'nSeg==2nDT': 639, 'nCSC==nDT': 639, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+d23D0 dsa 32421 trkCSC>=1: {'n': 17181, 'nSeg==nDT+nCSC': 17181, 'nSeg==2nDT': 770, 'nCSC==nDT': 770, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+q22 dsa 14350 trkCSC>=1: {'n': 7989, 'nSeg==nDT+nCSC': 7989, 'nSeg==2nDT': 281, 'nCSC==nDT': 281, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+q22EE dsa 14646 trkCSC>=1: {'n': 8238, 'nSeg==nDT+nCSC': 8238, 'nSeg==2nDT': 301, 'nCSC==nDT': 301, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+q23 dsa 13118 trkCSC>=1: {'n': 7376, 'nSeg==nDT+nCSC': 7376, 'nSeg==2nDT': 220, 'nCSC==nDT': 220, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+t22 dsa 15285 trkCSC>=1: {'n': 8082, 'nSeg==nDT+nCSC': 8082, 'nSeg==2nDT': 272, 'nCSC==nDT': 272, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+t22EE dsa 15579 trkCSC>=1: {'n': 8540, 'nSeg==nDT+nCSC': 8540, 'nSeg==2nDT': 349, 'nCSC==nDT': 349, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+t23 dsa 12798 trkCSC>=1: {'n': 7153, 'nSeg==nDT+nCSC': 7153, 'nSeg==2nDT': 223, 'nCSC==nDT': 223, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+t23BPj dsa 12781 trkCSC>=1: {'n': 6999, 'nSeg==nDT+nCSC': 6999, 'nSeg==2nDT': 238, 'nCSC==nDT': 238, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+ref2018 dsa 172658 trkCSC>=1: {'n': 95885, 'nSeg==nDT+nCSC': 95885, 'nSeg==2nDT': 3593, 'nCSC==nDT': 3593, 'nSeg==0': 0} | >nSeg: 0 | idx oob rows: 0
+exosig dsa 1794 trkCSC>=1: {'n': 791, 'nSeg==nDT+nCSC': 791, 'nSeg==2nDT': 791, 'nCSC==nDT': 791, 'nSeg==0': 664} | >nSeg: 332 | idx oob rows: 0

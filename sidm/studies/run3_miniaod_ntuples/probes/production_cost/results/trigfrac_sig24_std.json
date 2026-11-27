@@ -1,0 +1,49 @@
+{
+ "job": "sig24_std",
+ "n": 200,
+ "paths_DoubleL2Mu": [
+  "HLT_DoubleL2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm",
+  "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm",
+  "HLT_DoubleL2Mu12NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm",
+  "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm",
+  "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm",
+  "HLT_DoubleL2Mu23NoVtx_2Cha",
+  "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed",
+  "HLT_DoubleL2Mu25NoVtx_2Cha",
+  "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed",
+  "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4",
+  "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4",
+  "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4",
+  "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4",
+  "HLT_DoubleL2Mu50",
+  "HLT_DoubleL2Mu_L3Mu16NoVtx_VetoL3Mu0DxyMax0p1cm",
+  "HLT_DoubleL2Mu_L3Mu18NoVtx_VetoL3Mu0DxyMax0p1cm"
+ ],
+ "missing_C": [],
+ "n_C": 143,
+ "n_D": 153,
+ "frac_C": 0.715,
+ "frac_D": 0.765,
+ "per_path": {
+  "HLT_DoubleL2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm": 7,
+  "HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm": 10,
+  "HLT_DoubleL2Mu12NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm": 7,
+  "HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm": 10,
+  "HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm": 10,
+  "HLT_DoubleL2Mu23NoVtx_2Cha": 120,
+  "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed": 107,
+  "HLT_DoubleL2Mu25NoVtx_2Cha": 117,
+  "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed": 101,
+  "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4": 107,
+  "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4": 133,
+  "HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4": 101,
+  "HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4": 120,
+  "HLT_DoubleL2Mu50": 83,
+  "HLT_DoubleL2Mu_L3Mu16NoVtx_VetoL3Mu0DxyMax0p1cm": 56,
+  "HLT_DoubleL2Mu_L3Mu18NoVtx_VetoL3Mu0DxyMax0p1cm": 56
+ },
+ "sig24_trigC_w_written_over_processed": [
+  143,
+  200.0
+ ]
+}

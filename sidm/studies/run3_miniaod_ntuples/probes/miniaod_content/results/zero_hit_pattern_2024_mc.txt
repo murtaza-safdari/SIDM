@@ -1,0 +1,5 @@
+pt 11.65 eta -1.75 ndof 3 chi2/ndof 120.0 entries: [('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3)]
+pt 11.26 eta 1.74 ndof 5 chi2/ndof 1.4 entries: [('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 3, 3), ('mu', 3, 3), ('mu', 3, 3)]
+pt 11.37 eta -2.36 ndof 3 chi2/ndof 64.0 entries: [('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3), ('mu', 2, 3)]
+tracks 1016 with no valid muon hit 54
+tally (kind, subdetector, hit type: 0 valid 1 missing 2 inactive 3 bad): {('mu', 2, 3): 431, ('mu', 3, 3): 27, ('mu', 1, 3): 200, ('mu', 4, 3): 4}

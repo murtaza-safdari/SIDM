@@ -1,0 +1,2 @@
+data22 root://cmsxrootd.fnal.gov//store/data/Run2022D/Muon/MINIAOD/22Sep2023-v1/2520000/00ed5885-041c-4f2d-acbd-52f416e4a7d7.root
+data23 root://cmsxrootd-site.fnal.gov//store/data/Run2023C/Muon0/MINIAOD/22Sep2023_v4-v1/30000/56f4d283-80df-4441-9239-3295d25c4aa4.root

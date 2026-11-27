@@ -1,0 +1,20 @@
+# AOD-route references of the reserved test pairs; submit only after the successor's freeze is recorded in D1.
+# condor_submit aodref.sub     (from /uscms_data/d3/murtazas/miniaod_probe/verify/aodref)
+universe = vanilla
+executable = /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/run_job.sh
+arguments = $(name)
+transfer_input_files = /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/cmssw_area.tgz, /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/cfg/$(name)_cfg.py
+transfer_output_files = $(name).root, $(name)_fjr.xml, $(name).log.gz, $(name).time
+initialdir = /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+output = /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/logs/$(name).$(Cluster).out
+error  = /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/logs/$(name).$(Cluster).err
+log    = /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/logs/$(name).$(Cluster).log
+request_cpus = $(cpus)
+request_memory = $(mem)
+request_disk = 6GB
+priority = 20
+x509userproxy = /uscms_data/d3/murtazas/x509_proxy.pem
++ApptainerImage = "/cvmfs/singularity.opensciencegrid.org/cmssw/cms:rhel8"
+queue name, cpus, mem from /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/jobs.txt

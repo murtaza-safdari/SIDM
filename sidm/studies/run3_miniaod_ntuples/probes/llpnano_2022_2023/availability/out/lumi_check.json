@@ -1,0 +1,199 @@
+[
+ {
+  "dataset": "/Muon/lrygaard-LLPnanoAODv1_Run2022C-27Jun2023-v1-00000000000000000000000000000000/USER",
+  "lfn": "/store/user/lrygaard/ttalps/Muon/LLPnanoAODv1_Run2022C-27Jun2023-v1/250408_144725/0002/output_2069.root",
+  "entries": 21593,
+  "dbs_events": 21593,
+  "distinct_events": 21593,
+  "lumis": [
+   {
+    "run": 356563,
+    "ls": 54,
+    "n_in_file": 3776,
+    "in_dbs_list": true,
+    "aod_events": 3781,
+    "other_files_listing_ls": []
+   },
+   {
+    "run": 356563,
+    "ls": 118,
+    "n_in_file": 3752,
+    "in_dbs_list": true,
+    "aod_events": 3749,
+    "other_files_listing_ls": []
+   },
+   {
+    "run": 356563,
+    "ls": 137,
+    "n_in_file": 4574,
+    "in_dbs_list": true,
+    "aod_events": 4573,
+    "other_files_listing_ls": []
+   },
+   {
+    "run": 356563,
+    "ls": 158,
+    "n_in_file": 4728,
+    "in_dbs_list": true,
+    "aod_events": 4727,
+    "other_files_listing_ls": []
+   },
+   {
+    "run": 356563,
+    "ls": 172,
+    "n_in_file": 4763,
+    "in_dbs_list": true,
+    "aod_events": 4761,
+    "other_files_listing_ls": []
+   }
+  ]
+ },
+ {
+  "dataset": "/Muon/lrygaard-LLPnanoAODv1_Run2022C-27Jun2023-v1-00000000000000000000000000000000/USER",
+  "lfn": "/store/user/lrygaard/ttalps/Muon/LLPnanoAODv1_Run2022C-27Jun2023-v1/250408_144725/0003/output_3875.root",
+  "entries": 8614,
+  "dbs_events": 8614,
+  "distinct_events": 8614,
+  "lumis": [
+   {
+    "run": 356815,
+    "ls": 9,
+    "n_in_file": 4394,
+    "in_dbs_list": true,
+    "aod_events": 4395,
+    "other_files_listing_ls": []
+   },
+   {
+    "run": 356815,
+    "ls": 196,
+    "n_in_file": 4220,
+    "in_dbs_list": true,
+    "aod_events": 4218,
+    "other_files_listing_ls": []
+   }
+  ]
+ },
+ {
+  "dataset": "/Muon/lrygaard-LLPnanoAODv1_Run2022C-27Jun2023-v1-00000000000000000000000000000000/USER",
+  "lfn": "/store/user/lrygaard/ttalps/Muon/LLPnanoAODv1_Run2022C-27Jun2023-v1/250408_144725/0002/output_2563.root",
+  "entries": 6448,
+  "dbs_events": 6448,
+  "distinct_events": 6448,
+  "lumis": [
+   {
+    "run": 356813,
+    "ls": 9,
+    "n_in_file": 6448,
+    "in_dbs_list": true,
+    "aod_events": 6458,
+    "other_files_listing_ls": []
+   }
+  ]
+ },
+ {
+  "dataset": "/Muon/lrygaard-LLPnanoAODv1_Run2022C-27Jun2023-v1-00000000000000000000000000000000/USER",
+  "lfn": "/store/user/lrygaard/ttalps/Muon/LLPnanoAODv1_Run2022C-27Jun2023-v1/250408_144725/0004/output_4426.root",
+  "entries": 15641,
+  "dbs_events": 15641,
+  "distinct_events": 15641,
+  "lumis": [
+   {
+    "run": 356810,
+    "ls": 53,
+    "n_in_file": 1449,
+    "in_dbs_list": true,
+    "aod_events": 1462,
+    "other_files_listing_ls": []
+   },
+   {
+    "run": 356810,
+    "ls": 54,
+    "n_in_file": 2806,
+    "in_dbs_list": true,
+    "aod_events": 2793,
+    "other_files_listing_ls": []
+   },
+   {
+    "run": 356810,
+    "ls": 68,
+    "n_in_file": 2697,
+    "in_dbs_list": true,
+    "aod_events": 2705,
+    "other_files_listing_ls": []
+   },
+   {
+    "run": 356810,
+    "ls": 69,
+    "n_in_file": 1229,
+    "in_dbs_list": true,
+    "aod_events": 1228,
+    "other_files_listing_ls": []
+   },
+   {
+    "run": 356810,
+    "ls": 70,
+    "n_in_file": 377,
+    "in_dbs_list": true,
+    "aod_events": 371,
+    "other_files_listing_ls": []
+   },
+   {
+    "run": 356810,
+    "ls": 71,
+    "n_in_file": 166,
+    "in_dbs_list": true,
+    "aod_events": 165,
+    "other_files_listing_ls": []
+   },
+   {
+    "run": 356810,
+    "ls": 154,
+    "n_in_file": 6917,
+    "in_dbs_list": true,
+    "aod_events": 6920,
+    "other_files_listing_ls": []
+   }
+  ]
+ },
+ {
+  "dataset": "/Muon1/lrygaard-LLPnanoAODv1_Run2023D-PromptReco-v1-00000000000000000000000000000000/USER",
+  "lfn": "/store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v1/250219_110542/0001/output_1057.root",
+  "entries": 7273,
+  "dbs_events": 7273,
+  "distinct_events": 7273,
+  "lumis": [
+   {
+    "run": 370436,
+    "ls": 11,
+    "n_in_file": 3639,
+    "in_dbs_list": true,
+    "aod_events": 3639,
+    "other_files_listing_ls": []
+   },
+   {
+    "run": 370436,
+    "ls": 16,
+    "n_in_file": 3606,
+    "in_dbs_list": true,
+    "aod_events": 3606,
+    "other_files_listing_ls": []
+   },
+   {
+    "run": 370436,
+    "ls": 30,
+    "n_in_file": 11,
+    "in_dbs_list": true,
+    "aod_events": 14,
+    "other_files_listing_ls": []
+   },
+   {
+    "run": 370436,
+    "ls": 31,
+    "n_in_file": 17,
+    "in_dbs_list": true,
+    "aod_events": 19,
+    "other_files_listing_ls": []
+   }
+  ]
+ }
+]

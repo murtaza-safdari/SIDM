@@ -1,0 +1,11 @@
+invalid /store/user/lrygaard/ttalps/Muon/LLPnanoAODv1_Run2022D-27Jun2023-v2/240827_132537/0000/output_10.root :: 
+invalid /store/user/lrygaard/ttalps/Muon/LLPnanoAODv1_Run2022D-27Jun2023-v2/240827_132537/0003/output_3067.root :: 
+valid_control /store/user/lrygaard/ttalps/Muon/LLPnanoAODv1_Run2022D-27Jun2023-v2/250113_152938/0000/output_1.root :: Size: 81118073
+invalid /store/user/lrygaard/ttalps/Muon/LLPnanoAODv1_Run2022D-27Jun2023_v2/240802_142215/0000/output_10.root :: 
+invalid /store/user/lrygaard/ttalps/Muon/LLPnanoAODv1_Run2022D-27Jun2023_v2/240802_142215/0001/output_1824.root :: 
+invalid /store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_Run2023D-PromptReco-v1/250121_103246/0000/output_97.root :: 
+invalid /store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_Run2023D-PromptReco-v1/250121_103246/0001/output_1654.root :: 
+valid_control /store/user/lrygaard/ttalps/Muon0/LLPnanoAODv1_Run2023D-PromptReco-v1/250121_103246/0000/output_10.root :: Size: 46702105
+invalid /store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v2/240827_132713/0000/output_336.root :: 
+invalid /store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v2/240827_132713/0003/output_3379.root :: 
+valid_control /store/user/lrygaard/ttalps/Muon1/LLPnanoAODv1_Run2023D-PromptReco-v2/250124_082659/0000/output_1.root :: Size: 3663001

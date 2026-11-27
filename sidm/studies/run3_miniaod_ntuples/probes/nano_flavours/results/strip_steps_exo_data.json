@@ -1,0 +1,59 @@
+[
+ {
+  "step": 0,
+  "removed_before": [],
+  "exit": 70,
+  "wall_s": 27.6,
+  "category": "ProductNotFound",
+  "module_type": "cscMDSshowerTableProducer",
+  "module_label": "cscMDSshowerTable",
+  "missing_type": "edm::RangeMap<CSCDetId,edm::OwnVector<CSCRecHit2D,edm::ClonePolicy<CSCRecHit2D> >,edm::ClonePolicy<CSCRecHit2D> >",
+  "missing_label": "csc2DRecHits",
+  "missing_instance": "",
+  "missing_process": null,
+  "message": "Principal::getByToken: Found zero products matching all criteria"
+ },
+ {
+  "step": 1,
+  "removed_before": [
+   "cscMDSshowerTable"
+  ],
+  "exit": 70,
+  "wall_s": 32.9,
+  "category": "ProductNotFound",
+  "module_type": "dtMDSshowerTableProducer",
+  "module_label": "dtMDSshowerTable",
+  "missing_type": "edm::RangeMap<DTLayerId,edm::OwnVector<DTRecHit1DPair,edm::ClonePolicy<DTRecHit1DPair> >,edm::ClonePolicy<DTRecHit1DPair> >",
+  "missing_label": "dt1DRecHits",
+  "missing_instance": "",
+  "missing_process": null,
+  "message": "Principal::getByToken: Found zero products matching all criteria"
+ },
+ {
+  "step": 2,
+  "removed_before": [
+   "cscMDSshowerTable",
+   "dtMDSshowerTable"
+  ],
+  "exit": 70,
+  "wall_s": 32.5,
+  "category": "ProductNotFound",
+  "module_type": "MuonVertexTableProducer",
+  "module_label": "DSAmuonVertexTable",
+  "missing_type": "std::vector<reco::Track>",
+  "missing_label": "generalTracks",
+  "missing_instance": "",
+  "missing_process": null,
+  "message": "Principal::getByToken: Found zero products matching all criteria"
+ },
+ {
+  "step": 3,
+  "removed_before": [
+   "cscMDSshowerTable",
+   "dtMDSshowerTable",
+   "DSAmuonVertexTable"
+  ],
+  "exit": 0,
+  "wall_s": 150.2
+ }
+]
