@@ -22,6 +22,11 @@ Two table groups of EXONanoAOD that no selection reads are not made (last but on
   2mu2e channel with either set of columns; on two of the files the 4mu yield differs by one event, in opposite
   directions. These runs skipped the electron identification `MVANonIsoWPL`, which Run 3 NanoAOD does not have
   (section 7, item 6).
+- Read after the test, as information: 22,400 further events of 2024 signal at eight mass and lifetime points
+  (the condor chunks of [`s4/`](s4/README.md)). The rebuilt cut takes the decision of the AOD-level cut for
+  24,730 of 24,813 selected DSA muons (99.67%, and 99.5% or more at every point), and the processor selects
+  858 events in the 4mu channel against 865 with the reference columns, 149 against 149 in 2mu2e (last
+  section of [`frozen_test/README.md`](frozen_test/README.md)).
 - Known difference: on data more DSA muons next to a PF muon survive the rebuilt cut. 386 against 345 in 45,201
   events of 2022F (12% more: above the 10% the requirement allows, below its fail line of 50%) and 308 against
   292 in 29,836 events of 2023D (5.5% more). A PF muon and a surviving DSA muon within 0.4 of it can form a

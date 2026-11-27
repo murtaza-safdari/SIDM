@@ -175,6 +175,7 @@ MiniAOD and LLPNanoAOD files named in `samples/`, and the signal files made by `
 | `results/per_sample/` | per sample and definition: the comparison with the reference (`g_vs_ref_*.json`), the muons that differ (`*_discordant.txt`), the truth tables (`truth_g3d_*.json`), the evaluator log (`g2_make_*.txt`) |
 | `results/discordant_muons/` | every differing muon of `T1000` and `T24I` with the shared counts and directions of both sides, and the cause. Added after the test: the same tables for `T22F` and `T23D`, the split of their differing muons by cause (`cause_split.py`, `cause_split.txt`), and the difference between the PF outer directions of the two routes (`pf_outer_medians.py`, `pf_outer_medians.txt`) |
 | `maker_closure/` | made after the test: the maker's production layout (window scale 20) compared with the evaluator of `tools/` (script, runners, logs; see below) |
+| `out_of_sample/` | read after the test, as information: the 52 condor chunks of the signal chain through the same tools (lists, driver, pooled report, Lxy bins; last section) |
 | `results/reference_condor_vs_local/` | comparison of the two copies of a reference job |
 | `results/g3a_lxy_bins.py`, `g3a_lxy_bins.txt` | the Lxy-bin clause of `G3a`, read after the test from the truth tables |
 | `results/done.txt`, `follow_done.txt`, `wait_*.log` | exit codes and times of the readings |
@@ -247,3 +248,50 @@ in a slot or in `nSegments`, and none of 11,116 pairs on the other side of 0.1.
 `maker_closure/own_checks/` holds two further comparisons on the maker's outputs: each central 2022-23
 simulation kind against central NanoAODv15 of the same events (`DY*.txt`, differences per branch), and the two
 data test samples made with the two global tags (`T22F_tags.txt`, `T23D_tags.txt`, `conddb_diff_v5_v8.txt`).
+
+## The condor chunks of the signal chain (read after the test, as information)
+
+The condor jobs of the signal chain (`../s4/`) had not run when the test was made, and the test plan named their
+outputs as extra files to be read afterwards, as information. They completed later: 52 chunks, 22,400 events over
+eight 2024 signal points. None of these events was used to choose or to test the definition; four of the points
+have the parameters of files that were (the first, third and seventh of development files, the fourth of two test
+files). On 2026-11-27 the chunks were read with the 13 tools unchanged (`out_of_sample/run_oos.sh` checks their
+checksums first), each against the EXONanoAOD of the same job with the corrected segment count, and pooled per
+point. How they would be read, and what was expected, was written down before any chunk was opened. The outcome
+does not enter the choice between the two definitions.
+
+| channel, m_XX, m_Zd [GeV], ctau [mm] | events | selected DSA muons | same decision, fixed windows | same decision, scaled windows | 4mu events (reference, fixed, scaled) | 2mu2e events |
+|---|---|---|---|---|---|---|
+| 2mu2e, 1000, 0.25, 2.0 | 3,100 | 1,417 | 1,413 (99.72%) | 1,413 (99.72%) | 0, 0, 0 | 42, 42, 42 |
+| 2mu2e, 500, 1.2, 19 | 2,500 | 1,586 | 1,579 (99.56%) | 1,579 (99.56%) | 0, 0, 0 | 46, 46, 46 |
+| 4mu, 1000, 0.25, 2.0 | 3,100 | 2,875 | 2,864 (99.62%) | 2,864 (99.62%) | 22, 22, 22 | 14, 14, 14 |
+| 4mu, 1000, 1.2, 0.96 | 2,500 | 4,836 | 4,811 (99.48%) | 4,813 (99.52%) | 501, 498, 496 | 20, 20, 20 |
+| 4mu, 1000, 5.0, 40 | 2,500 | 2,896 | 2,889 (99.76%) | 2,888 (99.72%) | 61, 60, 60 | 6, 6, 6 |
+| 4mu, 200, 1.2, 48 | 2,500 | 3,271 | 3,266 (99.85%) | 3,265 (99.82%) | 99, 99, 99 | 0, 0, 0 |
+| 4mu, 500, 0.25, 4.0 | 3,100 | 3,816 | 3,805 (99.71%) | 3,806 (99.74%) | 80, 79, 79 | 11, 11, 11 |
+| 4mu, 500, 5.0, 80 | 3,100 | 4,116 | 4,102 (99.66%) | 4,102 (99.66%) | 102, 102, 102 | 10, 10, 10 |
+| all | 22,400 | 24,813 | 24,729 (99.66%) | 24,730 (99.67%) | 865, 860, 858 | 149, 149, 149 |
+
+Against the requirements, per point and for both definitions:
+
+- `G3a` is met on every point. Each of the 52 chunks is above 99% (the lowest has 231 of 233), and every Lxy bin
+  with more than 500 muons agrees at 99.3% or better (`out_of_sample/oos_lxy_bins.txt`; the first point has no
+  such bin).
+- `G3d` is met on every point.
+- `G4` is within 2% in every channel that has events. The largest relative difference is 60 events against 61 at
+  the fifth point. Summed over the points the 4mu yield is 860 (fixed) and 858 (scaled) against 865, and most of
+  that difference is at the fourth point.
+- As information: `G3b` is below its 99% line at the second point for both definitions (437 of 442, 98.87%) and
+  above it elsewhere; `G3f` lies between 0.979 and 1.000.
+- The two definitions differ on 13 of the 24,813 muons, all kept by the fixed windows and removed by the scaled
+  ones (4, 3, 1, 1 and 4 at the last five points).
+
+Of the expectations written down beforehand, two held: agreement above 99% on every point, and yields within 2%
+wherever a channel has more than 50 events. Three did not. The agreement was expected near 99.4% at the three
+points with m_Zd 0.25 GeV and at 99.7% or more elsewhere; it is 99.6 to 99.7% at the former and 99.5 to 99.9% at
+the latter. The muons on which the definitions differ were expected mostly at the 200 GeV point; they are mostly
+at the fourth and the last. And four points have fewer selected muons than the 3,000 expected.
+
+The report per chunk (330 kB) stays on the cluster; `out_of_sample/report_oos_pooled.txt` holds its pooled lines
+as printed, extracted by `oos_pooled.py`. `oos_chunks.txt` names the chunks, `oos_jobs_*.txt`, `oos_refs.txt` and
+`oos_follow_*.txt` are the input lines given to the tools, and `oos_run.log` has the times and exit counts.
