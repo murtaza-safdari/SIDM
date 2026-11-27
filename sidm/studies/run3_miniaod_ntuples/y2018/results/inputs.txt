@@ -1,0 +1,9 @@
+# ntuple files (xrootd)
+root://cmseos.fnal.gov//store/group/lpcmetx/SIDM/Data/2018data/NanoAOD/DoubleMuon/LLPnanoAODv1_Run2018C-15Feb2022_UL2018-v1/251125_125646/0000/output_300.root
+root://cmseos.fnal.gov//store/group/lpcmetx/SIDM/Data/2018data/NanoAOD/DoubleMuon/LLPnanoAODv1_Run2018C-15Feb2022_UL2018-v1/251125_125646/0000/output_420.root
+root://cmseos.fnal.gov//store/group/lpcmetx/SIDM/Data/2018data/NanoAOD/DoubleMuon/LLPnanoAODv1_Run2018C-15Feb2022_UL2018-v1/251125_125646/0000/output_556.root
+# MiniAOD files (logical file names, /DoubleMuon/Run2018C-UL2018_MiniAODv2_GT36-v1/MINIAOD), read with root://cmsxrootd-site.fnal.gov/
+/store/data/Run2018C/DoubleMuon/MINIAOD/UL2018_MiniAODv2_GT36-v1/2530000/81B440EF-75AF-CA42-B423-3D7C892E0304.root
+/store/data/Run2018C/DoubleMuon/MINIAOD/UL2018_MiniAODv2_GT36-v1/2530000/AD383BBF-7094-A041-9224-2C879B22C5A0.root
+/store/data/Run2018C/DoubleMuon/MINIAOD/UL2018_MiniAODv2_GT36-v1/2530000/D3643C71-4596-3748-9625-461DC989F61A.root
+# mini_dump.py output of each MiniAOD file: <file stem>.npz
