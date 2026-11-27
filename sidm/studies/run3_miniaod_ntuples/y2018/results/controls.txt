@@ -1,0 +1,5 @@
+control/81B440EF-75AF-CA42-B423-3D7C892E0304_dsa_shifted.npz: 30936 events; DSA rows of each event moved to the next event
+control/81B440EF-75AF-CA42-B423-3D7C892E0304_dsa_pt.npz: 30936 events; pt of DSA row 0 times 1.01
+control/81B440EF-75AF-CA42-B423-3D7C892E0304_dsa_pterr.npz: 30936 events; ptErr of DSA row 0 times 1.01
+control/81B440EF-75AF-CA42-B423-3D7C892E0304_mu_flag.npz: 30936 events; isGlobal flipped on slimmedMuon row 0 (first passing the NanoAOD selection)
+control/81B440EF-75AF-CA42-B423-3D7C892E0304_drop_event.npz: 30935 events; event (319912, 51, 107224883) removed (2 DSA rows, 2 slimmedMuons)
