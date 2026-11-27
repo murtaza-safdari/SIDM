@@ -39,9 +39,10 @@ Check: `bash check_s4.sh` (exit 0 when all 40 jobs are found in condor_q or cond
   `../frozen_test/`. The six collimated development files and the five test files of that test were made with
   the same job script run on an interactive node (`../frozen_test/signal_chain/`, 200 events per file, file
   indices L000 to L002).
-- The 40 jobs and 12 of a second submission completed afterwards with exit code 0 (read on 2026-11-27): 52
-  chunks of 500 events over eight points, each with AODSIM, MINIAODSIM and EXONanoAOD, in the output directory
-  named above, next to the 11 interactive files.
+- The 40 jobs and the 12 of a second submission (one thread, chunks h000 to h002 of 200 events at four of the
+  points) completed afterwards with exit code 0 (read on 2026-11-27): 40 chunks of 500 events and 12 of 200,
+  22,400 events over eight points, each with AODSIM, MINIAODSIM and EXONanoAOD, in the output directory named
+  above, next to the 11 interactive files.
 - The MINIAODSIM this chain writes comes from a CMSSW_16_0_10 job whose process is already called `NANO`. A
   second job that reads it, such as the maker of `../cmssw/`, needs another process name
   (`make_nano_job.py --process-name SIDMNANO`).
