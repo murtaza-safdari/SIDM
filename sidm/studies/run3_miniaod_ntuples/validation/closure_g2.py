@@ -10,9 +10,12 @@ DSA and PF rows by position, after checking that their counts and DSA pt, eta, p
 
 Per DSA muon (selected or not): the ten slot values and nSegments must be equal, the outer direction equal (a
 difference is counted apart, per value in float32 ulps and in absolute size). Per PF muon: the outer direction, likewise.
-A muon counts as differing if a slot value or nSegments differs, or a direction by more than one float32 ulp of its
-value or 2.4e-7 (one ulp at pi), whichever is larger: the rounding of a stored angle. With --show, the first N slot differences are printed. Exit 1 if any muon
-differs.
+A muon counts as differing if a slot value or nSegments differs, or a direction component differs by more than one
+float32 ulp of its value or 2.4e-7 (one ulp at pi), whichever is larger (the rounding of a stored angle; NaN against a
+number differs, NaN on both sides does not). Events are joined on the set of keys of each side. The comparison fails
+(exit 1, the RESULT line names what failed) if any of these is not zero: maker events missing in the evaluator,
+evaluator events missing in the maker, repeated keys on either side, events with different DSA or PF muon counts, DSA
+muons with different pt, eta or phi, differing muons. With --show, the first N slot differences are printed.
 """
 import sys
 
@@ -34,14 +37,28 @@ def main(maker, layout, evalf, show):
                                                     "DSAMuon_G_outerEta", "DSAMuon_G_outerPhi", "Muon_gOuterEta", "Muon_gOuterPhi"]
                                             + ["DSAMuon_G2_" + c for c in SLOTS + ["nSegments"]])
     key = lambda a: list(zip(a.run.to_list(), a.luminosityBlock.to_list(), a.event.to_list()))
-    pos = {k: i for i, k in enumerate(key(e))}
-    order = np.array([pos.get(k, -1) for k in key(m)])
+    km, ke = key(m), key(e)
+    sm, se = set(km), set(ke)
+    rep_m, rep_e = len(km) - len(sm), len(ke) - len(se)
+    only_e, only_m = len(se - sm), len(sm - se)
+    # join on keys present once on each side
+    first = {}
+    for i, k in enumerate(ke):
+        first.setdefault(k, i)
+    order = np.array([first[k] if k in se and k in sm else -1 for k in km])
+    seen = set()
+    for i, k in enumerate(km):  # a repeated maker key is joined once
+        if order[i] >= 0:
+            if k in seen:
+                order[i] = -1
+            seen.add(k)
     print(f"=== {maker} ({layout}) against {evalf}")
-    print(f"events: maker {len(m)}, evaluator {len(e)}, maker events missing in the evaluator {int(np.sum(order < 0))},"
-          f" evaluator events missing in the maker {len(e) - int(np.sum(order >= 0))}")
+    print(f"events: maker {len(km)}, evaluator {len(ke)}; maker events missing in the evaluator {only_m},"
+          f" evaluator events missing in the maker {only_e}; repeated keys maker {rep_m}, evaluator {rep_e}")
     m, e = m[order >= 0], e[order[order >= 0]]
     same_n = ak.to_numpy((ak.num(m.DSAMuon_pt) == ak.num(e.DSAMuon_pt)) & (ak.num(m.Muon_pt) == ak.num(e.Muon_pt)))
-    print(f"events with different DSA or PF muon counts: {int((~same_n).sum())}")
+    n_count = int((~same_n).sum())
+    print(f"events with different DSA or PF muon counts: {n_count}")
     m, e = m[same_n], e[same_n]
     f = lambda x: ak.to_numpy(ak.flatten(x))
     kin_bad = int(np.sum((f(m.DSAMuon_pt) != f(e.DSAMuon_pt)) | (f(m.DSAMuon_eta) != f(e.DSAMuon_eta)) | (f(m.DSAMuon_phi) != f(e.DSAMuon_phi))))
@@ -69,13 +86,22 @@ def main(maker, layout, evalf, show):
     pabs = np.maximum(np.abs(pe_m - pe_e), np.abs(pp_m - pp_e)).astype(float)
     # tolerance per value: one float32 ulp of the value, but at least one ulp at pi (values near zero)
     tol = lambda a, b: np.maximum(np.abs(np.spacing(np.maximum(np.abs(a), np.abs(b)).astype(np.float32))).astype(float), FLOAT_PI_ULP)
-    over = lambda a1, b1, a2, b2: (np.abs(a1 - b1).astype(float) > tol(a1, b1)) | (np.abs(a2 - b2).astype(float) > tol(a2, b2))
+    # per component: unequal, not within the tolerance, and not NaN on both sides (NaN against a number differs)
+    comp = lambda a, b: (a != b) & ~(np.abs(a - b).astype(float) <= tol(a, b)) & ~(np.isnan(a) & np.isnan(b))
+    over = lambda a1, b1, a2, b2: comp(a1, b1) | comp(a2, b2)
     big_d, big_p = over(oe_m, oe_e, op_m, op_e), over(pe_m, pe_e, pp_m, pp_e)
     print(f"direction differences: largest |d| DSA {dabs.max() if len(dabs) else 0:.3g}, PF {pabs.max() if len(pabs) else 0:.3g};"
           f" above max(1 ulp of the value, {FLOAT_PI_ULP:.3g}): DSA {int(big_d.sum())}, PF {int(big_p.sum())};"
           f" above {FLOAT_PI_ULP:.3g} in absolute size: DSA {int((dabs > FLOAT_PI_ULP).sum())}, PF {int((pabs > FLOAT_PI_ULP).sum())}")
-    # a muon differs if a slot or nSegments differs, or a direction differs by more than the float rounding of an angle
-    total = int(bad.sum()) + int(big_d.sum()) + int(big_p.sum())
+    # a failed comparison: events or muons not compared, a slot or nSegments differing, a direction differing by more
+    # than the float rounding of an angle
+    parts = {"maker events missing in the evaluator": only_m, "evaluator events missing in the maker": only_e,
+             "repeated keys in the maker": rep_m, "repeated keys in the evaluator": rep_e,
+             "events with different DSA or PF muon counts": n_count, "DSA muons with different pt, eta or phi": kin_bad,
+             "DSA muons differing in slots or nSegments": int(bad.sum()),
+             "DSA muons with a direction above tolerance": int(big_d.sum()),
+             "PF muons with a direction above tolerance": int(big_p.sum())}
+    total = sum(parts.values())
     if show and bad.any():
         nd = ak.to_numpy(ak.num(m.DSAMuon_pt))
         evt = np.repeat(np.arange(len(m)), nd)
@@ -86,7 +112,8 @@ def main(maker, layout, evalf, show):
             print(f"  run {E.run} lumi {E.luminosityBlock} event {E.event} DSA {j} pt {M.DSAMuon_pt[j]:.3f}:"
                   f" maker {[float(M[dp + c][j]) for c in SLOTS + ['nSegments']]}"
                   f" evaluator {[float(E['DSAMuon_G2_' + c][j]) for c in SLOTS + ['nSegments']]}")
-    print(f"RESULT: {'0 differing muons' if total == 0 else f'{total} differing muons'}")
+    failed = "; ".join(f"{k} {v}" for k, v in parts.items() if v)
+    print(f"RESULT: {'PASS, 0 differing' if total == 0 else 'FAIL: ' + failed}")
     return 1 if total else 0
 
 

@@ -7,7 +7,8 @@ b may hold many more events than a (a central NANO file): its keys are read firs
 holds a's events is read. Per branch: values differing (jagged: differing structure counts the branch as differing).
 Printed per collection prefix (text before the first "_", or the branch name): branches in common, equal, unequal,
 and the largest relative difference |a - b| / max(|a|, |b|) over the unequal float branches. --list names the
-unequal branches.
+unequal branches. Branches present in one file only are listed per prefix, and a change of type counts as unequal.
+The script only prints; its exit code is 0 whatever it finds.
 """
 import sys
 from collections import defaultdict
@@ -53,8 +54,15 @@ def main(sa, sb, skip, listing):
     has = np.array([h is not None for h in hit])
     order = np.array([offs[h[0]] + h[1] - rng[h[0]][0] for h in hit if h], dtype=np.int64)
     print(f"events: a {len(flat_a)}, b {sum(map(len, kb))}, common {int(has.sum())}; b entries read {o}")
-    names = sorted(set(ta[0].keys()) & set(tb[0].keys()))
+    na, nb = set(ta[0].keys()), set(tb[0].keys())
+    names = sorted(na & nb)
     names = [n for n in names if not any(n.startswith(p) for p in skip) and n not in KEYS]
+    pre = lambda n: n.split("_")[0] if "_" in n else n
+    only = defaultdict(lambda: [[], []])
+    for n in sorted(na - nb):
+        only[pre(n)][0].append(n)
+    for n in sorted(nb - na):
+        only[pre(n)][1].append(n)
     groups = defaultdict(lambda: [0, 0, 0.0, []])
     for n in names:
         try:
@@ -66,6 +74,9 @@ def main(sa, sb, skip, listing):
             continue
         g = groups[n.split("_")[0] if "_" in n else n]
         g[0] += 1
+        if str(ak.type(xa).content) != str(ak.type(xb).content):
+            g[1] += 1; g[3].append(f"{n} (type {ak.type(xa).content} -> {ak.type(xb).content})")
+            continue
         same_struct = True
         if xa.ndim > 1:
             same_struct = bool(ak.all(ak.num(xa) == ak.num(xb)))
@@ -85,6 +96,9 @@ def main(sa, sb, skip, listing):
                 den = np.maximum(np.abs(fa[d]), np.abs(fb[d])).astype(float)
                 rel = np.where(den > 0, np.abs(fa[d] - fb[d]) / np.where(den > 0, den, 1), 0)
                 g[2] = max(g[2], float(np.nanmax(rel)))
+    print("branches in one file only, per prefix:" + ("" if only else " none"))
+    for p in sorted(only):
+        print(f"  {p}: only in a {len(only[p][0])} {only[p][0][:15]}; only in b {len(only[p][1])} {only[p][1][:15]}")
     tot_c = sum(g[0] for g in groups.values()); tot_u = sum(g[1] for g in groups.values())
     print(f"branches in common {tot_c}: equal {tot_c - tot_u}, unequal {tot_u}")
     print(f"{'prefix':<28s} {'common':>6s} {'equal':>6s} {'unequal':>7s} {'max rel. diff':>13s}")
