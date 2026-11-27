@@ -78,7 +78,7 @@ public:
     desc.add<edm::InputTag>("jetsFat")->setComment("input fat jet collection");
     desc.add<edm::InputTag>("jetsSub")->setComment("input sub jet collection");
     desc.add<std::string>("name")->setComment("name of the muon nanoaod::FlatTable we are extending");
-    desc.add<bool>("extension", true)->setComment("whether the table extends an existing one");
+    desc.add<bool>("extension", false)->setComment("whether the table extends an existing one");
     desc.add<std::string>("propagator", "SteppingHelixPropagatorAlong")->setComment("propagator for gOuterEta/Phi");
     desc.add<std::string>("layout", "full")
         ->setComment("full: the central columns plus rbOuter*, gOuter*; production: outerEta/outerPhi hold the "
