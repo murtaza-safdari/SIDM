@@ -8,7 +8,8 @@ LLPNanoAOD ntuples; no cross-cleaning definition is run here.
 
 - Ntuples: `DoubleMuon_2018C` of `llpNanoAOD_v2` in `sidm/configs/ntuples/data.yaml`,
   `root://cmseos.fnal.gov//store/group/lpcmetx/SIDM/Data/2018data/NanoAOD/DoubleMuon/LLPnanoAODv1_Run2018C-15Feb2022_UL2018-v1/251125_125646/0000/`
-  (636 files, `output_1..637` without `output_600`; 34,509,869 events in 27,684 luminosity blocks).
+  (636 files, `output_1..637` without `output_600`; 34,509,869 events in 27,684 luminosity blocks, from the
+  inventory of step 1, which is not kept here).
 - Their AOD is `/DoubleMuon/Run2018C-15Feb2022_UL2018-v1/AOD` (CMSSW_10_6_30). DAS lists two MiniAOD children
   of it (`dasgoclient -query="child dataset=/DoubleMuon/Run2018C-15Feb2022_UL2018-v1/AOD"`):
   - `/DoubleMuon/Run2018C-UL2018_MiniAODv2_GT36-v1/MINIAOD`, on T1_US_FNAL_Disk and T2_CH_CERN (and T0_CH_CERN_Tape);
@@ -49,15 +50,16 @@ mkdir -p mini control
 python3 mini_dump.py mini/<stem>.npz pick/lumis_selected.json root://cmsxrootd-site.fnal.gov/<MINI file>
 # 5. compare, from the directory holding mini/ and control/ (the mini: entries of the configuration are relative
 #    to --mini-dir, default the current directory); ends with RESULT: identical (exit 0) or NOT identical (exit 1)
-python3 compare_2018.py --config compare_config.yaml --json compare_2018.json | tee compare_2018.txt
+set -o pipefail   # so that a pipeline returns the exit code of compare_2018.py, not that of tee
+python3 compare_2018.py --config results/compare_config.yaml --json compare_2018.json | tee compare_2018.txt
 # 6. negative controls: one copied npz changed in one way each; every run must end RESULT: NOT identical
 S=81B440EF-75AF-CA42-B423-3D7C892E0304
 for m in dsa_shifted dsa_pt dsa_pterr mu_flag drop_event; do
   python3 make_control.py $m mini/$S.npz control/${S}_$m.npz
 done | tee controls.txt
-python3 compare_2018.py --config compare_config_control.yaml | tee compare_2018_control.txt
+python3 compare_2018.py --config results/compare_config_control.yaml | tee compare_2018_control.txt
 for m in dsa_pt dsa_pterr mu_flag drop_event; do
-  python3 compare_2018.py --config compare_config_control_$m.yaml | tee compare_2018_control_$m.txt
+  python3 compare_2018.py --config results/compare_config_control_$m.yaml | tee compare_2018_control_$m.txt
 done
 # 7. release check: cmsRun in CMSSW_16_0_10, era Run2_2018, GT auto:run2_data (resolves to 150X_dataRun2_v1)
 cmsRun release_check_cfg.py inputFiles=root://cmsxrootd-site.fnal.gov/<MINI file> maxEvents=3
@@ -104,20 +106,26 @@ Every number below is in a file of `results/`: the inputs in `inputs.txt`, the c
   isGlobal, isTracker, isStandalone, isPFcand, trkNumDTHits, trkNumCSCHits, trkNumPlanes and trkNumHits identical in
   256283 of 256283 rows; eta and phi equal to the 12-bit reduction of the MiniAOD value in 256283 of 256283 rows.
   The largest differences, 0.0004539 in eta (at |eta| = 4.89994, where one 12-bit step is twice as large as below
-  |eta| = 4) and 0.0002441 in phi, are at most half a step (the phi one is a tie, rounded up by the reduction). Matching in any position instead, 256281 rows match exactly
-  one selected slimmedMuon and 2 match more than one (`several 2`).
+  |eta| = 4) and 0.0002441 in phi, are at most half a step (the phi one is a tie, rounded up by the reduction).
+  Matching in any position instead (same charge, pT within 1e-4 relative, eta and phi within
+  max(1e-4, 2^-11 |value|)), 256281 rows match exactly one selected slimmedMuon and 2 match more than one
+  (`several 2`).
 - Good PF muons (`muons` cuts of `ljsource_cuts`): 178944 from the ntuple and 178940 from MiniAOD without the
   eta-phi veto (175138 and 175134 with it). The 4 differ through the eta rounding: of the compared rows, 11 cross
-  |eta| = 2.4 through it, 4 of them change sides of the cut.
+  |eta| = 2.4 through it; 4 of them change the good-PF-muon decision, the other 7 fail another PF cut.
 - What MiniAOD does not keep: the TrackExtra of the DSA tracks (0/345722), so `outerEta/Phi`, `nSegments`,
-  `nDTSegments`, `nCSCSegments` and the `muonMatch` columns of the DSA muons cannot be recomputed from it; the
+  `nCSCSegments` and the `muonMatch` columns of the DSA muons cannot be recomputed exactly from it. The hit
+  pattern, which MiniAOD keeps, gives part of it on this sample: `nDTSegments` equals `dtStationsWithValidHits`
+  in 345722 of 345722 matched rows and `nCSCSegments` equals `cscStationsWithValidHits` in 318399 (92.097%);
+  within the ntuple `nSegments` equals `nDTSegments + ceil(trkNumCSCHits/6)` in 343905 rows (99.474%; 97797 of
+  the 97987 selected rows, 99.806%). Nor does MiniAOD keep the
   TrackExtra of most PF muon tracks (`outerEta == -5` in 96.438% of the compared rows from MiniAOD against 11.913%
   in the ntuple; in the 9128 rows where MiniAOD has it, outerEta and outerPhi are identical in 9128). outerEta and
   outerPhi are therefore not part of the conditions. Of the 178940 slimmedMuons passing the PF cuts, 177014
   (98.924%) carry at least one DT or CSC chamber match with a segment match. The fields were tested on the first
   segment match of each of those muons only: x, y, xErr, yErr, dXdZ, dYdZ are all finite in 177014 of them; in
-  10221 that segment has no z measurement (hasZed false), and there y, yErr and dYdZ are 0 by construction (0 in
-  10221 of 10221).
+  10221 that segment has no z measurement (hasZed false), and there y, yErr and dYdZ are 0 (in 10221 of
+  10221).
 - The cut "all" from the stored columns, on DSA muons passing pT > 10 GeV, |eta| < 2.4 and the displaced ID, split by
   the DSA eta-phi veto region; "near" = with a good PF muon of the same PF cuts within dR < 0.4 at the vertex:
 
@@ -129,7 +137,8 @@ Every number below is in a file of `results/`: the inputs in `inputs.txt`, the c
   | without eta-phi veto | inside the veto region | 2419 | 144 | 2320 | 49 |
 
   In the analysis the DSA eta-phi veto follows "all", so DSA muons inside the region are removed whatever "all"
-  decides. 559 events have more than 5 `Muon` rows; the producer tries only rows 0 to 4, and 29 selected DSA muons
+  decides. 559 events have more than 5 `Muon` rows; the producer tries only rows 0 to 4 (its loop over the muons
+  ends with `if (j > 4) break;`; not tested on these files), and 29 selected DSA muons
   kept in the analysis configuration have all their good PF muons within dR < 0.4 at row 5 or later.
 - Controls (`controls.txt` for the change, `compare_2018_control*.txt` for the result), each one copy of
   `81B440EF-75AF-CA42-B423-3D7C892E0304.npz` with one change; every run ends `RESULT: NOT identical`, exit code 1:

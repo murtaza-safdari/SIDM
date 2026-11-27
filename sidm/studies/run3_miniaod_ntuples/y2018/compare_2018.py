@@ -76,7 +76,7 @@ def n_true(x):
 
 
 def reduce_mantissa(x, bits):
-    """numpy version of MiniFloatConverter::ReduceMantissaToNbitsRounding (DataFormats/Math/libminifloat.h).
+    """numpy version of MiniFloatConverter::ReduceMantissaToNbitsRounding (DataFormats/Math/interface/libminifloat.h).
 
     Rounds the float32 mantissa to `bits` bits, half up on the bit pattern. A mantissa at its two largest values
     (>= 2^bits - 2) is not incremented, so it never carries into the exponent: those values are truncated.
@@ -262,7 +262,7 @@ def compare_mu(mnt, mmi, res, checks):
           f"== n(all slimmedMuons) {pct(int((n_nt == n_all).sum()), len(n_nt))}")
     checks.add("events with equal Muon multiplicity (re-selected slimmedMuons)", eqm.all(),
                f"{int(eqm.sum())}/{len(n_nt)}", n=int(eqm.sum()), of=len(n_nt))
-    # diagnostic: matching in any position, with a tolerance of one 12-bit step on eta and phi
+    # diagnostic: matching in any position; the eta and phi tolerance is two to four 12-bit steps
     tol = lambda x: np.maximum(TOL, 2.0 ** -11 * abs(x))  # noqa: E731
     pairs = ak.cartesian([mnt, sel], axis=1, nested=True)
     a, b = pairs["0"], pairs["1"]
