@@ -9,12 +9,16 @@ read can be made from standard MiniAOD instead. MiniAOD exists for all of 2022 t
 **Short answer.** Yes: the ntuples the analysis needs can be made from standard MiniAOD, for every selection the
 analysis runs today, with the open points listed below. The job reads MiniAOD and nothing else, one MiniAOD file in
 and one ntuple out. AOD enters this study only as the yardstick: the EXONanoAOD and LLPNanoAOD made from AOD for the
-same events are what the new ntuples were compared with. Our own signal chain makes AODSIM on its way to MINIAODSIM,
-as every CMS chain does; only the MINIAODSIM has to be kept.
+same events are what the new ntuples were compared with. AOD is the fuller format (it keeps the hits of the DSA
+tracks, the tracker tracks and the muon rec hits that MiniAOD drops), but it takes six to eight times more bytes per
+event than MiniAOD, and less of it is on disk: every Run 3 MiniAOD dataset of the inventory has a complete disk
+copy, while 2 of the 20 AOD datasets behind the Run 3 `Muon` and `Muon0` MiniAOD are on tape only and 9 have a
+single complete disk copy ([`probes/aod_location/`](probes/aod_location/README.md), a snapshot of 2026-11-30). Our
+own signal chain makes AODSIM on its way to MINIAODSIM, as every CMS chain does; only the MINIAODSIM has to be kept.
 
 ```mermaid
 flowchart LR
-    AOD["AOD<br/>all tracks, with their hits"]
+    AOD["AOD<br/>fuller format, keeps the DSA hits"]
     MINI["MiniAOD<br/>DSA tracks kept, their hits dropped<br/>all of 2022 to 2024"]
     EXO["EXONanoAOD<br/>central production,<br/>behind the analysis timeline"]
     OURS["MiniAOD-route ntuples<br/>standard NANO step<br/>plus the maker in cmssw/"]
@@ -40,19 +44,19 @@ What had to be done:
    step. The EXO flavour of the NANO step stops at the first event on MiniAOD; with its three failing modules
    removed it runs, but writes empty cross-cleaning columns and takes about 1 s per data event. The job with our
    package takes 0.025 to 0.030 s per event on 2024 data (section 4).
-2. The inputs of the cross-cleaning cut, rebuilt from geometry (section 2, picture below). With AOD, the segments
-   a DSA muon shares with a PF muon are counted by comparing the hits of the two tracks. MiniAOD keeps the
-   segments of the PF muon but not the hits of the DSA track, so the DSA track is carried to each chamber where
-   the PF muon has a segment, and the segment counts as shared when the track passes within a window around it:
-   3 cm by 5 cm, widened for DSA muons below 20 GeV (the definition proposed here; one without the widening was
-   tested as well). The segment count of the DSA muon comes from its hit pattern, which MiniAOD keeps. The
-   definitions were fixed before the test files were opened.
+2. The inputs of the cross-cleaning cut, rebuilt from geometry (section 2, picture below). EXONanoAOD and LLPNanoAOD
+   are made from AOD, where both tracks still have their hits: the segments a DSA muon shares with a PF muon are
+   counted by comparing those hits. MiniAOD keeps the segments of the PF muon but not the hits of the DSA track, so
+   the DSA track is carried to each chamber where the PF muon has a segment, and the segment counts as shared when
+   the track passes within a window around it: 3 cm by 5 cm, widened for DSA muons below 20 GeV (the definition
+   proposed here; one without the widening was tested as well). The segment count of the DSA muon comes from its hit
+   pattern, which MiniAOD keeps. The definitions were fixed before the test files were opened.
 3. Three small changes to the processor, which any Run 3 ntuple needs, EXONanoAOD included: placeholder
    luminosities, a guard for the PF-to-DSA match columns (`Muon_dsaMatch*`, absent from EXONanoAOD and from these
    ntuples, read by no cut), and mass 0 for photons (Run 3 NanoAOD has no `Photon_mass`). They are not on main
    yet.
 
-![Schematic of the cross-cleaning: with AOD the shared segments are counted hit by hit; with MiniAOD the DSA track is carried to each segment of the PF muon and compared with a window around it](cross_cleaning_cartoon.svg)
+![Schematic of the cross-cleaning: in the ntuples made from AOD the shared segments are counted hit by hit; in those made from MiniAOD the DSA track is carried to each segment of the PF muon and compared with a window around it](cross_cleaning_cartoon.svg)
 
 What is missing or not yet shown:
 

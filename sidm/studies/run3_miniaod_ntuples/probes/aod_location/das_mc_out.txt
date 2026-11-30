@@ -1,0 +1,10 @@
+/DYto2Mu_MLL-50to130_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/Run3Summer22EEMiniAODv4-130X_mcRun3_2022_realistic_postEE_v6-v2/MINIAODSIM no AOD parent: []
+/QCD_PT-80to120_MuEnrichedPt5_TuneCP5_13p6TeV_pythia8/Run3Summer22EEDRPremix-124X_mcRun3_2022_realistic_postEE_v1-v1/AODSIM
+    complete disk copies 0, largest disk copy 0.0%, tape 100.0%; kB/event AOD 408 vs MiniAOD 58 (x7.0); AOD size 36.1 TB
+/TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24DRPremix-140X_mcRun3_2024_realistic_v26-v2/AODSIM
+    complete disk copies 5, largest disk copy 100.0%, tape 100.0%; kB/event AOD 491 vs MiniAOD 84 (x5.8); AOD size 237.2 TB
+/TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM no AOD parent: []
+/Muon0/Run2024F-PromptReco-v1/AOD
+    complete disk copies 1, largest disk copy 100.0%, tape 100.0%; kB/event AOD 452 vs MiniAOD 59 (x7.7); AOD size 201.7 TB
+/Muon/Run2022F-PromptReco-v1/AOD
+    complete disk copies 1, largest disk copy 100.0%, tape 100.0%; kB/event AOD 392 vs MiniAOD 53 (x7.4); AOD size 176.2 TB
