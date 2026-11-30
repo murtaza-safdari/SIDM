@@ -75,8 +75,8 @@ What is missing or not yet shown:
 - Not shown on any route yet, EXONanoAOD included: the search selection on Run 3 data (the processor on main has no
   Run 3 golden JSON or luminosities), a replacement for the electron identification `MVANonIsoWPL` (Run 3 NanoAOD
   has WP80 and WP90 only), whether the trigger paths of the 2018 analysis suit 2022 to 2024, a Run 3 working point
-  for the b-jet cut of the two ttbar control regions (0.7100 is the tight DeepJet point of 2018), and a production
-  at scale (section 8).
+  for the b-jet cut of the two ttbar control regions (0.7100 is the tight DeepJet point of 2018), the Run 3 list of
+  MET filters (JME does not require the two HBHE noise filters in Run 3), and a production at scale (section 8).
 
 What the group has to decide is in section 7.
 
@@ -510,5 +510,13 @@ so the maker has to run on it under another process name.
 - The b-jet cut of the two ttbar control regions (`ttjets_2j2btag`, `ttjets_4j2btag`) in Run 3. It reads
   `Jet_btagDeepFlavB`, which Run 3 NanoAOD still writes for its PUPPI jets on both routes, next to PNet and UParT
   scores; its threshold, 0.7100, is the tight working point of 2018. This is independent of the route.
+- The MET filters in Run 3. The cut `pass flags` applies the same ten flags in every year. The JME recommendation
+  for 2022 to 2026 ([noise filters](https://cms-jme-jmar.docs.cern.ch/recommendations/met/noise_filters/), behind
+  the CERN login; read 2026-11-30) lists eight of them: it does not require `HBHENoiseFilter` and
+  `HBHENoiseIsoFilter` in Run 3, and it asks for a special treatment of `ecalBadCalibFilter` in the prompt
+  reconstruction of 2022 and 2023. The two HBHE flags fail for no event of the 2024 simulation read here; on the
+  2018 signal `HBHENoiseIsoFilter` removes 14 and 17% of the triggered events of two displaced 2mu2e samples (first
+  bullet of this section). JME also asks for the efficiency of the filters to be checked on signal simulation of
+  unusual signatures, which the counts of the first bullet are. This is independent of the route.
 - The dimuon vertex tables: whether a reduced version can be built from MiniAOD (the DSA tracks are there with
   their covariance) was not tried.
