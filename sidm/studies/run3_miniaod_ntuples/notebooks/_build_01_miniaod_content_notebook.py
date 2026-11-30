@@ -112,7 +112,10 @@ def identity_figure(name, group):
         a, b = df["mini_" + col].values.astype(float), df["nano_" + col].values.astype(float)
         ax.hist(np.clip(a, edges[0], edges[-1]), edges, histtype="stepfilled", color="#9ecae1", label="MiniAOD route")
         ax.hist(np.clip(b, edges[0], edges[-1]), edges, histtype="step", color="black", lw=1.8, label="EXONanoAOD")
-        ax.set_yscale("log"); L.log_minor(ax)
+        if col in ("eta", "phi"):   # flat distributions: linear axis
+            ax.set_ylim(0, ax.get_ylim()[1] * 1.15)
+        else:
+            ax.set_yscale("log"); L.log_minor(ax)
         ax.set_ylabel("DSA muons")
         axd.plot(np.clip(b, edges[0], edges[-1]), a - b, ".", color="#d62728", ms=3)
         axd.axhline(0, color="gray", lw=1)
@@ -122,7 +125,8 @@ def identity_figure(name, group):
         if logx:
             ax.set_xscale("log"); axd.set_xscale("log")
         ax.set_xlim(edges[0], edges[-1])
-        ax.set_ylim(top=ax.get_ylim()[1] * (30 if ax.get_ylim()[0] > 0 else 1))
+        if ax.get_yscale() == "log":
+            ax.set_ylim(top=ax.get_ylim()[1] * 30)
         axes.append(ax)
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="outside lower center", ncols=2, fontsize=18, title=L.IDENTITY_TITLES[name], title_fontsize=18)
@@ -145,7 +149,7 @@ How to read it: left, the number of DSA muons joined per sample, with the select
 displaced ID) as the darker part of each bar. Right, for each of the 28 columns, the number of muons whose value
 differs between the two files, per sample; a column whose value differs for no muon sits on the zero line.
 """),
-code(r"""fig, (axn, axd) = plt.subplots(1, 2, figsize=(16, 10), width_ratios=[1, 2.2], layout="constrained")
+code(r"""fig, (axn, axd) = plt.subplots(1, 2, figsize=(16, 10), width_ratios=[1.4, 2], layout="constrained")
 names = list(L.IDENTITY_PAIRS)
 short = {"ttalp_ctau100": "TTALP\ncτ 100 mm", "ttalp_ctau1000": "TTALP\ncτ 1000 mm", "signal_S1": "SIDM\nsignal"}
 axn.bar(range(3), [ORACLE[n]["n"] for n in names], color="#9ecae1", label="all DSA muons")
@@ -167,7 +171,7 @@ axd.set_ylabel("muons with a different value")
 axd.set_ylim(-1, 10)
 axd.axhline(0, color="gray", lw=1)
 axd.legend(loc="upper right", fontsize=17, ncols=3)
-L.labels([axn, axd])
+L.labels([axn, axd], fontsize=20)
 L.save(fig, "nb01_identity_summary")
 plt.show()
 total = sum(ORACLE[n]["n"] for n in ["ttalp_ctau100", "ttalp_ctau1000"])
@@ -337,7 +341,7 @@ and its column table `dsamuon_columns.md`, quoted:
 | needed by cut `all` | what the reference uses | what standard Run 3 MiniAOD keeps |
 |---|---|---|
 | shared count `n` (`muonMatch1..5`) | the valid DT and CSC hits of the DSA track, compared with the segment matches of the first five PF muons ("same chamber with local x, y equal within 1e-6 cm") | the DSA track without its TrackExtra: "Its TrackExtra is not stored (0/6306 tracks in 2024 data, 0/6780 in 2024 MC; zero in every file)". Hits are reachable only through a standalone-only `slimmedDisplacedMuons` entry: for selected DSA muons "44/1359 = 0.032 [0.028, 0.038] (2024 data), 1296/2433 = 0.533 [0.523, 0.543] (2024 MC)". The PF muon side is complete: "Chamber matches (`matches()`, with the local x, y of every segment match) are stored for every `slimmedMuons` and `slimmedDisplacedMuons` entry" |
-| `nSegments` | segments from the hits (in the central CMSSW_16_0_10 producer the CSC part counts DT twice) | the hit pattern of the track: valid hits per station, for every track |
+| `nSegments` | segments from the hits (the central producer of CMSSW_16_0_10 stores twice the number of DT segments and no CSC segments; study README, section 6) | the hit pattern of the track: valid hits per station, for every track |
 | `outerEta`, `outerPhi` (DSA) | TrackExtra outer state | "only where recHits are reachable" |
 | `outerEta`, `outerPhi` (PF muon) | measured direction of the outer track | not stored; the global track's vertex state is |
 

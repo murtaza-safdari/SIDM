@@ -102,7 +102,7 @@ code(r"""def residual_figure(g):
             ax.set_yscale("log"); L.log_minor(ax)
             ax.set_ylim(0.5, ax.get_ylim()[1] * 50)
             ax.set_xlabel(f"{c} [cm], {sname} chambers"); ax.set_ylabel("segment matches / 1 cm")
-            ax.legend(loc="upper left", fontsize=16)
+            L.opaque_legend(ax, loc="upper left", fontsize=16)
             own = s[s.isRef == 1][c].abs()
             out[(sname, c)] = (len(own), float((own < w).mean()), float((s[s.isRef == 0][c].abs() < w).mean()))
     L.labels(axs.ravel(), data=(g == "data"))
@@ -159,14 +159,14 @@ for i, (c, w, meas) in enumerate((("dx", 3, "xt"), ("dy", 5, "yt"))):
             ax.set_xlabel("pT of the DSA muon [GeV]")
 h, l = axs[0, 0].get_legend_handles_labels()
 fig.legend(h, l, loc="outside lower center", ncols=3, fontsize=16)
-L.labels(axs.ravel(), data=[False] * 4)
+L.labels(axs.ravel(), data=True)   # every panel holds simulation and data
 L.save(fig, "nb02_width_vs_pt")
 plt.show()
 print("pT bins [GeV]:", [f"{a:g}-{b:g}" for a, b in zip(pt_edges[:-1], pt_edges[1:])])
 for k in [("sim", "dx", "DT", 0.99), ("sim", "dx", "CSC", 0.99), ("data", "dx", "DT", 0.99), ("data", "dx", "CSC", 0.99)]:
     print(k, " ".join("-" if np.isnan(v) else f"{v:.2f}" for v in QT[k]))
 """),
-md(r"""**What the figure shows.** The figure carries the simulation label; its open markers are 2024 data. In the
+md(r"""**What the figure shows.** In the
 bending coordinate x the width of the own-segment residuals falls steadily with pT, as multiple scattering in the
 iron predicts: the 99% quantile of abs(dx) is a few millimetres above 75 GeV and exceeds the fixed half-width of
 3 cm in the lowest bin, 10 to 12.5 GeV (5.4 cm in DT and 4.4 cm in CSC chambers in simulation, 4.2 cm in both in
@@ -179,17 +179,18 @@ rather than scattering. The scaled window widens only where the residuals are wi
 
 The fraction of the DSA muon's own segments (live, measured coordinate) that fall outside the window, against pT,
 for the fixed windows (blue) and the scaled windows (red, drawn slightly to the right), simulation (left) and 2024
-data (right), DT and CSC together, in percent; 95% Clopper-Pearson intervals, bins with at least 20 segments (pT
-bins as in the previous figure). An own segment outside the window is a segment the rebuilt count misses. Above
+data (right), DT and CSC together, in percent; 95% Clopper-Pearson intervals, bins with at least 20 segments; the
+bins above 50 GeV are merged into two (50-100 and 100-1000 GeV) so that no bin holds only a few segments. An own segment outside the window is a segment the rebuilt count misses. Above
 20 GeV the two windows are the same.
 """),
-code(r"""fig, axs = plt.subplots(1, 2, figsize=(16, 8), layout="constrained", sharey=True)
+code(r"""LOSS_EDGES = np.array([10, 12.5, 15, 20, 25, 30, 40, 50, 100, 1000])   # coarser above 50 GeV: no bin with a few segments only
+fig, axs = plt.subplots(1, 2, figsize=(16, 8), layout="constrained", sharey=True)
 LOSS = {}
 for ax, g in zip(axs, ("sim", "data")):
     r = rows[g]
     s = r[r.sel & r.live & (r.isRef == 1)]
     for x, col, lab, sh in (("G", "#1f77b4", "fixed windows", 0.97), ("G2", "#d62728", "scaled windows", 1.03)):
-        c, w, k, n, p, lo, hi = L.eff_points(s.dsa_pt, ~s["pass_" + x], pt_edges)
+        c, w, k, n, p, lo, hi = L.eff_points(s.dsa_pt, ~s["pass_" + x], LOSS_EDGES)
         ax.errorbar(c * sh, 100 * p, yerr=[100 * (p - lo), 100 * (hi - p)], fmt="o", ms=8, color=col, label=lab)
         LOSS[(g, x)] = (int((~s["pass_" + x]).sum()), len(s), k, n)
     ax.set_xscale("log"); L.log_minor(ax, "x")
@@ -394,8 +395,7 @@ for name in [g2lib.FROZEN] + [n for f in VARS.values() for _, n in f[1:]] + ["3 
     d = sum(a + b for a, b in SIG[name])
     print(f"{name:34s} | {d:4d} | {d - base:+4d} | {RULE[name]['verdict']:40s} | {DATR[name][0]}/{DATR[name][1]} = {DATR[name][2]:.3f}")
 """),
-md(r"""**What the figure shows.** The figure carries the data label on its right panel only; the left panel is
-simulation. On simulation every scaled variant leaves the agreement within a few muons of the fixed windows out of
+md(r"""**What the figure shows.** On simulation every scaled variant leaves the agreement within a few muons of the fixed windows out of
 13,590, and the rule's signal condition, which caps the extra disagreements per sample, is met by p = 20 GeV and
 failed by every larger constant and by the squared forms (printout: the variants listed under "fails" lose
 agreement on single samples). On data, a larger constant always brings N closer to the reference (fewer kept
@@ -512,7 +512,7 @@ ax.set_ylabel("median dR(rebuilt, reference outer direction)", color="#1f77b4")
 ax2.set_ylabel("fraction with dR > 0.1", color="#d62728")
 h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
 ax.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=15)
-L.labels([ax], data=False)
+L.labels([ax], data=True)   # simulation and data
 L.save(fig, "nb02_pf_outer_vs_pt")
 plt.show()
 for g, (dr, pt) in PFM.items():
@@ -520,12 +520,17 @@ for g, (dr, pt) in PFM.items():
         m = (pt >= lo) & (pt < hi)
         print(f"{g}, PF pT {lo}-{hi if hi < 1e8 else 'inf'} GeV: {int(m.sum())} muons, median dR {np.median(dr[m]):.4f}, above 0.1: {100*np.mean(dr[m] > 0.1):.2f}%")
 """),
-md(r"""**What the figure shows.** The figure carries the simulation label; its open markers are data. Above 20 GeV the
+md(r"""**What the figure shows.** Above 20 GeV the
 median distance is below 0.012 and 1 to 2% of the PF muons (simulation; below 1% in data) are more than 0.1 away.
 Below 10 GeV the median grows to 0.04 to 0.1 and about a quarter of the PF muons are more than 0.1 away (24% in
-simulation, 25% in data between 5 and 10 GeV; printout). This is the cause of most of the remaining differences of notebook 03: a soft PF muon whose
-rebuilt outer direction falls on the other side of 0.1 than the reference's, while the shared count agrees. The
-study README names a measured outer direction of the PF muon as the lead for a better definition; it would be a
+simulation, 25% in data between 5 and 10 GeV; printout). How much of the remaining differences of notebook 03 this
+accounts for depends on the sample. For the muons that the reference removes and the scaled windows keep,
+`frozen_test/results/discordant_muons/cause_split.txt` records which substitution of the reference's inputs restores
+the reference's decision: on 2022F data 76 muons, of which the shared count alone restores 36, the outer
+directions alone 25 and either of the two 15; on 2023D 36 muons (9, 20, 7); on 2024I 9 muons (2, 7, 0). On
+TTALPto2Mu (fixed windows, which take the same decisions there) all 7 are restored by the directions alone, and the
+PF muon that removes the DSA muon in the reference is below 10 GeV for none of them. Notebook 03 draws this split.
+The study README names a measured outer direction of the PF muon as the lead for a better definition; it would be a
 third definition with its own test.
 """),
 md(r"""## Checks against the committed files
