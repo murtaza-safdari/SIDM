@@ -1,0 +1,42 @@
+# Input files outside the repository read by the notebooks (files of this repository are not listed).
+# Columns: size in bytes, notebooks that read the file, path. Derived per-muon tables are cached under
+# $RUN3_MINIAOD_NB_DATA (default /uscms_data/d3/murtazas/run3_miniaod_notebooks/cache) and rebuilt from these.
+# The sidm package of the test, used only to unpickle the processor outputs: /uscms_data/d3/murtazas/miniaod_probe/verify/g4/pkg
+    30904821 01        /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/out/s3_aod_1.root
+    30078930 01        /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/out/s3_aod_2.root
+    22330860 01        /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor_r4/out/s2a_production_ws20.root
+    21805025 01        /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor_r4/out/s2b_production_ws20.root
+     3634553 01        /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/r4s1f/S1_production_ws20.root
+     6205438 01        /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/s1f/aod_nano.root
+     5594220 01        /uscms_data/d3/murtazas/miniaod_probe/C1/out/exo16_inNANOAODSIM.root
+  1884727088 01        /uscms_data/d3/murtazas/miniaod_probe/C2/data/nano_ctau-1e2mm-MALP-7_91a2867c.root
+  2399014251 01        /uscms_data/d3/murtazas/miniaod_probe/C2/data/nano_ctau-1e3mm-MALP-7_1526d8aa.root
+    42819027 01        /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon0_2023C__250207_104351_output_163.root
+    38960118 01        /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon0_2023C__250207_104351_output_207.root
+    69047413 01        /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon_2022D__250113_152938_output_51.root
+     4573052 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2024_t000.root
+     4671940 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/era/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2022EE_t000.root
+     4834586 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/era/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2022_t000.root
+     4887944 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/era/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2023BPix_t000.root
+     4780614 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/era/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2023_t000.root
+     4168362 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-0p2_2024_L000.root
+     3910069 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-2p0_2024_L000.root
+     4744662 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-0p2_2024_L000.root
+     3984921 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-2p0_2024_L000.root
+     4943986 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96_2024_L000.root
+     3979122 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo4Mu_MBs-500_MDp-0p25_ctau-4p0_2024_L000.root
+     5311745 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/Muon0_2023C_g2.root
+     2181263 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/Muon0_2024D_g2.root
+     4698672 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/Muon_2022D_g2.root
+       99178 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/P1_g2.root
+      118725 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/P2_g2.root
+      114256 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/PA_g2.root
+       93712 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/PB_g2.root
+       86957 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/PC_g2.root
+      100232 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/PD_g2.root
+      152401 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/S1_g2.root
+      116146 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/era_2022EE_g2.root
+      117380 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/era_2022_g2.root
+      120870 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/era_2023BPix_g2.root
+      117614 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/era_2023_g2.root
+      117961 01        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/era_2024_g2.root
