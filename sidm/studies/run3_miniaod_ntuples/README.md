@@ -37,6 +37,7 @@ flowchart LR
 | DSA muons: kinematic and quality columns | made from the DSA tracks, which MiniAOD keeps | identical to EXONanoAOD for all 24,659 DSA muons of two central 2024 samples, and the same against LLPNanoAOD in 2018 and 2022-23 (section 1) |
 | inputs of the cross-cleaning cut between DSA and PF muons (`nSegments`, `muonMatch1..5`, outer directions) | **rebuilt**: MiniAOD drops the hits that EXONanoAOD counts them from | the cut keeps or removes the same muons as with EXONanoAOD for 99.35 to 99.82% of the selected DSA muons; the event yields summed over the test files are the same, 118 and 37 (section 3); on 22,400 further signal events with the selection of main, 677 against 686 events in 4mu and 182 against 182 in 2mu2e |
 | dimuon vertex tables, muon-shower (MDS) cluster tables | **not made**: they need the tracker tracks (`generalTracks`) and the muon rec hits, which MiniAOD does not keep | no selection reads them; the vertex-fit study (`sidm/tools/lj_vertex_chi2.py`) does, and cannot run on these ntuples |
+| electron vertex table, displaced-jet tables (`DispJet*`), the extra CHS jet collection `JetCHS` | **not made**, by choice: no selection reads them | the EXO flavour of the NANO step writes all three from 2024 MiniAOD, content not checked ([`probes/nano_flavours/`](probes/nano_flavours/README.md)); the lepton-jet isolation and the b-jets read `Jet` instead, which holds PUPPI jets in Run 3 NanoAOD on either route |
 
 What had to be done:
 
@@ -62,6 +63,11 @@ What is missing or not yet shown:
 
 - The dimuon vertex tables and the muon-shower cluster tables (table above). Whether a reduced vertex table can
   be made from the DSA tracks, which MiniAOD keeps with their covariance, was not tried.
+- Three further EXONanoAOD tables, left out because no selection reads them (table above): the electron vertex
+  table, the displaced-jet tables (`DispJet*`) and the extra CHS jet collection `JetCHS`. The EXO flavour of the
+  NANO step writes them from 2024 MiniAOD; their content there was not checked. `JetCHS` would matter if the group
+  wanted CHS jets in Run 3: `Jet`, which the lepton-jet isolation reads, holds PUPPI jets in Run 3 NanoAOD on either
+  route.
 - On data, a few more DSA muons next to a PF muon survive the rebuilt cut than the AOD-level cut: 386 against
   345 in 45,201 events of 2022F (12% more) and 308 against 292 in 29,836 events of 2023D (5.5% more). Such a
   muon can pair with the PF muon into a fake lepton jet. What these muons do to the background yields has not
@@ -76,7 +82,8 @@ What the group has to decide is in section 7.
 ## In more detail
 
 **Outcome.** They can, for the selections the analysis runs today, with one group of columns rebuilt and tested.
-Two table groups of EXONanoAOD that no selection reads are not made (last but one bullet).
+Five table groups of EXONanoAOD that no selection reads are not made: two need what MiniAOD drops, three were left
+out by choice (last but one bullet).
 
 - Standard MiniAOD keeps the displaced standalone (DSA) muon tracks. The `DSAMuon` kinematic and quality columns
   made from them are identical to those of EXONanoAOD on the same events (all 24,659 DSA muons of two central 2024
@@ -108,10 +115,17 @@ Two table groups of EXONanoAOD that no selection reads are not made (last but on
 - Cost: 0.025 to 0.030 s per event on 2024 data, 33 times less than the EXO flavour run on the same MiniAOD. The
   2024 data and background simulation with a trigger filter take 44,000 to 46,000 CPU-hours. The filter is not
   yet an option of the job maker, and on simulation it needs a change in the processor (section 4).
-- Not made on this route: the dimuon vertex tables (the central producer needs `generalTracks`) and the
-  muon-detector-shower cluster tables (muon rec hits) of EXONanoAOD. The analysis selections read neither. The
-  vertex-fit study on main (`sidm/tools/lj_vertex_chi2.py`) reads the vertex tables and cannot run on these
-  ntuples.
+- Not made on this route, of the tables EXONanoAOD adds to NanoAOD: the dimuon vertex tables (the central producer
+  needs `generalTracks`) and the muon-detector-shower cluster tables (muon rec hits), whose central producers need
+  what MiniAOD drops; and, left out by choice, the electron vertex table, the displaced-jet tables (`DispJet*`) and
+  the extra CHS jet collection `JetCHS` (listed in
+  [`cmssw/README.md`](cmssw/README.md#what-the-lean-sequence-leaves-out-of-the-central-exo-customisation)). The EXO
+  flavour of the NANO step writes those three from 2024 MiniAOD; their content there was not checked
+  ([`probes/nano_flavours/`](probes/nano_flavours/README.md)). The analysis selections read none of the five. The
+  vertex-fit study on main (`sidm/tools/lj_vertex_chi2.py`) reads the vertex tables and cannot run on these ntuples.
+  The lepton-jet isolation and the b-jets read `Jet`, which holds PUPPI jets in Run 3 NanoAOD on either route;
+  should the group want CHS jets in Run 3, `JetCHS` can be added. In the EXONanoAOD-format files read here it has
+  PNet and displaced-tau scores but no DeepJet score.
 - The existing v2 signal (EXONanoAOD made from AOD) does not have to be made again. Its stored `nSegments` is
   wrong in the central release (section 6). The correction is one line to be added to the processor; it is not
   on main yet.
