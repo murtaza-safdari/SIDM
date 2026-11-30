@@ -17,7 +17,19 @@
   2399014251 01        /uscms_data/d3/murtazas/miniaod_probe/C2/data/nano_ctau-1e3mm-MALP-7_1526d8aa.root
     42819027 01,02     /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon0_2023C__250207_104351_output_163.root
     38960118 01,02     /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon0_2023C__250207_104351_output_207.root
+    36700046 03        /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon0_2023D__250121_103246_output_346.root
+    36716494 03        /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon0_2023D__250121_103246_output_347.root
+    38225790 03        /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon0_2023D__250121_103246_output_350.root
     69047413 01,02     /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon_2022D__250113_152938_output_51.root
+   147493324 03        /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon_2022F__250113_161013_output_13.root
+    11834034 03        /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out/t1000_aod_752.root
+    15735930 03        /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out/t24I_aod_1.root
+    15616361 03        /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out/t24I_aod_3.root
+    12081676 03        /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t1000_aod_746.root
+    11789378 03        /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t1000_aod_753.root
+    11873212 03        /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t1000_aod_775.root
+    15824997 03        /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t24I_aod_0.root
+    15892545 03        /uscms_data/d3/murtazas/miniaod_probe/verify/aodref/out_local/t24I_aod_2.root
      4573052 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2024_t000.root
      4671940 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/era/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2022EE_t000.root
      4834586 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/era/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8_2022_t000.root
@@ -29,6 +41,11 @@
      3984921 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-2p0_2024_L000.root
      4943986 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96_2024_L000.root
      3979122 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4l/SIDM_BsTo2DpTo4Mu_MBs-500_MDp-0p25_ctau-4p0_2024_L000.root
+     4155791 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4t/SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-0p2_2024_L001.root
+     4760425 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4t/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-0p2_2024_L001.root
+     4792147 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4t/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-0p25_ctau-0p2_2024_L002.root
+     4901392 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4t/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96_2024_L001.root
+     4955674 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4t/SIDM_BsTo2DpTo4Mu_MBs-1000_MDp-1p2_ctau-0p96_2024_L002.root
     25965465 02        /uscms_data/d3/murtazas/miniaod_probe/verify/g5/out/s2a_diag.root
      5311745 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/Muon0_2023C_g2.root
      2181263 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/Muon0_2024D_g2.root
@@ -40,10 +57,49 @@
        86957 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/PC_g2.root
       100232 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/PD_g2.root
       152401 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/S1_g2.root
+      974156 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/T1000_g2.root
+    10133566 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/T22F_g2.root
+     6899936 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/T23D_g2.root
+     1868865 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/T24I_g2.root
+      116153 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/TA1_g2.root
+      115493 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/TA2_g2.root
+       93322 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/TB1_g2.root
+      118913 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/TP1_g2.root
+      120020 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/TP2_g2.root
       116146 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/era_2022EE_g2.root
       117380 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/era_2022_g2.root
       120870 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/era_2023BPix_g2.root
       117614 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/era_2023_g2.root
       117961 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/era_2024_g2.root
+       11542 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_G.coffea
+       11542 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_G2.coffea
+        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_G2_cutflow.txt
+        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_G_cutflow.txt
+       11509 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_ref.coffea
+        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_ref_cutflow.txt
+       11794 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA2_G.coffea
+       11794 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA2_G2.coffea
+        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA2_G2_cutflow.txt
+        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA2_G_cutflow.txt
+       11705 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA2_ref.coffea
+        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA2_ref_cutflow.txt
+        8782 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TB1_G.coffea
+        8782 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TB1_G2.coffea
+        1426 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TB1_G2_cutflow.txt
+        1426 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TB1_G_cutflow.txt
+        8699 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TB1_ref.coffea
+        1426 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TB1_ref_cutflow.txt
+       12319 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP1_G.coffea
+       12319 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP1_G2.coffea
+        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP1_G2_cutflow.txt
+        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP1_G_cutflow.txt
+       12234 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP1_ref.coffea
+        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP1_ref_cutflow.txt
+       12271 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_G.coffea
+       12271 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_G2.coffea
+        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_G2_cutflow.txt
+        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_G_cutflow.txt
+       12111 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_ref.coffea
+        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_ref_cutflow.txt
      1081365 02        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/s2a_g2.root
       960061 02        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/s2b_g2.root
