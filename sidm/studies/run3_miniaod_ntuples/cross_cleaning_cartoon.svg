@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" font-family="Helvetica, Arial, sans-serif">
 <rect x="0" y="0" width="980" height="470" fill="white"/>
-<text x="20.0" y="30.0" font-size="16" font-weight="bold" text-anchor="start" fill="#1a1a1a" >With AOD (EXONanoAOD, LLPNanoAOD)</text>
-<text x="20.0" y="50.0" font-size="12.5" font-weight="normal" text-anchor="start" fill="#1a1a1a" >Both tracks keep their hits: shared segments are counted hit by hit.</text>
+<text x="20.0" y="30.0" font-size="16" font-weight="bold" text-anchor="start" fill="#1a1a1a" >Ntuples made from AOD (EXONanoAOD, LLPNanoAOD)</text>
+<text x="20.0" y="50.0" font-size="12.5" font-weight="normal" text-anchor="start" fill="#1a1a1a" >In AOD both tracks still have their hits: the producer counts</text>
+<text x="20.0" y="66.0" font-size="12.5" font-weight="normal" text-anchor="start" fill="#1a1a1a" >the shared segments hit by hit and stores the counts in the ntuple.</text>
 <rect x="40" y="85" width="110" height="260" fill="#e6edf6"/>
 <text x="95.0" y="101.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#555555" >tracker</text>
 <rect x="160" y="85" width="62" height="260" fill="#f1f1f1"/>
@@ -34,8 +35,8 @@
 <text x="20.0" y="400.0" font-size="12.5" font-weight="normal" text-anchor="start" fill="#1a1a1a" >The DSA track and the PF muon have the hits of 3 segments in common:</text>
 <text x="20.0" y="417.0" font-size="12.5" font-weight="normal" text-anchor="start" fill="#1a1a1a" >the DSA muon is a copy of the PF muon, and the cut removes it.</text>
 <line x1="490" y1="15" x2="490" y2="425" stroke="#cccccc" stroke-width="1"/>
-<text x="520.0" y="30.0" font-size="16" font-weight="bold" text-anchor="start" fill="#1a1a1a" >With MiniAOD (this study)</text>
-<text x="520.0" y="50.0" font-size="12.5" font-weight="normal" text-anchor="start" fill="#1a1a1a" >The DSA hits are dropped. The DSA track is carried to each PF segment;</text>
+<text x="520.0" y="30.0" font-size="16" font-weight="bold" text-anchor="start" fill="#1a1a1a" >Ntuples made from MiniAOD (this study)</text>
+<text x="520.0" y="50.0" font-size="12.5" font-weight="normal" text-anchor="start" fill="#1a1a1a" >MiniAOD drops the DSA hits. The DSA track is carried to each PF segment;</text>
 <text x="520.0" y="66.0" font-size="12.5" font-weight="normal" text-anchor="start" fill="#1a1a1a" >it shares the segment when it passes inside the window around it.</text>
 <rect x="540" y="85" width="110" height="260" fill="#e6edf6"/>
 <text x="595.0" y="101.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#555555" >tracker</text>
