@@ -475,3 +475,127 @@ def identity(name, rebuild=False):
         json.dump(meta, open(meta_path, "w"))
     import json
     return pd.read_parquet(path), json.load(open(meta_path))
+
+
+# ----------------------------------------------------------------------------- notebook 02: segment-level table
+
+# Development samples whose reference is the reference algorithm run by the maker's package on AOD, side by side
+# with the definition (tables DSAMuonMA, MuonMA, DSAMuonMASeg). Only these files carry, per segment match of a PF
+# muon, the reference's own verdict: isRef = 1 when the segment is one of the DSA track's own segments (from its
+# hits, which AOD keeps). The diagnostic files of the MiniAOD route have isRef = -1 everywhere.
+SEG_TAGS = ["S1", "s2a", "s2b", "Muon0_2024D"]
+SEG_COLS = ["dsaIdx", "muIdx", "rawId", "subdet", "station", "dx", "dy", "hasPhi", "hasZed", "hitStation", "propOk",
+            "isRef", "shared"]
+
+
+def seg_files(tag):
+    return ref_args(tag)["ref"]
+
+
+def build_segments(tag):
+    """Two tables of one development sample, from its AOD-route reference files.
+    rows: one row per (selected DSA muon, PF muon among the first five, segment match of that PF muon) with
+        the residuals dx, dy (cm) of the propagated DSA track at the segment, whether x and y are measured (xt, yt:
+        a DT segment without a phi or z projection is not tested in that coordinate), live (the DSA track has hits
+        in that station and the propagation reached the chamber), isRef (the reference counts the segment as shared),
+        shared_G (the stored flag of the fixed windows) and pass_G, pass_G2 (the windows of g2lib applied to dx, dy);
+    pairs: one row per (selected DSA muon, PF muon among the first five) with the number of chambers counted as
+        shared, per subdetector and in total, by the reference (chambers with an isRef segment), the fixed and the
+        scaled windows, and the stored match columns of the reference and of the fixed windows for the same PF muon."""
+    _, g2lib = tools()
+    files = seg_files(tag)
+    br = (["run", "luminosityBlock", "event", "DSAMuon_pt", "DSAMuon_eta", "DSAMuon_displacedID", "Muon_pt", "Muon_eta",
+           "Muon_looseId", "MuonMA_trkNumDTHits", "MuonMA_trkNumCSCHits"]
+          + [f"DSAMuonMASeg_{c}" for c in SEG_COLS]
+          + [f"DSAMuonMA_{p}muonMatch{k}{s}" for p in ("ref_", "G_") for k in range(1, 6) for s in ("", "idx")])
+    A = ak.concatenate([uproot.open(f)["Events"].arrays(br) for f in files])
+    fl = lambda x: ak.to_numpy(ak.flatten(x))
+    nd = ak.to_numpy(ak.num(A.DSAMuon_pt))
+    nm = ak.to_numpy(ak.num(A.Muon_pt))
+    nx = ak.to_numpy(ak.num(A.DSAMuonMASeg_dsaIdx))
+    off = np.concatenate([[0], np.cumsum(nd)[:-1]]).astype(np.int64)
+    moff = np.concatenate([[0], np.cumsum(nm)[:-1]]).astype(np.int64)
+    g = lambda c: fl(A[f"DSAMuonMASeg_{c}"])
+    ev = np.repeat(np.arange(len(A)), nx)
+    rd = np.repeat(off, nx) + g("dsaIdx").astype(np.int64)
+    rmu = g("muIdx").astype(np.int64)
+    dpt, deta, did = fl(A.DSAMuon_pt), fl(A.DSAMuon_eta), fl(A.DSAMuon_displacedID)
+    sel = (dpt > 10) & (abs(deta) < 2.4) & (did > 0)
+    mgood = ((fl(A.Muon_looseId) > 0) & (fl(A.Muon_pt) > 5) & (abs(fl(A.Muon_eta)) < 2.4)
+             & (fl(A.MuonMA_trkNumDTHits) + fl(A.MuonMA_trkNumCSCHits) > 3))
+    sub = g("subdet").astype(np.int64)
+    isdt = sub == 1
+    rows = pd.DataFrame({
+        "ev": ev, "dsa": rd, "mu": rmu, "raw": g("rawId").astype(np.int64) & 0xffffffff, "subdet": sub,
+        "station": g("station").astype(np.int64), "dx": g("dx").astype(float), "dy": g("dy").astype(float),
+        "xt": ~isdt | (g("hasPhi") > 0), "yt": ~isdt | (g("hasZed") > 0),
+        "live": (g("hitStation") > 0) & (g("propOk") > 0), "isRef": g("isRef").astype(np.int64),
+        "shared_G": g("shared") > 0, "dsa_pt": dpt[rd], "dsa_eta": deta[rd], "sel": sel[rd],
+        "mu_pt": fl(A.Muon_pt)[np.repeat(moff, nx) + rmu], "mu_good": mgood[np.repeat(moff, nx) + rmu]})
+    for x, name in (("G", g2lib.FROZEN), ("G2", "(3 x 5) * max(1, 20/pT)")):
+        wx, wy = g2lib.window_xy(g2lib.WINDOWS[name], rows.dsa_pt.values)
+        rows["pass_" + x] = (rows.live & (~rows.xt | (rows.dx.abs() < wx)) & (~rows.yt | (rows.dy.abs() < wy))).values
+    rows["tag"] = tag
+    # pairs (DSA muon, PF muon 0-4) of selected DSA muons
+    nsel = np.flatnonzero(sel)
+    dsa_ev = np.repeat(np.arange(len(A)), nd)
+    pr = []
+    for j in range(5):
+        has = nm[dsa_ev[nsel]] > j
+        pr.append(pd.DataFrame({"ev": dsa_ev[nsel][has], "dsa": nsel[has], "mu": j}))
+    pairs = pd.concat(pr, ignore_index=True)
+    pairs["mu_good"] = mgood[moff[pairs.ev.values] + pairs.mu.values]
+    pairs["mu_pt"] = fl(A.Muon_pt)[moff[pairs.ev.values] + pairs.mu.values]
+    pairs["dsa_pt"] = dpt[pairs.dsa.values]
+    key = lambda d: d.dsa.values * 8 + d.mu.values
+    r = rows[rows.sel]
+    for x, m in (("ref", r.isRef.values == 1), ("G", r.pass_G.values), ("G2", r.pass_G2.values)):
+        for s, sm in (("DT", r.subdet.values == 1), ("CSC", r.subdet.values == 2), ("all", np.ones(len(r), bool))):
+            u = np.unique(np.stack([key(r)[m & sm], r.raw.values[m & sm]]), axis=1)
+            cnt = pd.Series(1, index=u[0]).groupby(level=0).sum() if u.size else pd.Series(dtype=int)
+            pairs[f"n_{x}_{s}"] = cnt.reindex(key(pairs), fill_value=0).values
+    for p in ("ref_", "G_"):
+        stored = np.zeros(len(pairs))
+        for k in range(1, 6):
+            c = fl(A[f"DSAMuonMA_{p}muonMatch{k}"])[pairs.dsa.values]
+            i = fl(A[f"DSAMuonMA_{p}muonMatch{k}idx"])[pairs.dsa.values]
+            stored = np.where(i == pairs.mu.values, c, stored)
+        pairs[f"stored_{p}"] = stored
+    pairs["tag"] = tag
+    rows.attrs["events"] = len(A)
+    return rows, pairs
+
+
+def segments(tag, rebuild=False):
+    paths = [os.path.join(CACHE, f"{tag}_seg_{w}.parquet") for w in ("rows", "pairs")]
+    if rebuild or not all(os.path.exists(p) for p in paths):
+        os.makedirs(CACHE, exist_ok=True)
+        for df, p in zip(build_segments(tag), paths):
+            df.to_parquet(p, index=False)
+    return tuple(pd.read_parquet(p) for p in paths)
+
+
+SEG_CHECK_DIAG = ["s2a"]   # the MiniAOD-route diagnostic file whose rows are compared with those of the AOD route
+
+
+def seg_rows_vs_diag(tag="s2a"):
+    """Rows of the auxiliary table in the AOD-route reference files against those of the MiniAOD-route diagnostic
+    file of the same events (g5): number of events joined, rows compared, rows whose dx, dy or stored flag differ."""
+    files = seg_files(tag)
+    cols = ["dsaIdx", "muIdx", "rawId", "dx", "dy", "shared"]
+    keys = ["run", "luminosityBlock", "event"]
+    a = ak.concatenate([uproot.open(f)["Events"].arrays(keys + [f"DSAMuonMASeg_{c}" for c in cols]) for f in files])
+    b = uproot.open(f"{G5_OUT}/{tag}_diag.root")["Events"].arrays(keys + [f"DSAMuonSeg_{c}" for c in cols])
+    rec = lambda x: np.rec.fromarrays([ak.to_numpy(x[k]).astype(np.int64) for k in keys], names="r,l,e")
+    _, ia, ib = np.intersect1d(rec(a), rec(b), return_indices=True)
+    a, b = a[ia], b[ib]
+    same_n = ak.to_numpy(ak.num(a.DSAMuonMASeg_dx) == ak.num(b.DSAMuonSeg_dx))
+    out = dict(events_joined=int(len(ia)), events_row_count_differs=int((~same_n).sum()),
+               rows=int(ak.sum(ak.num(a.DSAMuonMASeg_dx[same_n]))))
+    for c in cols:
+        x = ak.to_numpy(ak.flatten(a[f"DSAMuonMASeg_{c}"][same_n])).astype(float)
+        y = ak.to_numpy(ak.flatten(b[f"DSAMuonSeg_{c}"][same_n])).astype(float)
+        d = x != y
+        out[f"{c}_differ"] = int(d.sum())
+        out[f"{c}_max_abs_diff"] = float(np.abs(x - y)[d].max()) if d.any() else 0.0
+    return out
