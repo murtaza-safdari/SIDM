@@ -604,3 +604,21 @@ def seg_rows_vs_diag(tag="s2a"):
         out[f"{c}_differ"] = int(d.sum())
         out[f"{c}_max_abs_diff"] = float(np.abs(x - y)[d].max()) if d.any() else 0.0
     return out
+
+
+# ----------------------------------------------------------------------------- notebook 00: files of the study
+
+PR_BRANCH = "run3-miniaod-ntuples-pr"   # branch of the study that holds the files not yet on this one
+
+
+def study_file(rel):
+    """Text of a file of the study (path relative to run3_miniaod_ntuples/) and where it was read: the working tree
+    if the file is there, else `git show <PR_BRANCH>:<path>` of this repository."""
+    import subprocess
+    path = os.path.join(STUDY, rel)
+    if os.path.exists(path):
+        return open(path).read(), path
+    repo = STUDY[:STUDY.index("/sidm/studies")]
+    spec = f"{PR_BRANCH}:sidm/studies/run3_miniaod_ntuples/{rel}"
+    text = subprocess.run(["git", "-C", repo, "show", spec], check=True, capture_output=True, text=True).stdout
+    return text, "git show " + spec

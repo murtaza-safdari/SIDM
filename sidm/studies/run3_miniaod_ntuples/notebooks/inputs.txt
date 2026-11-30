@@ -73,33 +73,33 @@
       117961 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/era_2024_g2.root
        11542 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_G.coffea
        11542 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_G2.coffea
-        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_G2_cutflow.txt
-        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_G_cutflow.txt
+        1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_G2_cutflow.txt
+        1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_G_cutflow.txt
        11509 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_ref.coffea
-        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_ref_cutflow.txt
+        1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_ref_cutflow.txt
        11794 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA2_G.coffea
        11794 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA2_G2.coffea
-        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA2_G2_cutflow.txt
-        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA2_G_cutflow.txt
+        1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA2_G2_cutflow.txt
+        1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA2_G_cutflow.txt
        11705 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA2_ref.coffea
-        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA2_ref_cutflow.txt
+        1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA2_ref_cutflow.txt
         8782 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TB1_G.coffea
         8782 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TB1_G2.coffea
-        1426 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TB1_G2_cutflow.txt
-        1426 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TB1_G_cutflow.txt
+        1426 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TB1_G2_cutflow.txt
+        1426 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TB1_G_cutflow.txt
         8699 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TB1_ref.coffea
-        1426 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TB1_ref_cutflow.txt
+        1426 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TB1_ref_cutflow.txt
        12319 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP1_G.coffea
        12319 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP1_G2.coffea
-        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP1_G2_cutflow.txt
-        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP1_G_cutflow.txt
+        1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP1_G2_cutflow.txt
+        1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP1_G_cutflow.txt
        12234 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP1_ref.coffea
-        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP1_ref_cutflow.txt
+        1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP1_ref_cutflow.txt
        12271 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_G.coffea
        12271 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_G2.coffea
-        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_G2_cutflow.txt
-        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_G_cutflow.txt
+        1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_G2_cutflow.txt
+        1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_G_cutflow.txt
        12111 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_ref.coffea
-        1441 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_ref_cutflow.txt
+        1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_ref_cutflow.txt
      1081365 02        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/s2a_g2.root
       960061 02        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/s2b_g2.root
