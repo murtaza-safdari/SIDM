@@ -2,16 +2,16 @@
 # Columns: size in bytes, notebooks that read the file, path. Derived per-muon tables are cached under
 # $RUN3_MINIAOD_NB_DATA (default /uscms_data/d3/murtazas/run3_miniaod_notebooks/cache) and rebuilt from these.
 # The sidm package of the test, used only to unpickle the processor outputs: /uscms_data/d3/murtazas/miniaod_probe/verify/g4/pkg
-    23190783 02        /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/out/s2a_aod_1.root
-    23241463 02        /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/out/s2a_aod_2.root
-    20805332 02        /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/out/s2b_aod_1.root
-    20573743 02        /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/out/s2b_aod_2.root
-    30904821 01,02     /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/out/s3_aod_1.root
-    30078930 01,02     /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor/out/s3_aod_2.root
-    22330860 01        /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor_r4/out/s2a_production_ws20.root
-    21805025 01        /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/condor_r4/out/s2b_production_ws20.root
-     3634553 01        /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/r4s1f/S1_production_ws20.root
-     6205438 01,02     /uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work/s1f/aod_nano.root
+    23190783 02        /uscms_data/d3/murtazas/miniaod_probe/proto_work/condor/out/s2a_aod_1.root
+    23241463 02        /uscms_data/d3/murtazas/miniaod_probe/proto_work/condor/out/s2a_aod_2.root
+    20805332 02        /uscms_data/d3/murtazas/miniaod_probe/proto_work/condor/out/s2b_aod_1.root
+    20573743 02        /uscms_data/d3/murtazas/miniaod_probe/proto_work/condor/out/s2b_aod_2.root
+    30904821 01,02     /uscms_data/d3/murtazas/miniaod_probe/proto_work/condor/out/s3_aod_1.root
+    30078930 01,02     /uscms_data/d3/murtazas/miniaod_probe/proto_work/condor/out/s3_aod_2.root
+    22330860 01        /uscms_data/d3/murtazas/miniaod_probe/proto_work/condor_r4/out/s2a_production_ws20.root
+    21805025 01        /uscms_data/d3/murtazas/miniaod_probe/proto_work/condor_r4/out/s2b_production_ws20.root
+     3634553 01        /uscms_data/d3/murtazas/miniaod_probe/proto_work/r4s1f/S1_production_ws20.root
+     6205438 01,02     /uscms_data/d3/murtazas/miniaod_probe/proto_work/s1f/aod_nano.root
      5594220 01        /uscms_data/d3/murtazas/miniaod_probe/C1/out/exo16_inNANOAODSIM.root
   1884727088 01        /uscms_data/d3/murtazas/miniaod_probe/C2/data/nano_ctau-1e2mm-MALP-7_91a2867c.root
   2399014251 01        /uscms_data/d3/murtazas/miniaod_probe/C2/data/nano_ctau-1e3mm-MALP-7_1526d8aa.root

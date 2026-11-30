@@ -37,7 +37,7 @@ G5_OUT = PROBE + "/verify/g5/out"                 # diagnostic build of the make
 G2_DIR = PROBE + "/verify/g_frozen/g2"            # g2_make.py outputs: fixed and scaled windows per sample
 PROC_DIR = G2_DIR + "/proc"                       # processor outputs and cutflows of the test
 PKG = PROBE + "/verify/g4/pkg"                    # sidm package of the test (needed to unpickle .coffea files)
-PROTO_WORK = "/uscms_data/d3/murtazas/agent-handoff/miniaod-proto/work"   # <PROTO_WORK> of samples/refs.txt
+PROTO_WORK = PROBE + "/proto_work"   # <PROTO_WORK> of samples/refs.txt: copy of the prototype's development files
 
 DEV_SIGNAL = ["S1", "P1", "P2", "PA", "PB", "PC", "PD", "era_2022", "era_2022EE", "era_2023", "era_2023BPix", "era_2024"]
 DEV_TTALP = ["s2a", "s2b"]
@@ -608,7 +608,7 @@ def seg_rows_vs_diag(tag="s2a"):
 
 # ----------------------------------------------------------------------------- notebook 00: files of the study
 
-PR_BRANCH = "run3-miniaod-ntuples-pr"   # branch of the study that holds the files not yet on this one
+PR_BRANCH = "run3-miniaod-ntuples-pr"   # read with git show when a study file is missing from the working tree
 
 
 def study_file(rel):
