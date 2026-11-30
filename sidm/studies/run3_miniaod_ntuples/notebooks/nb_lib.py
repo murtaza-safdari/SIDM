@@ -359,7 +359,8 @@ def set_style():
 
 def labels(axes, data=False, com=13.6, fontsize=None):
     """CMS label on every panel of a finished figure, once, after every artist exists (as an_style.cms_sim_labels:
-    the canvas is drawn and the layout frozen first). data=True (or one flag per panel): data label, no luminosity."""
+    the canvas is drawn and the layout frozen first). data=True (or one flag per panel, True for
+    any panel holding data, alone or with simulation): "CMS Work in progress", no luminosity."""
     axes = list(np.ravel(np.asarray(axes, dtype=object)))
     flags = list(data) if isinstance(data, (list, tuple)) else [data] * len(axes)
     fig = axes[0].figure
@@ -369,7 +370,11 @@ def labels(axes, data=False, com=13.6, fontsize=None):
     if fig.get_layout_engine() is not None:
         fig.set_layout_engine("none")
     for ax, d in zip(axes, flags):
-        hep.cms.label(ax=ax, data=d, com=com, loc=0, fontsize=fontsize or ax.xaxis.label.get_fontsize())
+        fs = fontsize or ax.xaxis.label.get_fontsize()
+        if d:   # any panel holding data, alone or with simulation
+            hep.cms.label("Work in progress", ax=ax, data=True, com=com, loc=0, fontsize=fs)
+        else:
+            hep.cms.label(ax=ax, data=False, com=com, loc=0, fontsize=fs)
 
 
 def save(fig, name):
