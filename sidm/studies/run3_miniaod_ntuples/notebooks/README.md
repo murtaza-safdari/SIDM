@@ -17,13 +17,15 @@ the study. Notebooks 01 to 03 give the detail behind each step.
 
 ## Running
 
-On cmslpc, with the analysis environment and the repository root on the path:
+On cmslpc, with the analysis environment and the repository root on the path, a notebook is executed again with
 
     source /uscms_data/d3/murtazas/SIDM/sidm_venv/bin/activate
     export PYTHONPATH=<repository root>
     cd sidm/studies/run3_miniaod_ntuples/notebooks
-    python _build_NN_<name>_notebook.py        # writes NN_<name>.ipynb, unexecuted
     nice -n 19 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=sidm_venv NN_<name>.ipynb
+
+The scripts that write the notebooks, `_build_NN_<name>_notebook.py`, are kept on branch
+`run3-miniaod-ntuples-notebooks-dev`.
 
 `nb_lib.py` holds the shared reading, caching and plotting code. The decisions of cut `all` come from the fixed
 tools of `../frozen_test/tools/` (`g_vs_ref.load`, `g_vs_ref.decide`, `g2lib`), imported unchanged. Per-muon
