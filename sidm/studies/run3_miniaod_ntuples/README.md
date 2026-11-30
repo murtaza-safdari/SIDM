@@ -72,10 +72,11 @@ What is missing or not yet shown:
   345 in 45,201 events of 2022F (12% more) and 308 against 292 in 29,836 events of 2023D (5.5% more). Such a
   muon can pair with the PF muon into a fake lepton jet. What these muons do to the background yields has not
   been measured.
-- Not shown on any route yet, EXONanoAOD included: the search selection on Run 3 data (the processor on main has
-  no Run 3 golden JSON or luminosities), a replacement for the electron identification `MVANonIsoWPL` (Run 3
-  NanoAOD has WP80 and WP90 only), whether the trigger paths of the 2018 analysis suit 2022 to 2024, and a
-  production at scale (section 8).
+- Not shown on any route yet, EXONanoAOD included: the search selection on Run 3 data (the processor on main has no
+  Run 3 golden JSON or luminosities), a replacement for the electron identification `MVANonIsoWPL` (Run 3 NanoAOD
+  has WP80 and WP90 only), whether the trigger paths of the 2018 analysis suit 2022 to 2024, a Run 3 working point
+  for the b-jet cut of the two ttbar control regions (0.7100 is the tight DeepJet point of 2018), and a production
+  at scale (section 8).
 
 What the group has to decide is in section 7.
 
@@ -510,5 +511,8 @@ so the maker has to run on it under another process name.
 - Sustained read rates, CRAB, and a production at scale.
 - Whether the four trigger paths of the 2018 analysis are unprescaled and suitable in 2022 to 2024. The bits
   exist. This is independent of the route.
+- The b-jet cut of the two ttbar control regions (`ttjets_2j2btag`, `ttjets_4j2btag`) in Run 3. It reads
+  `Jet_btagDeepFlavB`, which Run 3 NanoAOD still writes for its PUPPI jets on both routes, next to PNet and UParT
+  scores; its threshold, 0.7100, is the tight working point of 2018. This is independent of the route.
 - The dimuon vertex tables: whether a reduced version can be built from MiniAOD (the DSA tracks are there with
   their covariance) was not tried.
