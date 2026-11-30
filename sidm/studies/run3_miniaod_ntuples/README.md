@@ -4,6 +4,73 @@ The Run 3 analysis reads EXONanoAOD, the EXO flavour of NanoAOD (`NANO:@EXO`). I
 central production does not follow the analysis timeline. This study asks whether ntuples that the processor can
 read can be made from standard MiniAOD instead. MiniAOD exists for all of 2022 to 2024, data and simulation.
 
+## At a glance
+
+**Short answer.** Yes: the ntuples the analysis needs can be made from standard MiniAOD, for every selection the
+analysis runs today, with the open points listed below. The job reads MiniAOD and nothing else, one MiniAOD file in
+and one ntuple out. AOD enters this study only as the yardstick: the EXONanoAOD and LLPNanoAOD made from AOD for the
+same events are what the new ntuples were compared with. Our own signal chain makes AODSIM on its way to MINIAODSIM,
+as every CMS chain does; only the MINIAODSIM has to be kept.
+
+```mermaid
+flowchart LR
+    AOD["AOD<br/>all tracks, with their hits"]
+    MINI["MiniAOD<br/>DSA tracks kept, their hits dropped<br/>all of 2022 to 2024"]
+    EXO["EXONanoAOD<br/>central production,<br/>behind the analysis timeline"]
+    OURS["MiniAOD-route ntuples<br/>standard NANO step<br/>plus the maker in cmssw/"]
+    PROC["SIDM processor<br/>same column names"]
+    AOD -->|central production| MINI
+    AOD -->|central EXO production| EXO
+    MINI -->|this study| OURS
+    EXO --> PROC
+    OURS --> PROC
+```
+
+| what the processor reads | on the MiniAOD route | how it was checked |
+|---|---|---|
+| PF muons, electrons, photons, jets, MET, trigger bits, MET-filter flags | the standard NanoAOD content, made from MiniAOD as for any NanoAOD | equal to the central NanoAODv15 of the same events except in 24 to 40 of 1,885 to 2,022 shared branches per file: mostly jet tagger scores, areas and masses of up to 5% of the jets, and a few generator-level branches; the release is newer (section 5) |
+| generator particles with their production vertices | written by the maker, as in EXONanoAOD | filled in every row of a signal sample; the 10, 50 and 90% quantiles of the displacement of the dark-photon muons are the same as from AOD (section 1) |
+| DSA muons: kinematic and quality columns | made from the DSA tracks, which MiniAOD keeps | identical to EXONanoAOD for all 24,659 DSA muons of two central 2024 samples, and the same against LLPNanoAOD in 2018 and 2022-23 (section 1) |
+| inputs of the cross-cleaning cut between DSA and PF muons (`nSegments`, `muonMatch1..5`, outer directions) | **rebuilt**: MiniAOD drops the hits that EXONanoAOD counts them from | the cut keeps or removes the same muons as with EXONanoAOD for 99.35 to 99.82% of the selected DSA muons; the event yields summed over the test files are the same, 118 and 37 (section 3); on 22,400 further signal events with the selection of main, 677 against 686 events in 4mu and 182 against 182 in 2mu2e |
+| dimuon vertex tables, muon-shower (MDS) cluster tables | **not made**: they need the tracker tracks (`generalTracks`) and the muon rec hits, which MiniAOD does not keep | no selection reads them; the vertex-fit study (`sidm/tools/lj_vertex_chi2.py`) does, and cannot run on these ntuples |
+
+What had to be done:
+
+1. A small CMSSW package of our own, [`cmssw/`](cmssw/README.md), run in the same job after the standard NANO
+   step. The EXO flavour of the NANO step stops at the first event on MiniAOD; with its three failing modules
+   removed it runs, but writes empty cross-cleaning columns and takes about 1 s per data event. The job with our
+   package takes 0.025 to 0.030 s per event on 2024 data (section 4).
+2. The inputs of the cross-cleaning cut, rebuilt from geometry (section 2, picture below). With AOD, the segments
+   a DSA muon shares with a PF muon are counted by comparing the hits of the two tracks. MiniAOD keeps the
+   segments of the PF muon but not the hits of the DSA track, so the DSA track is carried to each chamber where
+   the PF muon has a segment, and the segment counts as shared when the track passes within a window around it:
+   3 cm by 5 cm, widened for DSA muons below 20 GeV (the definition proposed here; one without the widening was
+   tested as well). The segment count of the DSA muon comes from its hit pattern, which MiniAOD keeps. The
+   definitions were fixed before the test files were opened.
+3. Three small changes to the processor, which any Run 3 ntuple needs, EXONanoAOD included: placeholder
+   luminosities, a guard for the PF-to-DSA match columns (`Muon_dsaMatch*`, absent from EXONanoAOD and from these
+   ntuples, read by no cut), and mass 0 for photons (Run 3 NanoAOD has no `Photon_mass`). They are not on main
+   yet.
+
+![Schematic of the cross-cleaning: with AOD the shared segments are counted hit by hit; with MiniAOD the DSA track is carried to each segment of the PF muon and compared with a window around it](cross_cleaning_cartoon.svg)
+
+What is missing or not yet shown:
+
+- The dimuon vertex tables and the muon-shower cluster tables (table above). Whether a reduced vertex table can
+  be made from the DSA tracks, which MiniAOD keeps with their covariance, was not tried.
+- On data, a few more DSA muons next to a PF muon survive the rebuilt cut than the AOD-level cut: 386 against
+  345 in 45,201 events of 2022F (12% more) and 308 against 292 in 29,836 events of 2023D (5.5% more). Such a
+  muon can pair with the PF muon into a fake lepton jet. What these muons do to the background yields has not
+  been measured.
+- Not shown on any route yet, EXONanoAOD included: the search selection on Run 3 data (the processor on main has
+  no Run 3 golden JSON or luminosities), a replacement for the electron identification `MVANonIsoWPL` (Run 3
+  NanoAOD has WP80 and WP90 only), whether the trigger paths of the 2018 analysis suit 2022 to 2024, and a
+  production at scale (section 8).
+
+What the group has to decide is in section 7.
+
+## In more detail
+
 **Outcome.** They can, for the selections the analysis runs today, with one group of columns rebuilt and tested.
 Two table groups of EXONanoAOD that no selection reads are not made (last but one bullet).
 
