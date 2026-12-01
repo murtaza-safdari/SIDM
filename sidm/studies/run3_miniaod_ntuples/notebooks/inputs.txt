@@ -73,6 +73,13 @@
       120870 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/era_2023BPix_g2.root
       117614 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/era_2023_g2.root
       117961 01,02     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/era_2024_g2.root
+        1431 06        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/P1_ref_cutflow.txt
+        1441 06        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/P2_ref_cutflow.txt
+        1441 06        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/PA_ref_cutflow.txt
+        1426 06        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/PB_ref_cutflow.txt
+        1422 06        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/PC_ref_cutflow.txt
+        1431 06        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/PD_ref_cutflow.txt
+        1441 06        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/S1_ref_cutflow.txt
        11542 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_G.coffea
        11542 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_G2.coffea
         1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TA1_G2_cutflow.txt
@@ -103,10 +110,11 @@
         1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_G_cutflow.txt
        12111 03        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_ref.coffea
         1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_ref_cutflow.txt
+        1441 06        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/era_2024_ref_cutflow.txt
      1081365 02        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/s2a_g2.root
       960061 02        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/s2b_g2.root
 # Outputs of probes/signal_columns/, kept only on the study's development branch (run3-miniaod-ntuples); copies:
-       20858 06        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/signal_columns/ceil6_2018_signal.json
-        1235 06        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/signal_columns/nseg_event_table.txt
         3828 06        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/signal_columns/asprod_vs_ref_S1dev.json
+       20858 06        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/signal_columns/ceil6_2018_signal.json
          263 06        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/signal_columns/nseg_as_produced_S1.txt
+        1235 06        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/signal_columns/nseg_event_table.txt

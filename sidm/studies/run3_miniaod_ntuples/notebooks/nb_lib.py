@@ -631,3 +631,62 @@ def probe_output(rel):
     branch: a copy of the committed file is read from PROBE_OUT (listed in inputs.txt)."""
     path = os.path.join(PROBE_OUT, rel)
     return open(path).read(), path
+
+
+# ----------------------------------------------------------------------------- one naming of the samples
+
+# tag -> (what it is). Signal points: channel, m(Bs), m(Zd), ctau. The 2024 signal points of the out-of-sample
+# chunks are a to h (the groups of frozen_test/out_of_sample/), with the two collimated test points named after
+# their test files; 2018 signal samples are R01 to R18 in the order of probes/signal_columns/.
+_SIG = lambda ch, mbs, mzd, ct: f"{ch}, m(Bs) = {mbs} GeV, m(Zd) = {mzd} GeV, cτ = {ct} mm"
+KEY = {
+    "S1": "2024 SIDM signal, " + _SIG("4mu", 200, 1.2, 4.8) + ", 300 events (development)",
+    "era_2024": "2024 SIDM signal, " + _SIG("4mu", 200, 1.2, 4.8) + ", 200 events, test file of the signal production (development)",
+    "P1": "2024 SIDM signal, " + _SIG("4mu", 1000, 0.25, 2.0) + ", file L000 (development)",
+    "P2": "2024 SIDM signal, " + _SIG("4mu", 1000, 1.2, 0.96) + ", file L000 (development)",
+    "PA": "2024 SIDM signal, " + _SIG("4mu", 1000, 0.25, 0.2) + ", file L000 (development)",
+    "PB": "2024 SIDM signal, " + _SIG("2mu2e", 1000, 0.25, 0.2) + ", file L000 (development)",
+    "PC": "2024 SIDM signal, " + _SIG("2mu2e", 1000, 0.25, 2.0) + ", file L000 (development)",
+    "PD": "2024 SIDM signal, " + _SIG("4mu", 500, 0.25, 4.0) + ", file L000 (development)",
+    "TP1": "2024 SIDM signal, " + _SIG("4mu", 1000, 1.2, 0.96) + ", file L001 (test)",
+    "TP2": "2024 SIDM signal, " + _SIG("4mu", 1000, 1.2, 0.96) + ", file L002 (test)",
+    "TA1": "2024 SIDM signal, " + _SIG("4mu", 1000, 0.25, 0.2) + ", file L001 (test)",
+    "TA2": "2024 SIDM signal, " + _SIG("4mu", 1000, 0.25, 0.2) + ", file L002 (test)",
+    "TB1": "2024 SIDM signal, " + _SIG("2mu2e", 1000, 0.25, 0.2) + ", file L001 (test)",
+    "s2a": "central TTALPto2Mu 2024, m(ALP) = 7 GeV, cτ = 100 mm, 3,973 events (development)",
+    "s2b": "central TTALPto2Mu 2024, m(ALP) = 7 GeV, cτ = 1000 mm, 4,178 events (development)",
+    "T1000": "central TTALPto2Mu 2024, m(ALP) = 7 GeV, cτ = 1000 mm, four other lumi sections (test)",
+    "Muon_2022D": "data, Muon Run2022D, one file pair (development)", "Muon0_2023C": "data, Muon0 Run2023C, one file pair (development)",
+    "Muon0_2024D": "data, Muon0 Run2024D, run 380624, lumi sections 616-617 (development)",
+    "T22F": "data, Muon Run2022F, one file (test)", "T23D": "data, Muon0 Run2023D, three files (test)",
+    "T24I": "data, Muon0 Run2024I, run 386604, lumi section 223 (test)",
+    "era_2022": "2022 SIDM signal, " + _SIG("4mu", 200, 1.2, 4.8) + ", 200 events (development)",
+    "era_2022EE": "2022EE SIDM signal, " + _SIG("4mu", 200, 1.2, 4.8) + ", 200 events (development)",
+    "era_2023": "2023 SIDM signal, " + _SIG("4mu", 200, 1.2, 4.8) + ", 200 events (development)",
+    "era_2023BPix": "2023BPix SIDM signal, " + _SIG("4mu", 200, 1.2, 4.8) + ", 200 events (development)",
+    "a": "2024 SIDM signal point " + _SIG("2mu2e", 1000, 0.25, 2.0), "b": "2024 SIDM signal point " + _SIG("2mu2e", 500, 1.2, 19),
+    "c": "2024 SIDM signal point " + _SIG("4mu", 1000, 0.25, 2.0), "d": "2024 SIDM signal point " + _SIG("4mu", 1000, 1.2, 0.96),
+    "e": "2024 SIDM signal point " + _SIG("4mu", 1000, 5.0, 40), "f": "2024 SIDM signal point " + _SIG("4mu", 200, 1.2, 48),
+    "g": "2024 SIDM signal point " + _SIG("4mu", 500, 0.25, 4.0), "h": "2024 SIDM signal point " + _SIG("4mu", 500, 5.0, 80),
+    "TA": "2024 SIDM signal point " + _SIG("4mu", 1000, 0.25, 0.2) + " (the point of TA1, TA2)",
+    "TB": "2024 SIDM signal point " + _SIG("2mu2e", 1000, 0.25, 0.2) + " (the point of TB1)",
+}
+# the 2024 sample names of the processor (selection_on_main/flags_2024_by_sample.txt) -> tag
+SAMPLE_TAG_2024 = {"2Mu2E_1000GeV_0p25GeV_0p2mm": "TB", "2Mu2E_1000GeV_0p25GeV_2p0mm": "a", "2Mu2E_500GeV_1p2GeV_19p0mm": "b",
+                   "4Mu_1000GeV_0p25GeV_0p2mm": "TA", "4Mu_1000GeV_0p25GeV_2p0mm": "c", "4Mu_1000GeV_1p2GeV_0p96mm": "d",
+                   "4Mu_1000GeV_5p0GeV_40p0mm": "e", "4Mu_200GeV_1p2GeV_48p0mm": "f", "4Mu_500GeV_0p25GeV_4p0mm": "g",
+                   "4Mu_500GeV_5p0GeV_80p0mm": "h"}
+
+
+def sample_2018(name):
+    """'4Mu_150_MDp-0p25_ctau-6p7' -> its description with units."""
+    mm = re.match(r"(4Mu|2Mu2e)_(\d+)_MDp-([\dp]+)_ctau-([\dp]+)", name)
+    ch = {"4Mu": "4mu", "2Mu2e": "2mu2e"}[mm.group(1)]
+    f = lambda s: s.replace("p", ".")
+    return "2018 SIDM signal, " + _SIG(ch, mm.group(2), f(mm.group(3)), f(mm.group(4)))
+
+
+def key_markdown(tags, descr=None):
+    """A markdown table 'tag | sample' for the tags given (descr: tag -> description, default KEY)."""
+    d = descr or KEY
+    return "| tag | sample |\n|---|---|\n" + "\n".join(f"| `{t}` | {d[t]} |" for t in tags)
