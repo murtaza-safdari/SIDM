@@ -154,6 +154,41 @@ LLPNanoAOD: `DSAMuon_muonMatch1..5`, their indices, `DSAMuon_nSegments`, and `ou
 tables). A *selected* DSA muon has pT > 10 GeV, abs(eta) < 2.4 and passes the displaced ID. A *good* PF muon is a
 loose PF muon with pT > 5 GeV, abs(eta) < 2.4 and more than three DT plus CSC hits, as in the processor.
 
+## Samples and MiniAOD versions
+
+Run 3 was tested on the newest central MiniAOD of each year from 2022 to 2024, which comes in two versions, and on
+the MiniAOD written by our own signal chain:
+
+- MiniAODv6 for 2024: the `MINIv6NANOv15` reprocessing of the data and the `RunIII2024Summer24MiniAODv6`
+  simulation (CMSSW_15_0_X).
+- MiniAODv4 for 2022 and 2023: the `22Sep2023` reprocessing of the data and the `Run3Summer22MiniAODv4`,
+  `Run3Summer22EEMiniAODv4`, `Run3Summer23MiniAODv4` and `Run3Summer23BPixMiniAODv4` simulation; every dataset of
+  these that the study read was made in CMSSW_13_0_13.
+- The MINIAODSIM of our signal chain, written in CMSSW_16_0_10 by the job that also writes its EXONanoAOD
+  ([`s4/`](s4/README.md)).
+
+Newest means as listed by DAS on 2026-12-01 for the `Muon` and `Muon0` data and for TTto2L2Nu and DYto2Mu
+simulation; in particular there is no v6 reprocessing of 2022 or 2023. A suffix such as `_v4` in `22Sep2023_v4` or
+`_v2` in `MINIv6NANOv15_v2` names the PromptReco version of the parent AOD, not a newer MiniAOD. Not read by this
+study: the `19Dec2023` re-reconstruction of 2022F and 2022G from RAW (CMSSW_13_0_17), and the 2025 and 2026 data,
+which have only PromptReco MiniAOD (CMSSW_15_0_X and 16_0_X) besides a special `TrkRadDamage` processing of 2025C.
+MiniAODv2 is the Ultra-Legacy MiniAOD of Run 2; it enters only through the 2018 cross-check. The ntuples of the
+study were made in CMSSW_16_0_10 ([`cmssw/`](cmssw/README.md)), whatever release wrote the MiniAOD. Releases are
+those DAS gives for each dataset.
+
+| samples (tags of [`frozen_test/`](frozen_test/README.md)) | MiniAOD (release) | reference, same events |
+|---|---|---|
+| 2024 data: `T24I` (run 386604, lumi section 223); `Muon0_2024D` (development) | `/Muon0/Run2024I-MINIv6NANOv15-v1/MINIAOD`, `/Muon0/Run2024D-MINIv6NANOv15-v1/MINIAOD` (CMSSW_15_0_2) | reference algorithm on `/Muon0/Run2024I-PromptReco-v1/AOD` and `/Muon0/Run2024D-2024CDEReprocessing-v1/AOD` |
+| 2024 simulation: TTALPto2Mu, m(ALP) 7 GeV, ctau 1000 mm (`T1000`; `s2b`, development) and 100 mm (`s2a`, development) | `RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2` (CMSSW_15_0_20) | reference algorithm on the parent AODSIM, `RunIII2024Summer24DRPremix-140X_mcRun3_2024_realistic_v26-v2` |
+| 2022 and 2023 data: `T22F`, `T23D`; `Muon_2022D`, `Muon0_2023C` (development) | `/Muon/Run2022F-22Sep2023-v2/MINIAOD`, `/Muon0/Run2023D-22Sep2023_v1-v1/MINIAOD`, `/Muon/Run2022D-22Sep2023-v1/MINIAOD`, `/Muon0/Run2023C-22Sep2023_v4-v1/MINIAOD` (CMSSW_13_0_13) | stored columns of the private 2022-23 LLPNanoAOD (`LLPnanoAODv1`, DBS phys03; [`probes/llpnano_2022_2023/`](probes/llpnano_2022_2023/README.md)) |
+| 2022 and 2023 simulation: one DYto2Mu file of each of the four MiniAODv4 campaigns | MiniAODv4 (CMSSW_13_0_13) | central NanoAODv15 of the same events, standard NanoAOD content only; no cross-cleaning reference (sections 5 and 8) |
+| our signal: `TP1`, `TP2`, `TA1`, `TA2`, `TB1` (test); `S1`, `P1`, `P2`, `PA` to `PD` and one 200-event file per era, `era_2022` to `era_2024` (development); the 52 condor chunks of `s4/` (read after the test) | MINIAODSIM of the chain (CMSSW_16_0_10) | EXONanoAOD of the same chain job, `nSegments` corrected (section 6) |
+| 2018 data: `DoubleMuon` 2018C | `/DoubleMuon/Run2018C-UL2018_MiniAODv2_GT36-v1/MINIAOD` (CMSSW_10_6_30) | the 2018 LLPNanoAOD data ntuples; inputs of the cross-cleaning only, no definition run ([`y2018/`](y2018/README.md)) |
+
+The probes read files of these versions only, apart from one 2024 PromptReco MiniAOD file (CMSSW_14_0_X) in
+`probes/miniaod_content/`; the dataset inventories of `probes/` work on DAS and DBS records. Each probe's README
+lists its inputs.
+
 ## 1. What MiniAOD keeps
 
 Measured on ten MiniAOD files, 2,000 events each: one of data and one of simulation for 2018, 2022 and 2023, three
