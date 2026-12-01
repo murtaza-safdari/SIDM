@@ -144,9 +144,9 @@ md(r"""## 3. Where the stored-match route fails
 The selected DSA muons split by what their displaced PAT muon is, from its type bits: none linked; standalone only;
 global and tracker; global but not tracker; tracker and standalone but not global. For each class, the agreement
 with the reference of the stored-match route (first version, orange) and of G with the scaled windows (red),
-simulation (left) and data (right), 95% intervals, classes with at least 20 muons. The number of muons of the class
-is written under each pair, and in brackets how many of them have no arbitrated segment match at all
-(`rb3_nSegments` = 0).
+simulation (left) and data (right), 95% intervals; a class with fewer than 20 muons shows only its count. The number
+of muons of the class is written under each pair, and in brackets how many of them have no arbitrated segment match
+at all (`rb3_nSegments` = 0).
 """),
 code(r"""def cls(d):
     t = d.dispMuType.values.astype(int); i = d.dispMuIdx.values
@@ -163,13 +163,14 @@ for ax, isdata in zip(axs, (False, True)):
         s = d[d.mtype == c]
         BYCLS[(isdata, c)] = (len(s), int((s.rb3_nSegments == 0).sum()), int((s.keep_ref == s.keep_rb3own).sum()), int((s.keep_ref == s.keep_G2).sum()))
         if len(s) < 20:
+            ax.text(i, 2, f"{len(s):,}", ha="center", va="bottom", fontsize=19)
             continue
         for v, off, col in (("rb3own", -0.15, "#ff7f0e"), ("G2", 0.15, "#d62728")):
             p, lo, hi = L.cp(int((s.keep_ref == s["keep_" + v]).sum()), len(s))
             ax.errorbar(i + off, 100 * p, yerr=[[100 * (p - lo)], [100 * (hi - p)]], fmt="o", ms=10, color=col)
-        ax.text(i, 61, f"{len(s):,}\n({BYCLS[(isdata, c)][1]:,})", ha="center", va="bottom", fontsize=19)
+        ax.text(i, 2, f"{len(s):,}\n({BYCLS[(isdata, c)][1]:,})", ha="center", va="bottom", fontsize=19)
     ax.set_xticks(range(len(CLS)), CLS, fontsize=19, rotation=25, ha="right")
-    ax.set_ylim(60, 101.5); ax.axhline(99, ls="--", color="green")
+    ax.set_xlim(-0.6, len(CLS) - 0.4); ax.set_ylim(0, 104); ax.axhline(99, ls="--", color="green")
     ax.text(0.98, 0.84, "data" if isdata else "simulation", transform=ax.transAxes, ha="right", fontsize=19)
 axs[0].set_ylabel("same decision as the reference [%]")
 L.opaque_legend(axs[1], handles=[Line2D([], [], marker="o", ls="", color="#ff7f0e", ms=10), Line2D([], [], marker="o", ls="", color="#d62728", ms=10),
@@ -182,11 +183,14 @@ for (isdata, c), (n, n0, kr, kg) in BYCLS.items():
     if n:
         print(f"{'data' if isdata else 'sim '} {c.replace(chr(10), ' '):28s} muons {n:7,}  no arbitrated segment {n0:7,}  stored matches {kr:7,} ({100*kr/n:6.2f}%)  G scaled {kg:7,} ({100*kg/n:6.2f}%)")
 """),
-md(r"""**What it shows.** The failures concentrate in one class. Every DSA muon whose displaced PAT muon is global but not a
-tracker muon has no arbitrated segment match at all (1,635 of 1,635 in simulation, 1,767 of 1,767 in data), so the
-route finds no shared segment and the duplicate survives: the route agrees with the reference for 77.7% of them in
-simulation and 24.5% in data, G for 99.5% and 99.3%. For global and tracker muons the route agrees for 94.8% in
-simulation and 99.7% in data; for standalone-only muons, whose segments the route reads directly, for 99.4% and 98.2%.
+md(r"""**What it shows.** In data the failures concentrate in one class. Every DSA muon whose displaced PAT muon is global
+but not a tracker muon has no arbitrated segment match at all (1,635 of 1,635 in simulation, 1,767 of 1,767 in data),
+so the route finds no shared segment and the duplicate survives: the route agrees with the reference for 77.7% of
+them in simulation and 24.5% in data, G for 99.5% and 99.3%. In data these muons make 1,334 of the route's 1,673
+disagreements. In simulation the route also disagrees for 1,153 of the 22,003 global and tracker muons (94.8%
+agreement), more disagreements than the 365 of the global-not-tracker class; in data it agrees for 99.7% of the
+global and tracker muons. For standalone-only muons, whose segments the route reads directly, it agrees for 99.4%
+(simulation) and 98.2% (data).
 
 ### How to read the next figure
 
@@ -365,10 +369,12 @@ need a change to that fixed tool.
 
 The displaced muon's stored segment matches are missing exactly where the cut needs them: a
 displaced PAT muon that is global but not a tracker muon carries no arbitrated segment match, so its DSA track shares
-no segment with the PF muon it duplicates and survives the cut. This one gap keeps the agreement below 99% on every
-sample and doubles the number of duplicates kept next to a PF muon on data. Where segment matches exist, the
-displaced muon's segments are not always those of the DSA track (example 2) and the route's own segment count can
-differ from the track's (example 5). Propagating the DSA track itself (G) needs only what MiniAOD keeps for every
+no segment with the PF muon it duplicates and survives the cut. In data this gap makes 1,334 of the route's 1,673
+disagreements, and the route keeps about twice as many DSA muons next to a good PF muon as the reference. In simulation the route also
+disagrees for 1,153 of the 22,003 global and tracker muons; where segment matches exist, the displaced muon's
+segments are not always those of the DSA track (example 2), and the route's own segment count can differ from the
+track's (example 5). The route agrees with the reference for less than 99% of the selected DSA muons on every
+sample. Propagating the DSA track itself (G) needs only what MiniAOD keeps for every
 DSA track, its parameters and hit pattern, and the PF muons' segment matches; with the scaled windows it agrees with
 the reference for 99.06 to 99.82% of the selected DSA muons of every test sample.
 
@@ -381,6 +387,7 @@ the reference for 99.06 to 99.82% of the selected DSA muons of every test sample
 - S1: the first version of the stored-match route gives the round-1 number, 640 of 674 (`compare_round1.txt` of the
   prototype, copied to `proto_work/c1/`).
 - The code excerpts come from files whose md5 equals the diagnostic build's (`frozen_test/build/build_snapshot_diag.txt`).
+- The numbers in the text of sections 3, 5 and 7 equal those computed in the cells above.
 """),
 code(r"""import hashlib
 snap = {l.split()[2]: l.split()[0] for l in open(os.path.join(L.FROZEN, "build", "build_snapshot_diag.txt")) if re.match(r"^[0-9a-f]{32} ", l)}
@@ -413,6 +420,21 @@ s1own = (int((S1.keep_ref & S1.keep_rb3own).sum()), int((S1.keep_ref & ~S1.keep_
 assert (len(S1), *s1own) == (n1, pp, pf, fp, ff) == (674, 175, 12, 22, 465), (len(S1), s1own)
 assert pp + ff == 640 and mm.group(6) == "94.96"
 print("S1, stored matches in their first version: 640 of 674, the 2x2 table of compare_round1.txt (175, 12, 22, 465)")
+gnt_s, gnt_d = BYCLS[(False, "global, not tracker")], BYCLS[(True, "global, not tracker")]
+gt_s, gt_d = BYCLS[(False, "global + tracker")], BYCLS[(True, "global + tracker")]
+sa_s, sa_d = BYCLS[(False, "standalone only")], BYCLS[(True, "standalone only")]
+ndis = lambda isdata: sum(n - kr for (dd, c), (n, n0, kr, kg) in BYCLS.items() if dd == isdata)
+assert (gnt_s[0], gnt_s[1], gnt_d[0], gnt_d[1]) == (1635, 1635, 1767, 1767)
+assert (gnt_d[0] - gnt_d[2], ndis(True), gt_s[0] - gt_s[2], gt_s[0], gnt_s[0] - gnt_s[2]) == (1334, 1673, 1153, 22003, 365)
+assert [round(100 * x[2] / x[0], 1) for x in (gnt_s, gnt_d, gt_s, gt_d, sa_s, sa_d)] == [77.7, 24.5, 94.8, 99.7, 99.4, 98.2]
+assert [round(100 * x[3] / x[0], 1) for x in (gnt_s, gnt_d)] == [99.5, 99.3]
+assert [RAT[(t, "rb3own")][:2] for t in ("T22F", "T23D", "T24I")] == [(759, 345), (668, 292), (162, 62)]
+assert [round(RAT[(t, "rb3own")][2], 2) for t in ("T22F", "T23D", "T24I")] == [2.20, 2.29, 2.61]
+dev = [RAT[(t, "rb3own")][2] for t in ("Muon_2022D", "Muon0_2023C", "Muon0_2024D")]
+g2r = [RAT[(t, "G2")][2] for t in DT]
+assert (round(min(dev), 2), round(max(dev), 2), round(min(g2r), 2), round(max(g2r), 2)) == (1.73, 2.03, 1.05, 1.12)
+assert all(k / n < 0.99 for (name, v), (k, n, *_) in AG.items() if v in ("rb3own", "rb3"))
+print("the numbers in the text of sections 3, 5 and 7: as computed in the cells above")
 print("all checks passed")
 """),
 ]
