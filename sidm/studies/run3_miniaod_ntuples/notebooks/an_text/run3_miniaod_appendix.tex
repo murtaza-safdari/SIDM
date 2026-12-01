@@ -76,16 +76,16 @@ Nothing failed, and the rule fixed beforehand to choose between the two definiti
 Why the ratio is higher in 2022F than in 2023D was not established.
 In 2022F the AOD-level inputs remove 76 selected DSA muons that the rebuilt inputs keep, and the rebuilt inputs remove 14 that the AOD-level inputs keep; of the net 62 additional DSA muons kept, a net 41 have a good PF muon within $\Delta R < 0.4$.
 Substituting the AOD-level values one at a time recovers the AOD-level decision for 36 of the 76 only with the AOD-level $N_{\mathrm{match}}$, for 25 only with the AOD-level outer directions and for 15 with either; in all of the 25 the removing PF muon has $\pt < \SI{10}{\GeV}$.
-For good PF muons the two outer directions differ by a median of 0.060 at 5 to \SI{10}{\GeV} and of 0.009 above \SI{10}{\GeV} (30\,740 and 107\,206 good PF muons in four 2022 and 2023 data samples, Fig.~\ref{fig:run3_miniaod_pf_direction}).
+For good PF muons the two outer directions differ by a median of 0.060 at 5 to \SI{10}{\GeV} and of 0.009 above \SI{10}{\GeV} (30\,740 and 107\,206 good PF muons in four 2022 and 2023 data samples, Fig.~\ref{fig:run3_miniaod_pf_direction}), and by more than 0.1, the value of the requirement on $\Delta R_{\mathrm{outer}}$, for 24\% of them at 5 to \SI{10}{\GeV} and for 0.5\% above \SI{10}{\GeV}.
 Figure~\ref{fig:run3_miniaod_data_difference} shows the kept DSA muons in the variables of the cross-cleaning.
 The effect of the additional DSA muons on the background yields was not measured; it needs background simulation through both routes.
 
 % README.md sections 6 and 7 (remaking the signal with MINIAODSIM kept is a decision for the group);
 % selection_on_main/README.md (condor chunks: 686 / 679 / 677 in 4mu, 182 in 2mu2e).
-The signal samples (Section~\ref{subsec:app_signal_validation}) are EXONanoAOD made in the production job from its own AODSIM, so their cross-cleaning uses AOD-level inputs, with $N_{\mathrm{segments}}^{\mathrm{DSA}}$ from Eq.~\ref{eq:run3_nseg_recovery}.
+The signal samples (Sec.~\ref{subsec:app_signal_validation}) are EXONanoAOD made in the production job from its own AODSIM, so their cross-cleaning uses AOD-level inputs, with $N_{\mathrm{segments}}^{\mathrm{DSA}}$ from Eq.~\ref{eq:run3_nseg_recovery}.
 The MiniAOD-based data and backgrounds therefore use different inputs from the signal.
 The background is estimated from data control regions, so the signal efficiency has to correspond to the cross-cleaning of the data.
-With the inputs the data have, the 4$\mu$ signal yield of the current selection on the 22\,400 further events is lower by 9 of 686 events (1.3\%), 677, and the 2$\mu$2e yield is unchanged at 182.
+With the inputs the data have, the 4$\mu$ signal yield of the current selection on the 22\,400 further events is 677 instead of 686 events (1.3\% lower), and the 2$\mu$2e yield is unchanged at 182.
 This is the size of the mismatch unless the signal is remade with its MiniAOD kept.
 
 % The stored-matches approach, in the version first built: notebooks/08_stored_segment_matches.ipynb of the branch
@@ -93,14 +93,15 @@ This is the size of the mismatch unless the signal is remade with its MiniAOD ke
 % 280/326; out of sample 23,727/24,813; section 3: by type of the displaced PAT muon, all samples of the study;
 % section 5: kept near a good PF muon 759/345, 668/292, 162/62).
 % README.md At a glance (tables not made) and section 8 (not established; the dimuon vertex tables: a reduced
-% version from MiniAOD was not tried).
+% version from MiniAOD was not tried). The label subsubsec:cosmic_veto is defined in the vertex section of the note,
+% which is merged before this text.
 % Cost, left out of the text: the job takes 0.025 to 0.030 s per event of 2024 data and writes 2.4 kB per event of
 % data (README.md section 4).
 Taking $N_{\mathrm{match}}$ instead from the stored segment matches of the displaced PAT muon, which needs no propagation, agrees with the AOD-level decision for 1\,395 of 1\,547 selected DSA muons (90.2\%) in the five signal test files and for 23\,727 of 24\,813 (95.6\%) in the further signal events, and keeps 1\,589 DSA muons next to a good PF muon in the three data test samples, against 699 with AOD-level inputs.
 A displaced PAT muon that is global but not a tracker muon has no stored segment match, so the DSA muon linked to it shares no segment with the PF muon it duplicates and is kept; in the data samples of the study such muons make 1\,334 of the 1\,673 disagreements.
 This approach is not used.
 The job does not write the dimuon vertex tables and the muon-shower cluster tables of EXONanoAOD, whose producers, as written, read the tracker tracks and the muon hits that MiniAOD does not keep; a vertex fit of the DSA tracks, which MiniAOD keeps with their covariance matrices, was not tried.
-No selection of this analysis reads these tables, but the study of the dimuon vertex fit does and cannot be run on these ntuples.
+No selection of this analysis reads these tables, but the study of the dimuon vertex fit (Sec.~\ref{subsubsec:cosmic_veto}) does and cannot be run on these ntuples.
 Not tested: the cross-cleaning of simulated backgrounds against AOD-level inputs, the analysis code on Run~3 data, the 2025 and 2026 data, the rebuilt cross-cleaning on UL18 MiniAOD, and a production at scale.
 
 % README.md section 3 (samples and references; results); frozen_test/out_of_sample/report_oos_pooled.txt (POOLED,
@@ -131,7 +132,7 @@ Data 2023D, 29\,836 (private ntuples from AOD) & 20\,361 of 20\,405 (99.78\%) & 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/run3_miniaod_data_difference.pdf}
-\caption{Selected DSA muons kept by the DSA-to-PF cross-cleaning within $\Delta R < 0.4$ of a good PF muon in the three data test samples together, with AOD-level inputs (699) and with rebuilt inputs (759): $\Delta R_{\mathrm{outer}}(\mathrm{DSA},\mathrm{PF})$ (left) and $N_{\mathrm{match}}/N_{\mathrm{segments}}^{\mathrm{DSA}}$ (right) with respect to the nearest good PF muon, each from the inputs of the same definition. The dashed lines mark the requirements of Table~\ref{table:pf_dsa_matching}.}
+\caption{Selected DSA muons kept by the DSA-to-PF cross-cleaning within $\Delta R < 0.4$ of a good PF muon in the three data test samples together, with AOD-level inputs (699) and with rebuilt inputs (759): $\Delta R_{\mathrm{outer}}(\mathrm{DSA},\mathrm{PF})$ (left) and $N_{\mathrm{match}}/N_{\mathrm{segments}}^{\mathrm{DSA}}$ (right) with respect to the nearest good PF muon, each from the inputs of the same definition. For 15 muons with either set of inputs the nearest good PF muon is not among the five PF muons the cut compares; they enter the right panel with $N_{\mathrm{match}} = 0$. The dashed lines mark the requirements of Table~\ref{table:pf_dsa_matching}.}
 \label{fig:run3_miniaod_data_difference}
 \end{figure}
 
