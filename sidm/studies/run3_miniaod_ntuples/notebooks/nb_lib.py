@@ -78,9 +78,11 @@ def tools():
 
 
 def ref_args(tag):
-    """Reference line of a sample: the last line of frozen_test/samples/refs.txt for the tag (as in g2_report.py),
-    with <PROTO_WORK> replaced by the development area."""
-    lines = [l.split() for l in open(os.path.join(FROZEN, "samples", "refs.txt")) if l.split() and l.split()[0] == tag]
+    """Reference line of a sample: the last line of frozen_test/samples/refs.txt for the tag (as in g2_report.py), or of
+    frozen_test/out_of_sample/oos_refs.txt for the out-of-sample chunks (tags O...), with <PROTO_WORK> replaced by the
+    development area."""
+    rf = os.path.join(FROZEN, "out_of_sample", "oos_refs.txt") if tag.startswith("O") else os.path.join(FROZEN, "samples", "refs.txt")
+    lines = [l.split() for l in open(rf) if l.split() and l.split()[0] == tag]
     if not lines:
         raise KeyError(tag)
     toks = [t.replace("<PROTO_WORK>", PROTO_WORK) for t in lines[-1][1:]]
@@ -690,3 +692,85 @@ def key_markdown(tags, descr=None):
     """A markdown table 'tag | sample' for the tags given (descr: tag -> description, default KEY)."""
     d = descr or KEY
     return "| tag | sample |\n|---|---|\n" + "\n".join(f"| `{t}` | {d[t]} |" for t in tags)
+
+
+# ----------------------------------------------------------------------------- notebook 08: the displaced muon's segment matches
+
+OOS_TAGS = [l.split()[0] for l in open(os.path.join(FROZEN, "out_of_sample", "oos_refs.txt")) if l.strip()]
+SEGMATCH_COLS = ["dispMuIdx", "dispMuType", "cls", "rb3_nSegments", "G_nSegments", "rb_outerEta", "rb_outerPhi"]
+
+
+def build_segmatch(tag):
+    """One row per selected DSA muon (reference side, kinematics within 1e-3 of the rebuilt side, as in g2_report.py)
+    with the decisions of cut all for the reference, the fixed windows G (diagnostic file), the scaled windows (g2 file)
+    and the route through the displaced PAT muon's stored segment matches: the match columns rb3_muonMatch1..5(idx) of
+    the diagnostic file put in place of G's, everything else as in G (nSegments from the hit pattern, G's outer
+    directions); variant rb3own: the route's own segment count rb3_nSegments and its outer positions rb_outerEta/Phi
+    (DSA) and Muon_rbOuterEta/Phi (PF), as the first version of the route. The decisions are those of g_vs_ref.decide,
+    unchanged; only the input columns are swapped."""
+    gv, _ = tools()
+    a = ref_args(tag)
+    R = gv.load(a["ref"], a["dsa_table"], a["prefix"], a["mu_table"], a["mu_outer"], a["nseg_ceil6"])
+    dfile = [f"{G5_OUT}/{tag}_diag.root"]
+    G = gv.load(dfile, "DSAMuon", "G_", "Muon", ("gOuterEta", "gOuterPhi"))
+    X = uproot.open(dfile[0])["Events"].arrays([f"DSAMuon_{c}" for c in SEGMATCH_COLS] + ["Muon_rbOuterEta", "Muon_rbOuterPhi"]
+                                                + [f"DSAMuon_rb3_muonMatch{k}{s_}" for k in range(1, 6) for s_ in ("", "idx")])
+    G2 = gv.load([g2_file(tag)], "DSAMuon", "G2_", "Muon", ("g2OuterEta", "g2OuterPhi"))
+    RB = G
+    for k in range(1, 6):
+        for s_ in ("", "idx"):
+            RB = ak.with_field(RB, X[f"DSAMuon_rb3_muonMatch{k}{s_}"], f"DSAMuon_muonMatch{k}{s_}")
+    RO = ak.with_field(RB, ak.values_astype(X.DSAMuon_rb3_nSegments, np.float32), "DSAMuon_nSegments")
+    RO = ak.with_field(RO, X.DSAMuon_rb_outerEta, "DSAMuon_outerEta")
+    RO = ak.with_field(RO, X.DSAMuon_rb_outerPhi, "DSAMuon_outerPhi")
+    RO = ak.with_field(RO, X.Muon_rbOuterEta, "Muon_outerEta")
+    RO = ak.with_field(RO, X.Muon_rbOuterPhi, "Muon_outerPhi")
+    # join reference, diagnostic file and g2 file on the event keys
+    kR, kG, k2 = gv.keyrec(R), gv.keyrec(G), gv.keyrec(G2)
+    common = np.intersect1d(np.intersect1d(kR, kG), k2)
+    iR = np.searchsorted(np.sort(kR), common); iR = np.argsort(kR)[iR]
+    iG = np.argsort(kG)[np.searchsorted(np.sort(kG), common)]
+    i2 = np.argsort(k2)[np.searchsorted(np.sort(k2), common)]
+    R, G, RB, RO, X, G2 = R[iR], G[iG], RB[iG], RO[iG], X[iG], G2[i2]
+    same = ak.to_numpy((ak.num(R.DSAMuon_pt) == ak.num(G.DSAMuon_pt)) & (ak.num(G2.DSAMuon_pt) == ak.num(G.DSAMuon_pt)))
+    R, G, RB, RO, X, G2 = R[same], G[same], RB[same], RO[same], X[same], G2[same]
+    close = ((abs(R.DSAMuon_pt - G.DSAMuon_pt) <= 1e-3 * abs(R.DSAMuon_pt)) & (abs(R.DSAMuon_eta - G.DSAMuon_eta) < 1e-3)
+             & (abs(gv.dphi(R.DSAMuon_phi, G.DSAMuon_phi)) < 1e-3))
+    d = {k: gv.decide(v) for k, v in (("ref", R), ("G", G), ("G2", G2), ("rb3", RB), ("rb3own", RO))}
+    base = d["ref"]["sel"] & d["G"]["sel"] & close
+    fl = lambda x: ak.to_numpy(ak.flatten(x[base]))
+    bc = lambda x: ak.broadcast_arrays(x, R.DSAMuon_pt)[0]
+    good = ((R.Muon_looseId > 0) & (R.Muon_pt > 5) & (abs(R.Muon_eta) < 2.4) & (R.Muon_trkNumDTHits + R.Muon_trkNumCSCHits > 3))
+    pm = ak.cartesian({"d": ak.zip({"eta": R.DSAMuon_eta, "phi": R.DSAMuon_phi}),
+                       "m": ak.zip({"eta": R.Muon_eta, "phi": R.Muon_phi, "good": good})}, nested=True)
+    drm = np.sqrt((pm.d.eta - pm.m.eta) ** 2 + gv.dphi(pm.d.phi, pm.m.phi) ** 2)
+    selr = d["ref"]["sel"]
+    pd_ = ak.cartesian({"a": ak.zip({"eta": R.DSAMuon_eta, "phi": R.DSAMuon_phi}),
+                        "b": ak.zip({"eta": R.DSAMuon_eta, "phi": R.DSAMuon_phi, "sel": selr, "i": ak.local_index(R.DSAMuon_pt)})}, nested=True)
+    drd = np.sqrt((pd_.a.eta - pd_.b.eta) ** 2 + gv.dphi(pd_.a.phi, pd_.b.phi) ** 2)
+    other = pd_.b.sel & (pd_.b.i != ak.local_index(R.DSAMuon_pt))
+    out = {"tag": tag, "run": fl(bc(R.run)), "lumi": fl(bc(R.luminosityBlock)), "event": fl(bc(R.event)),
+           "idx": fl(ak.local_index(R.DSAMuon_pt)), "pt": fl(R.DSAMuon_pt), "eta": fl(R.DSAMuon_eta), "phi": fl(R.DSAMuon_phi),
+           "dr_pf": fl(ak.fill_none(ak.min(ak.where(pm.m.good, drm, np.inf), axis=2), np.inf)).astype(float),
+           "dr_pf_any": fl(ak.fill_none(ak.min(drm, axis=2), np.inf)).astype(float),
+           "dr_dsa": fl(ak.fill_none(ak.min(ak.where(other, drd, np.inf), axis=2), np.inf)).astype(float)}
+    for k in d:
+        out["keep_" + k] = fl(d[k]["keep_nv"]); out["near_" + k] = fl(d[k]["near_nv"])
+    for c in SEGMATCH_COLS:
+        out[c] = fl(X["DSAMuon_" + c])
+    for k in range(1, 6):
+        for nm, rec in (("ref", R), ("G", G), ("G2", G2), ("rb3", RB)):
+            out[f"m{k}_{nm}"] = fl(rec[f"DSAMuon_muonMatch{k}"]); out[f"m{k}idx_{nm}"] = fl(rec[f"DSAMuon_muonMatch{k}idx"])
+    out["nseg_ref"] = fl(R.DSAMuon_nSegments)
+    df = pd.DataFrame(out)
+    if tag not in DATA_TAGS:
+        a2 = ref_args(tag)
+        Xg = ak.concatenate([uproot.open(f)["Events"].arrays(GEN) for f in a2["ref"]])
+        kx = gv.keyrec(ak.concatenate([uproot.open(f)["Events"].arrays(["run", "luminosityBlock", "event"]) for f in a2["ref"]]))
+        ix = np.argsort(kx)[np.searchsorted(np.sort(kx), gv.keyrec(R))]
+        df["lxy"] = _gen_lxy(R, Xg[ix], base)
+    return df
+
+
+def segmatch(tag, rebuild=False):
+    return cached(f"{tag}_segmatch", lambda: build_segmatch(tag), rebuild)
