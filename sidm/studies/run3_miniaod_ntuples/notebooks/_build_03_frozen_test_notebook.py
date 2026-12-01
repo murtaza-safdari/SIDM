@@ -248,7 +248,7 @@ h = [Line2D([], [], marker="o", ls="", color=L.COLORS["G"], ms=10, label="fixed 
      Line2D([], [], ls="--", color="green", label="pass line"), Line2D([], [], ls=":", color="red", label="fail line"),
      Line2D([], [], marker="s", ls="", color="black", ms=9, label="G4: 2mu2e channel")]
 fig.legend(handles=h, loc="outside lower center", ncols=4, fontsize=17)
-L.labels(axs.ravel(), data=True)   # simulation and data columns in every panel
+L.labels(axs.ravel(), data=[True, True, False, False, True, False])   # G3d and G4 panels hold simulation only
 L.save(fig, "nb03_scorecard")
 plt.show()
 print(f"{'sample':7s} {'def':3s} | agreement | G3a | G3b | G3f")
@@ -323,14 +323,16 @@ for var, lab, edges, logx in VARS:
         ax.axhline(99, ls="--", color="gray")
         if logx:
             ax.set_xscale("log"); L.log_minor(ax, "x")
+        if var == "pt":
+            ax.set_xticks([20, 50, 100, 200, 500], ["20", "50", "100", "200", "500"])
         ax.set_xlabel(lab, fontsize=20)
-        pass
         ax.text(0.04, 0.05, name, transform=ax.transAxes, fontsize=19, va="bottom")
     axs[0].set_ylim(min(90, np.floor(lowest) - 1), 100.8)   # no interval cut by the axis
     print(f"{var}: lowest lower edge of an interval {lowest:.2f}%")
     axs[0].set_ylabel("agreement with the reference [%]")
     h_, l_ = axs[0].get_legend_handles_labels()
-    fig.legend(h_, l_, loc="outside lower center", ncols=2, fontsize=19)
+    h_.append(Line2D([], [], ls="--", color="gray")); l_.append("99%: the agreement requirement of the test")
+    fig.legend(h_, l_, loc="outside lower center", ncols=3, fontsize=19)
     L.labels(axs, data=[g[2] for g in groups], fontsize=20)
     L.save(fig, f"nb03_agreement_vs_{var}")
     plt.show()
@@ -395,8 +397,8 @@ axs[0].set_ylabel("discordant selected DSA muons")
 axs[0].set_ylim(0, 120)
 from matplotlib.patches import Patch
 h_, l_ = axs[1].get_legend_handles_labels()
-h_ += [Patch(facecolor="white", edgecolor="black", hatch="//"), Patch(facecolor="gray", edgecolor="gray")]
-l_ += ["hatched: fixed windows", "filled: scaled windows"]
+h_ += [Patch(facecolor="white", edgecolor="black", hatch="///"), Patch(facecolor="white", edgecolor="black", lw=2)]
+l_ += ["hatched bar: fixed windows", "plain bar: scaled windows"]
 axs[1].legend(h_, l_, loc="center right", fontsize=16, title="restored by the reference's", title_fontsize=16)
 L.labels(axs, data=True)   # T1000 is simulation, the other three data
 L.save(fig, "nb03_discordant_causes")
@@ -433,7 +435,8 @@ for ax, (var, lab, e, logx) in zip(axs, [("pt", "pT of the DSA muon [GeV]", np.g
     ax.hist(d, e, weights=np.full(len(d), 1 / len(d)), histtype="step", lw=2.5, color=L.COLORS["G2"], label=f"discordant ({len(d)})")
     ax.set_xscale("log"); L.log_minor(ax, "x")
     ax.set_xlabel(lab, fontsize=20)
-    ax.legend(loc="upper right", fontsize=17)
+    ax.set_ylim(0, ax.get_ylim()[1] * 1.35)
+    L.opaque_legend(ax, loc="upper right", fontsize=17)
 axs[0].set_ylabel("fraction of muons")
 L.labels(axs, data=[True, True, False], fontsize=20)   # Lxy: simulation only
 L.save(fig, "nb03_discordant_kinematics")
@@ -487,7 +490,7 @@ a2.axvline(0.4, ls=":", color="gray")
 a2.set_xscale("log"); a2.set_yscale("log"); L.log_minor(a2); L.log_minor(a2, "x")
 a2.set_xlabel("dR to the nearest good PF muon"); a2.set_ylabel("kept selected DSA muons")
 h = [Line2D([], [], color="black", lw=2, label="reference"), Line2D([], [], color=L.COLORS["G2"], lw=2, label="scaled windows"),
-     Line2D([], [], color=L.COLORS["G"], lw=2, ls="--", label="fixed windows")]
+     Line2D([], [], color=L.COLORS["G"], lw=2, ls="--", label="fixed windows"), Line2D([], [], color="gray", ls=":", label="dR = 0.4 (near)")]
 a2.legend(handles=h, loc="upper left", fontsize=16, title="2022F, 2023D and 2024I\n(one curve each)", title_fontsize=15)
 L.labels([a1, a2], data=True)
 L.save(fig, "nb03_data_kept_near")
@@ -587,6 +590,7 @@ def summed(name, d, ch, axis=None):
         h = h.project(axis)
     return h
 
+RATIOS = {}
 PANELS = [("muon_n", None, "number of PF muons"), ("muon_pt", None, "PF muon pT [GeV]"),
           ("mu_lj_pfN_dsaN", "mu_lj_pfN", "PF muons per muon-type lepton jet"), ("mu_lj_pfN_dsaN", "mu_lj_dsaN", "DSA muons per muon-type lepton jet")]
 fig = plt.figure(figsize=(16, 14), layout="constrained")
@@ -598,14 +602,28 @@ for k, (name, axis, lab) in enumerate(PANELS):
     ax = fig.add_subplot(gs[r0, k % 2]); axr = fig.add_subplot(gs[r0 + 1, k % 2], sharex=ax)
     href = summed(name, "ref", "4mu", axis)
     edges = href.axes[0].edges
-    norm_ = href.values().sum()
-    vr = href.values() / norm_
+    vals = {d: summed(name, d, "4mu", axis).values() for d in ("ref", "G", "G2")}
+    if name == "muon_pt":   # 5 GeV bins hold single muons: merge into wider bins before any ratio
+        new = np.array([0, 25, 50, 75, 100, 150, 200, 300, 500])
+        idx = np.digitize(0.5 * (edges[1:] + edges[:-1]), new) - 1
+        vals = {d: np.bincount(idx, weights=v, minlength=len(new) - 1)[:len(new) - 1] for d, v in vals.items()}
+        edges = new
+    norm_ = vals["ref"].sum()
+    vr = vals["ref"] / norm_
     ax.stairs(vr, edges, fill=True, color="#cccccc", label="reference")
-    for x, sty in (("G", "--"), ("G2", "-")):
-        v = summed(name, x, "4mu", axis).values() / norm_
+    cen = 0.5 * (edges[1:] + edges[:-1])
+    for x, sty, sh in (("G", "--", -0.15), ("G2", "-", 0.15)):
+        v = vals[x] / norm_
         ax.stairs(v, edges, color=L.COLORS[x], lw=2, ls=sty, label=L.DEFS[x])
-        with np.errstate(divide="ignore", invalid="ignore"):
-            axr.stairs(np.where(vr > 0, v / vr, np.nan), edges, color=L.COLORS[x], lw=2, ls=sty)
+        filled = vr > 0   # no ratio where the reference bin is empty
+        rat = np.where(filled, v / np.where(filled, vr, 1), np.nan)
+        xs_ = cen + sh * (edges[1:] - edges[:-1])
+        inside = filled & (rat >= 0.8) & (rat <= 1.2)
+        axr.plot(xs_[inside], rat[inside], "o", color=L.COLORS[x], ms=7)
+        for lim, mk in ((1.2, "^"), (0.8, "v")):   # outside the range: an arrow marker at the edge
+            out = filled & ((rat > 1.2) if lim > 1 else (rat < 0.8))
+            axr.plot(xs_[out], np.full(out.sum(), lim - 0.02 if lim > 1 else lim + 0.02), mk, color=L.COLORS[x], ms=10)
+        RATIOS[(name, axis, x)] = rat
     nz = np.flatnonzero(vr > 0)
     ax.set_xlim(edges[0], edges[min(nz[-1] + 2, len(edges) - 1)] if len(nz) else edges[-1])
     ax.set_ylim(0, vr.max() * 1.45)
@@ -619,6 +637,9 @@ for k, (name, axis, lab) in enumerate(PANELS):
 L.labels(axes, data=False, fontsize=18)
 L.save(fig, "nb03_processor_histograms_4mu")
 plt.show()
+for (name, axis, x), rat in RATIOS.items():
+    out = np.isfinite(rat) & ((rat < 0.8) | (rat > 1.2))
+    print(f"{axis or name}, {L.DEFS[x]}: ratio in {int(np.isfinite(rat).sum())} filled bins, between {np.nanmin(rat):.3f} and {np.nanmax(rat):.3f}; outside 0.8-1.2: {int(out.sum())}")
 """),
 md(r"""**What the figure shows.** The distributions of the three runs agree within the one-event differences of the
 cutflow: on two of the five files (`TP1`, `TB1`) all 22 histograms are identical in the three runs (printout); on `TA1` and `TP2`

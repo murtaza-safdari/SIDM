@@ -6,6 +6,13 @@ import os
 import nbformat as nbf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+import json, sys
+sys.path.insert(0, HERE)
+import nb_lib as KL   # the sample key
+_names18 = [s for s in json.loads(KL.probe_output("signal_columns/ceil6_2018_signal.json")[0]) if s != "TOTAL"]
+KEY_2018 = KL.key_markdown([f"R{i + 1:02d}" for i in range(len(_names18))],
+                           {f"R{i + 1:02d}": KL.sample_2018(s) for i, s in enumerate(_names18)})
+FILE_TAGS = ["P1", "P2", "PA", "PB", "PC", "PD", "S1", "era_2024"]
 md = nbf.v4.new_markdown_cell
 code = nbf.v4.new_code_cell
 
@@ -140,6 +147,7 @@ a1.bar(xs, [r[1] for r in RES], color=["#d62728", "#bdbdbd", "#2ca02c", "#bdbdbd
 for x, r in zip(xs, RES):
     a1.text(x, r[1] + 8, str(r[1]), ha="center", fontsize=15)
 a1.axhline(COL["selected"], ls="--", color="gray")
+a1.text(5.4, COL["selected"] + 10, f"all {COL['selected']} selected", ha="right", va="bottom", fontsize=14, color="gray")
 a1.set_ylabel("selected muons, nSegments as reference"); a1.set_ylim(0, 760)
 a2.bar(xs, [r[2] for r in RES], color="#08519c", label="reference removes, variant keeps")
 a2.bar(xs, [r[3] for r in RES], bottom=[r[2] for r in RES], color="#9ecae1", label="reference keeps, variant removes")
@@ -174,7 +182,9 @@ study; a copy of it is read here (`inputs.txt`).
 
 Per sample, the number of selected DSA muons whose cut decision changes when the stored count is replaced by
 twice the DT count (the central error, red), by the DT count alone (grey) or by the correction (green); no eta-phi
-veto. Logarithmic axis; a sample with no change is drawn at the bottom.
+veto. Logarithmic axis; a sample with no change has no bar and is marked "0". The samples are tagged R01 to R18:
+
+""" + KEY_2018 + r"""
 """),
 code(r"""txt, SRC2018 = L.probe_output("signal_columns/ceil6_2018_signal.json")
 print("read from:", SRC2018)
@@ -187,11 +197,15 @@ xs = np.arange(len(SAMP))
 for off, key, col, lab in ((-0.27, "uncorrected_2xnDT", "#d62728", "2 × nDT (central error)"), (0, "nDT_only", "#969696", "nDT only"),
                            (0.27, "nDT_plus_ceil_hits_over_6", "#2ca02c", "nDT + ceil(CSC hits / 6)")):
     v = np.array([changed(J[s][key]["nv"]) for s in SAMP])
-    ax.bar(xs + off, np.where(v > 0, v, 0.6), 0.26, color=col, label=f"{lab}: {v.sum():,} of {sum(J[s]['selected'] for s in SAMP):,}")
+    ax.bar(xs + off, np.where(v > 0, v, np.nan), 0.26, color=col, label=f"{lab}: {v.sum():,} of {sum(J[s]['selected'] for s in SAMP):,}")
+    for x, val in zip(xs + off, v):
+        if val == 0:
+            ax.text(x, 0.65, "0", ha="center", va="bottom", fontsize=13, color=col)
 ax.set_yscale("log"); L.log_minor(ax); ax.set_ylim(0.5, 3e3)
-ax.set_xticks(xs, [s.replace("_MDp-", "\n").replace("_ctau-", ", ") for s in SAMP], rotation=90, fontsize=11)
+ax.set_xticks(xs, [f"R{i + 1:02d}" for i in range(len(SAMP))], fontsize=16, rotation=90)
+ax.set_xlabel("2018 SIDM signal sample (key above), first two files each", fontsize=18)
 ax.set_ylabel("selected DSA muons whose decision changes")
-ax.legend(loc="upper left", fontsize=15, ncols=3)
+ax.legend(loc="upper left", fontsize=15, ncols=3, title="2018 signal LLPNanoAOD, 18 samples", title_fontsize=15)
 L.labels([ax], data=False, com=13)
 L.save(fig, "nb06_2018_signal")
 plt.show()
@@ -215,16 +229,23 @@ The processor on eight 2024 signal files, with the columns as produced and with 
 ### How to read the next figure
 
 Per file, the events after "at least two lepton jets" and in the 4mu and 2mu2e channels, as produced (left bar of a
-pair) and with the correction (right bar); the number above the pair is the change.
+pair) and with the correction (right bar); the number above the pair is the change. The probe names its files by its
+own tags (`p1`, file-style names, `S1`, `t000`); they are the development files below, whose reference cutflows in
+the test area hold the same corrected counts (checked in the last cell):
+
+""" + KL.key_markdown(FILE_TAGS) + r"""
 """),
-code(r"""tbl, SRCT = L.probe_output("signal_columns/nseg_event_table.txt")
+code(r"""# the probe's file tags -> the development tags of these files (same events; see the last cell)
+PROBE_TAG = {"p1": "P1", "4Mu_1000GeV_1p2GeV_0p96mm": "P2", "4Mu_1000GeV_0p25GeV_0p2mm": "PA", "2Mu2E_1000GeV_0p25GeV_0p2mm": "PB",
+             "2Mu2E_1000GeV_0p25GeV_2p0mm": "PC", "4Mu_500GeV_0p25GeV_4p0mm": "PD", "S1": "S1", "t000": "era_2024"}
+tbl, SRCT = L.probe_output("signal_columns/nseg_event_table.txt")
 print("read from:", SRCT)
 rows = []
 for line in tbl.splitlines():
     if line.startswith("| `"):
         c = [x.strip() for x in line.strip("|").split("|")]
         pair = lambda s: tuple(int(v) for v in s.split(" -> ")) if "->" in s else (int(s), int(s))
-        rows.append((c[0].split("`")[1], int(c[1]), pair(c[4]), pair(c[5]), pair(c[6])))
+        rows.append((PROBE_TAG[c[0].split("`")[1]], int(c[1]), pair(c[4]), pair(c[5]), pair(c[6])))
 SUM = [l for l in tbl.splitlines() if l.startswith("| sum")][0]
 fig, axs = plt.subplots(1, 3, figsize=(18, 8), layout="constrained", sharey=False)
 for ax, k, lab in zip(axs, (2, 3, 4), ("at least two lepton jets", "4mu", "2mu2e")):
@@ -234,7 +255,7 @@ for ax, k, lab in zip(axs, (2, 3, 4), ("at least two lepton jets", "4mu", "2mu2e
     ax.bar(xs + 0.2, b, 0.38, color="#2ca02c", label="corrected")
     for x, u, v in zip(xs, a, b):
         ax.text(x, max(u, v) + 2, f"{v - u:+d}" if v != u else "0", ha="center", fontsize=13)
-    ax.set_xticks(xs, [r[0].replace("_", " ", 1) for r in rows], rotation=60, ha="right", fontsize=11)
+    ax.set_xticks(xs, [r[0] for r in rows], rotation=60, ha="right", fontsize=17)
     ax.set_ylabel(f"events, {lab}"); ax.set_ylim(0, max(a + b) * 1.25 + 3)
 axs[0].legend(loc="upper right", fontsize=15)
 L.labels(axs, data=False, fontsize=19)
@@ -313,6 +334,9 @@ assert TOT == {"LJ": (559, 557), "4mu": (200, 200), "2mu2e": (36, 36)} and sum(r
 assert "the step `>=2 LJs` goes from 559 to 557 and the selected yields stay at 200 (4mu) and 36 (2mu2e)" in sc
 assert "Over eight 2024 signal files the 4mu and 2mu2e sums are unchanged at 200 and 36" in README
 assert "largest change of one step in one file: 2 events" in tbl
+for tag, n, lj, m4, e2 in rows:   # the corrected counts are those of the reference cutflow of the development file of that tag
+    cf = L.parse_cutflow(os.path.join(L.PROC_DIR, f"{tag}_ref_cutflow.txt"))
+    assert (dict(cf["base"])[">=2 LJs"], cf["4mu"][-1][1], cf["2mu2e"][-1][1]) == (lj[1], m4[1], e2[1]), tag
 print("check 3: event table as in the READMEs")
 assert "if (id.subdetId() == MuonSubdetId::DT)\n        nHitsCSC++;" in GETSEG and "(n + 5) / 6" in HPC
 assert "the decision of the cut equals the reference on 674 of 674 selected DSA muons" in README

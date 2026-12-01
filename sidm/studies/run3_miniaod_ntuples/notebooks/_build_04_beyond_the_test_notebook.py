@@ -10,6 +10,10 @@ _readme = open(os.path.join(os.path.dirname(HERE), "README.md")).read()
 _i = _readme.index("- The MET filters in Run 3.")
 BULLET = _readme[_i + 2:_readme.index("\n- ", _i)]
 QUOTE = "\n".join("> " + l.strip() for l in BULLET.splitlines())
+import sys
+sys.path.insert(0, HERE)
+import nb_lib as KL   # the sample key
+KEY_POINTS = KL.key_markdown(list("abcdefgh"))
 md = nbf.v4.new_markdown_cell
 code = nbf.v4.new_code_cell
 
@@ -56,8 +60,10 @@ md(r"""## 1. Agreement on the further signal events
 Per signal point (the chunks of a point added together) and for all 22,400 events, the fraction of selected DSA
 muons on which the rebuilt cut takes the reference's decision, fixed windows (blue) and scaled windows (red), with
 95% Clopper-Pearson intervals, from `frozen_test/out_of_sample/report_oos_pooled.txt`. The dashed line is the 99%
-of the test requirement `G3a`, the dotted line its 95% fail line. The point labels give channel, m(Bs), m(Zd) in
-GeV and cτ in mm, as in the table of `frozen_test/README.md`.
+of the test requirement `G3a`, the dotted line its 95% fail line. The points are tagged a to h, as the groups of
+`frozen_test/out_of_sample/`; the same tags are used for these points in every figure of this notebook:
+
+""" + KEY_POINTS + r"""
 """),
 code(r"""OOS = L.parse_report(os.path.join(OOS_DIR, "report_oos_pooled.txt"))
 # the table of the last section of frozen_test/README.md: one row per point, in the order of groups a to h
@@ -77,7 +83,7 @@ for i, g in enumerate(names):
         v = 100 * r["agree"] / r["n"]
         ax.errorbar(i + off, v, yerr=[[v - r["lo"]], [r["hi"] - v]], fmt="o", ms=10, color=L.COLORS[x], label=L.DEFS[x] if i == 0 else None)
 ax.axhline(99, ls="--", color="green"); ax.axhline(95, ls=":", color="red")
-ax.set_xticks(range(len(names)), [POINT[g].replace(", ", "\n", 1) for g in GROUPS] + ["all\n22,400 events"], fontsize=13)
+ax.set_xticks(range(len(names)), GROUPS + ["all"], fontsize=20)
 ax.set_ylim(94.5, 100.4); ax.set_ylabel("same decision as the reference [%]")
 h_, l_ = ax.get_legend_handles_labels()
 ax.legend(h_ + [Line2D([], [], ls="--", color="green"), Line2D([], [], ls=":", color="red")],
@@ -129,7 +135,9 @@ ax.axhline(99, ls="--", color="green")
 ax.set_xscale("log"); L.log_minor(ax, "x")
 ax.set_ylim(np.floor(lowest) - 0.5, 100.3)
 ax.set_xlabel("generated Lxy of the matched muon [cm]"); ax.set_ylabel("same decision as the reference [%]")
-ax.legend(loc="lower left", fontsize=17, title="8 points, 22,400 events", title_fontsize=16)
+h_, l_ = ax.get_legend_handles_labels()
+h_.append(Line2D([], [], ls="--", color="green")); l_.append("99%: the agreement requirement of the test")
+ax.legend(h_, l_, loc="center", bbox_to_anchor=(0.45, 0.42), fontsize=16, title="8 points, 22,400 events", title_fontsize=16)
 L.labels([ax], data=False)
 L.save(fig, "nb04_oos_agreement_lxy")
 plt.show()
@@ -148,7 +156,8 @@ three sets of columns, with the three package changes every Run 3 ntuple needs a
 
 Events selected in the 4mu (left) and 2mu2e (right) channels per point, reference (grey), fixed windows (blue)
 and scaled windows (red): filled bars with the selection of main, open markers with the selection of the test
-(the "old selection" columns of `selection_on_main/README.md`). Raw counts, simulation.
+(the "old selection" columns of `selection_on_main/README.md`). Raw counts, simulation. The points are tagged as in
+the key of section 1.
 """),
 code(r"""def parse_yields(path):
     out = {}
@@ -177,7 +186,8 @@ for ax, ch, chname in ((axs[0], "m4", "4mu"), (axs[1], "e2", "2mu2e")):
         for k in range(3):
             ax.bar(i + (k - 1) * 0.27, YM[g][ch][k], 0.26, color=cols[k], label=["reference", "fixed windows", "scaled windows"][k] if i == 0 else None)
             ax.plot(i + (k - 1) * 0.27, YO[g][ch][k], "o", mfc="none", mec="black", ms=8, mew=1.5, label="selection of the test" if (i == 0 and k == 0) else None)
-    ax.set_xticks(range(len(PG)), [POINT[g[1]] for g in PG], fontsize=13, rotation=40, ha="right")
+    ax.set_xticks(range(len(PG)), [g[1] for g in PG], fontsize=20)
+    ax.set_xlabel("signal point (key in section 1)", fontsize=18)
     ax.set_ylabel(f"selected events, {chname}")
     ax.set_ylim(0, max(max(YO[g][ch]) for g in PG) * 1.3)
 axs[0].legend(loc="upper left", fontsize=15)
@@ -252,7 +262,10 @@ the same ten samples (`selection_on_main/flags_2024_by_sample.txt`, `flags_2018_
 
 For each sample, the percentage of triggered events that fail `BadPFMuonDzFilter` (left) and `HBHENoiseIsoFilter`
 (right), 2018 (open squares) and 2024 (filled circles), with 95% Clopper-Pearson intervals. The 2018 points are
-13 TeV, the 2024 points 13.6 TeV simulation.
+13 TeV, the 2024 points 13.6 TeV simulation. The ten samples are the same signal points in both years; a to h as in
+section 1, and two more:
+
+""" + KL.key_markdown(["TA", "TB"]) + r"""
 """),
 code(r"""FLAGS = ["goodVertices", "globalSuperTightHalo2016Filter", "HBHENoiseFilter", "HBHENoiseIsoFilter", "EcalDeadCellTriggerPrimitiveFilter",
          "BadPFMuonFilter", "BadPFMuonDzFilter", "eeBadScFilter", "ecalBadCalibFilter", "hfNoisyHitsFilter"]
@@ -282,9 +295,10 @@ for ax, flag in zip(axs, ("BadPFMuonDzFilter", "HBHENoiseIsoFilter")):
         p, lo, hi = L.cp(k, n)
         ax.errorbar(np.arange(len(SAMP)) + off, 100 * p, yerr=[100 * (p - lo), 100 * (hi - p)], fmt=mk, ms=9,
                     mfc="none" if yr.startswith("2018") else "#d62728", color="black" if yr.startswith("2018") else "#d62728", mew=1.8, label=yr)
-    ax.set_xticks(range(len(SAMP)), [s.replace("_", "\n", 1).replace("GeV_", "GeV ") for s in SAMP], rotation=90, fontsize=12)
+    ax.set_xticks(range(len(SAMP)), [L.SAMPLE_TAG_2024[s] for s in SAMP], fontsize=20)
+    ax.set_xlabel("signal point (key above)", fontsize=18)
     ax.set_ylabel(f"triggered events failing {flag} [%]", fontsize=18)
-    ax.set_ylim(0, 22)
+    ax.set_ylim(-0.7, 22)   # points at 0 stay whole
     ax.legend(loc="upper right", fontsize=16)
 L.labels(axs, data=False, com="13 TeV and 13.6 TeV")
 L.save(fig, "nb04_met_flags_by_sample")

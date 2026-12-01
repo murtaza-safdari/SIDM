@@ -7,6 +7,11 @@ import nbformat as nbf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STUDY = os.path.dirname(HERE)
+import sys
+sys.path.insert(0, HERE)
+import nb_lib as KL   # the sample key
+CLOSURE_TAGS = ["S1", "s2a", "s2b", "Muon0_2024D", "Muon_2022D", "Muon0_2023C", "TP1", "TA1", "TB1", "TP2", "TA2", "T1000", "T24I",
+                "T22F", "T23D", "era_2022", "era_2022EE", "era_2023", "era_2023BPix"]
 md = nbf.v4.new_markdown_cell
 code = nbf.v4.new_code_cell
 
@@ -61,7 +66,10 @@ eras made with the job maker's `*_sidmchain` kinds. Two controls must fail: the 
 
 Left: per sample, the number of DSA muons compared (bars, logarithmic axis; darker: selected DSA muons), with the
 number that differ in a slot or in `nSegments` written at the end of each bar. Right: the two controls, which must
-show differences: DSA muons that differ (window scale 30) and events found on one side only (one file left out).
+show differences: DSA muons that differ (window scale 30) and events found on one side only (one file left out). The
+samples are named by their tags:
+
+""" + KL.key_markdown(CLOSURE_TAGS) + r"""
 """),
 code(r"""def parse_closure(path):
     out, cur = {}, None
@@ -92,9 +100,9 @@ col = {"dev": "#1f77b4", "test": "#d62728", "era": "#2ca02c"}
 for y, (k, n, d) in zip(ys, SAMPLES):
     a1.barh(y, d["dsa"], color=col[k], alpha=0.45)
     a1.barh(y, d["dsa_sel"], color=col[k])
-    a1.text(d["dsa"] * 1.15, y, f"{d['unequal']} differ", va="center", fontsize=13)
-a1.set_yticks(ys, [n for _, n, _ in SAMPLES], fontsize=14)
-a1.set_xscale("log"); L.log_minor(a1, "x"); a1.set_xlim(300, 3e6)
+    a1.text(d["dsa"] * 1.15, y, f"{d['unequal']} differ", va="center", fontsize=15)
+a1.set_yticks(ys, [n for _, n, _ in SAMPLES], fontsize=17)
+a1.set_xscale("log"); L.log_minor(a1, "x"); a1.set_xlim(50, 3e6)   # every sample's selected (darker) segment on the axis
 a1.set_xlabel("DSA muons compared (darker: selected)")
 a1.legend(handles=[Line2D([], [], color=col[k], lw=10, label=lab) for k, lab in
                    (("dev", "development samples"), ("test", "test samples, after the test"), ("era", "2022-23 era signal files"))],
@@ -163,8 +171,8 @@ a1.bar(xs, [DY[c]["unequal"] for c in CAMP], bottom=[DY[c]["equal"] for c in CAM
 for x, c in zip(xs, CAMP):
     a1.text(x, DY[c]["common"] + 20, f"{DY[c]['unequal']} of\n{DY[c]['common']:,}", ha="center", fontsize=14)
 a1.set_xticks(xs, [f"DYto2Mu\n{c}" for c in CAMP], fontsize=15)
-a1.set_ylim(0, 2500); a1.set_ylabel("branches in both files")
-a1.legend(loc="lower right", fontsize=16)
+a1.set_ylim(0, 2600); a1.set_ylabel("branches in both files")
+L.opaque_legend(a1, loc="upper center", fontsize=16, ncols=2)
 pref = sorted({p for c in CAMP for p, v in DY[c]["prefixes"].items() if v[2] > 0})
 M = np.array([[DY[c]["prefixes"].get(p, (0, 0, 0))[2] for c in CAMP] for p in pref])
 a2.imshow(np.where(M > 0, M, np.nan), aspect="auto", cmap="Reds", vmin=0, vmax=M.max() * 1.3)
@@ -304,8 +312,7 @@ ax.set_xticks(range(len(SCEN)), [s[0] for s in SCEN], fontsize=13)
 ax.set_ylabel("days at 500 slots"); ax.set_ylim(0, 85)
 ax.legend(handles=[Line2D([], [], ls="--", color="green", label="met: within about two weeks"),
                    Line2D([], [], ls=":", color="red", label="failed: beyond two months")], loc="upper left", fontsize=16)
-L.labels([ax], data=True)
-L.save(fig, "nb05_production_days")
+L.save(fig, "nb05_production_days")   # a projection, no measurement: no CMS label
 plt.show()
 for lab, s in SCEN:
     print(f"{lab.replace(chr(10), ' '):55s} {s['cpuh']:>8,} CPU-hours, {s['tb']:6.2f} TB, {s['days']:5.1f} days at 500 slots")

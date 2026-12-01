@@ -68,6 +68,8 @@ for ax, key, title in ((a1, "dsa", "DSA muons (DSAMuon against displacedStandAlo
     ax.barh(ys, frac, color=["#2ca02c" if f == 100 else "#bdbdbd" for f in frac])
     for y, f, c in zip(ys, frac, names):
         ax.text(2, y, f"{cols[c]['identical']:,}/{cols[c]['n']:,}", va="center", fontsize=12, color="white" if f > 30 else "black")
+        if f < 100:
+            ax.text(f + 9, y, "not an identity condition:\nno TrackExtra in MiniAOD", va="center", fontsize=12, color="dimgray")
     ax.set_yticks(ys, names, fontsize=14)
     ax.set_xlim(0, 100); ax.set_xlabel(f"rows identical [%]\n{title}", fontsize=16)
 L.labels([a1, a2], data=True, com=13, fontsize=18)
