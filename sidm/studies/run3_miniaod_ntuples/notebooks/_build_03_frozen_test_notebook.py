@@ -98,30 +98,28 @@ for a, b, tm in reads:
 tmin = lambda s: int(s[:2]) * 60 + int(s[3:])
 for lab, tm in ev:
     assert tm in flat, tm
-fig, ax = plt.subplots(figsize=(16, 7.5), layout="constrained")
-na = 0
+fig, ax = plt.subplots(figsize=(16, 8), layout="constrained")
+# every event on the time axis, its label in one column to the right; the earliest label is the highest, so that no
+# two leader lines cross and no line passes through a label
+XCOL, YTOP, DY = 20.35, 4.75, 0.4
 for k, (lab, tm) in enumerate(ev):
     t = tmin(tm) / 60
     after = tmin(tm) > tmin("17:32")
     col = "#d62728" if after else ("black" if tm == "17:32" else "gray")
-    ax.plot(t, 0, "o", color=col, ms=11)
-    if not lab:
-        continue
-    if after:   # one row per reading, from the top down
-        y, tx = 3.4 - 0.42 * na, 18.45 + 0.0 * na
-        na += 1
-        ax.annotate(f"{tm} {lab}", (t, 0), (tx, y), fontsize=14, ha="left", va="center",
-                    arrowprops=dict(arrowstyle="-", color=col, lw=0.8), color=col)
-    else:
-        y = -1.2 - 1.0 * (k % 3)
-        ax.annotate(f"{tm} {lab}", (t, 0), (t, y), fontsize=14, ha="right", va="center",
-                    arrowprops=dict(arrowstyle="-", color=col, lw=0.8), color=col)
-ax.axvline(tmin("17:32") / 60, ls="--", color="black")
-ax.set_xlim(12, 20.2); ax.set_ylim(-4.5, 4.5)
+    ax.plot(t, 0, "o", color=col, ms=11, zorder=3)
+    y = YTOP - DY * k
+    ax.plot([t, XCOL - 0.05], [0, y], color=col, lw=0.8)
+    text = f"{tm}  " + (lab.replace(chr(10), " ") if lab else "(second file pair of the same comparison)")
+    ax.text(XCOL, y, text, fontsize=13, ha="left", va="center", color=col)
+ax.axvline(tmin("17:32") / 60, ymax=0.12, ls="--", color="black")
+ax.set_xlim(12, 26.5); ax.set_ylim(-0.6, 5.0)
 ax.set_yticks([])
-ax.set_xlabel("time on 2026-11-24 [hours, US Central]")
-ax.text(12.1, 4.1, "before the definition was fixed", fontsize=16, color="gray", va="top")
-ax.text(17.6, 4.1, "test readings with the fixed tools", fontsize=16, color="#d62728", va="top")
+ax.set_xticks(range(12, 21))
+ax.spines[["top", "right"]].set_visible(False)
+ax.tick_params(top=False, right=False, which="both")
+ax.set_xlabel("time on 2026-11-24 [hours, US Central]", loc="left")
+ax.text(12.1, -0.35, "before the definition was fixed", fontsize=15, color="gray", va="center")
+ax.text(17.65, -0.35, "test readings", fontsize=15, color="#d62728", va="center")
 L.save(fig, "nb03_timeline")   # times only: no CMS label
 plt.show()
 print("first readings after 17:32:", [(a + ("+" + b if b else ""), tm) for a, b, tm in reads])
@@ -301,11 +299,12 @@ G = {name: pd.concat([MU[t] for t in tags]) for name, tags, _ in GROUPS}
 LXY = np.array([0.0, 0.1, 1.0, 10.0, 30.0, 60.0, 110.0, 300.0, 700.0])
 VARS = [("lxy", "generated Lxy of the matched muon [cm]", LXY, True),
         ("pt", "pT of the DSA muon [GeV]", np.array([10, 15, 20, 30, 50, 75, 100, 150, 200, 300, 500, 1000]), True),
-        ("eta", "η of the DSA muon", np.linspace(-2.4, 2.4, 17), False),
-        ("dr_pf", "dR to the nearest good PF muon", np.r_[1e-3, 0.01, 0.03, 0.1, 0.2, 0.4, 0.7, 1.0, 2.0, 5.0], True)]
+        ("eta", "η of the DSA muon", np.linspace(-2.4, 2.4, 9), False),
+        ("dr_pf", "dR to the nearest good PF muon", np.r_[1e-3, 0.01, 0.03, 0.1, 0.3, 1.0, 5.0], True)]
 for var, lab, edges, logx in VARS:
     groups = [g for g in GROUPS if not (var == "lxy" and g[2])]
     fig, axs = plt.subplots(1, len(groups), figsize=(18 if len(groups) == 3 else 14, 7.5), layout="constrained", sharey=True)
+    lowest = 100.0
     for ax, (name, tags, isdata) in zip(axs, groups):
         m = G[name]
         v = m[var].values.astype(float)
@@ -318,12 +317,17 @@ for var, lab, edges, logx in VARS:
             c, w, k, n, p, lo, hi = L.eff_points(v[ok], (m.keep_ref == m["keep_" + x]).values[ok], e)
             cc = c * sh if logx else c + sh
             ax.errorbar(cc, 100 * p, yerr=[100 * (p - lo), 100 * (hi - p)], fmt="o", ms=7, color=L.COLORS[x], label=L.DEFS[x])
+            lowest = min(lowest, 100 * lo.min()) if len(lo) else lowest
+            if x == "G2" and var in ("dr_pf", "eta"):
+                print(f"  {var}, {name}, scaled windows: " + ", ".join(f"[{a:.3g}, {b_:.3g}) {kk}/{nn}" for a, b_, kk, nn in zip(c - w, c + w, k, n)))
         ax.axhline(99, ls="--", color="gray")
         if logx:
             ax.set_xscale("log"); L.log_minor(ax, "x")
         ax.set_xlabel(lab, fontsize=20)
-        ax.set_ylim(84, 100.8)
+        pass
         ax.text(0.04, 0.05, name, transform=ax.transAxes, fontsize=19, va="bottom")
+    axs[0].set_ylim(min(90, np.floor(lowest) - 1), 100.8)   # no interval cut by the axis
+    print(f"{var}: lowest lower edge of an interval {lowest:.2f}%")
     axs[0].set_ylabel("agreement with the reference [%]")
     h_, l_ = axs[0].get_legend_handles_labels()
     fig.legend(h_, l_, loc="outside lower center", ncols=2, fontsize=19)
@@ -342,7 +346,7 @@ md(r"""**What the figures show.** Against Lxy, pT and η the agreement is above 
 and above 99% in most. The disagreements gather at low pT (printout: in data 0.66% of the muons below 20 GeV with
 the scaled windows against 0.06% above), where notebook 02 found the rebuilt outer direction of a soft PF muon
 least precise. Against the distance to the nearest good PF muon the agreement is highest close to it and lowest
-at intermediate distances, about 0.1 to 1, where it falls to between 88 and 96% in data (bins from 0.2 to 1) and to 93% in the collimated signal (0.1 to 0.2). Against Lxy (simulation only) the lowest agreement of the
+at intermediate distances, about 0.1 to 1, where it falls to 90.1% in data between 0.3 and 1 (601 of 667 with the scaled windows) and to 95.7% in the collimated signal between 0.1 and 0.3 (90 of 94; printout). Against Lxy (simulation only) the lowest agreement of the
 pooled collimated files is in the 30 to 60 cm bin (288 of 293, 98.29%; bins with more than 500 muons are the ones the
 requirement reads, see the check cell). Against η no region stands out beyond the statistics of the bins.
 
@@ -380,14 +384,20 @@ for ax, kind in zip(axs, ("reference removes, definition keeps", "reference keep
             ax.bar(xs + off, v, 0.38, bottom=bottom, color=colors[ci], hatch=hatch, edgecolor="white" if hatch else colors[ci],
                    label=cat if x == "G2" else None)
             bottom += v
-        for xx, b, t in zip(xs + off, bottom, TAGS4):
+        for xx, b_, t in zip(xs + off, bottom, TAGS4):
             if (t, x) in CS:
-                ax.text(xx, b + 1, f"{int(b)}", ha="center", va="bottom", fontsize=13)
+                ax.text(xx, b_ + 1, f"{int(b_)}", ha="center", va="bottom", fontsize=13)
+            else:
+                ax.text(xx, 2, "same decisions\nas fixed windows", ha="center", va="bottom", fontsize=11, rotation=90)
     ax.set_xticks(xs, [L.NAMES[t].replace(", ", "\n") for t in TAGS4], fontsize=15)
     ax.text(0.03, 0.97, kind.replace("definition", "rebuilt cut"), transform=ax.transAxes, va="top", fontsize=17)
 axs[0].set_ylabel("discordant selected DSA muons")
 axs[0].set_ylim(0, 120)
-axs[1].legend(loc="center right", fontsize=16, title="restored by the reference's", title_fontsize=16)
+from matplotlib.patches import Patch
+h_, l_ = axs[1].get_legend_handles_labels()
+h_ += [Patch(facecolor="white", edgecolor="black", hatch="//"), Patch(facecolor="gray", edgecolor="gray")]
+l_ += ["hatched: fixed windows", "filled: scaled windows"]
+axs[1].legend(h_, l_, loc="center right", fontsize=16, title="restored by the reference's", title_fontsize=16)
 L.labels(axs, data=True)   # T1000 is simulation, the other three data
 L.save(fig, "nb03_discordant_causes")
 plt.show()

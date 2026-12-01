@@ -90,6 +90,7 @@ muons point the same way at the outermost muon station.
 """),
 code(r"""svg, src = L.study_file("cross_cleaning_cartoon.svg")
 print("read from:", src)
+svgsrc_ok = src.startswith(L.STUDY)
 display(SVG(svg))
 """),
 md(r"""## 3. What is made, rebuilt or left out
@@ -148,7 +149,11 @@ ax.axhline(99, ls="--", color="green"); ax.axhline(95, ls=":", color="red")
 ax.set_xticks(range(len(AGR)), [a[0] for a in AGR], fontsize=16)
 ax.set_ylim(94.5, 100.6); ax.set_xlim(-0.6, len(AGR) - 0.4)
 ax.set_ylabel("same decision as the reference [%]")
-ax.legend(loc="lower right", fontsize=17)
+from matplotlib.lines import Line2D
+h_, l_ = ax.get_legend_handles_labels()
+h_ += [Line2D([], [], ls="--", color="green"), Line2D([], [], ls=":", color="red")]
+l_ += ["requirement: at least 99%", "fail line: below 95%"]
+ax.legend(h_, l_, loc="center right", fontsize=17)
 L.labels([ax], data=True)
 L.save(fig, "nb00_agreement")
 plt.show()
@@ -211,9 +216,13 @@ for i, (lab, s, f) in enumerate(DS):
     ax.text(i + 0.12, s["ratio"] + s["ratio_err"] + 0.012, f"{s['NX']}/{s['Nref']}", ha="center", fontsize=15)
 ax.axhline(1.10, ls="--", color="green"); ax.axhline(1.5, ls=":", color="red"); ax.axhline(1.0, color="gray", lw=1)
 ax.set_xticks(range(len(DS)), [d[0] for d in DS], fontsize=17)
-ax.set_ylim(0.95, 1.55); ax.set_xlim(-0.6, len(DS) - 0.4)
+ax.set_ylim(0.95, 1.72); ax.set_xlim(-0.6, len(DS) - 0.4)
 ax.set_ylabel("N(rebuilt) / N(reference)")
-ax.legend(loc="upper right", fontsize=17)
+from matplotlib.lines import Line2D
+h_, l_ = ax.get_legend_handles_labels()
+h_ += [Line2D([], [], ls="--", color="green"), Line2D([], [], ls=":", color="red")]
+l_ += ["requirement: at most 1.10", "fail line: above 1.5"]
+ax.legend(h_, l_, loc="upper right", fontsize=17)
 L.labels([ax], data=True)
 L.save(fig, "nb00_data_ratio")
 plt.show()
@@ -280,8 +289,8 @@ print(f"CPU per event, 2024 data: standard {std1}, ours {lean1} and {lean2} (sec
 print("size per event (AOD, MiniAOD kB, ratio):", [(n, a, m, r) for n, (_, a, m, r, tb) in zip(names, SZ)])
 print(f"AOD datasets: {n_tot}; at least one complete disk copy {n_disk}, of which exactly one {n_one}; none {n_none}")
 """),
-md(r"""**What it shows.** Our job takes 0.025 to 0.030 s per event on 2024 data, a little more than the standard NANO
-step alone and about 33 times less than the EXO flavour run on the same MiniAOD (about 1 s, almost all of it in
+md(r"""**What it shows.** Our job takes 0.0304 s per event on a 2024 data file where the standard NANO step alone takes
+0.0261 s, and 0.025 s on a second 2024 data file; that is about 33 times less than the EXO flavour run on the same MiniAOD (about 1 s, almost all of it in
 displaced-jet vertexing the processor does not read). AOD takes six to eight times the bytes of MiniAOD per event,
 and less of it is on disk: of the 20 AOD datasets behind the Run 3 muon data, 9 have a single complete disk copy
 and 2 are on tape only, while every MiniAOD dataset has a complete disk copy.
@@ -328,6 +337,18 @@ assert (DS[0][1]["NX"], DS[0][1]["Nref"], DS[0][1]["ratio"], DS[0][1]["ratio_err
 assert (DS[1][1]["NX"], DS[1][1]["Nref"], DS[1][1]["ratio"], DS[1][1]["ratio_err"]) == (308, 292, 1.055, 0.019)
 assert (DS[3][1]["NX"], DS[3][1]["Nref"], DS[3][1]["ratio"], DS[3][1]["ratio_err"]) == (759, 699, 1.086, 0.014)
 has(README, "33 times less than the EXO flavour")
+# the README sentences quoted in section 5
+for s in ("Five table groups of EXONanoAOD that no selection reads are not made: two need what MiniAOD drops, three were left out by choice",
+          "the electron vertex table, the displaced-jet tables (`DispJet*`) and the extra CHS jet collection `JetCHS`",
+          "Whether a reduced vertex table can be made from the DSA tracks, which MiniAOD keeps with their covariance, was not tried",
+          "a replacement for the electron identification `MVANonIsoWPL`",
+          "whether the trigger paths of the 2018 analysis suit 2022 to 2024",
+          "a Run 3 working point for the b-jet cut of the two ttbar control regions (0.7100 is the tight DeepJet point of 2018)",
+          "the Run 3 list of MET filters (JME does not require the two HBHE noise filters in Run 3)",
+          "the processor on main has no Run 3 golden JSON or luminosities",
+          "386 against 345 in 45,201 events of 2022F (12% more) and 308 against 292 in 29,836 events of 2023D (5.5% more)"):
+    has(README, s)
+assert svgsrc_ok and aodsrc.startswith(L.STUDY), aodsrc
 assert (lean1, lean2, std1, exo_lo, exo_hi) == (0.0304, 0.0250, 0.0261, 0.9896, 1.0371)
 assert 0.025 <= lean2 and lean1 <= 0.0305 and round(exo_lo / lean1) == 33
 assert [(int(a), int(m), float(r)) for _, a, m, r, _ in SZ] == [(392, 53, 7.4), (452, 59, 7.7), (408, 58, 7.0), (491, 84, 5.8)]
