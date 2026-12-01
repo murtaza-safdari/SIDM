@@ -774,3 +774,76 @@ def build_segmatch(tag):
 
 def segmatch(tag, rebuild=False):
     return cached(f"{tag}_segmatch", lambda: build_segmatch(tag), rebuild)
+
+
+# ----------------------------------------------------------------------------- notebook 09
+
+AN_TEX = os.path.join(HERE, "an_text", "run3_miniaod_appendix.tex")
+
+
+def build_kept_near(tag):
+    """Notebook 09, first figure: one row per selected DSA muon of the sample (the muons of build_tables) that cut all
+    keeps with a good PF muon within dR < 0.4 (keep_nv & near_nv of g_vs_ref.decide), once for the reference's
+    columns (side "ref") and once for the scaled-window columns (side "G2"). For each row, the nearest good PF muon
+    within 0.4 (momentum directions at the vertex) among the PF muons of the five match slots, the ones cut all tries:
+    its slot's shared count n, the DSA muon's nSegments, the outer dR and n / nSegments (0 when n = 0), computed as
+    decide computes them from the columns of the same side. When no slot holds such a PF muon (slot_found False),
+    the nearest good PF muon of the event within 0.4 is used, with n = 0: the cut does not try it."""
+    gv, _ = tools()
+    R, X, a, iR, meta = _load_three(tag)
+    g = X["G"]
+    close = ((abs(R.DSAMuon_pt - g.DSAMuon_pt) <= 1e-3 * abs(R.DSAMuon_pt)) & (abs(R.DSAMuon_eta - g.DSAMuon_eta) < 1e-3)
+             & (abs(gv.dphi(R.DSAMuon_phi, g.DSAMuon_phi)) < 1e-3))
+    base = gv.decide(R)["sel"] & gv.decide(g)["sel"] & close
+    pad = lambda x: ak.fill_none(ak.pad_none(x, 1, clip=False), 0)
+    out = []
+    for side, A in (("ref", R), ("G2", X["G2"])):
+        d = gv.decide(A)
+        use = base & d["keep_nv"] & d["near_nv"]
+        nmu = ak.num(A.Muon_pt)
+        good = (A.Muon_looseId > 0) & (A.Muon_pt > 5) & (abs(A.Muon_eta) < 2.4) & (A.Muon_trkNumDTHits + A.Muon_trkNumCSCHits > 3)
+        best = ak.ones_like(A.DSAMuon_pt) * np.inf
+        bn, bdro, bpt = ak.zeros_like(A.DSAMuon_pt), ak.ones_like(A.DSAMuon_pt) * np.inf, ak.zeros_like(A.DSAMuon_pt)
+        for k in range(1, 6):
+            idx = ak.values_astype(A[f"DSAMuon_muonMatch{k}idx"], np.int64)
+            valid = (idx >= 0) & (idx < nmu)
+            safe = ak.where(valid, idx, 0)
+            gd = ak.where(valid, pad(good)[safe] > 0, False)
+            drv = np.sqrt((A.DSAMuon_eta - pad(A.Muon_eta)[safe]) ** 2 + gv.dphi(A.DSAMuon_phi, pad(A.Muon_phi)[safe]) ** 2)
+            moe, mop = pad(A.Muon_outerEta)[safe], pad(A.Muon_outerPhi)[safe]
+            miss = ((A.DSAMuon_outerEta == -5) & (A.DSAMuon_outerPhi == -5)) | ((moe == -5) & (mop == -5))
+            dro = ak.where(miss, np.inf, np.sqrt((A.DSAMuon_outerEta - moe) ** 2 + gv.dphi(A.DSAMuon_outerPhi, mop) ** 2))
+            cand = valid & gd & (drv < 0.4) & (drv < best)
+            best = ak.where(cand, drv, best)
+            bn = ak.where(cand, A[f"DSAMuon_muonMatch{k}"], bn)
+            bdro = ak.where(cand, dro, bdro)
+            bpt = ak.where(cand, pad(A.Muon_pt)[safe], bpt)
+        # no slot holds a good PF muon within 0.4 (events with more than five PF muons): the nearest good PF muon of the
+        # event within 0.4, which the cut does not try (shared count 0)
+        j = ak.local_index(A.Muon_pt)
+        pr = ak.cartesian({"d": ak.zip({"eta": A.DSAMuon_eta, "phi": A.DSAMuon_phi, "oe": A.DSAMuon_outerEta, "op": A.DSAMuon_outerPhi}),
+                           "m": ak.zip({"eta": A.Muon_eta, "phi": A.Muon_phi, "oe": A.Muon_outerEta, "op": A.Muon_outerPhi,
+                                        "pt": A.Muon_pt, "good": good, "j": j})}, nested=True)
+        drall = ak.where(pr.m.good, np.sqrt((pr.d.eta - pr.m.eta) ** 2 + gv.dphi(pr.d.phi, pr.m.phi) ** 2), np.inf)
+        am = ak.argmin(drall, axis=2, keepdims=True)
+        nearest = ak.firsts(pr[am], axis=2)
+        dmin = ak.fill_none(ak.firsts(drall[am], axis=2), np.inf)
+        nm_ = nearest.m
+        miss = ((A.DSAMuon_outerEta == -5) & (A.DSAMuon_outerPhi == -5)) | ((nm_.oe == -5) & (nm_.op == -5))
+        dro_all = ak.fill_none(ak.where(miss, np.inf, np.sqrt((A.DSAMuon_outerEta - nm_.oe) ** 2 + gv.dphi(A.DSAMuon_outerPhi, nm_.op) ** 2)), np.inf)
+        found = np.isfinite(best)
+        fb = ~found & (dmin < 0.4)
+        bdro = ak.where(fb, dro_all, bdro)
+        bpt = ak.where(fb, ak.fill_none(nm_.pt, 0), bpt)
+        best = ak.where(fb, dmin, best)
+        fl = lambda x: ak.to_numpy(ak.flatten(x[use]))
+        n, nseg = fl(bn).astype(float), fl(A.DSAMuon_nSegments).astype(float)
+        frac = np.where(n < 1, 0.0, np.where(nseg > 0, n / np.where(nseg > 0, nseg, 1), np.inf))
+        out.append(pd.DataFrame({"tag": tag, "side": side, "pt": fl(A.DSAMuon_pt), "pf_pt": fl(bpt), "dr_vertex": fl(best),
+                                 "n": n, "nseg": nseg, "dro": fl(bdro).astype(float), "frac": frac,
+                                 "slot_found": fl(found)}))
+    return pd.concat(out, ignore_index=True)
+
+
+def kept_near(tag, rebuild=False):
+    return cached(f"{tag}_keptnear", lambda: build_kept_near(tag), rebuild)
