@@ -1,0 +1,143 @@
+% Proposed text for the analysis note: Run 3 data and background ntuples from MiniAOD. A draft: what enters the
+% note is decided there. Every number comes from the study directory sidm/studies/run3_miniaod_ntuples/ of the SIDM
+% fork, branch run3-miniaod-ntuples-pr at commit 48a3272c (paths below are relative to that directory), except the
+% paragraph on the stored segment matches, whose numbers come from notebook 08 of the notebooks branch. Notebook 09
+% of the branch run3-miniaod-ntuples-notebooks shows this text with its table and figures and checks each number
+% against those files.
+
+% ---------------------------------------------------------------------------------------------------------------
+% samples.tex, one sentence after the sentence of line 5 (AOD is used because MiniAOD and NanoAOD lack the inputs):
+For Run~3 the inputs of the DSA-to-PF cross-cleaning can be rebuilt from the central MiniAOD tier, so that data and background ntuples can be made from MiniAOD; Appendix~\ref{subsec:app_run3_miniaod} compares the rebuilt cross-cleaning with the AOD-level one.
+
+% ---------------------------------------------------------------------------------------------------------------
+% appendix.tex, after subsec:app_signal_validation:
+\subsection{Run 3 data and background ntuples from MiniAOD}
+\label{subsec:app_run3_miniaod}
+
+% README.md (At a glance; section 2); cmssw/README.md; README.md section 8, first item (the changes to the analysis
+% code, applied in the study's runs only, frozen_test/build/pkg_provenance.txt: placeholder luminosities, a guard
+% for the absent Muon_dsaMatch* columns, zero photon mass; the electron identification column, rho and the golden
+% JSON concern every route).
+MiniAOD is produced for all central Run~3 data and simulated samples, so ntuples made from it need no dedicated production from AOD.
+This section describes such ntuples of data and simulated backgrounds and compares their DSA-to-PF cross-cleaning with that of AOD-level inputs on the same events.
+The ntuples are written in CMSSW\_16\_0\_10 by the standard NanoAOD step and a dedicated producer, which adds the DSA muon table, the extended PF muon columns and, in simulation, the production vertices of the generator particles, under the column names of EXONanoAOD.
+The job reads MiniAOD only.
+Reading Run~3 ntuples needs a few changes to the analysis code, not yet committed, which are the same for these ntuples and for EXONanoAOD.
+
+% README.md section 1; probes/miniaod_content/dsamuon_columns.md and results/probe_summary.md (DSA muons with
+% pT > 10 GeV, |eta| < 2.4 and the displaced ID; stored extras: data 2022 31/1348, 2023 16/1266, 2024 44/1359,
+% 2024 prompt 54/1337; simulation 2022 1397/2209, 2023 1263/2194, 2024 1296/2433; the atypical run is 383033, all
+% of whose DSA tracks have extras and whose file holds no displaced tracker tracks);
+% probes/dsa_identity_central/results/c2_ctau-1e2mm-MALP-7.md and c2_ctau-1e3mm-MALP-7.md (11 columns equal after
+% the float32 cast, max rel diff 5.94e-08); probes/llpnano_2022_2023/README.md.
+MiniAOD keeps the DSA muon tracks with their parameters, covariance matrices and hit patterns.
+It keeps their hits only for the tracks that became a displaced PAT muon with stored track extras: 16 of 1\,266 (1.3\%) to 54 of 1\,337 (4.0\%) of the selected DSA muons in the 2022 to 2024 data files examined, apart from one atypical 2024 run, and 1\,296 of 2\,433 (53\%) to 1\,397 of 2\,209 (63\%) in simulation.
+The DSA muon columns that need only the track equal those of EXONanoAOD at the single precision in which both are stored, for 13\,240 of 13\,240 and 11\,419 of 11\,419 DSA muons of two central 2024 TTALPto2Mu samples (largest relative difference before rounding $6\times10^{-8}$), and equal those of private ntuples made from the AOD of 2022 and 2023 data for 359\,024 DSA muons in 120\,658 events.
+
+% README.md section 2; cmssw/README.md (the producer's statement of the definition).
+On AOD the inputs of the cross-cleaning (Table~\ref{table:pf_dsa_matching}) are computed from the hits; here they are rebuilt from the tracks.
+$N_{\mathrm{segments}}^{\mathrm{DSA}}$ is the number of DT stations with valid hits plus, summed over the CSC stations, the number of valid CSC hits in the station divided by six and rounded up.
+This differs from Eq.~\ref{eq:run3_nseg_recovery}, used for the signal samples, which rounds the total number of CSC hits and takes the DT count stored by the producer.
+A segment of a PF muon counts towards $N_{\mathrm{match}}$ when the DSA track, propagated to the chamber of that segment, passes within $\abs{\Delta x} < 3s$\,cm and $\abs{\Delta y} < 5s$\,cm of it in the local coordinates of the chamber, in a station where the DSA track has valid hits, with $s = \max(1, \SI{20}{\GeV}/\pt)$ for the \pt of the DSA muon.
+The directions entering $\Delta R_{\mathrm{outer}}(\mathrm{DSA},\mathrm{PF})$ are those of the propagated tracks at the outermost station with valid hits; for the PF muon the global track is propagated from the vertex, whereas the AOD-level input is the measured direction of its outer track.
+The rebuilt inputs are written under the standard column names.
+
+% README.md section 3 (protocol and its limits; samples and references); frozen_test/README.md (samples,
+% requirements, order of events: first pass on Muon_2022D 210/180 and Muon0_2023C 262/236, Muon_2022F and
+% Muon0_2023D held back; s2b, Muon0_2024D and P1, P2, PA to PD read afterwards as development samples);
+% frozen_test/tools.sha256 (the 13 files of the evaluation code).
+A first definition with windows of fixed size ($s = 1$) was tuned on one 2024 signal file and on central TTALPto2Mu simulation with $c\tau = 100$\,mm.
+A first pass over further samples, among them 2022D and 2023C data, met the agreement requirements but kept more DSA muons next to PF muons in those data than allowed.
+The scaling of the windows with \pt was then studied on these and further samples (2024D data, other luminosity sections of the TTALPto2Mu dataset with $c\tau = 1000$\,mm, and six signal files), which thereby became development samples.
+The scaled definition, the evaluation code, the requirements, the test files and a rule to choose between the two definitions were fixed before the test files (Table~\ref{table:run3-miniaod-test}) were read.
+The data test files come from other run periods than the development data (2022F, 2023D and 2024I against 2022D, 2023C and 2024D); 2022F and 2023D had been read before only to compare the DSA columns and the AOD-level decisions.
+The signal test files are further jobs of mass points that also have a development file, and the TTALPto2Mu test events are four other luminosity sections of the $c\tau = 1000$\,mm dataset.
+For each selected DSA muon the decision of the cross-cleaning with rebuilt inputs is compared with the decision with AOD-level inputs on the same events; data are compared at the level of DSA muons only.
+
+% README.md section 3 (results; requirements); frozen_test/README.md (requirements G3a, G3b, G3e; on T22F and
+% T23D the agreement is information); frozen_test/results/report_test_final.txt (successor rows; G3b T22F
+% 27595/27671, T23D 19532/19568); frozen_test/out_of_sample/report_oos_pooled.txt (POOLED, successor).
+The decisions agree for 99.35 to 99.82\% of the selected DSA muons of each test sample.
+The requirement fixed beforehand for the signal and the 2024 samples, 99\%, is met as a point estimate on each; the lower end of the 95\% interval for the five signal files together, 98.81\%, is below it.
+For 2022F and 2023D the agreement was recorded without a requirement; the requirement there was that at least 99\% of the DSA muons removed with AOD-level inputs are also removed with rebuilt inputs, met with 27\,595 of 27\,671 (99.73\%) and 19\,532 of 19\,568 (99.82\%).
+Against generator truth, the rebuilt inputs remove 914 of the 998 true duplicates in the five signal files (AOD-level inputs: 911) and keep 488 of the 524 distinct muons (489).
+The signal yields over the five files are 118 events in the 4$\mu$ and 37 in the 2$\mu$2e channel with either set of inputs; per file, two 4$\mu$ yields differ by one event.
+On 22\,400 further signal events at eight mass and lifetime points, read after the test, the decisions agree for 24\,730 of 24\,813 selected DSA muons (99.67\%).
+
+% README.md section 3 (results; requirement G3f; reading the outcome; choice between the definitions) and section
+% 8 (why 2022F and 2023D differ; effect on background); frozen_test/README.md (G3f: at most 1.10, 1.10 to 1.5 not
+% met without failing, fail above 1.5; rule for choosing); frozen_test/results/report_test_final.txt (T22F
+% successor: 14 and 76); frozen_test/results/discordant_muons/cause_split.txt (slots_T22F_G2) and
+% pf_outer_medians.txt.
+In data the rebuilt inputs keep more selected DSA muons within $\Delta R < 0.4$ of a good PF muon, with which they can form an LJ: 759 against 699 in the three data test samples together, a ratio of $1.086 \pm 0.014$ (windows of fixed size: 796).
+The requirement fixed beforehand was a ratio of at most 1.10 per sample; a ratio between 1.10 and 1.5 counts as not met without failing, one above 1.5 as failed.
+The ratio is $1.055 \pm 0.019$ in 2023D, which meets the requirement, and $1.119 \pm 0.024$ in 2022F, 0.8 standard deviations above 1.10, which does not meet it without failing; 2024I, with 62 such muons, has fewer than the 100 the requirement needs.
+Nothing failed, and the rule fixed beforehand to choose between the two definitions, which ranks met above not met without failing above failed, chose the scaled windows.
+Why 2022F and 2023D differ was not established.
+In 2022F the AOD-level inputs remove 76 selected DSA muons that the rebuilt inputs keep, and the rebuilt inputs remove 14 that the AOD-level inputs keep; of the net 62 additional DSA muons kept, a net 41 have a good PF muon within $\Delta R < 0.4$.
+Substituting the AOD-level values one at a time recovers the AOD-level decision for 36 of the 76 only with the AOD-level $N_{\mathrm{match}}$, for 25 only with the AOD-level outer directions and for 15 with either; in all of the 25 the removing PF muon has $\pt < \SI{10}{\GeV}$.
+For good PF muons the two outer directions differ by a median of 0.060 at 5 to \SI{10}{\GeV} and of 0.009 above \SI{10}{\GeV} (30\,740 and 107\,206 good PF muons in four 2022 and 2023 data samples, Fig.~\ref{fig:run3_miniaod_pf_direction}).
+Figure~\ref{fig:run3_miniaod_data_difference} shows the kept DSA muons in the variables of the cross-cleaning.
+The effect of the additional DSA muons on the background yields was not measured; it needs background simulation through both routes.
+
+% README.md sections 6 and 7 (remaking the signal with MINIAODSIM kept is a decision for the group);
+% selection_on_main/README.md (condor chunks: 686 / 679 / 677 in 4mu, 182 in 2mu2e).
+The signal samples (Section~\ref{subsec:app_signal_validation}) are EXONanoAOD made in the production job from its own AODSIM, so their cross-cleaning uses AOD-level inputs, with $N_{\mathrm{segments}}^{\mathrm{DSA}}$ from Eq.~\ref{eq:run3_nseg_recovery}.
+The MiniAOD-based data and backgrounds therefore use different inputs from the signal.
+The background is estimated from data control regions, so the signal efficiency has to correspond to the cross-cleaning of the data.
+With the inputs the data have, the 4$\mu$ signal yield of the current selection on the 22\,400 further events is lower by 9 of 686 events (1.3\%), 677, and the 2$\mu$2e yield is unchanged at 182.
+This is the size of the mismatch unless the signal is remade with its MiniAOD kept.
+
+% The stored-matches approach, in the version first built: notebooks/08_stored_segment_matches.ipynb of the branch
+% run3-miniaod-ntuples-notebooks (section 2: TP1, TA1, TB1, TP2, TA2 = 322/354, 285/320, 145/164, 363/383,
+% 280/326; out of sample 23,727/24,813; section 3: by type of the displaced PAT muon, all samples of the study;
+% section 5: kept near a good PF muon 759/345, 668/292, 162/62).
+% README.md At a glance (tables not made) and section 8 (not established; the dimuon vertex tables: a reduced
+% version from MiniAOD was not tried).
+% Cost, left out of the text: the job takes 0.025 to 0.030 s per event of 2024 data and writes 2.4 kB per event of
+% data (README.md section 4).
+Taking $N_{\mathrm{match}}$ instead from the stored segment matches of the displaced PAT muon, which needs no propagation, agrees with the AOD-level decision for 1\,395 of 1\,547 selected DSA muons (90.2\%) in the five signal test files and for 23\,727 of 24\,813 (95.6\%) in the further signal events, and keeps 1\,589 DSA muons next to a good PF muon in the three data test samples, against 699 with AOD-level inputs.
+A displaced PAT muon that is global but not a tracker muon has no stored segment match, so the DSA muon linked to it shares no segment with the PF muon it duplicates and is kept; in the data samples of the study such muons make 1\,334 of the 1\,673 disagreements.
+This approach is not used.
+The job does not write the dimuon vertex tables and the muon-shower cluster tables of EXONanoAOD, whose producers, as written, read the tracker tracks and the muon hits that MiniAOD does not keep; a vertex fit of the DSA tracks, which MiniAOD keeps with their covariance matrices, was not tried.
+No selection of this analysis reads these tables, but the study of the dimuon vertex fit does and cannot be run on these ntuples.
+Not tested: the cross-cleaning of simulated backgrounds against AOD-level inputs, the analysis code on Run~3 data, the 2025 and 2026 data, the rebuilt cross-cleaning on UL18 MiniAOD, and a production at scale.
+
+% README.md section 3 (samples and references; results); frozen_test/out_of_sample/report_oos_pooled.txt (POOLED,
+% successor: G3f 3453/3487; 4mu 865 | 860 | 858, 2mu2e 149); selection_on_main/README.md.
+\begin{table}[htbp]
+\centering
+\caption{Test of the rebuilt DSA-to-PF cross-cleaning inputs against the AOD-level inputs of the same events.
+Same decision: selected DSA muons on which the two decisions agree.
+Kept near PF: selected DSA muons kept within $\Delta R < 0.4$ of a good PF muon, rebuilt / AOD-level.
+4$\mu$, 2$\mu$2e: signal event yields, rebuilt / AOD-level; for the 22\,400 further signal events, read after the test, with the selection of the test and, in parentheses, with the current selection.
+Data are compared at the level of DSA muons only.}
+\label{table:run3-miniaod-test}
+\small
+\begin{tabular}{p{0.36\textwidth}lccc}
+\hline
+Sample, events (AOD-level reference) & Same decision & Kept near PF & 4$\mu$ & 2$\mu$2e \\
+\hline
+2024 signal, collimated, five files, 1\,000 (EXONanoAOD of the same job) & 1\,537 of 1\,547 (99.35\%) & 358 / 362 & 118 / 118 & 37 / 37 \\
+2024 signal, eight points, 22\,400 (EXONanoAOD of the same job) & 24\,730 of 24\,813 (99.67\%) & 3\,453 / 3\,487 & 858 / 865 (677 / 686) & 149 / 149 (182 / 182) \\
+TTALPto2Mu, $c\tau = 1000$\,mm, 4\,183 (AODSIM) & 3\,892 of 3\,900 (99.79\%) & 279 / 273 & & \\
+Data 2024I, 7\,900 (AOD) & 5\,092 of 5\,101 (99.82\%) & 65 / 62 & & \\
+Data 2022F, 45\,201 (private ntuples from AOD) & 28\,697 of 28\,787 (99.69\%) & 386 / 345 & & \\
+Data 2023D, 29\,836 (private ntuples from AOD) & 20\,361 of 20\,405 (99.78\%) & 308 / 292 & & \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/run3_miniaod_data_difference.pdf}
+\caption{Selected DSA muons kept by the DSA-to-PF cross-cleaning within $\Delta R < 0.4$ of a good PF muon in the three data test samples together, with AOD-level inputs (699) and with rebuilt inputs (759): $\Delta R_{\mathrm{outer}}(\mathrm{DSA},\mathrm{PF})$ (left) and $N_{\mathrm{match}}/N_{\mathrm{segments}}^{\mathrm{DSA}}$ (right) with respect to the nearest good PF muon, each from the inputs of the same definition. The dashed lines mark the requirements of Table~\ref{table:pf_dsa_matching}.}
+\label{fig:run3_miniaod_data_difference}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/run3_miniaod_pf_direction.pdf}
+\caption{Distance in $(\eta,\phi)$ between the two outer directions of good PF muons, from the propagated global track (rebuilt) and from the outer track (AOD level), against the \pt of the PF muon, in four 2022 and 2023 data samples (137\,946 muons): median and the 16 and 84\% quantiles per bin. The dashed line marks the requirement $\Delta R_{\mathrm{outer}} \le 0.1$.}
+\label{fig:run3_miniaod_pf_direction}
+\end{figure}
