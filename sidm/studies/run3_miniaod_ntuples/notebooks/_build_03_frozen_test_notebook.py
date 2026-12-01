@@ -568,7 +568,9 @@ sets of columns.
 Histograms of the processor, summed over the five files, in the 4mu channel: number of PF muons, PF muon pT, and
 the numbers of PF and DSA muons in muon-type lepton jets. Upper panels: reference (grey), fixed windows (blue) and
 scaled windows (red), each divided by the sum of the reference histogram (the processor's
-weights use a placeholder luminosity; only the shapes and ratios mean anything); lower panels: rebuilt over reference. The cell prints, per file, how many of the 22 histograms are
+weights use a placeholder luminosity; only the shapes and ratios mean anything); lower panels: rebuilt over reference. PF muon pT
+is merged into bins 25 to 200 GeV wide and drawn per 25 GeV, so that a wide bin is not drawn taller than its
+content per GeV. The cell prints, per file, how many of the 22 histograms are
 identical in the three runs.
 """),
 code(r"""from coffea import util
@@ -609,11 +611,12 @@ for k, (name, axis, lab) in enumerate(PANELS):
         vals = {d: np.bincount(idx, weights=v, minlength=len(new) - 1)[:len(new) - 1] for d, v in vals.items()}
         edges = new
     norm_ = vals["ref"].sum()
-    vr = vals["ref"] / norm_
+    per = np.diff(edges) / 25 if name == "muon_pt" else 1   # unequal pT bins: drawn per 25 GeV, so wide bins do not look taller
+    vr = vals["ref"] / norm_ / per
     ax.stairs(vr, edges, fill=True, color="#cccccc", label="reference")
     cen = 0.5 * (edges[1:] + edges[:-1])
     for x, sty, sh in (("G", "--", -0.15), ("G2", "-", 0.15)):
-        v = vals[x] / norm_
+        v = vals[x] / norm_ / per
         ax.stairs(v, edges, color=L.COLORS[x], lw=2, ls=sty, label=L.DEFS[x])
         filled = vr > 0   # no ratio where the reference bin is empty
         rat = np.where(filled, v / np.where(filled, vr, 1), np.nan)
@@ -630,7 +633,7 @@ for k, (name, axis, lab) in enumerate(PANELS):
     ax.tick_params(labelbottom=False)
     axr.axhline(1, color="gray", lw=1); axr.set_ylim(0.8, 1.2)
     axr.set_xlabel(lab); axr.set_ylabel("rebuilt /\nreference", fontsize=15)
-    ax.set_ylabel("fraction of the reference", fontsize=17)
+    ax.set_ylabel("fraction of the reference" + (" per 25 GeV" if name == "muon_pt" else ""), fontsize=17)
     if k == 0:
         ax.legend(loc="upper right", fontsize=16, title="4mu channel, 5 files", title_fontsize=16)
     axes.append(ax)
