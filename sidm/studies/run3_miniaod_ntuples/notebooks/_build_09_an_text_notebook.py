@@ -139,7 +139,7 @@ STUDY = L.STUDY
 rel = lambda p: os.path.relpath(p, STUDY)
 TEX = open(L.AN_TEX).read()
 print("an_text/run3_miniaod_appendix.tex:", len(TEX.encode()), "bytes, sha256", hashlib.sha256(TEX.encode()).hexdigest())
-assert hashlib.sha256(TEX.encode()).hexdigest() == "38107f7188966c0a61b05c6ff6524ea53c59fe16bd94dbb03732d282b4b2928d"
+assert hashlib.sha256(TEX.encode()).hexdigest() == "403fef07439854115ffeb074ed9dbade779f94680a5798a07631579795dca25f"
 """),
 md(r"""## 1. The text
 
@@ -365,7 +365,8 @@ m = re.search(r"reference removes, definition keeps: (\d+) \| count only (\d+), 
 m = re.search(r"below 10 GeV in (\d+) of (\d+)", cs); cs_lo = tuple(map(int, m.groups()))
 cs_a = int(re.search(r"reference keeps, definition removes: (\d+)", cs).group(1))
 PFM = os.path.join(L.RESULTS, "discordant_muons", "pf_outer_medians.txt")
-pf = {m.group(1): (int(m.group(2)), float(m.group(3))) for m in re.finditer(r"all tags, (\S+) GeV: n (\d+), median dR ([\d.]+)", open(PFM).read())}
+pf = {m.group(1): (int(m.group(2)), float(m.group(3)), float(m.group(4))) for m in re.finditer(r"all tags, (\S+) GeV: n (\d+), median dR ([\d.]+), fraction > 0.1 ([\d.]+)", open(PFM).read())}
+assert set(pf) == {"5-10", ">10"}, pf
 tc, t22, t23, t24 = (rows_t[k] for k in (("test_coll", "POOLED", "G2"), ("test_data", "T22F", "G2"), ("test_data", "T23D", "G2"), ("test_data", "T24I", "G2")))
 tdp, tdpG, t1000, oos = rows_t[("test_data", "POOLED", "G2")], rows_t[("test_data", "POOLED", "G")], rows_t[("test_ttalp", "T1000", "G2")], rows_o[("all", "POOLED", "G2")]
 SAMPLE_ROWS = [tc, t1000, t24, t22, t23]
@@ -427,9 +428,10 @@ for v in (cs_c, cs_b, cs_d, cs_e):
     add(k, str(v), rel(CS) + " (slots_T22F_G2)")
 k = "For good PF muons the two outer directions"
 add(k, f"{pf['5-10'][1]:.3f}", rel(PFM)); add(k, f"{pf['>10'][1]:.3f}", rel(PFM)); add(k, fi(pf["5-10"][0]), rel(PFM)); add(k, fi(pf[">10"][0]), rel(PFM))
+add(k, f"{100 * pf['5-10'][2]:.0f}", rel(PFM) + " (fraction > 0.1 at 5-10 GeV, in percent)"); add(k, f"{100 * pf['>10'][2]:.1f}", rel(PFM) + " (fraction > 0.1 above 10 GeV, in percent)")
 k = "With the inputs the data have"
-add(k, fi(SELC["events"]), rel(SEL)); add(k, str(SELC["mu4_ref"] - SELC["mu4_G2"]), "derived: 686 - 677 of " + rel(SEL))
-add(k, str(SELC["mu4_ref"]), rel(SEL)); add(k, f"{100 * (SELC['mu4_ref'] - SELC['mu4_G2']) / SELC['mu4_ref']:.1f}", "derived: 9 / 686")
+add(k, fi(SELC["events"]), rel(SEL))
+add(k, str(SELC["mu4_ref"]), rel(SEL)); add(k, f"{100 * (SELC['mu4_ref'] - SELC['mu4_G2']) / SELC['mu4_ref']:.1f}", "derived: (686 - 677) / 686")
 add(k, str(SELC["mu4_G2"]), rel(SEL)); assert SELC["e2_ref"] == SELC["e2_G2"]; add(k, str(SELC["e2_G2"]), rel(SEL))
 k = "Taking $N_{\\mathrm{match}}$ instead"
 ka, na = int((smc.keep_ref == smc.keep_rb3own).sum()), len(smc)
@@ -450,11 +452,14 @@ for row, srcs in zip(TAB, TABSRC):
 add(k, fi(oos_events), rel(OOS))
 k = "figures/run3_miniaod_data_difference.pdf"
 add(k, str(NREF), rel(REP) + " and figure 1"); add(k, str(NG2), rel(REP) + " and figure 1")
+NOUT = {s: int(((K.side == s) & ~K.slot_found).sum()) for s in ("ref", "G2")}
+assert NOUT["ref"] == NOUT["G2"], NOUT
+add(k, str(NOUT["ref"]), "figure 1, section 3: nearest good PF muon outside the five slots, the same number with either set of inputs")
 k = "figures/run3_miniaod_pf_direction.pdf"
 add(k, fi(pf["5-10"][0] + pf[">10"][0]), rel(PFM) + " (5-10 GeV + above 10 GeV)")
 
 # --- definitions and labels
-ALLOW = {"1": "s = 1 and max(1, ...): the window scaling", "3": "window 3s cm", "5": "window 5s cm; 5 GeV, lower edge of the PF pT range",
+ALLOW = {"0": "N_match = 0: the value given to a PF muon the cut does not compare", "1": "s = 1 and max(1, ...): the window scaling", "3": "window 3s cm", "5": "window 5s cm; 5 GeV, lower edge of the PF pT range",
          "20": "20 GeV of the window scaling", "0.4": "ΔR < 0.4: 'near a good PF muon'", "0.1": "ΔR_outer ≤ 0.1, requirement of the cut",
          "0.34": "fraction requirement of the cut", "1.10": "requirement G3f, at most 1.10", "1.5": "requirement G3f, failed above 1.5",
          "99": "agreement requirement, 99%", "95": "95% interval", "16": "16% quantile", "84": "84% quantile",
