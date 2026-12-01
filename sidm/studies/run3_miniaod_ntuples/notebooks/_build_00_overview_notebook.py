@@ -90,7 +90,7 @@ muons point the same way at the outermost muon station.
 """),
 code(r"""svg, src = L.study_file("cross_cleaning_cartoon.svg")
 print("read from:", src)
-svgsrc_ok = src.startswith(L.STUDY)
+svgsrc_ok = src.startswith("this branch: ")
 display(SVG(svg))
 """),
 md(r"""## 3. What is made, rebuilt or left out
@@ -348,7 +348,7 @@ for s in ("Five table groups of EXONanoAOD that no selection reads are not made:
           "the processor on main has no Run 3 golden JSON or luminosities",
           "386 against 345 in 45,201 events of 2022F (12% more) and 308 against 292 in 29,836 events of 2023D (5.5% more)"):
     has(README, s)
-assert svgsrc_ok and aodsrc.startswith(L.STUDY), aodsrc
+assert svgsrc_ok and aodsrc.startswith("this branch: "), aodsrc
 assert (lean1, lean2, std1, exo_lo, exo_hi) == (0.0304, 0.0250, 0.0261, 0.9896, 1.0371)
 assert 0.025 <= lean2 and lean1 <= 0.0305 and round(exo_lo / lean1) == 33
 assert [(int(a), int(m), float(r)) for _, a, m, r, _ in SZ] == [(392, 53, 7.4), (452, 59, 7.7), (408, 58, 7.0), (491, 84, 5.8)]

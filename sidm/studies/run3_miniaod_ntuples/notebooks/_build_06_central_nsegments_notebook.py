@@ -168,7 +168,7 @@ main; the tests of notebook 03 apply it through `frozen_test/tools/run_proc_alia
 The 2018 signal LLPNanoAOD stores a correct `nSegments` (DT plus CSC count), so there the stored column is the
 reference. The probe `probes/signal_columns/` (check 2) applied the three ways of filling the column to the first two
 files of each of 18 signal samples. Its output, `ceil6_2018_signal.json`, is kept on the development branch of the
-study and is read here with `git show`.
+study; a copy of it is read here (`inputs.txt`).
 
 ### How to read the next figure
 
@@ -176,7 +176,7 @@ Per sample, the number of selected DSA muons whose cut decision changes when the
 twice the DT count (the central error, red), by the DT count alone (grey) or by the correction (green); no eta-phi
 veto. Logarithmic axis; a sample with no change is drawn at the bottom.
 """),
-code(r"""txt, SRC2018 = L.study_file(SC + "ceil6_2018_signal.json", branch=L.DEV_BRANCH)
+code(r"""txt, SRC2018 = L.probe_output("signal_columns/ceil6_2018_signal.json")
 print("read from:", SRC2018)
 J = json.loads(txt)
 SAMP = [s for s in J if s != "TOTAL"]   # TOTAL: the sums, checked in the last cell
@@ -210,14 +210,14 @@ The 2018 points are 13 TeV simulation.
 ## 5. Effect on the event selection
 
 The processor on eight 2024 signal files, with the columns as produced and with the corrected count
-(`probes/signal_columns/`, check 3; `nseg_event_table.txt`, read from the development branch).
+(`probes/signal_columns/`, check 3; `nseg_event_table.txt`, read from a copy as above).
 
 ### How to read the next figure
 
 Per file, the events after "at least two lepton jets" and in the 4mu and 2mu2e channels, as produced (left bar of a
 pair) and with the correction (right bar); the number above the pair is the change.
 """),
-code(r"""tbl, SRCT = L.study_file(SC + "nseg_event_table.txt", branch=L.DEV_BRANCH)
+code(r"""tbl, SRCT = L.probe_output("signal_columns/nseg_event_table.txt")
 print("read from:", SRCT)
 rows = []
 for line in tbl.splitlines():
@@ -290,11 +290,11 @@ got = [x for r in RES for x in (r[1], r[2] + r[3])]
 assert got == want, got
 assert (RES[0][2], RES[0][3]) == (16, 1) and "17: 16 kept that the reference removes, 1 removed that it keeps" in sc
 assert {int(k): int(v) for k, v in HITS1.items()} == {3: 1, 4: 6, 5: 12, 6: 29} and "have 3 (1 muon), 4 (6), 5 (12) or 6 (29) CSC hits" in sc
-js, _ = L.study_file(SC + "asprod_vs_ref_S1dev.json", branch=L.DEV_BRANCH)
+js, _ = L.probe_output("signal_columns/asprod_vs_ref_S1dev.json")
 js = json.loads(js)
 assert js["columns_differing_rows__all_selected"]["nSegments"] == [1206, 645] and js["csc_hits_per_ref_segment"] == {"3": 1, "4": 6, "5": 12, "6": 29}
 assert js["decision_vs_reference"]["as_produced (2 x nDT)"]["nSegments_equal_ref_selected"] == 29
-nap, _ = L.study_file(SC + "nseg_as_produced_S1.txt", branch=L.DEV_BRANCH)
+nap, _ = L.probe_output("signal_columns/nseg_as_produced_S1.txt")
 assert "rows with nSegments == 2 * nDTSegments: 1279" in nap and "rows with nCSCSegments == nDTSegments: 1279" in nap
 print("check 1: column and decision table reproduced from proto_work/s1/aod_nano.root, as in the README and the json")
 assert (len(SAMP), SEL18, EQ18, SEL18 - changed(T["nDT_plus_ceil_hits_over_6"])) == (18, 159155, 158574, 159150)

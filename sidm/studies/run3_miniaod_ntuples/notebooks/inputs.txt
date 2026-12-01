@@ -105,8 +105,8 @@
         1441 00,03     /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/proc/TP2_ref_cutflow.txt
      1081365 02        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/s2a_g2.root
       960061 02        /uscms_data/d3/murtazas/miniaod_probe/verify/g_frozen/g2/s2b_g2.root
-# Read from the development branch of the study with git show (not in this branch's tree):
-         git 06        git show run3-miniaod-ntuples:sidm/studies/run3_miniaod_ntuples/probes/signal_columns/ceil6_2018_signal.json
-         git 06        git show run3-miniaod-ntuples:sidm/studies/run3_miniaod_ntuples/probes/signal_columns/nseg_event_table.txt
-         git 06        git show run3-miniaod-ntuples:sidm/studies/run3_miniaod_ntuples/probes/signal_columns/asprod_vs_ref_S1dev.json
-         git 06        git show run3-miniaod-ntuples:sidm/studies/run3_miniaod_ntuples/probes/signal_columns/nseg_as_produced_S1.txt
+# Outputs of probes/signal_columns/, kept only on the study's development branch (run3-miniaod-ntuples); copies:
+       20858 06        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/signal_columns/ceil6_2018_signal.json
+        1235 06        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/signal_columns/nseg_event_table.txt
+        3828 06        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/signal_columns/asprod_vs_ref_S1dev.json
+         263 06        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/signal_columns/nseg_as_produced_S1.txt
