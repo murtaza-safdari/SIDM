@@ -4,6 +4,14 @@ The Run 3 analysis reads EXONanoAOD, the EXO flavour of NanoAOD (`NANO:@EXO`). I
 central production does not follow the analysis timeline. This study asks whether ntuples that the processor can
 read can be made from standard MiniAOD instead. MiniAOD exists for all of 2022 to 2024, data and simulation.
 
+**What the route is for.** The analysis produces its signal itself (section 6), so the route matters for data and
+background simulation, which come from central production. Two points hold whichever ntuples are used. EXONanoAOD
+made with the `DSAMuonTableProducer` of CMSSW_16_0_10 carries the doubled `nSegments` of section 6, so central data
+and background EXONanoAOD made with it need the same one-line correction. Only 2022 and 2023 data have an
+alternative today, the private LLPNanoAOD of section 5; 2024 data has none. The analysis note says the Run 3
+background samples are being requested in the central EXONanoAOD production; this study does not follow that
+request.
+
 ## At a glance
 
 **Short answer.** Yes: the ntuples the analysis needs can be made from standard MiniAOD, for every selection the
