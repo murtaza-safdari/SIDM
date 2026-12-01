@@ -608,19 +608,26 @@ def seg_rows_vs_diag(tag="s2a"):
 
 # ----------------------------------------------------------------------------- notebook 00: files of the study
 
-PR_BRANCH = "run3-miniaod-ntuples-pr"
-DEV_BRANCH = "run3-miniaod-ntuples"       # the author's development branch of the study (probe scripts and outputs)   # read with git show when a study file is missing from the working tree
+PR_BRANCH = "run3-miniaod-ntuples-pr"   # read with git show when a study file is missing from the working tree
+PROBE_OUT = PROBE + "/probe_outputs"     # copies of probe outputs kept only on the study's development branch
 
 
 def study_file(rel, branch=None):
-    """Text of a file of the study (path relative to run3_miniaod_ntuples/) and where it was read: the working tree
-    if the file is there, else `git show <branch>:<path>` of this repository (branch: PR_BRANCH by default; DEV_BRANCH
-    holds the scripts and outputs of the probes, which the other branches keep as write-ups only)."""
+    """Text of a file of the study (path relative to run3_miniaod_ntuples/) and where it was read: "this branch: <rel>"
+    if the file is in the working tree, else `git show <branch>:<path>` of this repository (branch: PR_BRANCH by
+    default)."""
     import subprocess
     path = os.path.join(STUDY, rel)
     if os.path.exists(path):
-        return open(path).read(), path
+        return open(path).read(), "this branch: " + rel
     repo = STUDY[:STUDY.index("/sidm/studies")]
     spec = f"{branch or PR_BRANCH}:sidm/studies/run3_miniaod_ntuples/{rel}"
     text = subprocess.run(["git", "-C", repo, "show", spec], check=True, capture_output=True, text=True).stdout
     return text, "git show " + spec
+
+
+def probe_output(rel):
+    """Text and path of a probe output (path relative to probes/) that is kept only on the study's development
+    branch: a copy of the committed file is read from PROBE_OUT (listed in inputs.txt)."""
+    path = os.path.join(PROBE_OUT, rel)
+    return open(path).read(), path
