@@ -9,6 +9,12 @@ MINIAODSIM of the processes used in 2018, every EXONanoAOD dataset (DBS global a
 and the LLPNanoAOD datasets in phys03. One HLT menu check per year tells which primary datasets
 record the DoubleL2Mu paths. Everything here is a read-only query; nothing was produced.
 
+Note added 2026-12-03: the EXONanoAOD search below matches dataset names, so it missed the one central EXONanoAOD
+dataset whose processed name lacks "EXONano", the first 2024 pilot
+(`/TTALPto2Mu_Fil-MuVtxR7Z10-MuFromALP_Par-ctau-1e0mm-MALP-2_TuneCP5_13p6TeV_madgraph-pythia8/RunIII2024Summer24NanoAODv15-pilot_150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM`,
+CMSSW_16_0_9, created 2026-09-22). With it there were 41 central EXONanoAOD datasets on 2026-11-24, 36 of them for
+2024 (`../exonano_nsegments/`).
+
 Layout: `scripts/` holds the code, `results/` the outputs (CSV, JSON, text; no ROOT files).
 The per-query DAS logs are gzipped (`results/das_query_log_*.json.gz`).
 
