@@ -139,7 +139,7 @@ STUDY = L.STUDY
 rel = lambda p: os.path.relpath(p, STUDY)
 TEX = open(L.AN_TEX).read()
 print("an_text/run3_miniaod_appendix.tex:", len(TEX.encode()), "bytes, sha256", hashlib.sha256(TEX.encode()).hexdigest())
-assert hashlib.sha256(TEX.encode()).hexdigest() == "2331225ff87e10db4fadeb0e92e3b6ec2479fad9ec22bef2c1c2b4ecce932570"
+assert hashlib.sha256(TEX.encode()).hexdigest() == "4662203e77cff94758dc056762fb92a4e1385f3d81cd5cde41160bae03319474"
 """),
 md(r"""## 1. The text
 
