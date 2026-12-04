@@ -5,12 +5,12 @@ central production does not follow the analysis timeline. This study asks whethe
 read can be made from standard MiniAOD instead. MiniAOD exists for all of 2022 to 2024, data and simulation.
 
 **What the route is for.** The analysis produces its signal itself (section 6), so the route matters for data and
-background simulation, which come from central production. Two points hold whichever ntuples are used. EXONanoAOD
-made with the `DSAMuonTableProducer` of CMSSW_16_0_10 carries the doubled `nSegments` of section 6, so central data
-and background EXONanoAOD made with it need the same one-line correction. Only 2022 and 2023 data have an
-alternative today, the private LLPNanoAOD of section 5; 2024 data has none. The analysis note says the Run 3
-background samples are being requested in the central EXONanoAOD production; this study does not follow that
-request.
+background simulation, which come from central production. Two points hold whichever ntuples are used. The central
+`DSAMuonTableProducer`, which writes the `DSAMuon` table of EXONanoAOD, counts the DT segments twice and the CSC
+segments not at all, in every release that has it, so central data and background EXONanoAOD need the one-line
+correction of section 6. Only 2022 and 2023 data have an alternative today, the private LLPNanoAOD of section 5;
+2024 data has none. The analysis note says the Run 3 background samples are being requested in the central
+EXONanoAOD production; this study does not follow that request.
 
 ## At a glance
 
@@ -43,7 +43,7 @@ flowchart LR
 | PF muons, electrons, photons, jets, MET, trigger bits, MET-filter flags | the standard NanoAOD content, made from MiniAOD as for any NanoAOD | equal to the central NanoAODv15 of the same events except in 24 to 40 of 1,885 to 2,022 shared branches per file: mostly jet tagger scores, areas and masses of up to 5% of the jets, and a few generator-level branches; the release is newer (section 5) |
 | generator particles with their production vertices | written by the maker, as in EXONanoAOD | filled in every row of a signal sample; the 10, 50 and 90% quantiles of the displacement of the dark-photon muons are the same as from AOD (section 1) |
 | DSA muons: kinematic and quality columns | made from the DSA tracks, which MiniAOD keeps | identical to EXONanoAOD for all 24,659 DSA muons of two central 2024 samples, and the same against LLPNanoAOD in 2018 and 2022-23 (section 1) |
-| inputs of the cross-cleaning cut between DSA and PF muons (`nSegments`, `muonMatch1..5`, outer directions) | **rebuilt**: MiniAOD drops the hits that EXONanoAOD counts them from | the cut keeps or removes the same muons as with EXONanoAOD for 99.35 to 99.82% of the selected DSA muons; the event yields summed over the test files are the same, 118 and 37 (section 3); on 22,400 further signal events with the selection of main, 677 against 686 events in 4mu and 182 against 182 in 2mu2e |
+| inputs of the cross-cleaning cut between DSA and PF muons (`nSegments`, `muonMatch1..5`, outer directions) | **rebuilt**: MiniAOD drops the hits that EXONanoAOD counts them from | the cut keeps or removes the same muons as with the AOD-level columns of the same events (the reference, with the `nSegments` of EXONanoAOD corrected as in section 6) for 99.35 to 99.82% of the selected DSA muons; the event yields summed over the test files are the same, 118 and 37 (section 3); on 22,400 further signal events with the selection of main, 677 against 686 events in 4mu and 182 against 182 in 2mu2e |
 | dimuon vertex tables, muon-shower (MDS) cluster tables | **not made**: they need the tracker tracks (`generalTracks`) and the muon rec hits, which MiniAOD does not keep | no selection reads them; the vertex-fit study (`sidm/tools/lj_vertex_chi2.py`) does, and cannot run on these ntuples |
 | electron vertex table, displaced-jet tables (`DispJet*`), the extra CHS jet collection `JetCHS` | **not made**, by choice: no selection reads them | the EXO flavour of the NANO step writes all three from 2024 MiniAOD, content not checked ([`probes/nano_flavours/`](probes/nano_flavours/README.md)); the lepton-jet isolation and the b-jets read `Jet` instead, which holds PUPPI jets in Run 3 NanoAOD on either route |
 
@@ -136,8 +136,8 @@ out by choice (last but one bullet).
   should the group want CHS jets in Run 3, `JetCHS` can be added. In the EXONanoAOD-format files read here it has
   PNet and displaced-tau scores but no DeepJet score.
 - The existing v2 signal (EXONanoAOD made from AOD) does not have to be made again. Its stored `nSegments` is
-  wrong in the central release (section 6). The correction is one line to be added to the processor; it is not
-  on main yet.
+  wrong: the central producer counts the DT segments twice and the CSC segments not at all (section 6). The
+  correction is one line to be added to the processor; it is not on main yet.
 
 What the group has to decide is listed in section 7, and what is not established in section 8.
 
@@ -148,7 +148,7 @@ What the group has to decide is listed in section 7, and what is not established
 | [`cmssw/`](cmssw/README.md) | the maker: CMSSW package `SIDMNano/MiniAODDSA` (DSA muon table and PF muon extension from MiniAOD), job maker, condor files |
 | `validation/` | development of the definition: comparison scripts and the notes of each development round (`round1.md`, `round2.md`, `round3_diagnostics.md`) |
 | [`frozen_test/`](frozen_test/README.md) | the test of the fixed definition: the tools as they were run (with checksums), sample lists, reference jobs, every result file |
-| [`probes/`](probes/README.md) | the measurements that came before the maker: MiniAOD content, identity of the DSA columns, cost of the nano flavours, dataset inventory, production cost, the columns of the existing signal ntuples, the 2022-23 LLPNanoAOD |
+| [`probes/`](probes/README.md) | the measurements besides the maker: MiniAOD content, identity of the DSA columns, cost of the nano flavours, dataset inventory, production cost, the columns of the existing signal ntuples, the 2022-23 LLPNanoAOD, where the AOD is kept, the `nSegments` error of central EXONanoAOD |
 | [`y2018/`](y2018/README.md) | 2018: same-event sample of UL18 MiniAOD and the 2018 LLPNanoAOD data ntuples (inventory and identity checks) |
 | [`s4/`](s4/README.md) | condor job that makes 2024 signal with AODSIM, MINIAODSIM and EXONanoAOD kept for the same events |
 | [`selection_on_main/`](selection_on_main/README.md) | the processor comparison of the test repeated with the selection of main at 727bca88, and the counts of the MET-filter flags |
@@ -159,8 +159,9 @@ branch.
 
 Terms: *reference* always means the cross-cleaning columns as an AOD-level producer writes them (EXONanoAOD or
 LLPNanoAOD: `DSAMuon_muonMatch1..5`, their indices, `DSAMuon_nSegments`, and `outerEta`, `outerPhi` of both muon
-tables). A *selected* DSA muon has pT > 10 GeV, abs(eta) < 2.4 and passes the displaced ID. A *good* PF muon is a
-loose PF muon with pT > 5 GeV, abs(eta) < 2.4 and more than three DT plus CSC hits, as in the processor.
+tables), except that on the 2024 signal EXONanoAOD the stored `nSegments` is replaced by the correction of
+section 6. A *selected* DSA muon has pT > 10 GeV, abs(eta) < 2.4 and passes the displaced ID. A *good* PF muon is
+a loose PF muon with pT > 5 GeV, abs(eta) < 2.4 and more than three DT plus CSC hits, as in the processor.
 
 ## Samples and MiniAOD versions
 
@@ -462,9 +463,10 @@ presumably the data of EXO-25-022, which no document read for this study confirm
 
 The v2 signal was kept as EXONanoAOD only, so the maker cannot run on it. It does not need to: every
 cross-cleaning input of those files equals the reference, except `nSegments`. The central
-`DSAMuonTableProducer` of CMSSW_16_0_10 tests the DT condition twice, so `nCSCSegments` equals `nDTSegments` and
-`nSegments` is twice the DT count. The correction proposed here is one line in the processor,
-`nSegments = nDTSegments + ceil(trkNumCSCHits / 6)`, for EXONanoAOD of this release only. It is not in the
+`DSAMuonTableProducer` (CMSSW_16_0_10 for this production; the same in every release, below) tests the DT
+condition twice, so `nCSCSegments` equals `nDTSegments` and `nSegments` is twice the DT count, 0 for a DSA muon
+with CSC segments only. The correction proposed here is one line in the processor,
+`nSegments = nDTSegments + ceil(trkNumCSCHits / 6)`, for EXONanoAOD only. It is not in the
 processor on main; in this study it is applied by `frozen_test/tools/run_proc_alias.py`. Measured in
 `probes/signal_columns/`:
 
@@ -476,8 +478,15 @@ processor on main; in this study it is applied by `frozen_test/tools/run_proc_al
 - Uncorrected, the error moves 0 to 2 selected events per file of 200 or 300 events, in both directions. Over
   eight 2024 signal files the 4mu and 2mu2e sums are unchanged at 200 and 36.
 
-The same correction applies to any central EXONanoAOD of this release, data included. As far as this study
-found, the error has not been reported upstream.
+Every central EXONanoAOD dataset in DAS on 2026-12-03 (41, all simulation) has the error, and the producer is the
+same file, with the error, in all 27 releases on cvmfs that have it (CMSSW_16_0_9 to 20_1_0_pre6, two of them
+patch releases) and on master.
+Rerun on 3,973 events of a central AOD file (four of its eight lumi sections), the release reproduces the
+`DSAMuon` table of the central file in all 56 columns, and the one-line fix of the producer changes only
+`nCSCSegments` and `nSegments` of that table; the correction above gives the fixed `nSegments` for 13,127 of
+13,240 DSA muons and is one or two lower for the other 113 (`probes/exonano_nsegments/`). The same correction
+applies to any EXONanoAOD made with this producer, data included. A search of the cms-sw/cmssw issues and pull
+requests on 2026-12-03 found no report of the error.
 
 Data from the MiniAOD route and signal from AOD then differ by the definition of the columns. That difference is
 what section 3 measures on signal: 10 of 1,547 muon decisions and no net change of the yields on five files.

@@ -8,7 +8,7 @@ file. Nothing here is needed to make ntuples; the maker is in [`../cmssw/`](../c
 
 | name | meaning |
 |---|---|
-| reference, `ref` | the cross-cleaning columns of an AOD-level producer: stored EXONanoAOD or LLPNanoAOD columns, or the same algorithm run on the AOD of the events (`DSAMuonMA_ref_*`, `MuonMA_*` tables). On our 2024 signal the stored `nSegments` is replaced by `nDTSegments + ceil(trkNumCSCHits / 6)` (`--ref-nseg-ceil6`), because the central release stores twice the DT count |
+| reference, `ref` | the cross-cleaning columns of an AOD-level producer: stored EXONanoAOD or LLPNanoAOD columns, or the same algorithm run on the AOD of the events (`DSAMuonMA_ref_*`, `MuonMA_*` tables). On our 2024 signal the stored `nSegments` is replaced by `nDTSegments + ceil(trkNumCSCHits / 6)` (`--ref-nseg-ceil6`), because the central producer stores twice the DT count |
 | `frozen G`, `G` | the fixed-window definition: a PF muon's segment match is shared when the propagated DSA track passes within abs(dx) < 3 cm and abs(dy) < 5 cm; maker commit 2da1fcd0 |
 | `successor`, `G2` | the scaled-window definition: the same with both windows multiplied by max(1, 20 GeV / pT of the DSA muon) |
 | cut `all` | the DSA cross-cleaning cut of `sidm/definitions/cuts.py`, re-implemented in `g_vs_ref.py::decide` (phi difference wrapped; the pair (-5, -5) read as no direction) |
