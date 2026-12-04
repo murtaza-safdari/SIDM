@@ -1,9 +1,10 @@
-# Measurements made before the maker
+# Measurements besides the maker
 
 Each directory is one measurement with its scripts and result tables. Where a directory has its own README it
 gives the inputs, the commands and the list of outputs. Not every output a README lists is committed: ROOT files,
 the job configurations and per-branch lists of `nano_flavours/` (`cfg/`, `branches/*.csv`), the raw DAS dump of
-`dsa_identity_central/` (`das_inventory.txt`), gzipped query logs and per-event dumps above 160 kB are left out.
+`dsa_identity_central/` (`das_inventory.txt`), the per-DSA-muon tables, flat nano files and condor logs of `exonano_nsegments/`,
+gzipped query logs and per-event dumps above 160 kB are left out.
 Two dataset inventories above that size are committed.
 
 | directory | question | answer |
@@ -19,3 +20,4 @@ Two dataset inventories above that size are committed.
 | `llpnano_2022_2023/content/` | Can the processor read it, and are its segment columns the ones the analysis expects? | Every object the processor builds before the lepton jets is built, except `rho_PFIso` (the branch has another name). The processor ran on four simulation files with a patch for the absent `Photon_mass`. `nSegments` is the DT plus CSC count |
 | `llpnano_2022_2023/same_event/` | Do a private LLPNanoAOD file and the central MiniAOD of the same AOD hold the same muons? | Four pairs, 120,658 events: the same events, all 359,024 DSA muons identical, the 221,721 `Muon` rows equal within the NanoAOD storage precision. The 2022F and 2023D pairs are test samples (`T22F`, `T23D`), the 2022D and 2023C pairs development samples |
 | `aod_location/` | Where are the AOD datasets behind the Run 3 MiniAOD kept, and how large are they against MiniAOD? (added 2026-11-30) | All 20 `Muon`/`Muon0` data AOD datasets checked have a tape copy; 18 also have a complete disk copy, 9 of them exactly one; of two background AODSIM datasets, one is on tape only. AOD is 5.8 to 7.7 times larger per event than MiniAOD |
+| `exonano_nsegments/` | Does every central EXONanoAOD dataset carry the `DSAMuon` `nSegments` error (twice the DT segment count, 0 for DSA muons with CSC segments only), which releases have it, and does the one-line fix of `DSAMuonTableProducer::getSegments` correct it on the same AOD events? (added 2026-12-03) | All 41 datasets (538,855 DSA muons read): `nCSCSegments = nDTSegments` for every DSA muon. The producer is the same file, with the error, in all 27 releases on cvmfs that have it (CMSSW_16_0_9 to 20_1_0_pre6, two of them patch releases) and on master. Rerun on 3,973 events of one AOD file, CMSSW_16_0_10 as is reproduces all 56 `DSAMuon` columns of the central file, and the fixed build changes only `nCSCSegments` and `nSegments` of them |

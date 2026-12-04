@@ -1,0 +1,30 @@
+# The same AOD lumi sections through the plain CMSSW_16_0_10 (asis) and the fixed area (fixed): 2 x 4 jobs.
+# Submit from a directory holding run_rerun.sh, CMSSW_16_0_10_fixed.tgz (build_fixed.sh) and an empty logs/.
+# One core and 3.5 GB (cmsRun keeps --nThreads 4): 4-core slots did not match for hours on 2026-12-03, and a 2 GB
+# job was stopped over its memory limit. 6.5 GB of disk holds the 4.2 GB input copy.
+universe   = vanilla
+executable = run_rerun.sh
+arguments  = $(BUILD) $(LUMI)
+transfer_input_files = CMSSW_16_0_10_fixed.tgz
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_output_files = nano_$(BUILD)_$(LUMI).root, stat_$(BUILD)_$(LUMI).txt
+output = logs/$(BUILD)_$(LUMI).$(Cluster).out
+error  = logs/$(BUILD)_$(LUMI).$(Cluster).err
+log    = logs/rerun.$(Cluster).log
+request_cpus   = 1
+request_memory = 3500MB
+request_disk   = 6500MB
+priority       = 15
+x509userproxy  = $ENV(X509_USER_PROXY)
++ApptainerImage = "/cvmfs/singularity.opensciencegrid.org/cmssw/cms:rhel8"
+queue BUILD LUMI from (
+  asis 838
+  fixed 838
+  asis 843
+  fixed 843
+  asis 844
+  fixed 844
+  asis 846
+  fixed 846
+)

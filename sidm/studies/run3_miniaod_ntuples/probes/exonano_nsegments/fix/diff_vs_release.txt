@@ -1,0 +1,5 @@
+diff -r /cvmfs/cms.cern.ch/el8_amd64_gcc13/cms/cmssw/CMSSW_16_0_10/src/PhysicsTools/NanoAOD/plugins/DSAMuonTableProducer.cc PhysicsTools/NanoAOD/plugins/DSAMuonTableProducer.cc
+310c310
+<       if (id.subdetId() == MuonSubdetId::DT)
+---
+>       if (id.subdetId() == MuonSubdetId::CSC)

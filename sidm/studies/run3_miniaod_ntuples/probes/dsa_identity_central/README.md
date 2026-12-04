@@ -16,9 +16,10 @@ DAS (all 34 central EXONanoAOD `TTALPto2Mu` datasets; summary `das/inventory_202
 | NANOAODSIM (child) | `RunIII2024Summer24NanoAODv15-EXONanoV15_150X_mcRun3_2024_realistic_v2-v1` | not read from the file (the nano `tag` is "untagged") |
 
 Files compared (one AOD file, the MiniAOD and EXONanoAOD files that hold its lumi sections; lumi sections
-are not split across files in any tier of these samples):
+are not split across files in any tier of these samples). Each AOD file holds eight lumi sections (7,950 and
+8,335 events); the comparison reads the four lowest-numbered (`--lumis` in `run_c2.sh` and `run_c2b.sh`):
 
-| sample | lumis (run 1) | events | AOD file | MiniAOD file | EXONanoAOD file |
+| sample | lumi sections read (run 1) | events read | AOD file | MiniAOD file | EXONanoAOD file |
 |---|---|---|---|---|---|
 | ctau-1e2mm-MALP-7 | 838, 843, 844, 846 | 3973 | `.../AODSIM/.../2520000/e0da859e-9580-4ee4-adf4-5908077daab6.root` | `.../MINIAODSIM/.../2520000/c36e07e4-6f6c-4061-b319-ecee54fd1166.root` | `.../NANOAODSIM/.../2520000/91a2867c-6ff0-465a-8ace-dc0f27a77414.root` |
 | ctau-1e3mm-MALP-7 | 539, 555, 589, 625 | 4178 | `.../2520000/9cacf281-9cb2-416e-ad37-6e636b974eac.root` | `.../2520000/86c23577-85f4-463a-9b2f-72ef4e56e7e6.root` | `.../2520000/1526d8aa-56cd-4776-bfae-03eae1a6049d.root` |

@@ -1,0 +1,11 @@
+--- a/PhysicsTools/NanoAOD/plugins/DSAMuonTableProducer.cc
++++ b/PhysicsTools/NanoAOD/plugins/DSAMuonTableProducer.cc
+@@ -307,7 +307,7 @@
+         continue;
+       if (id.subdetId() == MuonSubdetId::DT)
+         nHitsDT++;
+-      if (id.subdetId() == MuonSubdetId::DT)
++      if (id.subdetId() == MuonSubdetId::CSC)
+         nHitsCSC++;
+     }
+   }
