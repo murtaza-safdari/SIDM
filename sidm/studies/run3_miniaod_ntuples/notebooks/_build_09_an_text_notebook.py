@@ -124,8 +124,21 @@ proposal: what enters the note is decided there.
   paragraph's comment names, or lists it as a definition or label.
 
 Data are read at the level of DSA and PF muons only. The decisions of cut `all`, the good PF muons and the "near"
-flag come from the fixed tools of `../frozen_test/tools/` (`g_vs_ref.load`, `g_vs_ref.decide`), imported
-unchanged."""),
+flag come from the evaluation code of the test, in `../frozen_test/tools/` (`g_vs_ref.load`, `g_vs_ref.decide`),
+imported unchanged.
+
+**Terms.**
+
+- *AOD-level inputs* (the reference): the cross-cleaning columns computed from AOD, where the DSA hits exist.
+- *Rebuilt inputs*: the same columns computed from MiniAOD by the study's producer (`cmssw/`), with the
+  *pT-scaled windows*: the fixed windows (3 cm by 5 cm) widened by the factor 20 GeV / pT for DSA muons below 20 GeV.
+- *Cut `all`*: the DSA cross-cleaning cut (`sidm/definitions/cuts.py`). It removes a selected DSA muon when, for a
+  good PF muon among the first five PF muons of the event, the two share at least one segment and either share at
+  least 0.34 of the DSA muon's segments with ΔR_outer ≤ 0.1, or share all of them.
+- *Selected* DSA muon: pT > 10 GeV, |η| < 2.4 and the displaced ID. *Good* PF muon: loose ID, pT > 5 GeV,
+  |η| < 2.4, more than three DT plus CSC hits. *Near*: a good PF muon within ΔR < 0.4.
+- *The test*: the comparison of the rebuilt and AOD-level decisions on files not used to choose the definition, with
+  the definition and the evaluation code committed before the files were read (notebook 03)."""),
 code(r"""import os, re, sys, hashlib, io, contextlib, difflib
 import numpy as np, pandas as pd
 import matplotlib.pyplot as plt
@@ -139,7 +152,7 @@ STUDY = L.STUDY
 rel = lambda p: os.path.relpath(p, STUDY)
 TEX = open(L.AN_TEX).read()
 print("an_text/run3_miniaod_appendix.tex:", len(TEX.encode()), "bytes, sha256", hashlib.sha256(TEX.encode()).hexdigest())
-assert hashlib.sha256(TEX.encode()).hexdigest() == "4662203e77cff94758dc056762fb92a4e1385f3d81cd5cde41160bae03319474"
+assert hashlib.sha256(TEX.encode()).hexdigest() == "c77426542b1b9ba7bcd1bc07afe67b2ce301c6bb64cd09e476af9961de828937"
 """),
 md(r"""## 1. The text
 
@@ -150,10 +163,11 @@ a space, %), a reference gives its label in brackets, and math stays as dollar-d
 code(r"""print(TEX)"""),
 md(r"""## 2. The table
 
-Every cell rebuilt from its source file: the decision rows (`successor` = scaled windows) and yields of
-`../frozen_test/results/report_test_final.txt` and `../frozen_test/out_of_sample/report_oos_pooled.txt`, and the
-yields with the current selection of `../selection_on_main/README.md` (condor chunks row: reference / fixed / scaled
-windows). The cells are formatted as the `.tex` writes them and compared as strings."""),
+Every cell rebuilt from its source file: the decision rows (`successor`: the reports' name for the pT-scaled
+windows) and yields of `../frozen_test/results/report_test_final.txt` and
+`../frozen_test/out_of_sample/report_oos_pooled.txt`, and the yields with the current selection of
+`../selection_on_main/README.md` (its condor chunks row: reference / fixed / pT-scaled windows). The cells are
+formatted as the `.tex` writes them and compared as strings."""),
 code(r"""REP = os.path.join(L.RESULTS, "report_test_final.txt")
 OOS = os.path.join(L.FROZEN, "out_of_sample", "report_oos_pooled.txt")
 SEL = os.path.join(STUDY, "selection_on_main", "README.md")
@@ -202,14 +216,14 @@ md(r"""## 3. Figure 1: the kept DSA muons in the variables of the cross-cleaning
 
 **How to read it.** The three data test samples (2022F, 2023D, 2024I) together. Two populations: the selected DSA
 muons that cut `all` keeps and that have a good PF muon within ΔR < 0.4 (momentum directions at the vertex), once
-with the reference's columns (AOD level, black) and once with the rebuilt columns of the scaled windows (red),
-exactly as `g_vs_ref.decide` defines "kept", "good PF muon" and "near" for requirement G3f. For each muon, the
+with the AOD-level inputs (black) and once with the rebuilt inputs (red), exactly as `g_vs_ref.decide` defines
+"kept", "good PF muon" and "near" for the test's check on the number of these muons. For each muon, the
 nearest such PF muon among the PF muons of the five match slots, which are the ones the cut tries: on the left the
 distance ΔR_outer between the outer directions of the DSA and PF muon, on the right N_match / N_segments for that
 PF muon (0 when they share no segment). Each population is drawn from the columns of its own definition. In a few
 events with more than five PF muons, no slot holds a good PF muon within 0.4: there the nearest good PF muon of the
 event is used, with N_match = 0, since the cut does not try it (the printout gives how many). Dashed lines: the
-requirements of the cross-cleaning, ΔR_outer ≤ 0.1, N_match / N_segments at 0.34 and 1. A muon is removed only when
+cut values of the cross-cleaning, ΔR_outer ≤ 0.1, N_match / N_segments at 0.34 and 1. A muon is removed only when
 it shares a segment, its ΔR_outer is at most 0.1 and its fraction is at least 0.34, or its fraction is at least 1.
 """),
 code(r"""K = pd.concat([L.kept_near(t) for t in L.TEST_DATA], ignore_index=True)
@@ -256,20 +270,21 @@ for s, _, _, lab in SIDES:
 """),
 md(r"""## 4. Figure 2: the two outer directions of good PF muons (data)
 
-**How to read it.** Good PF muons of the four 2022 and 2023 data samples Muon_2022D, T22F, Muon0_2023C and T23D,
-read exactly as `../frozen_test/results/discordant_muons/pf_outer_medians.py` reads them. The notebook imports
-`pf_outer_medians_nb.py`, a copy of that script in this directory whose only change is to wrap the loop over the
-samples in functions (`one(tag)` returns the pT and dR of the muons it counts, `summary()` prints the two closing
+**How to read it.** Good PF muons of the four 2022 and 2023 data samples: 2022D and 2023C (development samples, used
+while choosing the definition) and 2022F and 2023D (test samples), tagged `Muon_2022D`, `Muon0_2023C`, `T22F` and
+`T23D` in the script, read exactly as `../frozen_test/results/discordant_muons/pf_outer_medians.py` reads them. The
+notebook imports `pf_outer_medians_nb.py`, a copy of that script in this directory whose only change is to wrap the
+loop over the samples in functions (`one(tag)` returns the pT and dR of the muons it counts, `summary()` prints the two closing
 lines); the difference is printed below, and the printout of the copy must equal the committed
 `pf_outer_medians.txt` line by line. Quantity: ΔR between the rebuilt outer direction (global track propagated from
-the vertex) and the reference's (measured outer track), against the PF muon's pT. Per bin, the median (marker) and
+the vertex) and the AOD-level one (measured outer track), against the PF muon's pT. Per bin, the median (marker) and
 the 16% and 84% quantiles (bar); the marker sits at the median pT of the bin, the horizontal bar spans the bin (the
 last bin is open above 100 GeV). Dashed line: the requirement ΔR_outer ≤ 0.1."""),
 code(r"""ORIG = os.path.join(L.RESULTS, "discordant_muons", "pf_outer_medians.py")
 COPY = os.path.join(os.getcwd(), "pf_outer_medians_nb.py")
 print("".join(difflib.unified_diff(open(ORIG).readlines(), open(COPY).readlines(), rel(ORIG), "notebooks/pf_outer_medians_nb.py", n=0)))
 import pf_outer_medians_nb as PFOM
-# the script imports g_vs_ref from the probe area: the same file as the frozen tool
+# the script imports g_vs_ref from the probe area: the same file as the committed evaluation code
 assert open(os.path.join(PFOM.F, "g_vs_ref.py"), "rb").read() == open(os.path.join(L.TOOLS, "g_vs_ref.py"), "rb").read()
 PF_TAGS = ["Muon_2022D", "T22F", "Muon0_2023C", "T23D"]
 buf = io.StringIO()

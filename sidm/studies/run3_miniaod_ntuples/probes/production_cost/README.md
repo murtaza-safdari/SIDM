@@ -4,7 +4,8 @@ On this branch only the Markdown files of this measurement are kept. The scripts
 are on the author's development branch of the study ([`../README.md`](../README.md)).
 
 **Question.** What does it cost, per event and for a whole production, to make the analysis ntuples from standard
-MiniAOD with the maker's lean configuration, with and without a trigger filter? The requirement was fixed before the
+MiniAOD with our configuration (job name `lean`: standard NANO plus the tables of our producer), with and without
+a trigger filter? The requirement was fixed before the
 measurement: making the 2024 data and background simulation within about two weeks on 500 condor slots counts as
 met, more than two months as failed (`sizing.py`). The scripts call this measurement and its requirement "G5",
 which is also the name of its work directory, `/uscms_data/d3/murtazas/miniaod_probe/G5` (below: the measurement
@@ -12,7 +13,7 @@ area).
 
 **Result.**
 
-- 2024 data, one thread: 0.0304 s per event for the lean configuration, 0.0261 s for standard NANO and 0.9896 to
+- 2024 data, one thread: 0.0304 s per event for our configuration (`lean`), 0.0261 s for standard NANO and 0.9896 to
   1.0371 s for the EXO flavour (`NANO:@EXO`) on the same file; 2,377 bytes per written lean event
   (`results/summary_<job>.json`). A second 2024 data file gave 0.0250 s (`check/`).
 - 2024 data plus background simulation at 500 slots (`results/sizing.md`): unfiltered 165,626 CPU-hours, 16.1
@@ -24,8 +25,8 @@ area).
 
 ## What was run
 
-CMSSW_16_0_10 (el8_amd64_gcc13, inside `cmssw-el8`) with a copy of the maker package `SIDMNano/MiniAODDSA` taken
-from the maker's development area at 13:05 CST on 2026-11-24: commit f41dd06a, with four of the package's six files
+CMSSW_16_0_10 (el8_amd64_gcc13, inside `cmssw-el8`) with a copy of our producer's package `SIDMNano/MiniAODDSA` taken
+from its development area at 13:05 CST on 2026-11-24: commit f41dd06a, with four of the package's six files
 modified and a fifth not yet committed (`package_copy.txt`, with the SHA-256 of every file). The 35 jobs ran on the
 interactive node cmslpc338.fnal.gov on 2026-11-24 between 13:14 and 14:27 CST, one thread each, `nice 10`, at most
 three `cmsRun` at a time (`run_jobs.sh`). CPU, memory and event counts come from the framework job report
@@ -47,7 +48,7 @@ three `cmsRun` at a time (`run_jobs.sh`). CPU, memory and event counts come from
 | configuration part (a variant in `make_g5_cfgs.py`) | what the configuration does |
 |---|---|
 | `std` | standard NANO step |
-| `lean` | standard NANO plus the maker's tables, added by `add_lean_tables` of the package copy: the `DSAMuon` table with the rebuilt cross-cleaning columns and extended PF `Muon` columns (`results/content_d24_lean.json`); this copy also wrote development columns |
+| `lean` | standard NANO plus our producer's tables, added by `add_lean_tables` of the package copy: the `DSAMuon` table with the rebuilt cross-cleaning columns and extended PF `Muon` columns (`results/content_d24_lean.json`); this copy also wrote development columns |
 | `trigC` | `lean` with a TriggerResultsFilter, first on the NANO path, on the OR of the four analysis paths `HLT_DoubleL2Mu23NoVtx_2Cha`, `HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed`, `HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4`, `HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4`; only passing events are written, and the table producers run only for them |
 | `trigD` | as `trigC` with any `HLT_DoubleL2Mu*` path |
 | `trigN` | as `trigC` with a pattern that matches no path: every event is read and rejected, so the job measures the cost of reading the input (the "floor" of `sizing.py`) |
@@ -139,7 +140,7 @@ measurement "the probe" and the check "the verifier".
   events over xrootd (`check/results/v_d.jsonl`, `v_d_rep.jsonl`): standard 0.0200 s, lean 0.0250 s (repeat
   0.0237 s), four paths 0.0056 s with 448 written, `HLT_DoubleL2Mu*` 0.0066 s with 964, floor 0.0039 s; 2,359 bytes
   per written lean event. `v_d_lean_frozen`, with six matching parameters of the DSA table set to the values in the
-  maker's development area at 14:40 CST (windows of 3 and 5 cm), took 0.0241 s.
+  producer's development area at 14:40 CST (windows of 3 and 5 cm), took 0.0241 s.
 - DYto2Mu (`DYto2Mu_Bin-MLL-50to130_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos`, RunIII2024Summer24MiniAODv6
   `150X_mcRun3_2024_realistic_v2-v2`, file 4172791b, 14,229 events), first 5,000 events over xrootd
   (`check/results/v_dy.jsonl`): lean 0.0394 s, four paths 0.0180 s with 1,487 written (29.7%), the same with the
@@ -188,8 +189,8 @@ measurement "the probe" and the check "the verifier".
 
 Paths in the script headers are relative to the measurement area: the scripts sat in `scripts/` and wrote `cfg/`,
 `logs/`, `fjr/`, `out/`, `results/`, `das/` and `inputs/` (the files kept from the last two are merged in `inputs/`
-here). The area path is set at the top of each script; `<MAKER_WORKTREE>` in `setup_g5.sh` is the maker's
-development area.
+here). The area path is set at the top of each script; `<MAKER_WORKTREE>` in `setup_g5.sh` is the development
+area of our producer.
 
 1. `setup_g5.sh` inside `cmssw-el8` (release area, package copy, `scram b`).
 2. `das_inputs.sh`, `fetch_inputs.sh`, `fetch_tt.sh`, `das_old_eras.sh`, then `old_eras_files.sh` in `g5env.sh`.
@@ -218,16 +219,16 @@ development area.
   and 2023 data eras other than 2022D and 2023C, 2022EE and 2023BPix included (given the 2022D and 2023C cost),
   and every background sample except TTto2L2Nu, one QCD-MuEnriched file and, in `check/`, one DYto2Mu file. The
   Run 3 totals do not include the DYto2Mu correction.
-- The configuration timed is the package copy of `package_copy.txt`, with development columns; the maker's
+- The configuration timed is the package copy of `package_copy.txt`, with development columns; our producer's
   production layout and the scaled-window definition (study README, section 3) were not timed here. The job
-  maker later ran one DYto2Mu file of each 2022-23 campaign unfiltered in that layout
+  script `make_nano_job.py` later ran one DYto2Mu file of each 2022-23 campaign unfiltered in that layout
   (`../../validation/records/central_dy_jobs.txt`): 0.23 to 0.43 s of user plus system time per event read,
   initialisation and remote reads included, so not comparable with the loop times of this folder.
-  `make_g5_cfgs.py` calls `add_lean_tables`, which the maker has since replaced by `add_production_tables`.
+  `make_g5_cfgs.py` calls `add_lean_tables`, which the producer has since replaced by `add_production_tables`.
 - In the `_w` summaries `events_total` and `events_passed` both equal the events read, because the weights path
   accepts every event; the written events are `n_out` (and `paths.nanoAOD_step.passed`). `sum_genw` sums
   `genWeight` over the written events, while the Runs-tree counters of a `_w` job count every input event.
-- The trigger filter and the weights path are not options of the maker's job maker (`../../cmssw/`); the cost jobs
+- The trigger filter and the weights path are not options of the job script of `../../cmssw/`; the cost jobs
   took them from `make_g5_cfgs.py` (`prod_config_recommendation.md`, status block).
 - `prod_config_recommendation.md` is a proposal, written during the measurement before the cross-cleaning
   definition was fixed.

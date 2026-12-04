@@ -17,7 +17,7 @@ For Run~3 the inputs of the DSA-to-PF cross-cleaning can be rebuilt from the cen
 % README.md (At a glance; section 2); cmssw/README.md; README.md section 8, first item (the changes to the analysis
 % code, applied in the study's runs only, frozen_test/build/pkg_provenance.txt: placeholder luminosities, a guard
 % for the absent Muon_dsaMatch* columns, zero photon mass; the electron identification column, rho and the golden
-% JSON concern every route); README.md section 6 (the N_segments correction, for EXONanoAOD only, not in the
+% JSON concern every Run 3 ntuple); README.md section 6 (the N_segments correction, for EXONanoAOD only, not in the
 % processor on main).
 MiniAOD is produced for all central Run~3 data and simulated samples, so ntuples made from it need no dedicated production from AOD.
 This section describes such ntuples of data and simulated backgrounds and compares their DSA-to-PF cross-cleaning with that of AOD-level inputs on the same events.
@@ -50,7 +50,7 @@ The rebuilt inputs are written under the standard column names.
 A first definition with windows of fixed size ($s = 1$) was tuned on one 2024 signal file and on central TTALPto2Mu simulation with $c\tau = 100$\,mm.
 A first pass over further samples, among them 2022D and 2023C data, met the agreement requirements but kept more DSA muons next to PF muons in those data than allowed.
 The scaling of the windows with \pt was then studied on these and further samples (2024D data, other luminosity sections of the TTALPto2Mu dataset with $c\tau = 1000$\,mm, and six signal files), which thereby became development samples.
-The scaled definition, the evaluation code, the requirements, the test files and a rule to choose between the two definitions were fixed before the test files (Table~\ref{table:run3-miniaod-test}) were read.
+The definition with scaled windows, the evaluation code, the requirements, the test files and a rule to choose between the two definitions were fixed before the test files (Table~\ref{table:run3-miniaod-test}) were read.
 The data test files come from other run periods than the development data (2022F, 2023D and 2024I against 2022D, 2023C and 2024D); 2022F and 2023D had been read before only to compare the DSA columns and the AOD-level decisions.
 The signal test files are further jobs of mass points that also have a development file, and the TTALPto2Mu test events are four other luminosity sections of the $c\tau = 1000$\,mm dataset.
 For each selected DSA muon the decision of the cross-cleaning with rebuilt inputs is compared with the decision with AOD-level inputs on the same events; data are compared at the level of DSA muons only.
@@ -73,13 +73,13 @@ On 22\,400 further signal events at eight mass and lifetime points, read after t
 In data the rebuilt inputs keep more selected DSA muons within $\Delta R < 0.4$ of a good PF muon, with which they can form an LJ: 759 against 699 in the three data test samples together, a ratio of $1.086 \pm 0.014$ (windows of fixed size: 796).
 The requirement fixed beforehand was a ratio of at most 1.10 per sample; a ratio between 1.10 and 1.5 counts as not met without failing, one above 1.5 as failed.
 The ratio is $1.055 \pm 0.019$ in 2023D, which meets the requirement, and $1.119 \pm 0.024$ in 2022F, 0.8 standard deviations above 1.10, which does not meet it without failing; 2024I, with 62 such muons, has fewer than the 100 the requirement needs.
-Nothing failed, and the rule fixed beforehand to choose between the two definitions, which ranks met above not met without failing above failed, chose the scaled windows.
+Nothing failed, and the rule fixed beforehand to choose between the two definitions, which ranks a requirement met above one not met without failing, and that above one failed, chose the scaled windows.
 Why the ratio is higher in 2022F than in 2023D was not established.
 In 2022F the AOD-level inputs remove 76 selected DSA muons that the rebuilt inputs keep, and the rebuilt inputs remove 14 that the AOD-level inputs keep; of the net 62 additional DSA muons kept, a net 41 have a good PF muon within $\Delta R < 0.4$.
 Substituting the AOD-level values one at a time recovers the AOD-level decision for 36 of the 76 only with the AOD-level $N_{\mathrm{match}}$, for 25 only with the AOD-level outer directions and for 15 with either; in all of the 25 the removing PF muon has $\pt < \SI{10}{\GeV}$.
 For good PF muons the two outer directions differ by a median of 0.060 at 5 to \SI{10}{\GeV} and of 0.009 above \SI{10}{\GeV} (30\,740 and 107\,206 good PF muons in four 2022 and 2023 data samples, Fig.~\ref{fig:run3_miniaod_pf_direction}), and by more than 0.1, the value of the requirement on $\Delta R_{\mathrm{outer}}$, for 24\% of them at 5 to \SI{10}{\GeV} and for 0.5\% above \SI{10}{\GeV}.
 Figure~\ref{fig:run3_miniaod_data_difference} shows the kept DSA muons in the variables of the cross-cleaning.
-The effect of the additional DSA muons on the background yields was not measured; it needs background simulation through both routes.
+The effect of the additional DSA muons on the background yields was not measured; it needs background simulation made both from AOD and from MiniAOD.
 
 % README.md sections 6 and 7 (remaking the signal with MINIAODSIM kept is a decision for the group);
 % selection_on_main/README.md (condor chunks: 686 / 679 / 677 in 4mu, 182 in 2mu2e).
@@ -91,7 +91,7 @@ This is the size of the mismatch unless the signal is remade with its MiniAOD ke
 
 % The stored-matches approach, in the version first built: notebooks/08_stored_segment_matches.ipynb of the branch
 % run3-miniaod-ntuples-notebooks (section 2: TP1, TA1, TB1, TP2, TA2 = 322/354, 285/320, 145/164, 363/383,
-% 280/326; out of sample 23,727/24,813; section 3: by type of the displaced PAT muon, all samples of the study;
+% 280/326; further events read after the test 23,727/24,813; section 3: by type of the displaced PAT muon, all samples of the study;
 % section 5: kept near a good PF muon 759/345, 668/292, 162/62).
 % README.md At a glance (tables not made) and section 8 (not established; the dimuon vertex tables: a reduced
 % version from MiniAOD was not tried). The label subsubsec:cosmic_veto is defined in the vertex section of the note,

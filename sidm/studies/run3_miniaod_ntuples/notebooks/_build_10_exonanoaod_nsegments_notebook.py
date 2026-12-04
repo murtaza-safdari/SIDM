@@ -185,8 +185,9 @@ It was found while comparing EXONanoAOD with the ntuples this study makes from M
   nor `muonCSCMatch1` the true `nCSCSegments`. These columns are right too.
 
 **Files.** The measurement is `probes/exonano_nsegments/`: its README gives the recipe and the results, and the
-scripts are on the author's development branch of the study, not on this branch. This notebook reads copies of its
-result files, and the per-muon tables it wrote, from the directory the next cell prints (listed in `inputs.txt`).
+scripts are on the author's development branch of the study, not on this branch. This notebook reads
+copies of its result files, and the per-muon tables it wrote, from the directory the next cell prints (listed in
+`inputs.txt`).
 """),
 code(r"""import os, sys, re, json
 import numpy as np
@@ -259,7 +260,7 @@ print(FILL)
 """),
 md(r"""**The fix** changes the second test from `MuonSubdetId::DT` to `MuonSubdetId::CSC`. The next cell prints the
 patch (`probes/exonano_nsegments/fix/DSAMuonTableProducer_nCSCSegments.patch`) and the difference between the
-release and the area built with it for section 3 (`fix/diff_vs_release.txt`): this one line.
+release and the CMSSW area built with it for section 3 (`fix/diff_vs_release.txt`): this one line.
 """),
 code(r"""PATCH = po("fix/DSAMuonTableProducer_nCSCSegments.patch")[0]
 print(PATCH)
@@ -420,7 +421,8 @@ cmsRun merge_cfg.py
 
 Check 1 below shows that, without the fix, the recipe gives back the central `DSAMuon` table of these events (all
 {c1["columns_compared"]} columns, every DSA muon). `compare_rerun.py` matches the DSA muons of the three versions
-(central, as is, fixed) by run, lumi section, event and position in the event; it also compares every other branch
+(the central file, the rerun without the fix, "as is", and the rerun with the fix, "fixed") by run, lumi section,
+event and position in the event; it also compares every other branch
 of the files on the same events. The next cell prints its checks (`results/rerun_checks.json`).
 """),
 code(r"""c1, c2, c3 = (CHECKS[k] for k in ("check1_asis_vs_central", "check2_fixed_vs_asis", "check3_fixed_match_le_segments"))
@@ -470,10 +472,9 @@ and momentum. The rerun with the fix differs from the central file in the same {
 and `disTauTag` branches, with the same counts, and, like the rerun without the fix, in `{list(ob["bt3"])[0]}` of
 one other event; in the boosted tau of event {ob["bt_event"]} it agrees with the central file. Compared with each
 other, the two reruns differ only in the {ob["n_bt2"]} `boostedTau` columns of that event, and there the rerun
-without the fix is the one that departs: the central production and that rerun, both CMSSW_16_0_10 without the
-fix, reconstruct the boosted tau differently. The difference between the two reruns is therefore not an effect of
-the fix, which could not reach it anyway: the `DSAMuon` producer writes only its own table, and no other producer
-reads it.
+without the fix is the one that departs from the central file, although both are CMSSW_16_0_10 without the fix. The
+difference between the two reruns is not an effect of the fix. The fix could not reach it anyway: the `DSAMuon`
+producer writes only its own table, and no other producer reads it.
 """),
 md(rf"""### How to read the next figure
 
@@ -585,8 +586,8 @@ holds for DT and CSC alone (check 3 above).
 ## 4. Files already produced
 
 Files made before a fix keep the error, but they hold what is needed to undo most of it: `nDTSegments` is right,
-and `trkNumCSCHits` gives the CSC segments as ceil(`trkNumCSCHits` / 6) for most DSA muons (section 3). Per DSA
-muon, for example with coffea:
+and `trkNumCSCHits` gives the CSC segments as ceil(`trkNumCSCHits` / 6) for most DSA muons (section 3). The
+correction, per DSA muon, for example with coffea:
 
 ```python
 nSegments = events.DSAMuon.nDTSegments + np.ceil(events.DSAMuon.trkNumCSCHits / 6)
@@ -594,7 +595,8 @@ nSegments = events.DSAMuon.nDTSegments + np.ceil(events.DSAMuon.trkNumCSCHits / 
 
 ### How to read the next figure
 
-The DSA muons of the rerun: this value, from the columns of the central file, minus `nSegments` with the fix
+The DSA muons of the rerun: the correction, computed from the columns of the central file, minus `nSegments` with
+the fix
 (numbers above the bars: DSA muons, logarithmic scale). At 0 the two agree.
 """),
 code(r"""W = R.nDTSegments_central + np.ceil(R.trkNumCSCHits / 6)

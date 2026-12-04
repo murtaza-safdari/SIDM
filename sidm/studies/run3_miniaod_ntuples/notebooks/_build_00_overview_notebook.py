@@ -13,23 +13,33 @@ cells = [
 md(r"""# 00. Run 3 ntuples from standard MiniAOD: overview
 
 The Run 3 analysis reads EXONanoAOD, a flavour of NanoAOD made from AOD. Its central production does not follow the
-analysis timeline. The study asked whether ntuples the analysis can read can be made from standard MiniAOD instead,
-which exists for all of 2022 to 2024, data and simulation.
+analysis timeline. The study asked whether ntuples the analysis can read can be made from standard MiniAOD instead.
+MiniAOD exists for all of 2022 to 2024, data and simulation.
 
 **Short answer.** Yes, for every selection the analysis runs today. Almost everything the analysis reads is in
-MiniAOD as it is. One group of columns, the inputs of the cut that removes a displaced muon when it is the same muon
-as a prompt one, had to be rebuilt in a different way, and the rebuilt cut was tested against the AOD-based one on
-files that were not used to design it. Five groups of EXONanoAOD tables are not made: two need information that
-MiniAOD drops, three are not read by any selection.
+MiniAOD as it is. One group of columns had to be rebuilt in a different way: the inputs of the cut that removes a
+displaced muon when it is the same muon as a prompt one. The rebuilt cut was tested against the AOD-based one on
+files that were not used to design it. Five groups of EXONanoAOD tables are not made, and no selection reads any of
+them: two need information that MiniAOD drops, three were left out by choice.
 
 This notebook gives one figure per question, with the numbers taken from the study's committed files and checked in
 the last cell. The details are in notebooks 01 to 03 and in the study README.
 
-**Words used below.** *DSA muon*: a displaced standalone muon, reconstructed from the muon chambers alone so that
-muons from decays far from the beam line are found. *PF muon*: a muon of the standard list. *Cross-cleaning*: the
-cut that removes a DSA muon that is the same muon as a PF muon. *Reference*: the cross-cleaning inputs as the
-AOD-based producers (EXONanoAOD, LLPNanoAOD) write them; on the 2024 signal the stored `nSegments` of EXONanoAOD is
-replaced by the correction of notebook 06. *Rebuilt*: the same inputs made from MiniAOD by our own CMSSW package.
+**Words used below.**
+
+- *DSA muon*: a displaced standalone muon, reconstructed from the muon chambers alone so that muons from decays far
+  from the beam line are found. *PF muon*: a muon of the standard particle-flow muon collection.
+- *Cross-cleaning*: the cut that removes a DSA muon that is the same muon as a PF muon.
+- *Reference*: the cross-cleaning columns computed from AOD, where the hits of the DSA tracks exist, as the AOD-based
+  producers (EXONanoAOD, LLPNanoAOD) write them. On the 2024 signal the stored `nSegments` of EXONanoAOD is replaced
+  by the correction of notebook 06.
+- *Rebuilt*: the same columns made from MiniAOD by our producer, a small CMSSW package in `cmssw/`. *Our
+  configuration*: the standard NANO step plus our producer.
+- *Fixed windows* and *pT-scaled windows*: the two definitions of a shared segment that were compared. Fixed windows
+  are 3 cm by 5 cm; pT-scaled windows are the same windows widened by 20 GeV / pT for DSA muons below 20 GeV. The
+  pT-scaled windows are the definition proposed.
+- *The test*: the comparison of rebuilt and reference columns on files not used to choose the definition, with the
+  definition and the evaluation code committed before those files were read.
 """),
 code(r"""import os, sys, re
 import numpy as np
@@ -50,8 +60,7 @@ md(r"""## 1. Where the ntuples come from
 Boxes are data formats, arrows are production steps. The analysis processor (right) reads either EXONanoAOD, made
 centrally from AOD, or the ntuples of this study, made from MiniAOD; both carry the same column names, so the
 processor reads both with the same code, apart from the `nSegments` correction that EXONanoAOD needs (notebook 06).
-AOD appears in this study only as the yardstick: the AOD-based ntuples of the same events are what the new ones were
-compared with.
+AOD enters this study only for comparison: the new ntuples were compared with AOD-based ntuples of the same events.
 """),
 code(r"""fig, ax = plt.subplots(figsize=(16, 7), layout="constrained")
 ax.set_xlim(0, 16); ax.set_ylim(0, 7); ax.axis("off")
@@ -66,7 +75,7 @@ def arrow(x0, y0, x1, y1, lab="", tx=None, ty=None, ha="center", style="-|>", ls
 box(0.3, 2.6, 3.0, 1.9, "AOD", "fuller format, keeps\nthe hits of the DSA tracks", "#e0e0e0")
 box(5.0, 4.4, 3.6, 2.1, "MiniAOD", "DSA tracks kept, their hits\ndropped; all of 2022-2024", "#c6dbef")
 box(5.0, 0.4, 3.6, 2.1, "EXONanoAOD", "central production,\nbehind the analysis timeline", "#fdd0a2")
-box(10.0, 4.4, 3.2, 2.1, "our ntuples", "standard NANO step\n+ our package (cmssw/)", "#c7e9c0")
+box(10.0, 4.4, 3.2, 2.1, "our ntuples", "standard NANO step\n+ our producer (cmssw/)", "#c7e9c0")
 box(13.9, 2.5, 1.9, 2.1, "SIDM\nprocessor", "\nsame column\nnames", "#f2f0f7")
 arrow(3.4, 4.0, 4.9, 5.3, "central\nproduction", tx=3.9, ty=5.2, ha="right")
 arrow(3.4, 3.1, 4.9, 1.6, "central EXO\nproduction", tx=3.9, ty=1.7, ha="right")
@@ -82,12 +91,12 @@ md(r"""## 2. The one thing that had to be rebuilt
 
 ### How to read the next figure
 
-The schematic of the study (`cross_cleaning_cartoon.svg`). Top: in ntuples made from AOD, the segments a DSA muon
-shares with a PF muon are counted hit by hit, since both tracks still have their hits. Bottom: MiniAOD keeps the PF
-muon's segments but not the DSA track's hits, so the DSA track is carried to each chamber where the PF muon has a
-segment, and the segment counts as shared when the track passes within a window around it (3 cm × 5 cm, widened
-for DSA muons below 20 GeV). The cut then removes the DSA muon when enough of its segments are shared and the two
-muons point the same way at the outermost muon station.
+A sketch of the cross-cleaning in the two formats (`cross_cleaning_cartoon.svg`). Top: in ntuples made from AOD, the
+segments a DSA muon shares with a PF muon are counted hit by hit, since both tracks still have their hits. Bottom:
+MiniAOD keeps the PF muon's segments but not the DSA track's hits. The DSA track is therefore extrapolated to each
+chamber where the PF muon has a segment, and the segment counts as shared when the track passes within a window
+around it (3 cm × 5 cm, widened for DSA muons below 20 GeV in the pT-scaled windows). The cut then removes the DSA
+muon when enough of its segments are shared and the two muons point the same way at the outermost muon station.
 """),
 code(r"""svg, src = L.study_file("cross_cleaning_cartoon.svg")
 print("read from:", src)
@@ -99,13 +108,14 @@ md(r"""## 3. What is made, rebuilt or left out
 ### How to read the next figure
 
 One row per group of columns the processor could read, as in the study README's table "At a glance". The colour
-gives the status on the MiniAOD route; the text on the right says how it was checked or why the group is not made.
+gives the status in the ntuples made from MiniAOD; the text on the right says how it was checked or why the group is
+not made.
 """),
 code(r"""ROWS = [
     ("PF muons, electrons, photons, jets,\nMET, trigger bits, MET-filter flags", "as is", "standard NanoAOD content; equal to central NanoAODv15 of the same\nevents except jet tagger scores and a few generator branches"),
-    ("generator particles with\nproduction vertices", "as is", "written by our package as in EXONanoAOD; displacement\nquantiles of the dark-photon muons the same as from AOD"),
+    ("generator particles with\nproduction vertices", "as is", "written by our producer as in EXONanoAOD; displacement\nquantiles of the dark-photon muons the same as from AOD"),
     ("DSA muons: kinematic and\nquality columns", "as is", "identical to EXONanoAOD for all 24,659 DSA muons of two\ncentral 2024 samples (notebook 01)"),
-    ("cross-cleaning inputs\n(nSegments, muonMatch1..5, outer directions)", "rebuilt", "same keep-or-remove decision as the AOD-level reference\nfor 99.35 to 99.82% of the selected DSA muons of the test (notebooks 02, 03)"),
+    ("cross-cleaning inputs\n(nSegments, muonMatch1..5, outer directions)", "rebuilt", "same keep-or-remove decision as the AOD-based columns\nfor 99.35 to 99.82% of the selected DSA muons of the test (notebooks 02, 03)"),
     ("dimuon vertex tables,\nmuon-shower cluster tables", "not made: inputs dropped", "need tracker tracks and muon rec hits, which MiniAOD drops;\nno selection reads them (the vertex-fit study does)"),
     ("electron vertex table, displaced-jet\ntables (DispJet*), JetCHS", "not made: by choice", "no selection reads them; the EXO NANO step writes them\nfrom 2024 MiniAOD, content not checked"),
 ]
@@ -119,7 +129,7 @@ for i, (what, st, how) in enumerate(ROWS):
     ax.text(6.6, y + 0.4, st.replace(": ", ":\n"), ha="center", va="center", fontsize=14, weight="bold")
     ax.text(8.2, y + 0.4, how, va="center", fontsize=13.5)
 ax.text(0.1, len(ROWS) + 0.3, "column group", fontsize=16, weight="bold", va="center")
-ax.text(6.6, len(ROWS) + 0.3, "MiniAOD route", fontsize=16, weight="bold", va="center", ha="center")
+ax.text(6.6, len(ROWS) + 0.3, "from MiniAOD", fontsize=16, weight="bold", va="center", ha="center")
 ax.text(8.2, len(ROWS) + 0.3, "checked / reason", fontsize=16, weight="bold", va="center")
 L.save(fig, "nb00_status")
 plt.show()
@@ -128,11 +138,11 @@ md(r"""## 4. Headline numbers
 
 ### Does the rebuilt cut take the reference's decisions?
 
-How to read it: for each sample, the fraction of selected DSA muons on which the rebuilt cut (scaled windows, the
-definition proposed; fixed windows in lighter colour) takes the same keep-or-remove decision as the reference, with
-its 95% Clopper-Pearson interval. The dashed line is the 99% requirement fixed before the test, the dotted line the
-95% fail line. The first three samples are the test (files not used to choose the definition); the last is 22,400
-further signal events read after the test as information.
+How to read it: for each sample, the fraction of selected DSA muons on which the rebuilt cut takes the same
+keep-or-remove decision as the reference, with its 95% Clopper-Pearson interval. Red: the pT-scaled windows (the
+definition proposed); light blue: the fixed windows. The dashed line is the 99% requirement set before the test; a
+sample below the dotted line (95%) fails. The first three samples are the test (files not used to choose the
+definition); the last is 22,400 further signal events, read after the test and shown for information.
 """),
 code(r"""REP = L.parse_report(os.path.join(L.RESULTS, "report_test_final.txt"))
 OOS = L.parse_report(os.path.join(L.FROZEN, "out_of_sample", "report_oos_pooled.txt"))
@@ -142,7 +152,7 @@ AGR = [("collimated signal\n5 test files", REP[("test_coll", "POOLED", "G2")], R
        ("signal, 22,400 events\nafter the test", OOS[("all", "POOLED", "G2")], OOS[("all", "POOLED", "G")])]
 fig, ax = plt.subplots(figsize=(14, 8), layout="constrained")
 for i, (lab, s, f) in enumerate(AGR):
-    for r, off, col, name in ((f, -0.12, "#9ecae1", "fixed windows"), (s, 0.12, "#d62728", "scaled windows (proposed)")):
+    for r, off, col, name in ((f, -0.12, "#9ecae1", "fixed windows"), (s, 0.12, "#d62728", "pT-scaled windows (proposed)")):
         v = 100 * r["agree"] / r["n"]
         ax.errorbar(i + off, v, yerr=[[v - r["lo"]], [r["hi"] - v]], fmt="o", ms=12, color=col, label=name if i == 0 else None)
     ax.text(i + 0.12, s["hi"] + 0.12, f"{s['agree']:,}/{s['n']:,}", ha="center", fontsize=15)
@@ -163,14 +173,14 @@ for lab, s, f in AGR:
 """),
 md(r"""**What it shows.** On every sample the point estimate is above 99%: 1,537 of 1,547, 3,892 of 3,900, 5,092 of
 5,101 and, after the test, 24,730 of 24,813. The interval of the five test signal files reaches below 99% (98.81%);
-the requirement reads the point estimate.
+the requirement applies to the point estimate.
 
 ### Does the event selection change?
 
 How to read it: events selected by the analysis processor in the 4mu and 2mu2e channels, with the reference
-columns (grey), the fixed windows (blue) and the scaled windows (red). Left: the five test signal files, with the
-selection of the test. Right: the 22,400 further signal events with the selection of main at 727bca88, which adds
-the MET filters to the base selection. Simulation only; the processor was not run on data.
+columns (grey), the fixed windows (blue) and the pT-scaled windows (red). Left: the five test signal files, with the
+selection used in the test. Right: the 22,400 further signal events with the selection on the main branch at commit
+727bca88, which adds the MET filters to the base selection. Simulation only; the processor was not run on data.
 """),
 code(r"""CF = {t: {d: L.parse_cutflow(os.path.join(L.PROC_DIR, f"{t}_{d}_cutflow.txt")) for d in ("ref", "G", "G2")} for t in L.TEST_COLL}
 YT = {d: {ch: sum(CF[t][d][ch][-1][1] for t in L.TEST_COLL) for ch in ("4mu", "2mu2e")} for d in ("ref", "G", "G2")}
@@ -180,7 +190,7 @@ YM = {"ref": {"4mu": nums[0], "2mu2e": nums[3]}, "G": {"4mu": nums[1], "2mu2e": 
 fig, axs = plt.subplots(1, 2, figsize=(16, 8), layout="constrained")
 for ax, Y, title in ((axs[0], YT, "test: 5 signal files, 1,000 events"), (axs[1], YM, "22,400 further signal events,\nselection of main (727bca88)")):
     for j, ch in enumerate(("4mu", "2mu2e")):
-        for k, (d, col, name) in enumerate((("ref", "#bdbdbd", "reference"), ("G", L.COLORS["G"], "fixed windows"), ("G2", L.COLORS["G2"], "scaled windows"))):
+        for k, (d, col, name) in enumerate((("ref", "#bdbdbd", "reference"), ("G", L.COLORS["G"], "fixed windows"), ("G2", L.COLORS["G2"], "pT-scaled windows"))):
             ax.bar(j + (k - 1) * 0.27, Y[d][ch], 0.26, color=col, label=name if j == 0 else None)
             ax.text(j + (k - 1) * 0.27, Y[d][ch] * 1.01, str(Y[d][ch]), ha="center", va="bottom", fontsize=15)
     ax.set_xticks([0, 1], ["4mu", "2mu2e"])
@@ -194,16 +204,17 @@ plt.show()
 print("test:", YT, "| main selection:", YM)
 """),
 md(r"""**What it shows.** On the test files the three sets of columns select the same numbers of events: 118 in 4mu
-and 37 in 2mu2e. On the further signal events with the selection of main, 686 (reference), 679 (fixed windows) and
-677 (scaled windows) in 4mu, and 182 in 2mu2e for all three: 1.3% fewer 4mu events with the proposed definition.
+and 37 in 2mu2e. On the further signal events with the selection on main, 686 (reference), 679 (fixed windows) and
+677 (pT-scaled windows) in 4mu, and 182 in 2mu2e for all three: 1.3% fewer 4mu events with the proposed definition.
 
-### Do more duplicates survive on data?
+### On data, do more DSA muons survive next to a PF muon?
 
-How to read it: on data only object-level counts were made. N counts the selected DSA muons that the cut keeps and
-that have a good PF muon within 0.4, where a surviving duplicate would be; the figure shows N(rebuilt) / N(reference)
-with the uncertainty printed by the test report. The requirement fixed beforehand: at most 1.10 (dashed line),
-fail above 1.5 (dotted line). 2024I holds fewer than 100 such muons in the reference and was not evaluated (open
-markers).
+How to read it: data have no generator truth, so only muon counts were compared. N counts the selected DSA muons
+that the cut keeps and that have a good PF muon within dR < 0.4 ("kept next to a PF muon"). A DSA muon that is the
+same muon as a PF muon (a duplicate) and survives the cut would be among them. The figure shows N(rebuilt) /
+N(reference) with the uncertainty printed by the test report. The requirement set before the test: at most 1.10
+(dashed line); a sample above 1.5 (dotted line) fails. The 2024I data hold fewer than 100 such muons in the reference
+and were not evaluated (open markers).
 """),
 code(r"""fig, ax = plt.subplots(figsize=(12, 8), layout="constrained")
 DS = [("2022F", REP[("test_data", "T22F", "G2")], REP[("test_data", "T22F", "G")]),
@@ -211,7 +222,7 @@ DS = [("2022F", REP[("test_data", "T22F", "G2")], REP[("test_data", "T22F", "G")
       ("2024I", REP[("test_data24", "T24I", "G2")], REP[("test_data24", "T24I", "G")]),
       ("3 samples\nsummed", REP[("test_data", "POOLED", "G2")], REP[("test_data", "POOLED", "G")])]
 for i, (lab, s, f) in enumerate(DS):
-    for r, off, col, name in ((f, -0.12, L.COLORS["G"], "fixed windows"), (s, 0.12, L.COLORS["G2"], "scaled windows (proposed)")):
+    for r, off, col, name in ((f, -0.12, L.COLORS["G"], "fixed windows"), (s, 0.12, L.COLORS["G2"], "pT-scaled windows (proposed)")):
         ne = r["g3f"].startswith("not evaluated")
         ax.errorbar(i + off, r["ratio"], yerr=r["ratio_err"], fmt="o", ms=12, color=col, mfc="none" if ne else col, mew=2, label=name if i == 0 else None)
     ax.text(i + 0.12, s["ratio"] + s["ratio_err"] + 0.035, f"{s['NX']}/{s['Nref']}", ha="center", fontsize=15,
@@ -232,22 +243,22 @@ plt.show()
 for lab, s, f in DS:
     print(f"{lab.replace(chr(10), ' ')}: scaled {s['NX']}/{s['Nref']} = {s['ratio']:.3f} +- {s['ratio_err']:.3f} ({s['g3f']}); fixed {f['NX']}/{f['Nref']} = {f['ratio']:.3f}")
 """),
-md(r"""**What it shows.** On 2022F the rebuilt cut keeps 386 such muons where the reference keeps 345, a ratio of
-1.119 ± 0.024: above the 1.10 the requirement allows, below the fail line. On 2023D 308 against 292 (1.055 ± 0.019).
-Summed over the three samples 759 against 699 (1.086 ± 0.014). Whether these muons pass the rest of the selection
-and change the background yields has not been measured.
+md(r"""**What it shows.** On 2022F data the rebuilt cut keeps 386 such muons where the reference keeps 345, a ratio
+of 1.119 ± 0.024: above the 1.10 the requirement allows, below the fail line. On 2023D data 308 against 292
+(1.055 ± 0.019). Summed over the three samples 759 against 699 (1.086 ± 0.014). Whether these muons pass the rest of
+the selection and change the background yields has not been measured.
 
 ### What does it cost, and why not AOD?
 
-How to read it: left, CPU time per event on one thread on 2024 data, for the standard NANO step, the job with our
-package (the proposal) and the EXO flavour of the NANO step run on the same MiniAOD (logarithmic axis; two files
-where measured). Middle, bytes per event of AOD and of the MiniAOD made from it, for four datasets. Right, how the
-20 AOD datasets behind the Run 3 `Muon` and `Muon0` MiniAOD are stored: with two or more complete disk copies,
-with one, or on tape only (DAS snapshot of 2026-11-30); every Run 3 MiniAOD dataset of the inventory has a complete
-disk copy.
+How to read it: left, CPU time per event on one thread on 2024 data, for the standard NANO step, our configuration
+(the standard NANO step plus our producer) and the EXO flavour of the NANO step run on the same MiniAOD
+(logarithmic axis; two files where measured). Middle, bytes per event of AOD and of the MiniAOD made from it, for
+four datasets. Right, how the 20 AOD datasets behind the Run 3 `Muon` and `Muon0` MiniAOD are stored: with two or
+more complete disk copies, with one, or on tape only (DAS snapshot of 2026-11-30); every Run 3 MiniAOD dataset of
+the inventory has a complete disk copy.
 """),
 code(r"""pc = " ".join(open(os.path.join(L.STUDY, "probes", "production_cost", "README.md")).read().split())
-lean1 = float(re.search(r"one thread: ([\d.]+) s per event for the lean configuration", pc).group(1))
+lean1 = float(re.search(r"one thread: ([\d.]+) s per event for our configuration", pc).group(1))
 std1 = float(re.search(r"([\d.]+) s for standard NANO and", pc).group(1))
 exo_lo, exo_hi = (float(v) for v in re.search(r"and ([\d.]+) to ([\d.]+) s for the EXO flavour", pc).groups())
 lean2 = float(re.search(r"A second 2024 data file gave ([\d.]+) s", pc).group(1))
@@ -267,7 +278,7 @@ for x, s_, v in ((0, f"{std1:.3g} s", std1), (1, f"{lean1:.3g} s", lean1), (2, f
     ax.text(x, v * 1.25, s_, ha="center", fontsize=15)
 ax.text(1, lean2 * 0.6, f"{lean2:.3g} s\n(2nd file)", ha="center", fontsize=12, va="top")
 ax.set_yscale("log"); L.log_minor(ax); ax.set_ylim(5e-3, 5)
-ax.set_xticks([0, 1, 2], ["standard\nNANO", "with our\npackage", "EXO\nflavour"], fontsize=15)
+ax.set_xticks([0, 1, 2], ["standard\nNANO", "with our\nproducer", "EXO\nflavour"], fontsize=15)
 ax.set_ylabel("CPU per event [s]")
 ax = axs[1]
 names = ["2022F data", "2024F data", "QCD 2022EE", "TTto2L2Nu 2024"]
@@ -292,24 +303,25 @@ print(f"CPU per event, 2024 data: standard {std1}, ours {lean1} and {lean2} (sec
 print("size per event (AOD, MiniAOD kB, ratio):", [(n, a, m, r) for n, (_, a, m, r, tb) in zip(names, SZ)])
 print(f"AOD datasets: {n_tot}; at least one complete disk copy {n_disk}, of which exactly one {n_one}; none {n_none}")
 """),
-md(r"""**What it shows.** Our job takes 0.0304 s per event on a 2024 data file where the standard NANO step alone takes
-0.0261 s, and 0.025 s on a second 2024 data file; that is about 33 times less than the EXO flavour run on the same MiniAOD (about 1 s, almost all of it in
-displaced-jet vertexing the processor does not read). AOD takes six to eight times the bytes of MiniAOD per event,
-and less of it is on disk: of the 20 AOD datasets behind the Run 3 muon data, 9 have a single complete disk copy
-and 2 are on tape only, while every MiniAOD dataset has a complete disk copy.
+md(r"""**What it shows.** Our configuration takes 0.0304 s per event on a 2024 data file where the standard NANO step
+alone takes 0.0261 s, and 0.025 s on a second 2024 data file. That is about 33 times less than the EXO flavour run on
+the same MiniAOD (about 1 s, almost all of it in the displaced-jet vertexing, whose output the processor does not
+read). AOD takes six to eight times the bytes of MiniAOD per event, and less of it is on disk: of the 20 AOD datasets
+behind the Run 3 muon data, 9 have a single complete disk copy and 2 are on tape only, while every MiniAOD dataset
+has a complete disk copy.
 
 ## 5. What is missing or not yet shown
 
 From the study README ("At a glance"), in short:
 
-- **Not made on this route**: the dimuon vertex tables and the muon-shower cluster tables (MiniAOD drops the
+- **Not made from MiniAOD**: the dimuon vertex tables and the muon-shower cluster tables (MiniAOD drops the
   tracker tracks and muon rec hits they need; no selection reads them, the vertex-fit study does). Whether a
   reduced vertex table can be made from the DSA tracks, which MiniAOD keeps with their covariance, was not tried.
 - **Left out by choice**: the electron vertex table, the displaced-jet tables (`DispJet*`) and the extra CHS jet
   collection `JetCHS`; their content in the EXO NANO step on MiniAOD was not checked.
 - **Known difference on data**: more DSA muons next to a PF muon survive the rebuilt cut (2022F 12% more, 2023D
   5.5% more). Their effect on the background yields has not been measured.
-- **Open on every route, EXONanoAOD included**: the search selection on Run 3 data (no Run 3 golden JSON or
+- **Open for any Run 3 ntuple, EXONanoAOD included**: the search selection on Run 3 data (no Run 3 golden JSON or
   luminosities in the processor on main), a replacement for the electron identification `MVANonIsoWPL`, whether
   the 2018 trigger paths suit 2022 to 2024, a Run 3 working point for the b-jet cut of the two ttbar control
   regions, the Run 3 list of MET filters, and a production at scale.

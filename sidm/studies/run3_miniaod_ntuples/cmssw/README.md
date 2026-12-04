@@ -44,17 +44,17 @@ For every DSA track and each of the first five PF muons of the event (as in the 
 
 | parameter (module) | values |
 |---|---|
-| `windowScalePt` (DSA table) | **20: the scaled windows, the definition proposed to the group**; 0: the fixed windows (definition G, commit 2da1fcd0), kept for comparison |
+| `windowScalePt` (DSA table) | **20: the pT-scaled windows (the 3 cm by 5 cm windows widened by 20 GeV / pT below 20 GeV), the definition proposed to the group**; 0: the fixed windows (3 cm by 5 cm, commit 2da1fcd0), kept for comparison |
 | `layout` (both) | `production` (set by `add_production_tables`), `full` (development) |
-| `definitionTag` (both) | written into the doc strings; the job maker sets `SIDMNano/MiniAODDSA@<commit>`, the HEAD of the checkout that ran `make_nano_job.py` at configuration time ("-dirty" if `SIDMNano/` has changes), not a hash of the compiled library in the tarball |
+| `definitionTag` (both) | written into the doc strings; the job script sets `SIDMNano/MiniAODDSA@<commit>`, the HEAD of the checkout that ran `make_nano_job.py` at configuration time ("-dirty" if `SIDMNano/` has changes), not a hash of the compiled library in the tarball |
 | `writeAux`, `writeDiagnosticsV2` | off in production; `diagnostics=True` turns both on |
 
 The window half-widths (3, 5 cm), the CSC count (`ceil6`) and the hit-station requirement are parameters of the module
 too; they are part of the definition and are not meant to be changed.
 
-## Running: the job maker
+## Running: the job script
 
-`make_nano_job.py` writes one expanded configuration per job; era and global tag come from its table of sample kinds,
+`make_nano_job.py` writes one expanded configuration per job; era and global tag come from its table of sample types (`--kind`),
 and the window scale must be given:
 
 | kind | era list | global tag | run on |
@@ -62,36 +62,36 @@ and the window scale must be given:
 | data2022 | `Run3,run3_nanoAOD_pre142X` | `150X_dataRun3_v5` | development: Muon_2022D (22,065 events); test: T22F (Run2022F, 45,201) |
 | data2023 | `Run3_2023,run3_nanoAOD_pre142X` | `150X_dataRun3_v5` | development: Muon0_2023C (23,556); test: T23D (Run2023D, 29,836) |
 | data2024 | `Run3_2024` | `150X_dataRun3_v2` | development: Muon0_2024D (run 380624, lumis 616-617); test: T24I (run 386604, lumi 223) |
-| mc2022_sidmchain / mc2022EE_sidmchain | `Run3` | `130X_mcRun3_2022_realistic_v5` / `..._postEE_v6` | development: era_2022 / era_2022EE (the signal production's 200-event file of that era), also through the job maker |
-| mc2023_sidmchain / mc2023BPix_sidmchain | `Run3_2023` | `130X_mcRun3_2023_realistic_v15` / `..._postBPix_v6` | development: era_2023 / era_2023BPix (the signal production's 200-event file of that era), also through the job maker |
+| mc2022_sidmchain / mc2022EE_sidmchain | `Run3` | `130X_mcRun3_2022_realistic_v5` / `..._postEE_v6` | development: era_2022 / era_2022EE (the signal production's 200-event file of that era), also run through the job script |
+| mc2023_sidmchain / mc2023BPix_sidmchain | `Run3_2023` | `130X_mcRun3_2023_realistic_v15` / `..._postBPix_v6` | development: era_2023 / era_2023BPix (the signal production's 200-event file of that era), also run through the job script |
 | mc2022_central | `Run3,run3_nanoAOD_pre142X` | `150X_mcRun3_2022_realistic_v1` | one DYto2Mu Run3Summer22MiniAODv4 file (743 events) |
 | mc2022EE_central | `Run3,run3_nanoAOD_pre142X` | `150X_mcRun3_2022_realistic_postEE_v1` | one DYto2Mu Run3Summer22EEMiniAODv4 file (2,000 events) |
 | mc2023_central | `Run3_2023,run3_nanoAOD_pre142X` | `150X_mcRun3_2023_realistic_v1` | one DYto2Mu Run3Summer23MiniAODv4 file (2,000 events) |
 | mc2023BPix_central | `Run3_2023,run3_nanoAOD_pre142X` | `150X_mcRun3_2023_realistic_postBPix_v1` | one DYto2Mu Run3Summer23BPixMiniAODv4 file (2,000 events) |
 | mc2024 | `Run3_2024` | `150X_mcRun3_2024_realistic_v2` | development: S1 (300), TTALPto2Mu ctau 100 mm (3,973) and 1000 mm (4,178), the SIDM chain's 2024 samples; test: TTALPto2Mu ctau 1000 mm other lumis (T1000), five SIDM chain samples (TP1, TP2, TA1, TA2, TB1) |
 
-Use the `*_sidmchain` kinds only for MINIAODSIM written by the SIDM signal chain and the `*_central` kinds for central
-2022-23 MiniAODv4. Any MINIAODSIM written by the signal chain (CMSSW_16_0_10 PAT, process `NANO`), `mc2024` included,
+Use the `*_sidmchain` values only for MINIAODSIM written by the SIDM signal production, and the `*_central` values
+for central 2022-23 MiniAODv4. Any MINIAODSIM written by the signal chain (CMSSW_16_0_10 PAT, process `NANO`), `mc2024` included,
 needs `--process-name SIDMNANO`. The `*_central` era lists and tags are those of the central NanoAODv15 of each
 campaign (cmsDriver lines of the request configurations, `../validation/records/`).
 
 Data tag: the test and every earlier 2022-23 data run of the study used `auto:run3_data`, which is `150X_dataRun3_v8`
-in CMSSW_16_0_10; the kinds now name `150X_dataRun3_v5`, the tag of central NanoAODv15. The two tags differ in two
+in CMSSW_16_0_10; `data2022` and `data2023` now use `150X_dataRun3_v5`, the tag of central NanoAODv15. The two tags differ in two
 jet-correction records only (`conddb diff`, `../validation/records/`), and T22F and T23D made with either tag are
 equal in every branch.
 
-What was compared in the test of `../frozen_test/`: the decisions of the offline evaluator
-`../frozen_test/tools/g2_make.py`, run on the output of the diagnostic build at d8734740, against an AOD-route
-reference (the central algorithm on the hits, for the same events). Each of the nine test samples has a reference
+What was compared in the test of `../frozen_test/`: the decisions of the offline evaluation script (the evaluator)
+`../frozen_test/tools/g2_make.py`, run on the output of the diagnostic build at d8734740, against a reference
+computed from AOD (the central algorithm on the hits, for the same events). Each of the nine test samples has a reference
 (`../frozen_test/samples/refs.txt`): private LLPNanoAOD of the same AOD for T22F and T23D; AOD jobs of this package
 for T24I and T1000; the chain's EXONanoAOD of the same job, with `nSegments` recomputed as
-`nDTSegments + ceil(trkNumCSCHits / 6)`, for TP1, TP2, TA1, TA2 and TB1. The production layout against the evaluator
-is the closure: `../validation/closure/README.md` lists its tables (development and test samples, the era files of the
-`*_sidmchain` kinds), every one with 0 differing muons. The evaluator recomputes only the ten match slots offline,
+`nDTSegments + ceil(trkNumCSCHits / 6)`, for TP1, TP2, TA1, TA2 and TB1. The comparison of the production layout with the
+evaluator is in `../validation/closure/README.md`: its tables (development and test samples, the era files of the
+`*_sidmchain` settings) all have 0 differing muons. The evaluator recomputes only the ten match slots offline,
 from the residuals of the auxiliary table; its `nSegments` and the DSA and PF outer directions are copies of the
-columns of the diagnostic build (d8734740), so for these three the closure compares the production layout with that
-build, not with an offline calculation. Never compared with an AOD-route reference: the four
-`*_central` kinds (checked against the central NanoAODv15 of the same events only, which has no hit-based DSA
+columns of the diagnostic build (d8734740), so for these three the comparison is between the production layout and
+that build, not an offline calculation. Never compared with a reference computed from AOD: the four
+`*_central` settings (checked against the central NanoAODv15 of the same events only, which has no hit-based DSA
 columns).
 
 `../frozen_test/README.md` for the tags and their roles, `../frozen_test/signal_chain/` for the chain,
@@ -114,7 +114,7 @@ Options: `--layout production|production-diag|development`, `--lumi-mask RUN:LS-
 and the `_gt-<GT>` suffix. A job a condor worker can run (remote inputs, or `--condor`) gets a line in
 `jobs/jobs.txt` (or the `--jobs-file`); a name already listed there, or one whose `<name>_cfg.py` exists in
 `--out-dir`, is refused, so that a rerun does not overwrite a configuration a job line runs or queue a job over an
-existing output. The maker writes every event: a trigger filter and a separate path that sums the generator
+existing output. The job script writes every event: a trigger filter and a separate path that sums the generator
 weights are not options.
 
 Condor: `bash make_tarball.sh <work_area> cmssw_area.tgz` makes the tarball of the built release area (without `tmp/`,
@@ -158,7 +158,7 @@ parameters of the DSA table).
 | `Muon_outerStatus` | 0: outer direction found; 1: none (`outerEta/Phi` = -5) |
 | `Muon_nDupChamber` | chambers that appear in more than one chamber match of the PF muon (each counts once) |
 
-## What the lean sequence leaves out of the central EXO customisation
+## What our configuration leaves out of the central EXO customisation
 
 The SIDM processor reads none of these (no reference in `sidm/tools`, `sidm/definitions`):
 - MDS cluster tables (`cscMDSshowerTable`, `dtMDSshowerTable`): need DT/CSC rechits, which MiniAOD does not keep;

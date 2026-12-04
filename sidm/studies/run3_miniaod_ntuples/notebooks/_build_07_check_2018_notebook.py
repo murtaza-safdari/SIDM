@@ -15,11 +15,11 @@ md(r"""# 07. The 2018 cross-check: UL18 MiniAOD against the 2018 LLPNanoAOD data
 **Question.** The 2018 analysis reads LLPNanoAOD made from AOD. On the same events, do the inputs of the DSA
 cross-cleaning in those ntuples equal what the central UL18 MiniAOD holds, and what does MiniAOD lack?
 
-This is a check of the inputs only: the 2018 analysis stays on its existing ntuples, and no rebuilt cross-cleaning
-definition is run here (`y2018/README.md`). It answers two questions for the Run 3 study: the DSA track columns of a
-2018 MiniAOD are those of the ntuples (as for 2024 in notebook 01), and the information MiniAOD drops is the same in
-2018 as in Run 3. UL18 MiniAOD differs from Run 3 MiniAOD in one respect: it has no `slimmedDisplacedMuons`, so no
-DSA track hit is reachable at all (study README, section 1).
+This is a check of the inputs only: the 2018 analysis stays on its existing ntuples, and the cross-cleaning columns
+that our producer rebuilds from MiniAOD are not computed here (`y2018/README.md`). It checks two points for the Run 3
+study: whether the DSA track columns of a 2018 MiniAOD are those of the ntuples (as notebook 01 shows for 2024), and
+whether MiniAOD drops the same information in 2018 as in Run 3. UL18 MiniAOD differs from Run 3 MiniAOD in one
+respect: it has no `slimmedDisplacedMuons`, so no DSA track hit is reachable at all (study README, section 1).
 
 **Sample** (`y2018/results/inputs.txt`): three files of the `DoubleMuon` 2018C LLPNanoAOD data ntuples and the
 three files of the central UL18 MiniAOD (`Run2018C-UL2018_MiniAODv2_GT36-v1`, the MiniAOD of the same RECO pass)
@@ -27,9 +27,20 @@ that hold their luminosity blocks. The MiniAOD side was dumped with FWLite to nu
 `y2018/compare_2018.py`, joins the events and compares row by row. The figures below are drawn from its committed
 outputs, `results/compare_2018.json` and `compare_2018.txt`. Data, 13 TeV, object level.
 
-**Terms.** As in notebook 01. *NanoAOD Muon selection*: the PF muons NanoAOD writes (pT > 15 GeV, or pT > 3 GeV with
-one of the loose, soft, soft-MVA, high-pT or tracker-high-pT IDs). *TrackExtra*: the part of a track that holds its
-hits and its state at the outermost hit; `outerEta`, `outerPhi`, `nSegments` and the match counts need it.
+**Terms.**
+
+- *Selected* DSA muon: pT > 10 GeV, |η| < 2.4 and the displaced ID. *Good* PF muon: loose ID, pT > 5 GeV,
+  |η| < 2.4, more than three DT plus CSC hits.
+- *Cut `all`*: the DSA cross-cleaning cut of the analysis (`sidm/definitions/cuts.py`). It removes a selected DSA
+  muon when, for a good PF muon among the first five PF muons of the event, the two share at least one muon segment
+  (n ≥ 1) and either n / `nSegments` ≥ 0.34 with their directions at the outermost muon station within ΔR 0.1, or
+  n / `nSegments` ≥ 1. `nSegments` is the number of segments of the DSA muon; n is stored in the match columns
+  `muonMatch1..5`.
+- *Our producer*: the CMSSW package of this study (`cmssw/`), which writes Run 3 ntuples from MiniAOD.
+- *NanoAOD Muon selection*: the PF muons NanoAOD writes (pT > 15 GeV, or pT > 3 GeV with one of the loose, soft,
+  soft-MVA, high-pT or tracker-high-pT IDs).
+- *TrackExtra*: the part of a track that holds its hits and its state at the outermost hit; `outerEta`, `outerPhi`,
+  `nSegments` and the match counts need it.
 """),
 code(r"""import os, sys, re, json
 import numpy as np
@@ -56,7 +67,7 @@ md(r"""## 1. Which columns are identical
 For every column compared, the fraction of matched rows whose value is identical in the ntuple and in MiniAOD
 (integers equal, floats equal in float32; for PF muon η and φ, equal after the 12-bit mantissa reduction NanoAOD
 applies). Left: the 18 columns of the DSA muons, 345,722 rows. Right: the PF muon columns, 256,283 rows, including
-`outerEta` and `outerPhi`, which are not part of the identity conditions (section 2 explains why). Each bar
+`outerEta` and `outerPhi`, which are not required to be identical (section 2 explains why). Each bar
 carries the number of identical rows.
 """),
 code(r"""fig, (a1, a2) = plt.subplots(1, 2, figsize=(17, 10), layout="constrained")
@@ -69,7 +80,7 @@ for ax, key, title in ((a1, "dsa", "DSA muons (DSAMuon against displacedStandAlo
     for y, f, c in zip(ys, frac, names):
         ax.text(2, y, f"{cols[c]['identical']:,}/{cols[c]['n']:,}", va="center", fontsize=12, color="white" if f > 30 else "black")
         if f < 100:
-            ax.text(f + 9, y, "not an identity condition:\nno TrackExtra in MiniAOD", va="center", fontsize=12, color="dimgray")
+            ax.text(f + 9, y, "not required to be identical:\nno TrackExtra in MiniAOD", va="center", fontsize=12, color="dimgray")
     ax.set_yticks(ys, names, fontsize=14)
     ax.set_xlim(0, 100); ax.set_xlabel(f"rows identical [%]\n{title}", fontsize=16)
 L.labels([a1, a2], data=True, com=13, fontsize=18)
@@ -83,7 +94,7 @@ print("good PF muons, without / with the eta-phi veto: ntuple", gp["without eta-
 md(r"""**What it shows.** All 114,133 events are common; every event has the same number of DSA tracks, and every DSA
 row matches the MiniAOD track in the same position. All 18 DSA columns are identical in all 345,722 rows (pT, η, φ
 and their uncertainties, χ², ndof, impact parameters, vertex, hit counts, and the displaced ID recomputed from the
-MiniAOD track). The 13 PF muon columns of the conditions are identical in all 256,283 rows; η and φ equal the
+MiniAOD track). The 13 PF muon columns that must match are identical in all 256,283 rows; η and φ equal the
 12-bit reduction of the MiniAOD value. Only `outerEta` and `outerPhi` differ (39,659 of 256,283 rows identical).
 The good-PF-muon count differs by 4 (178,944 in the ntuple, 178,940 from MiniAOD): of 11 rows whose η crosses 2.4
 through the 12-bit rounding, 4 change the good-PF-muon decision.
@@ -137,16 +148,16 @@ print(f"PF muon outerEta missing (-5): ntuple {mu_out.group(3)}%, MiniAOD {mu_ou
 """),
 md(r"""**What it shows.** The station count from the hit pattern equals the stored `nSegments` for 92.1% of the rows; it
 is too low whenever a CSC station holds more than one segment. `nDTSegments + ceil(trkNumCSCHits / 6)` equals it for
-99.47% of all rows and 99.81% of the selected ones (97,797 of 97,987): the count the Run 3 maker writes per CSC
-station is a good approximation of the hit-based count in 2018 data as well. For the PF muons the outer direction is
-missing from MiniAOD for 96.4% of the rows (11.9% in the ntuple), while the chamber and segment matches the maker
-uses are there: 177,014 of 178,940 good PF muons carry at least one DT or CSC segment match, with all its fields
-finite.
+99.47% of all rows and 99.81% of the selected ones (97,797 of 97,987): the count that our producer writes per CSC
+station for Run 3 is a good approximation of the count from the hits in 2018 data as well. For the PF muons the outer
+direction is missing from MiniAOD for 96.4% of the rows (11.9% in the ntuple), while the chamber and segment matches
+that our producer uses are there: 177,014 of 178,940 good PF muons carry at least one DT or CSC segment match, with
+all its fields finite.
 
 ## 3. The cross-cleaning decisions in the 2018 ntuples
 
-From the stored columns (no rebuilt definition), cut `all` on the selected DSA muons, split by the DSA eta-phi veto
-region of the 2018 selection.
+From the columns stored in the ntuples (nothing rebuilt), cut `all` on the selected DSA muons, split by the DSA
+eta-phi veto region of the 2018 selection.
 
 ### How to read the next figure
 
@@ -179,11 +190,10 @@ for a, b, lab in CONF:
 md(r"""**What it shows.** In the analysis configuration (PF muons with the eta-phi veto, DSA muons outside the veto
 region) the cut keeps 3,882 of 95,568 selected DSA muons, 1,200 of them with a good PF muon within 0.4. Almost every
 selected DSA muon (92,672 of 95,568) has a good PF muon within 0.4 and is removed, as in the Run 3 data of
-notebook 01. Inside the veto region
-the PF muons are vetoed, so the cut keeps 2,169 of 2,419 there; the DSA eta-phi veto removes those muons afterwards
-in the analysis. 29 selected DSA muons kept in the analysis configuration have all their good PF muons within 0.4 at
-`Muon` row 5 or later, beyond the first five PF muons the producer tries; the Run 3 maker has the same limit (the
-first five PF muons, as in the reference producer).
+notebook 01. Inside the veto region the PF muons are vetoed, so the cut keeps 2,169 of 2,419 there; the DSA eta-phi
+veto removes those muons afterwards in the analysis. 29 selected DSA muons kept in the analysis configuration have
+all their good PF muons within 0.4 at `Muon` row 5 or later, beyond the first five PF muons that the LLPNanoAOD
+producer compares. Our producer has the same limit (the first five PF muons, as in the AOD-based producers).
 
 ## 4. Controls
 
@@ -203,8 +213,8 @@ for name, f in (("dsa_shifted", "compare_2018_control.txt"), ("dsa_pt", "compare
 """),
 md(r"""**What it shows.** Every control is caught, by the condition its change should break: a shift of the DSA rows
 by the multiplicity and the row match, a 1% change of one DSA pT by the row match, a 1% change of one DSA pT error by
-the column identity, a flipped PF muon flag by the PF column identity, and a removed event by the event sets. So the
-comparison is able to see a single changed value.
+the column identity, a flipped PF muon flag by the PF column identity, and a removed event by the event sets. The
+comparison detects a single changed value.
 
 ## Checks against the committed files
 

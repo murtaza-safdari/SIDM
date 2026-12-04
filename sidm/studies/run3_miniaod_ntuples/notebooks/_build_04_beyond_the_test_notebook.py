@@ -18,26 +18,39 @@ md = nbf.v4.new_markdown_cell
 code = nbf.v4.new_code_cell
 
 cells = [
-md(r"""# 04. Beyond the test: further signal, the selection of main, the MET filters
+md(r"""# 04. Beyond the test: further signal, the selection on main, the MET filters
 
-**Question.** What was measured after the test, as information, and does it change the picture of notebook 03?
+**Question.** What was measured after the test, for information, and does it change the results of notebook 03?
 
-Three measurements were made after the test, none of which enters the choice of the definition:
+**Terms.**
 
-1. **Further signal events.** The condor jobs of the signal chain had not run when the test was made. They finished
-   later: 52 files ("chunks") with 22,400 events at eight 2024 signal points. How they would be read, and what was
-   expected, was written down before any chunk was opened (`frozen_test/README.md`, last section). They were read
-   with the 13 fixed tools, unchanged, each chunk against the EXONanoAOD of the same production job.
-2. **The selection of main.** The processor comparison of the test (reference columns, fixed windows, scaled
-   windows on the same events) was repeated with the `sidm` package of main at 727bca88, whose selection differs
-   from that of the test; among other changes it adds the cut `pass flags`, ten MET-filter flags, to the base
-   selection (`selection_on_main/`).
+- *Reference*: the cross-cleaning columns computed from AOD, where the hits of the DSA tracks exist (here the
+  EXONanoAOD of the same production job). *Rebuilt*: the same columns computed from MiniAOD by our producer (the
+  CMSSW package in `cmssw/`).
+- *Fixed windows* (3 cm by 5 cm) and *pT-scaled windows* (the same × max(1, 20 GeV / pT), so wider only for DSA
+  muons below 20 GeV): the two rebuilt definitions; the pT-scaled windows are the one proposed.
+- *The test* (notebook 03): the comparison on files not used to choose the definition, with the definition and the
+  evaluation code committed before those files were read.
+- *Selected* DSA muon: as in notebook 01. *Agreement*: the fraction of selected DSA muons on which the rebuilt cut
+  takes the reference's decision.
+- *Point*: one signal sample (channel, m(Bs), m(Zd), cτ). *Triggered*: passing one of the four trigger paths of the
+  cut `pass triggers`.
+
+Three measurements were made after the test. None of them enters the choice of the definition:
+
+1. **Further signal events.** The condor jobs of our private signal production had not finished when the test was
+   made. They finished later: 52 files ("chunks") with 22,400 events at eight 2024 signal points. How they would be
+   read, and what was expected, was written down before any chunk was opened (`frozen_test/README.md`, last
+   section). They were read with the 13 files of evaluation code as committed for the test, each chunk against the
+   EXONanoAOD of the same production job.
+2. **The selection on main.** The processor comparison of the test (reference columns, fixed windows, pT-scaled
+   windows, on the same events) was repeated with the `sidm` package of the main branch at commit 727bca88. Its
+   selection differs from that of the test; among other changes it adds the cut `pass flags` (ten MET-filter flags)
+   to the base selection (`selection_on_main/`).
 3. **The MET-filter flags.** How often each of those ten flags fails on the signal, in 2024 and, for comparison, on
    the 2018 signal ntuples of the same ten samples.
 
-All three are simulation. **Terms**: as in notebooks 01 to 03. *Point*: one signal sample (channel, m(Bs), m(Zd),
-cτ). *Fixed windows* and *scaled windows*: the two rebuilt definitions; the scaled windows are the one proposed.
-*Triggered*: passing one of the four trigger paths of the cut `pass triggers`.
+All three are simulation.
 """),
 code(r"""import os, sys, re
 import numpy as np
@@ -58,10 +71,11 @@ md(r"""## 1. Agreement on the further signal events
 ### How to read the next figure
 
 Per signal point (the chunks of a point added together) and for all 22,400 events, the fraction of selected DSA
-muons on which the rebuilt cut takes the reference's decision, fixed windows (blue) and scaled windows (red), with
-95% Clopper-Pearson intervals, from `frozen_test/out_of_sample/report_oos_pooled.txt`. The dashed line is the 99%
-of the test requirement `G3a`, the dotted line its 95% fail line. The points are tagged a to h, as the groups of
-`frozen_test/out_of_sample/`; the same tags are used for these points in every figure of this notebook:
+muons on which the rebuilt cut takes the reference's decision, fixed windows (blue) and pT-scaled windows (red),
+with 95% Clopper-Pearson intervals, from `frozen_test/out_of_sample/report_oos_pooled.txt`. The dashed line is the
+99% that the agreement requirement of the test asks for, the dotted line its 95% fail line. The points are labelled
+a to h, as the groups of `frozen_test/out_of_sample/`; the same labels are used for these points in every figure of
+this notebook:
 
 """ + KEY_POINTS + r"""
 """),
@@ -95,16 +109,17 @@ for g in names:
     s = OOS[(g, "POOLED", "G2")]; f = OOS[(g, "POOLED", "G")]
     print(f"{g:3s} {POINT.get(g, 'all points'):32s} scaled {s['agree']}/{s['n']} = {100*s['agree']/s['n']:.2f}% [{s['lo']:.2f}, {s['hi']:.2f}]  fixed {f['agree']}/{f['n']}")
 """),
-md(r"""**What it shows.** At every point the agreement is above 99% for both definitions, between 99.48% and 99.85%;
-over all 22,400 events 24,730 of 24,813 selected DSA muons (99.67%) with the scaled windows and 24,729 with the
-fixed ones. The two definitions differ at the fourth point (4mu, 1000 GeV, 1.2 GeV, 0.96 mm: 4,813 against 4,811)
-and by one muon elsewhere; the README notes that they differ on 13 of the 24,813 muons, all kept by the fixed and
-removed by the scaled windows.
+md(r"""**What it shows.** At every point the agreement is above 99% for both definitions, between 99.48% and 99.85%.
+Over all 22,400 events it is 24,730 of 24,813 selected DSA muons (99.67%) with the pT-scaled windows and 24,729 with
+the fixed ones. The two definitions differ most at the fourth point (4mu, 1000 GeV, 1.2 GeV, 0.96 mm: 4,813 against
+4,811 muons in agreement) and by one muon at three other points (printout). The README notes that the two
+definitions take different decisions on 13 of the 24,813 muons, all kept by the fixed and removed by the pT-scaled
+windows.
 
 ### How to read the next figure
 
 The same agreement in bins of the generated transverse decay length Lxy of the muon each DSA muon is matched to,
-all eight points added together (`out_of_sample/oos_lxy_bins.txt`, bins of `truth_g3d.py`; muons without a
+all eight points added together (`out_of_sample/oos_lxy_bins.txt`, bins as in `truth_g3d.py`; muons without a
 generator match are in no bin). Bins with at least 20 muons; the y range starts below the lowest interval.
 """),
 code(r"""def parse_oos_lxy(path):
@@ -146,18 +161,18 @@ md(r"""**What it shows.** In every Lxy bin the agreement is above 99% (printout)
 3 m. The requirement of the test also asked for 98% in every bin with more than 500 muons of one point;
 `frozen_test/README.md` states that every such bin agrees at 99.3% or better.
 
-## 2. Yields with the selection of main
+## 2. Yields with the selection on main
 
-The processor of main at 727bca88 was run on the same 57 files (the five test files and the 52 chunks) with the
-three sets of columns, with the three package changes every Run 3 ntuple needs and nothing else
-(`selection_on_main/README.md`).
+The processor of the main branch at commit 727bca88 was run on the same 57 files (the five test files and the 52
+chunks) with the three sets of columns. The `sidm` package carried only the three changes that any Run 3 ntuple
+needs (`selection_on_main/README.md`).
 
 ### How to read the next figure
 
 Events selected in the 4mu (left) and 2mu2e (right) channels per point, reference (grey), fixed windows (blue)
-and scaled windows (red): filled bars with the selection of main, open markers with the selection of the test
-(the "old selection" columns of `selection_on_main/README.md`). Raw counts, simulation. The points are tagged as in
-the key of section 1.
+and pT-scaled windows (red): filled bars with the selection on main, open markers with the selection of the test
+(the "old selection" columns of `selection_on_main/README.md`). Raw counts, simulation. The points are labelled as
+in the key of section 1.
 """),
 code(r"""def parse_yields(path):
     out = {}
@@ -184,7 +199,7 @@ cols = ["#bdbdbd", L.COLORS["G"], L.COLORS["G2"]]
 for ax, ch, chname in ((axs[0], "m4", "4mu"), (axs[1], "e2", "2mu2e")):
     for i, g in enumerate(PG):
         for k in range(3):
-            ax.bar(i + (k - 1) * 0.27, YM[g][ch][k], 0.26, color=cols[k], label=["reference", "fixed windows", "scaled windows"][k] if i == 0 else None)
+            ax.bar(i + (k - 1) * 0.27, YM[g][ch][k], 0.26, color=cols[k], label=["reference", "fixed windows", "pT-scaled windows"][k] if i == 0 else None)
             ax.plot(i + (k - 1) * 0.27, YO[g][ch][k], "o", mfc="none", mec="black", ms=8, mew=1.5, label="selection of the test" if (i == 0 and k == 0) else None)
     ax.set_xticks(range(len(PG)), [g[1] for g in PG], fontsize=20)
     ax.set_xlabel("signal point (key in section 1)", fontsize=18)
@@ -198,16 +213,16 @@ for g in PG + ["test_samples", "condor_chunks"]:
     print(f"{g:14s} main: 4mu {YM[g]['m4']}, 2mu2e {YM[g]['e2']} | test selection: 4mu {YO[g]['m4']}, 2mu2e {YO[g]['e2']}  (reference, fixed, scaled)")
 """),
 md(r"""**What it shows.** With either selection the three sets of columns give nearly the same yields at every point.
-Summed over the 52 chunks the selection of main selects 686 (reference), 679 (fixed windows) and 677 (scaled
+Summed over the 52 chunks the selection on main selects 686 (reference), 679 (fixed windows) and 677 (pT-scaled
 windows) events in 4mu and 182 in 2mu2e with all three; the selection of the test gave 865, 860, 858 and 149. Most
 of the difference between the columns is at the fourth point (4mu, 1000 GeV, 1.2 GeV, 0.96 mm: 403, 398, 396). The
-selection of main selects fewer 4mu events and more 2mu2e events than that of the test; how much of that each
+selection on main selects fewer 4mu events and more 2mu2e events than that of the test; how much of that each
 change of the selection accounts for was not traced (study README, section 8).
 
 ### How to read the next figure
 
-The cutflow of the selection of main summed over the 52 chunks (`selection_on_main/cutflows/condor_chunks.txt`):
-events after each step for the reference (bars), fixed and scaled windows (markers); lower panel: rebuilt minus
+The cutflow of the selection on main summed over the 52 chunks (`selection_on_main/cutflows/condor_chunks.txt`):
+events after each step for the reference (bars), fixed and pT-scaled windows (markers); lower panel: rebuilt minus
 reference, in events. The base steps are common to both channels; the last two bars are the 4mu and 2mu2e channels.
 """),
 code(r"""def parse_cf_table(path):
@@ -234,7 +249,7 @@ for k, (x, off) in enumerate((("G", -0.15), ("G2", 0.15)), start=1):
 ax.set_yscale("log"); L.log_minor(ax); ax.set_ylim(100, 1e5)
 ax.tick_params(labelbottom=False)
 ax.set_ylabel("events (raw)")
-ax.legend(loc="upper right", fontsize=16, title="52 chunks, 22,400 events, selection of main", title_fontsize=15)
+ax.legend(loc="upper right", fontsize=16, title="52 chunks, 22,400 events, selection on main", title_fontsize=15)
 axd.axhline(0, color="gray", lw=1); axd.set_ylim(-11, 5)
 axd.set_ylabel("rebuilt −\nreference", fontsize=16)
 axd.set_xticks(xs, [short.get(s, s) for s, _ in steps], rotation=45, ha="right", fontsize=15)
@@ -247,16 +262,17 @@ for s, v in steps:
 md(r"""**What it shows.** The three sets of columns pass the same events up to and including the MET flags (9,650 of
 22,400; the flags remove 873 of the 10,523 triggered events). The DSA cross-cleaning enters the muon counting from
 the next step on: one event fewer passes the pT step and two fewer the cos α step with the rebuilt columns, three
-more reach two lepton jets (3,362 against 3,359), and 7 (fixed) and 9 (scaled) fewer end in the 4mu channel.
+more reach two lepton jets (3,362 against 3,359), and 7 (fixed) and 9 (pT-scaled) fewer end in the 4mu channel.
 
 ## 3. The MET-filter flags on signal
 
 The cut `pass flags` of main (`sidm/definitions/cuts.py`) requires ten flags in every year: `goodVertices`,
 `globalSuperTightHalo2016Filter`, `HBHENoiseFilter`, `HBHENoiseIsoFilter`, `EcalDeadCellTriggerPrimitiveFilter`,
 `BadPFMuonFilter`, `BadPFMuonDzFilter`, `eeBadScFilter`, `ecalBadCalibFilter`, `hfNoisyHitsFilter`. The counts below
-are per sample, over the events that pass the trigger cut: in the 57 reference files of 2024 (EXONanoAOD of the
-signal chain) and in the 484 files of the 2018 signal ntuples (LLPNanoAOD) that the analysis configuration names for
-the same ten samples (`selection_on_main/flags_2024_by_sample.txt`, `flags_2018_by_sample.txt`).
+are per sample, over the events that pass the trigger cut: in the 57 reference files of 2024 (EXONanoAOD of our
+private signal production) and in the 484 files of the 2018 signal ntuples (LLPNanoAOD) that the analysis
+configuration names for the same ten samples (`selection_on_main/flags_2024_by_sample.txt`,
+`flags_2018_by_sample.txt`).
 
 ### How to read the next figure
 
@@ -313,7 +329,7 @@ for s in SAMP:
 """),
 md(r"""**What it shows.** `BadPFMuonDzFilter` fails at a similar rate in the two years: 8.33% of the 782,518
 triggered 2018 events and 8.49% of the 11,309 triggered 2024 events, between 1.7% and 14% per sample. It is not
-particular to Run 3 or to the MiniAOD route; the reference files read here are EXONanoAOD. `HBHENoiseIsoFilter`
+specific to Run 3 or to ntuples made from MiniAOD: the 2024 files read here are EXONanoAOD. `HBHENoiseIsoFilter`
 fails only in 2018: for 13.76% and 16.70% of the triggered events of the two displaced 2mu2e samples
 (`2Mu2E_1000GeV_0p25GeV_2p0mm`, `2Mu2E_500GeV_1p2GeV_19p0mm`) and for 0.3 to 2.6% elsewhere; no event of the
 2024 files fails it.
@@ -340,9 +356,9 @@ L.save(fig, "nb04_met_flags_all")
 plt.show()
 """),
 md(r"""**What it shows.** Besides `BadPFMuonDzFilter` and, in 2018, `HBHENoiseIsoFilter`, only `BadPFMuonFilter`
-fails for a sizeable fraction (23,929 of 782,518 in 2018, 324 of 11,309 in 2024; on the 2024 chunks none of the
-389 events that fail it fails it alone, `selection_on_main/README.md`); the others fail for a few events per ten thousand or none. The numbers above each bar are the
-event counts.
+fails for a sizeable fraction (23,929 of 782,518 in 2018, 324 of 11,309 in 2024). Of all 22,400 events of the
+2024 chunks, triggered or not, 389 fail it, each of them together with another flag (`selection_on_main/README.md`).
+The others fail for a few events per ten thousand or for none. The numbers above the bars are event counts.
 
 ## 4. The MET-filter list in Run 3
 
@@ -350,8 +366,8 @@ Quoted from the study README, section 8:
 
 """ + QUOTE + r"""
 
-On the 2024 signal read here, dropping the two HBHE flags would change no count (they fail for no event); the
-choice matters for data and for any 2018-like behaviour of `HBHENoiseIsoFilter` on displaced signal.
+On the 2024 signal read here, dropping the two HBHE flags would change no count (they fail for no event). The
+choice matters for data, and for displaced signal if `HBHENoiseIsoFilter` behaves there as it did in 2018.
 
 ## Checks against the committed files
 
@@ -364,7 +380,7 @@ choice matters for data and for any 2018-like behaviour of `HBHENoiseIsoFilter` 
   study README statements (8.3% and 8.5%; 14 and 17%).
 - The quoted README paragraph and the ten flags of `pass flags` in `sidm/definitions/cuts.py`.
 """),
-code(f"BULLET = {BULLET!r}\n" + r"""# out of sample
+code(f"BULLET = {BULLET!r}\n" + r"""# further signal events, read after the test
 tot = [r for r in ROWS if r[0] == "all"][0]
 assert tot[2] == "24,813" and tot[3].startswith("24,729") and tot[4].startswith("24,730")
 assert (OOS[("all", "POOLED", "G2")]["agree"], OOS[("all", "POOLED", "G")]["agree"], OOS[("all", "POOLED", "G")]["n"]) == (24730, 24729, 24813)

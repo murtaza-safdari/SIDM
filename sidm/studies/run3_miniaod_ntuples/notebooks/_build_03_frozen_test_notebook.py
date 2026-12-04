@@ -2,7 +2,7 @@
     jupyter nbconvert --to notebook --execute --inplace 03_frozen_test.ipynb
 with the sidm_venv kernel and PYTHONPATH set to the repository root.
 
-Sections 1 of the notebook quote two sections of ../frozen_test/README.md verbatim; they are read from the README
+Section 1 of the notebook quotes two sections of ../frozen_test/README.md verbatim; they are read from the README
 when the notebook is built, and the last cell of the notebook checks that the README still holds them."""
 import os
 
@@ -28,37 +28,49 @@ ORDER = section("Order of events (2026-11-24; times are US Central, as in the cl
 quote = lambda s: "\n".join("> " + l if l else ">" for l in s.splitlines())
 
 cells = [
-md(r"""# 03. The test with a fixed definition
+md(r"""# 03. The test on files not used to choose the definition
 
-**Question.** On files that were not used to choose it, does the rebuilt cut take the reference's decisions?
+**Question.** On files that were not used to choose the definition, does the rebuilt cut take the same decisions as
+the reference? The *reference* is the cross-cleaning columns computed from AOD, where the hits of the DSA tracks
+exist; the *rebuilt* columns are those our producer (the CMSSW package in `cmssw/`) computes from MiniAOD.
 
 **What was tested.** Two definitions of the rebuilt cross-cleaning columns (notebook 02): the *fixed windows*
-(3 cm × 5 cm, tag `G` in the tools) and the *scaled windows* (the same × max(1, 20 GeV / pT), tag `G2`, called
-"successor" in the reports). Both were fixed, with the evaluation code (13 files with checksums), the pass and fail
-thresholds, the list of test files and the rule for choosing between the two, before the test files were opened.
-Each test file was then read once with the fixed tools; the verdicts come from that reading
-(`frozen_test/results/report_test_final.txt`). This notebook draws those verdicts and the muons behind them. It
-recomputes the decisions with the same tools, from the same files, and checks at the end that every number it
-shows equals the committed report.
+(3 cm × 5 cm; `G` in the tools) and the *pT-scaled windows* (the same × max(1, 20 GeV / pT), so wider only for DSA
+muons below 20 GeV; `G2` in the tools, "successor" in the reports). Before any test file was opened, both were
+committed together with the evaluation code (13 files, with checksums), the pass and fail thresholds, the list of
+test files and the rule for choosing between the two. Each test file was then read once with the evaluation code as
+committed; the results come from that reading (`frozen_test/results/report_test_final.txt`). This notebook draws
+those results and the muons behind them. It recomputes the decisions with the same code from the same files, and
+checks at the end that every number it shows equals the committed report.
 
-**Test samples** (tags of the tools, with their meaning):
+**Test samples** (the tags used by the tools and in the figures, with their meaning):
 
 | tag | sample | reference |
 |---|---|---|
 | `TP1`, `TP2` | 2024 SIDM signal, 4mu, m(Bs) 1000 GeV, m(Zd) 1.2 GeV, cτ 0.96 mm, two files of 200 events | EXONanoAOD of the same production job, segment count corrected |
 | `TA1`, `TA2` | the same, m(Zd) 0.25 GeV, cτ 0.2 mm | same |
 | `TB1` | 2mu2e, 1000 GeV, 0.25 GeV, 0.2 mm, one file | same |
-| `T1000` | central TTALPto2Mu, cτ 1000 mm, m(ALP) 7 GeV, four lumi sections (4,183 events) | the reference algorithm run on the AODSIM of the same events |
-| `T24I` | 2024I data, run 386604, lumi section 223 (7,900 events) | the reference algorithm run on the AOD of the same events |
+| `T1000` | central TTALPto2Mu, cτ 1000 mm, m(ALP) 7 GeV, four lumi sections (4,183 events) | the AOD-based producer, run on the AODSIM of the same events |
+| `T24I` | 2024I data, run 386604, lumi section 223 (7,900 events) | the AOD-based producer, run on the AOD of the same events |
 | `T22F` | 2022F data, one file (45,201 events) | stored columns of the private LLPNanoAOD of the same events |
 | `T23D` | 2023D data, three files (29,836 events) | same |
 
 The five signal files are called *collimated signal* below: the dark photons are light (0.25 and 1.2 GeV) and
 boosted, so their two muons are close together and a DSA muon often has a PF muon nearby that is a different
-muon. **Terms**: *selected* DSA muon, *good* PF muon, *reference* as in notebook 01; *near*: a good PF muon within
-dR < 0.4 of the DSA muon (directions at the vertex); *agreement*: the fraction of selected DSA muons on which the
-rebuilt cut takes the reference's decision; *duplicate* and *distinct*: generator classes of a selected DSA muon
-(matched to the same generated muon as a good PF muon, or to a generated muon no good PF muon is matched to).
+muon.
+
+**Terms.**
+
+- *Selected* DSA muon and *good* PF muon: as in notebook 01.
+- *Kept next to a PF muon*: a selected DSA muon that survives the cut with a good PF muon within dR < 0.4
+  (directions at the vertex).
+- *Agreement*: the fraction of selected DSA muons on which the rebuilt cut takes the reference's decision.
+  *Discordant* muon: a selected DSA muon on which the two decisions differ.
+- *Duplicate* and *distinct*: a selected DSA muon that is the same muon as a good PF muon (matched to the same
+  generated muon), or a different muon (matched to a generated muon that no good PF muon is matched to).
+- The requirements are named by what they test. The reports and the quoted README call them `G3a` (agreement),
+  `G3b` (AOD-removed muons also removed), `G3d` (truth check), `G3f` (ratio of muons kept next to a PF muon) and
+  `G4` (yield check).
 """),
 code(r"""import os, sys, re, json
 import numpy as np
@@ -75,15 +87,15 @@ for t in L.TEST_ALL:
     m = MU[t]
     print(f"{t:6s} {L.NAMES[t]:30s} selected DSA muons {len(m):6d}" + (f", with a generator match {int(m.lxy.notna().sum())}" if "lxy" in m else ""))
 """),
-md("## 1. The requirements and the order of events, as registered\n\n"
+md("## 1. The requirements and the order of events, as written down before the test\n\n"
    "Quoted from `frozen_test/README.md`, section \"Requirements, fixed before the test\":\n\n" + quote(REQUIREMENTS)),
 md("Quoted from `frozen_test/README.md`, section \"Order of events (2026-11-24; times are US Central, as in the "
    "cluster logs)\":\n\n" + quote(ORDER)),
 md(r"""### How to read the next figure
 
-The times of the order of events above (US Central, 2026-11-24), on one axis: what was read before the
-scaled-window definition and the tools were fixed at 17:32 (left of the dashed line) and the first reading of each
-test sample after it. Read from the quoted text by the cell below.
+The times of the order of events above (US Central, 2026-11-24) on one axis: what was read before the pT-scaled
+definition and the evaluation code were committed at 17:32 (left of the dashed line), and the time each test sample
+was first read after that. The cell below reads the times from the quoted text.
 """),
 code(r"""order = open(os.path.join(L.FROZEN, "README.md")).read()
 order = order[order.index("## Order of events"):order.index("## How the test is run")]
@@ -91,7 +103,7 @@ flat = " ".join(order.split())
 ev = [("2022F, 2023D pairs read by the column comparison\n(DSA columns, reference decisions only)", "12:43"),
       ("", "12:52"),
       ("window rule amended", "16:15"), ("arithmetic error in an expectation corrected", "16:35"),
-      ("scaled windows, tools, thresholds,\nsample list and rule fixed", "17:32")]
+      ("pT-scaled windows, code, thresholds,\nsample list and rule committed", "17:32")]
 reads = re.findall(r"`(T\w+)`(?: and `(T\w+)`)? \((\d\d:\d\d)\)", flat[flat.index("Test samples read"):])
 for a, b, tm in reads:
     ev.append((a + (" and " + b if b else ""), tm))
@@ -118,34 +130,36 @@ ax.set_xticks(range(12, 21))
 ax.spines[["top", "right"]].set_visible(False)
 ax.tick_params(top=False, right=False, which="both")
 ax.set_xlabel("time on 2026-11-24 [hours, US Central]", loc="left")
-ax.text(12.1, -0.35, "before the definition was fixed", fontsize=15, color="gray", va="center")
-ax.text(17.65, -0.35, "test readings", fontsize=15, color="#d62728", va="center")
+ax.text(12.1, -0.35, "before the definition was committed", fontsize=15, color="gray", va="center")
+ax.text(17.65, -0.35, "test samples read", fontsize=15, color="#d62728", va="center")
 L.save(fig, "nb03_timeline")   # times only: no CMS label
 plt.show()
 print("first readings after 17:32:", [(a + ("+" + b if b else ""), tm) for a, b, tm in reads])
 """),
-md(r"""**What the figure shows.** No reading of a test
-sample with either definition took place before 17:32; the two readings at 12:43 and 12:52 are those of the column
-comparison of the 2022F and 2023D pairs, which looked at the DSA columns and at the reference's own decisions, as
-the quoted step 4 states. The nine test samples were then read between 17:40 and 19:46.
+md(r"""**What the figure shows.** No test sample was read with either definition before 17:32. The entries at 12:43 and
+12:52 are the column comparison of the 2022F and 2023D file pairs, which looked at the DSA columns and at the
+reference's own decisions, as the quoted step 4 states. The nine test samples were then read between 17:40 and
+19:46.
 
-## 2. Scorecard
+## 2. Results per requirement
 
 ### How to read the next figure
 
-One panel per requirement; in each panel one column per test sample (and the five collimated files pooled), the
-fixed windows (blue, left) and the scaled windows (red, right) side by side, each with its 95% Clopper-Pearson
+One panel per requirement; in each panel one column per test sample (and the five collimated files pooled), with
+the fixed windows (blue, left) and the pT-scaled windows (red, right) side by side, each with its 95% Clopper-Pearson
 interval where the report gives one. The green dashed line is the pass line, the red dotted line the fail line.
-Grey markers are readings that the registered plan prints as information only, not as a requirement (for example
-`G3b` on the collimated files, or the agreement on the 2022F and 2023D data). Open markers: not evaluated
-(`G3f` with fewer than 100 muons in the reference).
+Grey markers are results that the plan lists as information only, not as a requirement (for example the
+AOD-removed check on the collimated files, or the agreement on the 2022F and 2023D data). Open markers: not
+evaluated (the ratio of muons kept next to a PF muon, when the reference has fewer than 100 of them).
 
-- `G3a` agreement in percent; `G3b` the percentage of the reference-removed muons that are also removed;
-- `G3d` the change, in percentage points, of P(removed | duplicate) and P(kept | distinct) against the reference;
-- `G3f` N(definition) / N(reference), N = selected DSA muons kept with a good PF muon near, with the uncertainty
-  printed by the report;
-- `G4` the relative difference of the processor yield, (definition − reference) / reference, in percent, 4mu
-  (circles) and 2mu2e (squares) channels; a channel with no events in the reference is not drawn.
+- Agreement, in percent. AOD-removed muons also removed: the percentage of the muons the reference removes that
+  the rebuilt cut removes too.
+- Truth check: the change, in percentage points, of P(removed | duplicate) and P(kept | distinct) against the
+  reference.
+- Kept next to a PF muon: N(definition) / N(reference), where N counts the selected DSA muons kept next to a good PF
+  muon, with the uncertainty printed by the report.
+- Yield check: the relative difference of the processor yield, (definition − reference) / reference, in percent,
+  4mu (circles) and 2mu2e (squares) channels; a channel with no events in the reference is not drawn.
 """),
 code(r"""SAMPLES = ["TP1", "TA1", "TB1", "TP2", "TA2", "POOLED", "T1000", "T24I", "T22F", "T23D", "DATA"]
 GROUP = {t: "test_coll" for t in L.TEST_COLL}
@@ -159,7 +173,7 @@ for t in SAMPLES:
         k, n, lo, hi, verdict = L.parse_g3b(r["g3b"])
         SC[(t, x)] = dict(agree=(r["agree"], r["n"], r["lo"], r["hi"]), g3a=r["g3a"], g3b=(k, n, lo, hi, verdict),
                           g3f=(r["NX"], r["Nref"], r["ratio"], r["ratio_err"], r["g3f"]))
-# truth (G3d) from the truth tables of the test
+# truth check (G3d) from the truth tables of the test
 TRUTH = {}
 for t in L.TEST_COLL + ["T1000"]:
     for x in ("G", "G2"):
@@ -168,7 +182,7 @@ for t in L.TEST_COLL + ["T1000"]:
         TRUTH[(t, x)] = (a["dup_n"], a["dup_removed_ref"], a["dup_removed_g"], a["dist_n"], a["dist_kept_ref"], a["dist_kept_g"])
 for x in ("G", "G2"):
     TRUTH[("POOLED", x)] = tuple(np.sum([TRUTH[(t, x)] for t in L.TEST_COLL], axis=0))
-# yields (G4)
+# yield check (G4)
 CF = {t: {d: L.parse_cutflow(os.path.join(L.PROC_DIR, f"{t}_{d}_cutflow.txt")) for d in ("ref", "G", "G2")} for t in L.TEST_COLL}
 Y = {t: {d: {ch: CF[t][d][ch][-1][1] for ch in ("base", "4mu", "2mu2e")} for d in ("ref", "G", "G2")} for t in L.TEST_COLL}
 Y["POOLED"] = {d: {ch: sum(Y[t][d][ch] for t in L.TEST_COLL) for ch in ("base", "4mu", "2mu2e")} for d in ("ref", "G", "G2")}
@@ -184,7 +198,7 @@ def pt(ax, i, x, v, lo=None, hi=None, info=False, open_=False, mk="o"):
     off = -0.17 if x == "G" else 0.17
     yerr = None if lo is None else [[v - lo], [hi - v]]
     ax.errorbar(i + off, v, yerr=yerr, fmt=mk, color=col, mfc="none" if open_ else col, ms=9, mew=2, capsize=0)
-# G3a
+# agreement (G3a)
 ax = axs[0, 0]
 for i, t in enumerate(SAMPLES):
     for x in ("G", "G2"):
@@ -192,8 +206,8 @@ for i, t in enumerate(SAMPLES):
         pt(ax, i, x, 100 * k / n, lo, hi, info=t in INFO_G3A)
 ax.axhline(99, ls="--", color="green"); ax.axhline(95, ls=":", color="red")
 ax.set_ylim(94, 100.9); ax.set_ylabel("percent")
-ax.text(0.03, 0.97, "G3a: agreement", transform=ax.transAxes, va="top", fontsize=17, bbox=dict(facecolor="white", edgecolor="none", alpha=0.9))
-# G3b
+ax.text(0.03, 0.97, "agreement", transform=ax.transAxes, va="top", fontsize=17, bbox=dict(facecolor="white", edgecolor="none", alpha=0.9))
+# AOD-removed muons also removed (G3b)
 ax = axs[0, 1]
 for i, t in enumerate(SAMPLES):
     for x in ("G", "G2"):
@@ -201,8 +215,8 @@ for i, t in enumerate(SAMPLES):
         pt(ax, i, x, 100 * k / n, lo, hi, info=t not in REQ_G3B)
 ax.axhline(99, ls="--", color="green"); ax.axhline(95, ls=":", color="red")
 ax.set_ylim(94, 100.9); ax.set_ylabel("percent")
-ax.text(0.03, 0.97, "G3b: reference-removed also removed", transform=ax.transAxes, va="top", fontsize=17, bbox=dict(facecolor="white", edgecolor="none", alpha=0.9))
-# G3d
+ax.text(0.03, 0.97, "AOD-removed muons also removed", transform=ax.transAxes, va="top", fontsize=17, bbox=dict(facecolor="white", edgecolor="none", alpha=0.9))
+# truth check (G3d)
 for j, (lab, ni, ri, gi) in enumerate((("P(removed | duplicate)", 0, 1, 2), ("P(kept | distinct)", 3, 4, 5))):
     ax = axs[1, j]
     for i, t in enumerate(SAMPLES):
@@ -213,8 +227,8 @@ for j, (lab, ni, ri, gi) in enumerate((("P(removed | duplicate)", 0, 1, 2), ("P(
             pt(ax, i, x, 100 * (tr[gi] - tr[ri]) / tr[ni])
     ax.axhline(-1.0, ls="--", color="green"); ax.axhline(0, color="gray", lw=1)
     ax.set_ylim(-3, 2.2); ax.set_ylabel("percentage points")
-    ax.text(0.03, 0.97, f"G3d: Δ {lab}", transform=ax.transAxes, va="top", fontsize=17, bbox=dict(facecolor="white", edgecolor="none", alpha=0.9))
-# G3f
+    ax.text(0.03, 0.97, f"truth check: Δ {lab}", transform=ax.transAxes, va="top", fontsize=17, bbox=dict(facecolor="white", edgecolor="none", alpha=0.9))
+# kept next to a PF muon (G3f)
 ax = axs[2, 0]
 for i, t in enumerate(SAMPLES):
     for x in ("G", "G2"):
@@ -222,8 +236,8 @@ for i, t in enumerate(SAMPLES):
         pt(ax, i, x, ratio, ratio - err, ratio + err, info=t not in REQ_G3F and t != "T24I", open_=verdict.startswith("not evaluated"))
 ax.axhline(1.10, ls="--", color="green"); ax.axhline(1.5, ls=":", color="red")
 ax.set_ylim(0.9, 1.6); ax.set_ylabel("ratio")
-ax.text(0.03, 0.97, "G3f: N(definition) / N(reference)", transform=ax.transAxes, va="top", fontsize=17, bbox=dict(facecolor="white", edgecolor="none", alpha=0.9))
-# G4
+ax.text(0.03, 0.97, "kept next to a PF muon: N(definition) / N(reference)", transform=ax.transAxes, va="top", fontsize=17, bbox=dict(facecolor="white", edgecolor="none", alpha=0.9))
+# yield check (G4)
 ax = axs[2, 1]
 for i, t in enumerate(SAMPLES):
     if t not in Y:
@@ -237,18 +251,18 @@ for v in (-2, 2):
     ax.axhline(v, ls="--", color="green")
 ax.axhline(0, color="gray", lw=1)
 ax.set_ylim(-6, 6.8); ax.set_ylabel("percent")
-ax.text(0.03, 0.97, "G4: (definition − reference) / reference, yield", transform=ax.transAxes, va="top", fontsize=17, bbox=dict(facecolor="white", edgecolor="none", alpha=0.9))
+ax.text(0.03, 0.97, "yield check: (definition − reference) / reference", transform=ax.transAxes, va="top", fontsize=17, bbox=dict(facecolor="white", edgecolor="none", alpha=0.9))
 for ax in axs.ravel():
     ax.set_xticks(xs, [xt.get(t, t) for t in SAMPLES], fontsize=15, rotation=0)
     ax.set_xlim(-0.6, len(SAMPLES) - 0.4)
 h = [Line2D([], [], marker="o", ls="", color=L.COLORS["G"], ms=10, label="fixed windows"),
-     Line2D([], [], marker="o", ls="", color=L.COLORS["G2"], ms=10, label="scaled windows"),
+     Line2D([], [], marker="o", ls="", color=L.COLORS["G2"], ms=10, label="pT-scaled windows"),
      Line2D([], [], marker="o", ls="", color="gray", ms=10, label="information only"),
      Line2D([], [], marker="o", ls="", color="gray", mfc="none", mew=2, ms=10, label="not evaluated"),
      Line2D([], [], ls="--", color="green", label="pass line"), Line2D([], [], ls=":", color="red", label="fail line"),
-     Line2D([], [], marker="s", ls="", color="black", ms=9, label="G4: 2mu2e channel")]
+     Line2D([], [], marker="s", ls="", color="black", ms=9, label="yield check: 2mu2e channel")]
 fig.legend(handles=h, loc="outside lower center", ncols=4, fontsize=17)
-L.labels(axs.ravel(), data=[True, True, False, False, True, False])   # G3d and G4 panels hold simulation only
+L.labels(axs.ravel(), data=[True, True, False, False, True, False])   # the truth-check and yield panels hold simulation only
 L.save(fig, "nb03_scorecard")
 plt.show()
 print(f"{'sample':7s} {'def':3s} | agreement | G3a | G3b | G3f")
@@ -266,32 +280,35 @@ for t in L.TEST_COLL + ["POOLED"]:
 """),
 md(r"""**What the figure shows** (numbers in the printout above, the same as `report_test_final.txt`).
 
-- `G3a`: every sample is above the 99% pass line for the scaled windows; the pooled collimated files are at
-  99.35% (1,537 of 1,547) with the scaled and 99.29% (1,536 of 1,547) with the fixed windows, and the 2mu2e file
-  `TB1` is at 163 of 164 (99.39%) with the scaled and 162 of 164 (98.78%, not met without failing) with the fixed
-  windows. The intervals of the pooled collimated files reach below 99%; the requirement reads the point estimate.
-- `G3b`: met on `T1000` and on the three data samples for both definitions.
-- `G3d`: within one point of the reference on every sample but one: on `TA1` the rebuilt cut keeps 92 of 101
-  distinct muons where the reference keeps 94 (−1.98 points), for both definitions.
-- `G3f`: met on `T1000` (279 / 273) and `T23D`; on `T22F` 386 / 345 = 1.119 (scaled) and 409 / 345 = 1.186
-  (fixed), between the pass and the fail line; `T24I` is not evaluated (62 muons in the reference).
-- `G4`: pooled over the five files the yields are equal (118 in 4mu and 37 in 2mu2e for all three sets of
-  columns); per file `TA1` (22 against 23) and `TP2` (33 against 32) differ by one 4mu event, which is more than 2%
-  of those yields, for both definitions.
+- Agreement: every sample is above the 99% pass line with the pT-scaled windows. The pooled collimated files are at
+  99.35% (1,537 of 1,547) with the pT-scaled and 99.29% (1,536 of 1,547) with the fixed windows. The 2mu2e file
+  (`TB1`) is at 163 of 164 (99.39%) with the pT-scaled windows and at 162 of 164 (98.78%, between the pass and the
+  fail line) with the fixed windows. The intervals of the pooled collimated files reach below 99%; the requirement
+  applies to the point estimate.
+- AOD-removed muons also removed: met on TTALPto2Mu and on the three data samples, for both definitions.
+- Truth check: within one point of the reference on every sample but one. On the first 4mu file at m(Zd) 0.25 GeV
+  (`TA1`) the rebuilt cut keeps 92 of 101 distinct muons where the reference keeps 94 (−1.98 points), for both
+  definitions.
+- Kept next to a PF muon: met on TTALPto2Mu (279 / 273) and on 2023D data. On 2022F data 386 / 345 = 1.119
+  (pT-scaled) and 409 / 345 = 1.186 (fixed), between the pass and the fail line. 2024I data are not evaluated
+  (62 muons in the reference).
+- Yield check: pooled over the five files the yields are equal (118 in 4mu and 37 in 2mu2e for all three sets of
+  columns). Per file, `TA1` (22 against 23) and `TP2` (33 against 32) differ by one 4mu event, which is more than
+  2% of those yields, for both definitions.
 
-Nothing fails. The two definitions differ only on `TB1` (`G3a`) among the simulation readings and on the data
-`G3f` readings, always in favour of the scaled windows.
+Nothing fails. The two definitions differ only on the 2mu2e file (agreement) among the simulation results, and on
+the data in the ratio of muons kept next to a PF muon; each time the pT-scaled windows do better.
 
 ## 3. Agreement against Lxy, pT, η and the distance to the nearest good PF muon
 
 ### How to read the next four figures
 
 The agreement of the rebuilt cut with the reference, in bins of one variable, for three groups: the five
-collimated files pooled, `T1000`, and the three data samples pooled. Fixed windows blue, scaled windows red
-(drawn slightly to the right); 95% Clopper-Pearson intervals; only bins with at least 20 selected DSA muons. The
-generated Lxy bins are those of `results/g3a_lxy_bins.txt` (Lxy of the generated muon the DSA muon is matched to,
-as in `truth_g3d.py`; muons without a match are not in any bin). The dashed line is 99%. The y axis is zoomed:
-the agreement is never far from 100%.
+collimated files pooled, the TTALPto2Mu sample, and the three data samples pooled. Fixed windows blue, pT-scaled
+windows red (drawn slightly to the right); 95% Clopper-Pearson intervals; only bins with at least 20 selected DSA
+muons. The generated Lxy bins are those of `results/g3a_lxy_bins.txt` (Lxy of the generated muon the DSA muon is
+matched to, as in `truth_g3d.py`; muons without a match are not in any bin). The dashed line is 99%. The y axis is
+zoomed: the agreement is never far from 100%.
 """),
 code(r"""GROUPS = (("collimated signal, 5 files", L.TEST_COLL, False), ("TTALPto2Mu, cτ 1000 mm", ["T1000"], False),
           ("data: 2022F, 2023D, 2024I", L.TEST_DATA, True))
@@ -346,23 +363,25 @@ for name, tags, isdata in GROUPS:
 """),
 md(r"""**What the figures show.** Against Lxy, pT and η the agreement is above 96% in every bin with at least 20 muons
 and above 99% in most. The disagreements gather at low pT (printout: in data 0.66% of the muons below 20 GeV with
-the scaled windows against 0.06% above), where notebook 02 found the rebuilt outer direction of a soft PF muon
-least precise. Against the distance to the nearest good PF muon the agreement is highest close to it and lowest
-at intermediate distances, about 0.1 to 1, where it falls to 90.1% in data between 0.3 and 1 (601 of 667 with the scaled windows) and to 95.7% in the collimated signal between 0.1 and 0.3 (90 of 94; printout). Against Lxy (simulation only) the lowest agreement of the
-pooled collimated files is in the 30 to 60 cm bin (288 of 293, 98.29%; bins with more than 500 muons are the ones the
-requirement reads, see the check cell). Against η no region stands out beyond the statistics of the bins.
+the pT-scaled windows against 0.06% above), where notebook 02 found the rebuilt outer direction of a soft PF muon
+least precise. Against the distance to the nearest good PF muon the agreement is highest close to it and lowest at
+intermediate distances, about 0.1 to 1. There it falls to 90.1% in data between 0.3 and 1 (601 of 667 with the
+pT-scaled windows) and to 95.7% in the collimated signal between 0.1 and 0.3 (90 of 94; printout). Against Lxy
+(simulation only) the lowest agreement of the pooled collimated files is in the 30 to 60 cm bin (288 of 293,
+98.29%; the requirement applies to bins with more than 500 muons, see the check cell). Against η no region stands
+out beyond the statistics of the bins.
 
 ## 4. The muons on which the decisions differ
 
 ### How to read the next figure
 
-For the four samples with an AOD or LLPNanoAOD reference (`T1000`, `T24I`, `T22F`, `T23D`), every discordant muon
-was given to the rebuilt cut again with, in turn, the reference's shared count, the reference's outer
-directions, or both, and the smallest substitution that restores the reference's decision was recorded
-(`results/discordant_muons/cause_split.txt`, from `slots_*.txt`). The bars count the discordant muons by that
-cause: restored by the count only, by the directions only, by either, only by both together, by none. Left: muons
-the reference removes and the rebuilt cut keeps; right: muons the reference keeps and the rebuilt cut removes.
-Fixed windows hatched, scaled windows filled.
+For the four samples with an AOD or LLPNanoAOD reference (TTALPto2Mu and the three data samples), every
+discordant muon was passed through the rebuilt cut again with the reference's shared count, the reference's outer
+directions, or both put in place of the rebuilt ones. The smallest such change that restores the reference's
+decision was recorded (`results/discordant_muons/cause_split.txt`, from `slots_*.txt`). The bars count the
+discordant muons by that cause: restored by the count only, by the directions only, by either, only by both
+together, by none. Left: muons the reference removes and the rebuilt cut keeps; right: muons the reference keeps
+and the rebuilt cut removes. Fixed windows hatched, pT-scaled windows filled.
 """),
 code(r"""CS = {}
 cur = None
@@ -398,24 +417,25 @@ axs[0].set_ylim(0, 120)
 from matplotlib.patches import Patch
 h_, l_ = axs[1].get_legend_handles_labels()
 h_ += [Patch(facecolor="white", edgecolor="black", hatch="///"), Patch(facecolor="white", edgecolor="black", lw=2)]
-l_ += ["hatched bar: fixed windows", "plain bar: scaled windows"]
+l_ += ["hatched bar: fixed windows", "plain bar: pT-scaled windows"]
 axs[1].legend(h_, l_, loc="center right", fontsize=16, title="restored by the reference's", title_fontsize=16)
-L.labels(axs, data=True)   # T1000 is simulation, the other three data
+L.labels(axs, data=True)   # TTALPto2Mu is simulation, the other three are data
 L.save(fig, "nb03_discordant_causes")
 plt.show()
 for k, v in CS.items():
     print(k, v)
 """),
-md(r"""**What the figure shows.** `T1000` has no scaled-window table (the two definitions take the same decisions there). The largest group, on the
-2022F data, is the muons the reference removes and the rebuilt cut keeps (76 with the scaled windows, 97 with the
-fixed ones). On `T1000` and `T24I` the outer direction alone restores the reference's decision for most of them;
-on `T22F` the shared count alone does so for about half (36 of 76 for the scaled windows) and the directions alone
-for a third (25); the study README notes that in all 25 direction-only cases of 2022F the PF muon that removes the
-DSA muon in the reference is below 10 GeV. No discordant muon needs a change other than these two.
+md(r"""**What the figure shows.** TTALPto2Mu has no table for the pT-scaled windows: the two definitions take the
+same decisions there. The largest group is on 2022F data: the muons the reference removes and the rebuilt cut keeps
+(76 with the pT-scaled windows, 97 with the fixed ones). On TTALPto2Mu and on 2024I data the outer direction alone
+restores the reference's decision for most of them. On 2022F data the shared count alone does so for about half
+(36 of 76 with the pT-scaled windows) and the directions alone for a third (25). The study README notes that in all
+25 direction-only cases of 2022F the PF muon that removes the DSA muon in the reference is below 10 GeV. No
+discordant muon needs a change other than these two.
 
 ### How to read the next figure
 
-The discordant muons of the scaled windows (red, all nine test samples; simulation and data together, since there
+The discordant muons of the pT-scaled windows (red, all nine test samples; simulation and data together, since there
 are few) against all selected DSA muons (grey), as fractions of their totals: DSA muon pT (left), dR to the nearest
 good PF muon (middle; muons with no good PF muon in the event to the right of 5), and generated Lxy of the
 simulation muons with a generator match (right).
@@ -446,23 +466,23 @@ print(f"discordant (scaled windows) {len(dis)} of {len(allm)}; pT < 20 GeV: {int
       f"({100*(dis.dr_pf < 0.4).mean():.0f}%) against {100*(allm.dr_pf < 0.4).mean():.0f}% of all")
 """),
 md(r"""**What the figure shows.** The discordant muons are softer than the selected muons as a whole (78% below 20 GeV
-against 33%; printout). Most of them have a good PF muon within 0.4 (75%, against 94% of all), but they sit at
+against 33%; printout). Most of them have a good PF muon within dR < 0.4 (75%, against 94% of all), but they sit at
 larger distances than the bulk: the selected DSA muons peak near 0.02, the discordant ones between 0.1 and 0.5,
 where the previous figures show the lowest agreement. In Lxy (simulation only, 18 muons) they lie at 5 cm and beyond,
 none at the short decay lengths where a large share of all selected muons is.
 
-## 5. Data at object level: DSA muons kept next to a PF muon
+## 5. Data: DSA muons kept next to a PF muon
 
-On data only object-level counts were made: no event selection, no lepton jets. `G3f` counts the selected DSA
-muons that the cut keeps and that have a good PF muon within 0.4: the population in which a surviving duplicate of
-a PF muon would sit, and from which a two-muon lepton jet could be formed with that PF muon.
+On data only muon counts were made: no event selection, no lepton jets. N counts the selected DSA muons that the
+cut keeps and that have a good PF muon within dR < 0.4. A duplicate of a PF muon that survives the cut would be
+among them, and such a muon could form a two-muon lepton jet with that PF muon.
 
 ### How to read the next figure
 
-Left: N for the reference (black), the fixed windows (blue) and the scaled windows (red), per data sample and
+Left: N for the reference (black), the fixed windows (blue) and the pT-scaled windows (red), per data sample and
 summed. The number above each rebuilt bar is the ratio to the reference with the uncertainty printed by the report.
 Right: for each data sample, the distribution of the distance to the nearest good PF muon of the kept selected DSA
-muons with a good PF muon closer than 1, reference (black line) against the scaled windows (red) and the fixed
+muons with a good PF muon closer than 1, reference (black line) against the pT-scaled windows (red) and the fixed
 windows (blue dashed); the dotted line is 0.4.
 """),
 code(r"""fig, (a1, a2) = plt.subplots(1, 2, figsize=(16, 8), layout="constrained", width_ratios=[1, 1.2])
@@ -475,7 +495,7 @@ for i, t in enumerate(DT):
         a1.bar(i + off, nx, 0.26, color=L.COLORS[x], label=L.DEFS[x] if i == 0 else None)
         a1.text(i + off, nx + 12, f"{ratio:.3f} ± {err:.3f}", ha="center", va="bottom", fontsize=13, rotation=90)
 a1.set_xticks(range(4), ["2022F", "2023D", "2024I", "sum"])
-a1.set_ylabel("kept selected DSA muons near a good PF muon")
+a1.set_ylabel("selected DSA muons kept\nnext to a good PF muon")
 a1.set_ylim(0, 1000)
 a1.legend(loc="upper left", fontsize=16)
 e = np.geomspace(1e-3, 1, 25)
@@ -489,8 +509,8 @@ for t, off in (("T22F", 1.0), ("T23D", 1.0), ("T24I", 1.0)):
 a2.axvline(0.4, ls=":", color="gray")
 a2.set_xscale("log"); a2.set_yscale("log"); L.log_minor(a2); L.log_minor(a2, "x")
 a2.set_xlabel("dR to the nearest good PF muon"); a2.set_ylabel("kept selected DSA muons")
-h = [Line2D([], [], color="black", lw=2, label="reference"), Line2D([], [], color=L.COLORS["G2"], lw=2, label="scaled windows"),
-     Line2D([], [], color=L.COLORS["G"], lw=2, ls="--", label="fixed windows"), Line2D([], [], color="gray", ls=":", label="dR = 0.4 (near)")]
+h = [Line2D([], [], color="black", lw=2, label="reference"), Line2D([], [], color=L.COLORS["G2"], lw=2, label="pT-scaled windows"),
+     Line2D([], [], color=L.COLORS["G"], lw=2, ls="--", label="fixed windows"), Line2D([], [], color="gray", ls=":", label="dR = 0.4")]
 a2.legend(handles=h, loc="upper left", fontsize=16, title="2022F, 2023D and 2024I\n(one curve each)", title_fontsize=15)
 L.labels([a1, a2], data=True)
 L.save(fig, "nb03_data_kept_near")
@@ -504,21 +524,21 @@ for t in L.TEST_DATA:
         print(f"{t} {x:3s}: kept {int(k.sum())}, of which dR < 0.05 to a good PF muon {int((k & (m.dr_pf < 0.05)).sum())}, 0.05-0.4 {int((k & (m.dr_pf >= 0.05) & (m.dr_pf < 0.4)).sum())}")
 """),
 md(r"""**What the figure shows.** On all three data samples the rebuilt cut keeps more DSA muons next to a good PF
-muon than the reference, and the scaled windows fewer than the fixed ones: summed, 759 (scaled) and 796 (fixed)
-against 699, ratios 1.086 ± 0.014 and 1.139 ± 0.017. On 2022F the scaled-window ratio, 1.119 ± 0.024, lies between
-the pass line 1.10 and the fail line 1.5 (not met without failing); on 2023D it is 1.055 ± 0.019 (met); on 2024I the
+muon than the reference, and the pT-scaled windows keep fewer than the fixed ones: summed, 759 (pT-scaled) and 796
+(fixed) against 699, ratios 1.086 ± 0.014 and 1.139 ± 0.017. On 2022F data the pT-scaled ratio, 1.119 ± 0.024, lies
+between the pass line 1.10 and the fail line 1.5. On 2023D data it is 1.055 ± 0.019 (met). On 2024I data the
 reference holds 62 such muons, fewer than the 100 the requirement needs, and the ratio 65 / 62 is not evaluated.
-The excess does not sit at the smallest distances: below 0.05 the rebuilt cut keeps slightly fewer muons than
-the reference (2022F: 110 with the scaled windows against 116), and the excess lies between 0.05 and 0.4 (276
-against 229 on 2022F, 215 against 196 on 2023D; printout), the distances at which section 3 shows the lowest
-agreement. Whether any of them pass the rest of the selection and
-form a lepton jet with the PF muon has not been measured (study README, section 8).
+The excess is not at the smallest distances: below 0.05 the rebuilt cut keeps slightly fewer muons than the
+reference (2022F: 110 with the pT-scaled windows against 116). The excess lies between 0.05 and 0.4 (276 against
+229 on 2022F, 215 against 196 on 2023D; printout), the distances at which section 3 shows the lowest agreement.
+Whether any of these muons pass the rest of the selection and form a lepton jet with the PF muon has not been
+measured (study README, section 8).
 
 ## 6. Processor yields on the collimated signal files
 
-The processor of the analysis (the `sidm` package of the test, with the three changes listed in
+The processor of the analysis (the `sidm` package as used in the test, with the three changes listed in
 `frozen_test/build/pkg_provenance.txt`) was run on each collimated file three times: with the reference columns,
-with the fixed windows and with the scaled windows, all else equal. Simulation only.
+with the fixed windows and with the pT-scaled windows, all else equal. Simulation only.
 
 ### How to read the next figure
 
@@ -557,9 +577,9 @@ L.labels(axes, data=False, fontsize=14)
 L.save(fig, "nb03_cutflows")
 plt.show()
 """),
-md(r"""**What the figure shows.** The three runs select the same events at every step except two: on `TP1` and `TB1`
+md(r"""**What the figure shows.** The three runs select the same events at every step except two. On `TP1` and `TB1`
 the step "at least two muons above 26 GeV" (and the next one) differs by one event, without changing the number of
-events with two lepton jets; and in the 4mu channel `TA1` loses one event and `TP2` gains one, with either
+events with two lepton jets. In the 4mu channel `TA1` loses one event and `TP2` gains one, with either
 definition. Summed over the five files: 482 events with two lepton jets, 118 in 4mu and 37 in 2mu2e for all three
 sets of columns.
 
@@ -567,11 +587,10 @@ sets of columns.
 
 Histograms of the processor, summed over the five files, in the 4mu channel: number of PF muons, PF muon pT, and
 the numbers of PF and DSA muons in muon-type lepton jets. Upper panels: reference (grey), fixed windows (blue) and
-scaled windows (red), each divided by the sum of the reference histogram (the processor's
-weights use a placeholder luminosity; only the shapes and ratios mean anything); lower panels: rebuilt over reference. PF muon pT
-is merged into bins 25 to 200 GeV wide and drawn per 25 GeV, so that a wide bin is not drawn taller than its
-content per GeV. The cell prints, per file, how many of the 22 histograms are
-identical in the three runs.
+pT-scaled windows (red), each divided by the sum of the reference histogram (the processor's weights use a
+placeholder luminosity, so only shapes and ratios are meaningful). Lower panels: rebuilt over reference. PF muon pT
+is merged into bins 25 to 200 GeV wide and drawn per 25 GeV, so that a wide bin is not drawn taller than its content
+per GeV. The cell prints, per file, how many of the 22 histograms are identical in the three runs.
 """),
 code(r"""from coffea import util
 if L.PKG not in sys.path:
@@ -645,17 +664,18 @@ for (name, axis, x), rat in RATIOS.items():
     print(f"{axis or name}, {L.DEFS[x]}: ratio in {int(np.isfinite(rat).sum())} filled bins, between {np.nanmin(rat):.3f} and {np.nanmax(rat):.3f}; outside 0.8-1.2: {int(out.sum())}")
 """),
 md(r"""**What the figure shows.** The distributions of the three runs agree within the one-event differences of the
-cutflow: on two of the five files (`TP1`, `TB1`) all 22 histograms are identical in the three runs (printout); on `TA1` and `TP2`
-the PF muon histograms differ by the event that enters or leaves the 4mu channel, and on `TA2` two lepton-jet
-histograms differ without a change of the yields. The yields themselves are equal over the five files.
+cutflow. On two of the five files (`TP1`, `TB1`) all 22 histograms are identical in the three runs (printout). On
+`TA1` and `TP2` the PF muon histograms differ by the event that enters or leaves the 4mu channel, and on `TA2` two
+lepton-jet histograms differ without a change of the yields. The yields summed over the five files are equal.
 
 ## Checks against the committed files
 
 - `results/report_test_final.txt`: for every test sample and both definitions, the selected muons, the two kinds of
-  disagreement, the agreement and its interval, `G3b`, and N of `G3f`, recomputed here from the per-muon tables and
-  compared with the values drawn on the scorecard (which are read from the report); the pooled lines; the truth
-  numbers of `G3d` against the report's truth lines; the processor yields of `G4` per file and pooled.
-- The numbers quoted from the study README: pooled collimated 1,537 / 1,547 (scaled) and 1,536 / 1,547 (fixed),
+  disagreement, the agreement and its interval, the AOD-removed check, and N of the ratio of muons kept next to a PF
+  muon, recomputed here from the per-muon tables and compared with the values drawn in section 2 (which are read
+  from the report); the pooled lines; the truth-check numbers against the report's truth lines; the processor yields
+  per file and pooled.
+- The numbers quoted from the study README: pooled collimated 1,537 / 1,547 (pT-scaled) and 1,536 / 1,547 (fixed),
   `TB1` 163 / 164 and 162 / 164, TTALPto2Mu 3,892 of 3,900, 2024 data 5,092 of 5,101, the yields 118 and 37.
 - `results/g3a_lxy_bins.txt`: muons and discordant muons per generated-Lxy bin, per sample and for the pooled
   collimated files, both definitions.

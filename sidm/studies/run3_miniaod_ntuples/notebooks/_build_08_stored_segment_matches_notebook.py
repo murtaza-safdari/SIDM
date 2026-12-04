@@ -15,31 +15,48 @@ code = nbf.v4.new_code_cell
 TEST = ["TP1", "TA1", "TB1", "TP2", "TA2", "T1000", "T24I", "T22F", "T23D"]
 
 cells = [
-md(r"""# 08. The displaced muon's stored segment matches: the route that was not taken
+md(r"""# 08. The displaced muon's stored segment matches: the method that was not adopted
 
 **Question.** MiniAOD keeps, for every displaced PAT muon (`slimmedDisplacedMuons`), its matches to muon-chamber
 segments. Why are the cross-cleaning inputs not simply read from those stored segment matches?
 
-**The two routes.** Both start from the DSA track of MiniAOD, which has no hits, and both count, for each of the
+**The two methods.** Both start from the DSA track of MiniAOD, which has no hits, and both count, for each of the
 first five PF muons, the segments it shares with the DSA muon.
 
 - *Stored segment matches.* The DSA track is linked to its displaced PAT muon by identical kinematics of the
   standalone track embedded in that PAT muon. The DSA muon's segments are taken to be that PAT muon's arbitrated
   segment matches, in stations where the DSA hit pattern has valid DT or CSC hits. A PF muon shares a segment when it
   has a segment match in the same chamber at the same local position. This was the study's first approach.
-- *Propagation (definition G, the one adopted).* The DSA track itself is propagated to each chamber where a PF muon
-  has a segment match, and the segment counts as shared when the track passes within a window around it (notebook
-  02); the scaled windows are the definition proposed.
+- *Propagation (the method adopted).* The DSA track itself is propagated to each chamber where a PF muon has a
+  segment match, and the segment counts as shared when the track passes within a window around it (notebook 02).
+  Two window sizes were tested: *fixed windows* (3 cm by 5 cm) and *pT-scaled windows* (the same windows widened by
+  the factor 20 GeV / pT for DSA muons below 20 GeV). The pT-scaled windows are the definition proposed. In the code
+  and the printouts the propagation is `G`; `G2`, "G scaled" and the "G" of the ten examples of section 4 are its
+  pT-scaled version.
 
-In both, the denominator `nSegments` can come from the DSA hit pattern. The first version of the stored-match route
-used its own count of the arbitrated segments and the positions of the displaced muon's track at its outermost
-matched chamber as outer directions; both versions are shown below.
+In both, the denominator `nSegments` can come from the DSA hit pattern. The first version of the stored-match method
+used its own count of the arbitrated segments and, as outer directions, the positions of the displaced muon's track
+at its outermost matched chamber; both versions are shown below.
 
-**Samples.** Every sample with a diagnostic file of the maker and a reference: the nine test samples, the 17
-development samples (including the four era files) and the 52 out-of-sample chunks. The diagnostic files carry, on
-the same muons, the columns of both routes, the class of the track and the index and type of its displaced PAT muon.
-**Terms**: as in notebooks 01 and 03; *agreement*: the fraction of selected DSA muons on which a route takes the
-reference's decision of cut `all`.
+**Samples.** Every sample with a diagnostic file of our producer and a reference: the nine test samples, the 17
+development samples (including the four era files) and 52 chunks of further signal events, read after the test. The
+diagnostic files carry, on the same muons, the columns of both methods, the class of the track and the index and type
+of its displaced PAT muon.
+
+**Terms.**
+
+- *Our producer*: the CMSSW package of this study (`cmssw/`), which writes the ntuples from MiniAOD. Its diagnostic
+  build writes extra columns, among them those of the stored-match method.
+- *The reference*: the cross-cleaning columns computed from AOD, where the DSA hits exist.
+- *Selected* DSA muon: pT > 10 GeV, |η| < 2.4 and the displaced ID. *Good* PF muon: loose ID, pT > 5 GeV,
+  |η| < 2.4, more than three DT plus CSC hits.
+- *Cut `all`*: the DSA cross-cleaning cut (`sidm/definitions/cuts.py`). It removes a selected DSA muon when, for a
+  good PF muon among the first five PF muons of the event, the two share at least one segment (n ≥ 1) and either
+  n / `nSegments` ≥ 0.34 with their directions at the outermost muon station within ΔR 0.1, or n / `nSegments` ≥ 1.
+- *The test* (notebook 03): the comparison with the reference on nine samples not used to choose the definition, run
+  with the definition and the evaluation code committed before the files were read. *Development samples*: the
+  samples used while choosing the definition.
+- *Agreement*: the fraction of selected DSA muons on which a method takes the reference's decision of cut `all`.
 """),
 code(r"""import os, sys, re
 import numpy as np
@@ -59,14 +76,14 @@ ALL = pd.concat(T.values(), ignore_index=True)
 ALL["data"] = ALL.tag.isin(list(L.DATA_TAGS))
 print("selected DSA muons:", len(ALL), "| simulation", int((~ALL.data).sum()), "| data", int(ALL.data.sum()))
 """),
-md(r"""## 1. The two routes in the code
+md(r"""## 1. The two methods in the code
 
-The code of the diagnostic build of the maker (commit d8734740), read from a copy whose checksum equals the one
+The code of the diagnostic build of our producer (commit d8734740), read from a copy whose checksum equals the one
 recorded for that build (`frozen_test/build/build_snapshot_diag.txt`, checked in the last cell). First the
-stored-match route: the link to the displaced PAT muon has been made just before; the segments are the arbitrated
+stored-match method: the link to the displaced PAT muon has been made just before; the segments are the arbitrated
 segment matches of that muon in stations with valid DT or CSC hits, and `fill` counts, per PF muon, the segments in
-the same chamber at the same local x, y (within 1e-6 cm). Then G: a propagation of the DSA track to every chamber of
-the first five PF muons that holds segment matches, and a window around each segment.
+the same chamber at the same local x, y (within 1e-6 cm). Then the propagation (G): the DSA track is propagated to
+every chamber of the first five PF muons that holds segment matches, with a window around each segment.
 """),
 code(r"""DB = "/uscms_data/d3/murtazas/miniaod_probe/diagbuild_work"
 src = open(os.path.join(DB, "MiniAODDSAMuonTableProducer.cc")).read()
@@ -78,25 +95,27 @@ print("== stored segment matches (MiniAODDSAMuonTableProducer.cc)\n" + RB3)
 print("\n== segmentsFromMatches (MuonSegmentTools.h)\n" + SFM)
 print("\n== definition G (MiniAODDSAMuonTableProducer.cc)\n" + GB)
 """),
-md(r"""How the decisions are formed here: the reference columns, and the diagnostic file's columns of G with the five
-match slots `muonMatch1..5` (and their indices) replaced by those of the stored-match route (`rb3_muonMatch*`), are
-given to `decide()` of `frozen_test/tools/g_vs_ref.py`, unchanged (`nb_lib.build_segmatch`). In the *hit-pattern*
-version everything else is G's: `nSegments` from the hit pattern and G's outer directions. In the *first* version,
-`nSegments` is the route's own count (`rb3_nSegments`) and the outer directions are the displaced muon's track at its
+md(r"""How the decisions are formed here: the reference columns, and the diagnostic file's propagation columns with the
+five match slots `muonMatch1..5` (and their indices) replaced by those of the stored-match method (`rb3_muonMatch*`;
+`rb3` in the printouts), are given to `decide()` of `frozen_test/tools/g_vs_ref.py`, unchanged
+(`nb_lib.build_segmatch`). In the *hit-pattern* version everything else is taken from the propagation columns:
+`nSegments` from the hit pattern and the propagation's outer directions. In the *first* version, `nSegments` is the
+method's own count (`rb3_nSegments`) and the outer directions are those of the displaced muon's track at its
 outermost matched chamber (`rb_outerEta/Phi`, `Muon_rbOuterEta/Phi`).
 
 ## 2. Agreement with the reference decision, sample by sample
 
 ### How to read the next figure
 
-For each test sample, and for the other samples pooled by kind, the agreement of three columns sets with the
-reference: the stored-match route in its first version (orange) and with the hit-pattern denominator (purple), and
-the scaled windows of G (red), with 95% Clopper-Pearson intervals. The dashed line is the 99% requirement of the
-test. The sample tags are those of notebook 03 (key below the figure's printout).
+For each test sample, and for the other samples pooled by group, the agreement of three sets of columns with the
+reference: the stored-match method in its first version (orange) and with the hit-pattern denominator (purple), and
+the propagation with the pT-scaled windows (red), with 95% Clopper-Pearson intervals. The dashed line is the 99%
+requirement of the test. The sample tags are those of notebook 03 (key below the figure's printout); "further
+events" are the 52 chunks of signal read after the test.
 """),
 code(r"""ROWS = [(t, T[t]) for t in TEST] + [(g, pd.concat([T[t] for t in v])) for g, v in GROUPS.items()]
 VAR = [("rb3own", "#ff7f0e", "stored matches, first version"), ("rb3", "#9467bd", "stored matches, hit-pattern denominator"),
-       ("G2", "#d62728", "propagation, scaled windows (proposed)")]
+       ("G2", "#d62728", "propagation, pT-scaled windows (proposed)")]
 AG = {}
 for name, d in ROWS:
     for v, _, _ in VAR:
@@ -110,7 +129,7 @@ for i, name in enumerate(labs):
         ax.errorbar(i + (j - 1) * 0.22, p, yerr=[[p - lo], [hi - p]], fmt="o", ms=9, color=col, label=lab if i == 0 else None)
 ax.axhline(99, ls="--", color="green")
 short = {"development, SIDM signal": "dev.\nsignal", "development, TTALPto2Mu": "dev.\nTTALP", "development, data": "dev.\ndata",
-         "out of sample, 52 signal chunks": "out of\nsample"}
+         "out of sample, 52 signal chunks": "further\nevents"}
 ax.set_xticks(range(len(labs)), [short.get(x, x) for x in labs], fontsize=18)
 lowest = min(AG[(n, v)][3] for n in labs for v, _, _ in VAR)
 ax.set_ylim(np.floor(lowest) - 1, 101.5); ax.set_ylabel("same decision as the reference [%]")
@@ -128,22 +147,25 @@ print("S1:", {v: f"{int((S1.keep_ref == S1['keep_' + v]).sum())}/{len(S1)}" for 
 """),
 md("The tags, as in notebooks 03 to 05:\n\n" + KL.key_markdown(TEST) + r"""
 
-**What it shows.** On every sample the stored-match route stays below the 99% requirement, while G with the
-scaled windows is above it everywhere. On the five collimated test files the route takes the reference's decision for
-85.9 to 94.8% of the selected DSA muons (G: 99.06 to 99.72%), on TTALPto2Mu for 98.49% (G 99.79%), on the data test
-samples for 97.79 to 98.25% (G 99.69 to 99.82%), and on the 52 out-of-sample chunks for 23,727 of 24,813 = 95.62%
-(G 24,730). Replacing the route's own segment count by the hit-pattern count changes little on simulation and lowers
-the agreement on data (T24I: 96.45% against 97.92%). On S1 the first version gives 640 of 674 (94.96%), the number
-recorded when the route was first tried; with the hit-pattern denominator it gives 631. The G numbers equal those of
-the frozen test and of the out-of-sample reading (last cell).
+**What it shows.** On every sample the stored-match method stays below the 99% requirement, while the propagation
+with the pT-scaled windows is above it everywhere. On the five collimated test files the stored-match method takes
+the reference's decision for 85.9 to 94.8% of the selected DSA muons (propagation: 99.06 to 99.72%), on TTALPto2Mu
+for 98.49% (propagation 99.79%), on the data test samples for 97.79 to 98.25% (propagation 99.69 to 99.82%), and on
+the 52 chunks of further signal events for 23,727 of 24,813 = 95.62% (propagation 24,730). Replacing the method's
+own segment count by the hit-pattern count changes little on simulation and lowers the agreement on data (2024I data,
+`T24I`: 96.45% against 97.92%). On the development signal file `S1` (4mu, m(Bs) 200 GeV, m(Zd) 1.2 GeV, cτ 4.8 mm)
+the first version gives 640 of 674 (94.96%), the number recorded when the method was first tried; with the
+hit-pattern denominator it gives 631. The propagation numbers equal those of the test and of the further events read
+after it (last cell).
 """),
-md(r"""## 3. Where the stored-match route fails
+md(r"""## 3. Where the stored-match method fails
 
 ### How to read the next figure
 
 The selected DSA muons split by what their displaced PAT muon is, from its type bits: none linked; standalone only;
 global and tracker; global but not tracker; tracker and standalone but not global. For each class, the agreement
-with the reference of the stored-match route (first version, orange) and of G with the scaled windows (red),
+with the reference of the stored-match method (first version, orange) and of the propagation with the pT-scaled
+windows (red),
 simulation (left) and data (right), 95% intervals; a class with fewer than 20 muons shows only its count. The number
 of muons of the class is written under each pair, and in brackets how many of them have no arbitrated segment match
 at all (`rb3_nSegments` = 0).
@@ -175,7 +197,7 @@ for ax, isdata in zip(axs, (False, True)):
 axs[0].set_ylabel("same decision as the reference [%]")
 L.opaque_legend(axs[1], handles=[Line2D([], [], marker="o", ls="", color="#ff7f0e", ms=10), Line2D([], [], marker="o", ls="", color="#d62728", ms=10),
                                  Line2D([], [], ls="--", color="green")],
-                labels=["stored matches, first version", "propagation, scaled windows", "99%"], loc="center", fontsize=19)
+                labels=["stored matches, first version", "propagation, pT-scaled windows", "99%"], loc="center", fontsize=19)
 L.labels(axs, data=[False, True])
 L.save(fig, "nb08_by_type")
 plt.show()
@@ -185,16 +207,17 @@ for (isdata, c), (n, n0, kr, kg) in BYCLS.items():
 """),
 md(r"""**What it shows.** In data the failures concentrate in one class. Every DSA muon whose displaced PAT muon is global
 but not a tracker muon has no arbitrated segment match at all (1,635 of 1,635 in simulation, 1,767 of 1,767 in data),
-so the route finds no shared segment and the duplicate survives: the route agrees with the reference for 77.7% of
-them in simulation and 24.5% in data, G for 99.5% and 99.3%. In data these muons make 1,334 of the route's 1,673
-disagreements. In simulation the route also disagrees for 1,153 of the 22,003 global and tracker muons (94.8%
-agreement), more disagreements than the 365 of the global-not-tracker class; in data it agrees for 99.7% of the
-global and tracker muons. For standalone-only muons, whose segments the route reads directly, it agrees for 99.4%
-(simulation) and 98.2% (data).
+so the method finds no shared segment and a DSA muon that duplicates a PF muon survives: the stored-match method
+agrees with the reference for 77.7% of them in simulation and 24.5% in data, the propagation for 99.5% and 99.3%. In
+data these muons make 1,334 of the method's 1,673 disagreements. In simulation the method also disagrees for 1,153
+of the 22,003 global and tracker muons (94.8% agreement), more disagreements than the 365 of the global-not-tracker
+class; in data it agrees for 99.7% of the global and tracker muons. For standalone-only muons, whose segments the
+method reads directly, it agrees for 99.4% (simulation) and 98.2% (data).
 
 ### How to read the next figure
 
-The agreement of the stored-match route (first version, orange) and of G (scaled windows, red) against four
+The agreement of the stored-match method (first version, orange) and of the propagation (pT-scaled windows, red)
+against four
 quantities, simulation (top row) and data (bottom row; generated Lxy exists only in simulation): ΔR from the DSA
 muon to the nearest other selected DSA muon (collimation of two displaced muons), ΔR to the nearest good PF muon,
 the DSA muon's pT, and the generated Lxy. 95% intervals, bins with at least 20 muons; muons with no other muon in
@@ -229,7 +252,7 @@ for ax in axs[:, 0]:
     ax.set_ylabel("same decision [%]")
 axs[0, 0].set_ylim(np.floor(LOWEST) - 1, 101)
 fig.legend(handles=[Line2D([], [], marker="o", ls="", color="#ff7f0e", ms=9), Line2D([], [], marker="o", ls="", color="#d62728", ms=9),
-                    Line2D([], [], ls="--", color="green")], labels=["stored matches, first version", "propagation, scaled windows", "99%"],
+                    Line2D([], [], ls="--", color="green")], labels=["stored matches, first version", "propagation, pT-scaled windows", "99%"],
            loc="outside lower center", ncols=3, fontsize=20)
 L.labels([a for a in axs.ravel() if a.get_visible()], data=[False] * 4 + [True] * 3, fontsize=20)
 L.save(fig, "nb08_breakdown")
@@ -240,17 +263,19 @@ for isdata in (False, True):
         s = d[m]
         print(f"{'data' if isdata else 'sim '} {name:22s} muons {len(s):7,}: stored matches {100*(s.keep_ref == s.keep_rb3own).mean():6.2f}%, G scaled {100*(s.keep_ref == s.keep_G2).mean():6.2f}%")
 """),
-md(r"""**What it shows.** The stored-match route is below G in every bin of all four quantities. In simulation it does
-somewhat worse for collimated muons (94.4% within ΔR 0.05 of another selected DSA muon, against 96.5% beyond 0.4),
-but the difference is small compared with that between the two routes (G: 99.8% and 99.6%); in data, where few DSA
-muons have a displaced neighbour, it is 95.9% against 98.3%. Against pT the route agrees for 97.3% of the data muons
-below 25 GeV and 98.9% above (G: 99.45% and 99.95%). The collimation mechanism suggested when the route was first
-tried is therefore not the main one on the full set; the missing segment matches of the previous figure are.
+md(r"""**What it shows.** The stored-match method is below the propagation in every bin of all four quantities. In
+simulation it does somewhat worse for collimated muons (94.4% within ΔR 0.05 of another selected DSA muon, against
+96.5% beyond 0.4), but the difference is small compared with that between the two methods (propagation: 99.8% and
+99.6%); in data, where few DSA muons have a displaced neighbour, it is 95.9% against 98.3%. Against pT the
+stored-match method agrees for 97.3% of the data muons below 25 GeV and 98.9% above (propagation: 99.45% and
+99.95%). Collimation, suggested as the cause when the method was first tried, is not the main cause on the full set;
+the missing segment matches of the previous figure are.
 
 ### How to read the next figure
 
 For each selected DSA muon, `muonMatch1` (the largest shared count over the first five PF muons) of the reference
-on the x axis against that of the stored-match route (left) and of G with the scaled windows (right), simulation
+on the x axis against that of the stored-match method (left) and of the propagation with the pT-scaled windows
+(right), simulation
 (top) and data (bottom), all classes together; logarithmic colour scale, entries on the diagonal agree.
 """),
 code(r"""fig, axs = plt.subplots(2, 2, figsize=(15, 13.5), layout="constrained")
@@ -258,7 +283,7 @@ fig.get_layout_engine().set(h_pad=0.4)
 DIAG = {}
 for r, isdata in enumerate((False, True)):
     d = ALL[ALL.data == isdata]
-    for c, (v, lab) in enumerate((("rb3", "stored matches"), ("G2", "propagation, scaled windows"))):
+    for c, (v, lab) in enumerate((("rb3", "stored matches"), ("G2", "propagation, pT-scaled windows"))):
         ax = axs[r, c]
         e = np.arange(-1.5, 8.5)
         h, _, _ = np.histogram2d(d.m1_ref.clip(-1, 7.9), d["m1_" + v].clip(-1, 7.9), [e, e])
@@ -277,19 +302,20 @@ for isdata in (False, True):
     d = ALL[(ALL.data == isdata) & (ALL.mtype == "global, not tracker")]
     print(f"{'data' if isdata else 'sim '} global, not tracker: muonMatch1 reference > 0 and stored matches = 0 for {int(((d.m1_ref > 0) & (d.m1_rb3 == 0)).sum()):,} of {len(d):,}")
 """),
-md(r"""**What it shows.** The largest shared count of the stored-match route equals the reference's for 89.5% of the
-simulation muons and 91.3% of the data muons, against 96.9% and 97.2% for G. The off-diagonal entries of the route
-lie mostly at a count of 0 where the reference has 1 or more: these are the global-not-tracker muons, of which 1,012
-(simulation) and 1,473 (data) have a reference count above 0 and a route count of 0.
+md(r"""**What it shows.** The largest shared count of the stored-match method equals the reference's for 89.5% of
+the simulation muons and 91.3% of the data muons, against 96.9% and 97.2% for the propagation. The off-diagonal
+entries of the stored-match method lie mostly at a count of 0 where the reference has 1 or more: these are the
+global-not-tracker muons, of which 1,012 (simulation) and 1,473 (data) have a reference count above 0 and a
+stored-match count of 0.
 
 ## 4. Ten disagreeing muons
 
 Five from the simulation test files and five from the data test samples, chosen in order of appearance among the
-muons on which the stored-match route (first version) and the reference disagree while G with the scaled windows
-agrees. For each: the decisions, the type of the displaced PAT muon, the number of arbitrated segment matches in
-hit stations (`rb3_nSegments`) and the hit-pattern count, ΔR to the nearest other selected DSA muon and to the
-nearest PF muon, and the five match slots (shared count : PF muon index) under the reference, the stored-match route
-and G.
+muons on which the stored-match method (first version) and the reference disagree while the propagation with the
+pT-scaled windows agrees. For each: the decisions, the type of the displaced PAT muon, the number of arbitrated
+segment matches in hit stations (`rb3_nSegments`) and the hit-pattern count, ΔR to the nearest other selected DSA
+muon and to the nearest PF muon, and the five match slots (shared count : PF muon index) under the reference, the
+stored-match method and the propagation ("G" in the printout).
 """),
 code(r"""def slots(r, v):
     return " ".join(f"{int(r[f'm{k}_{v}'])}:{int(r[f'm{k}idx_{v}'])}" for k in range(1, 6) if r[f'm{k}idx_{v}'] >= 0)
@@ -309,21 +335,23 @@ for _, r in EXA.iterrows():
 """),
 md(r"""**What they show.** Nine of the ten have a displaced PAT muon that is global but not a tracker muon (type bits
 global and standalone), no arbitrated segment match, and a PF muon at ΔR of 0.003 to 0.056 with which the reference
-shares 2 to 4 segments: with no segment of its own the route shares none, keeps the muon, and the reference and G
-remove it. The second example goes the other way: the route attributes 3 segments to PF muon 1, with which the
-reference shares none (the displaced muon's arbitrated segments are not the DSA track's), and removes a muon the
-reference keeps. The fifth has the same shared count under all three (1 with PF muon 1) but the route's own segment
-count is 1 where the hit pattern gives 2, so the fraction reaches 1 and the route removes the muon. None of the ten
+shares 2 to 4 segments: with no segment of its own the stored-match method shares none and keeps the muon, while
+the reference and the propagation remove it. The second example goes the other way: the stored-match method
+attributes 3 segments to PF muon 1, with which the reference shares none (the displaced muon's arbitrated segments
+are not the DSA track's), and removes a muon the reference keeps. The fifth has the same shared count under all
+three (1 with PF muon 1), but the stored-match method's own segment count is 1 where the hit pattern gives 2, so the
+fraction reaches 1 and the stored-match method removes the muon. None of the ten
 shows segments taken from a neighbouring displaced muon.
 
 ## 5. The consequence on data, at object level
 
 ### How to read the next figure
 
-As in notebook 00: N counts the selected DSA muons kept by the cut with a good PF muon within 0.4, where a surviving
-duplicate would be; the figure shows N(route) / N(reference) for each data sample, for the stored-match route (first
-version) and for G with the scaled windows. The dashed line is the 1.10 requirement of the test, the dotted line its
-fail line 1.5. Development data samples are drawn with open markers.
+As in notebook 00: N counts the selected DSA muons that the cut keeps although a good PF muon lies within ΔR 0.4
+(kept next to a PF muon). A DSA muon that duplicates a PF muon and survives the cut would be among them. The figure
+shows N(method) / N(reference) for each data sample, for the stored-match method (first version) and for the
+propagation with the pT-scaled windows. The dashed line is the requirement of the test on this ratio (at most 1.10),
+the dotted line its fail line (1.5). Development data samples are drawn with open markers.
 """),
 code(r"""DT = ["T22F", "T23D", "T24I", "Muon_2022D", "Muon0_2023C", "Muon0_2024D"]
 fig, ax = plt.subplots(figsize=(15, 8.5), layout="constrained")
@@ -341,12 +369,12 @@ for i, t in enumerate(DT):
             bbox=dict(facecolor="white", edgecolor="none", alpha=0.9))
 ax.axhline(1.10, ls="--", color="green"); ax.axhline(1.5, ls=":", color="red"); ax.axhline(1.0, color="gray", lw=1)
 ax.set_xticks(range(len(DT)), ["2022F\n(test)", "2023D\n(test)", "2024I\n(test)", "2022D\n(dev.)", "2023C\n(dev.)", "2024D\n(dev.)"], fontsize=17)
-ax.set_ylabel("N(route) / N(reference)")
+ax.set_ylabel("N(method) / N(reference)")
 top = max(v[2] + v[3] for v in RAT.values())
 ax.set_ylim(0.9, max(1.7, top + 0.75))
 L.opaque_legend(ax, handles=[Line2D([], [], marker="o", ls="", color="#ff7f0e", ms=11), Line2D([], [], marker="o", ls="", color="#d62728", ms=11),
                              Line2D([], [], ls="--", color="green"), Line2D([], [], ls=":", color="red")],
-                labels=["stored matches, first version", "propagation, scaled windows", "requirement: at most 1.10", "fail line: above 1.5"],
+                labels=["stored matches, first version", "propagation, pT-scaled windows", "requirement: at most 1.10", "fail line: above 1.5"],
                 loc="upper right", fontsize=16, ncols=2)
 L.labels([ax], data=True)
 L.save(fig, "nb08_data_ratio")
@@ -354,38 +382,38 @@ plt.show()
 for (t, v), (nx, nref, r_, e_) in RAT.items():
     print(f"{t:12s} {v:6s}: {nx}/{nref} = {r_:.3f} +- {e_:.3f}")
 """),
-md(r"""**What it shows.** On data the stored-match route keeps about twice as many selected DSA muons next to a good PF
-muon as the reference: 759 against 345 on 2022F (2.20), 668 against 292 on 2023D (2.29), 162 against 62 on 2024I
-(2.61), and 1.73 to 2.03 on the development data; G with the scaled windows gives 1.05 to 1.12. All three data test
-samples would fail the requirement (fail line 1.5) with the stored-match route.
+md(r"""**What it shows.** On data the stored-match method keeps about twice as many selected DSA muons next to a good
+PF muon as the reference: 759 against 345 on 2022F (2.20), 668 against 292 on 2023D (2.29), 162 against 62 on 2024I
+(2.61), and 1.73 to 2.03 on the development data; the propagation with the pT-scaled windows gives 1.05 to 1.12. All
+three data test samples would fail the requirement (fail line 1.5) with the stored-match method.
 
 ## 6. Processor yields with the stored-match columns
 
 Not made. The processor runs of the test read the rebuilt columns through `frozen_test/tools/run_proc_g2.py`, which
-takes them from the evaluator's files under the prefixes `G_` and `G2_` only; reading the stored-match columns would
-need a change to that fixed tool.
+takes them from the files of the evaluation code under the prefixes `G_` and `G2_` only. Reading the stored-match
+columns would need a change to that tool, which was committed before the test and is kept as it was.
 
-## 7. Why G is used instead
+## 7. Why the propagation is used instead
 
-The displaced muon's stored segment matches are missing exactly where the cut needs them: a
-displaced PAT muon that is global but not a tracker muon carries no arbitrated segment match, so its DSA track shares
-no segment with the PF muon it duplicates and survives the cut. In data this gap makes 1,334 of the route's 1,673
-disagreements, and the route keeps about twice as many DSA muons next to a good PF muon as the reference. In simulation the route also
-disagrees for 1,153 of the 22,003 global and tracker muons; where segment matches exist, the displaced muon's
-segments are not always those of the DSA track (example 2), and the route's own segment count can differ from the
-track's (example 5). The route agrees with the reference for less than 99% of the selected DSA muons on every
-sample. Propagating the DSA track itself (G) needs only what MiniAOD keeps for every
-DSA track, its parameters and hit pattern, and the PF muons' segment matches; with the scaled windows it agrees with
+The displaced muon's stored segment matches are missing exactly where the cut needs them: a displaced PAT muon that
+is global but not a tracker muon carries no arbitrated segment match, so its DSA track shares no segment with the PF
+muon it duplicates and survives the cut. In data this gap makes 1,334 of the stored-match method's 1,673
+disagreements, and the method keeps about twice as many DSA muons next to a good PF muon as the reference. In
+simulation the method also disagrees for 1,153 of the 22,003 global and tracker muons; where segment matches exist,
+the displaced muon's segments are not always those of the DSA track (example 2), and the method's own segment count
+can differ from the track's (example 5). The stored-match method agrees with the reference for less than 99% of the
+selected DSA muons on every sample. Propagating the DSA track itself needs only what MiniAOD keeps for every DSA
+track, its parameters and hit pattern, and the PF muons' segment matches; with the pT-scaled windows it agrees with
 the reference for 99.06 to 99.82% of the selected DSA muons of every test sample.
 
 ## Checks against the committed files
 
-- The G columns on the same muons as the stored-match route: the scaled windows give the numbers of
+- The propagation columns on the same muons as the stored-match method: the pT-scaled windows give the numbers of
   `frozen_test/results/report_test_final.txt` and the study README (1,537 of 1,547 on the five collimated files,
   3,892 of 3,900, 5,092 of 5,101, every test sample's row), and of `out_of_sample/report_oos_pooled.txt` (24,730 of
   24,813); the fixed windows read from the diagnostic files give the report's fixed-window rows.
-- S1: the first version of the stored-match route gives the round-1 number, 640 of 674 (`compare_round1.txt` of the
-  prototype, copied to `proto_work/c1/`).
+- `S1`: the first version of the stored-match method gives the number recorded when it was first tried, 640 of 674
+  (`compare_round1.txt` of the prototype, copied to `proto_work/c1/`).
 - The code excerpts come from files whose md5 equals the diagnostic build's (`frozen_test/build/build_snapshot_diag.txt`).
 - The numbers in the text of sections 3, 5 and 7 equal those computed in the cells above.
 """),

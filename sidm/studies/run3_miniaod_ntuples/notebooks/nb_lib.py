@@ -1,6 +1,6 @@
 """Shared reading, caching and plotting helpers of the explainer notebooks of the Run 3 MiniAOD ntuple study.
 
-The decisions of cut "all" are taken from the fixed evaluation tools of `../frozen_test/tools/` (imported
+The decisions of cut "all" are taken from the evaluation code of the test, `../frozen_test/tools/` (imported
 unchanged: `g_vs_ref.load`, `g_vs_ref.decide`, `g2lib.window_xy`, `g2lib.WINDOWS`). This module only reads files,
 joins the two sides of a comparison the way `g2_report.py` does, flattens the result to one row per selected DSA
 muon and caches it. Nothing here defines a quantity differently from the tools; where a quantity is not in the
@@ -33,8 +33,8 @@ FIG_DIR = os.path.join(HERE, "figures")
 
 # input areas on cmslpc (inputs.txt lists every file)
 PROBE = "/uscms_data/d3/murtazas/miniaod_probe"
-G5_OUT = PROBE + "/verify/g5/out"                 # diagnostic build of the maker, one file per sample
-G2_DIR = PROBE + "/verify/g_frozen/g2"            # g2_make.py outputs: fixed and scaled windows per sample
+G5_OUT = PROBE + "/verify/g5/out"                 # diagnostic build of our producer, one file per sample
+G2_DIR = PROBE + "/verify/g_frozen/g2"            # g2_make.py outputs: fixed and pT-scaled windows per sample
 PROC_DIR = G2_DIR + "/proc"                       # processor outputs and cutflows of the test
 PKG = PROBE + "/verify/g4/pkg"                    # sidm package of the test (needed to unpickle .coffea files)
 PROTO_WORK = PROBE + "/proto_work"   # <PROTO_WORK> of samples/refs.txt: copy of the prototype's development files
@@ -62,7 +62,7 @@ NAMES = {
     "s2a": "TTALPto2Mu, cτ 100 mm", "s2b": "TTALPto2Mu, cτ 1000 mm",
     "Muon_2022D": "2022D data", "Muon0_2023C": "2023C data", "Muon0_2024D": "2024D data",
 }
-DEFS = {"G": "fixed windows", "G2": "scaled windows"}
+DEFS = {"G": "fixed windows", "G2": "pT-scaled windows"}
 COLORS = {"ref": "black", "G": "#1f77b4", "G2": "#d62728"}
 
 
@@ -79,8 +79,8 @@ def tools():
 
 def ref_args(tag):
     """Reference line of a sample: the last line of frozen_test/samples/refs.txt for the tag (as in g2_report.py), or of
-    frozen_test/out_of_sample/oos_refs.txt for the out-of-sample chunks (tags O...), with <PROTO_WORK> replaced by the
-    development area."""
+    frozen_test/out_of_sample/oos_refs.txt for the chunks of further events read after the test (tags O...), with
+    <PROTO_WORK> replaced by the development area."""
     rf = os.path.join(FROZEN, "out_of_sample", "oos_refs.txt") if tag.startswith("O") else os.path.join(FROZEN, "samples", "refs.txt")
     lines = [l.split() for l in open(rf) if l.split() and l.split()[0] == tag]
     if not lines:
@@ -177,7 +177,7 @@ def _gen_lxy(R, X, base):
 
 
 def _load_three(tag):
-    """Reference, fixed windows and scaled windows of one sample, joined as g2_report.three() joins them."""
+    """Reference, fixed windows and pT-scaled windows of one sample, joined as g2_report.three() joins them."""
     gv, _ = tools()
     a = ref_args(tag)
     R = gv.load(a["ref"], a["dsa_table"], a["prefix"], a["mu_table"], a["mu_outer"], a["nseg_ceil6"])
@@ -196,7 +196,7 @@ def _load_three(tag):
 def build_tables(tag):
     """Three tables of one sample (reference against the two definitions, same muons as g2_report.py):
     muons: one row per selected DSA muon (both sides select it, kinematics within 1e-3), with the decisions
-        (keep_*) and near flags (near_*: a good PF muon within dR < 0.4) of reference, fixed and scaled windows, the
+        (keep_*) and near flags (near_*: a good PF muon within dR < 0.4) of reference, fixed and pT-scaled windows, the
         distance to the nearest good PF muon (dr_pf, momentum directions at the vertex; inf without one), the
         outer directions of both sides, and on simulation the generated Lxy of the matched muon (cm);
     pairs: one row per (selected DSA muon, match slot) whose PF muon is valid and good, on the reference side: the
@@ -419,7 +419,8 @@ def draw_eff(ax, x, passed, edges, min_n=20, **kw):
 # ----------------------------------------------------------------------------- notebook 01: identity of the DSA columns
 
 IDENTITY_PAIRS = {
-    # name: (production-layout ntuple made by the maker from MiniAOD, central or same-job EXONanoAOD of the same events)
+    # name: (production-layout ntuple made by our producer from MiniAOD,
+    #        central or same-job EXONanoAOD of the same events)
     "ttalp_ctau100": (PROTO_WORK + "/condor_r4/out/s2a_production_ws20.root",
                       PROBE + "/C2/data/nano_ctau-1e2mm-MALP-7_91a2867c.root"),
     "ttalp_ctau1000": (PROTO_WORK + "/condor_r4/out/s2b_production_ws20.root",
@@ -431,7 +432,7 @@ IDENTITY_TITLES = {"ttalp_ctau100": "TTALPto2Mu, cτ 100 mm (central 2024)",
                    "ttalp_ctau1000": "TTALPto2Mu, cτ 1000 mm (central 2024)",
                    "signal_S1": "SIDM 4mu, 200 GeV, 1.2 GeV, 4.8 mm (private 2024)"}
 # columns written from the track alone; the cross-cleaning columns (nSegments, muonMatch*, outerEta/Phi) are not
-# compared here: the EXONanoAOD ones come from the hits, the maker's from the definition of section 2
+# compared here: the EXONanoAOD ones come from the hits, those of our producer from the definition of section 2
 IDENTITY_COLS = ["pt", "eta", "phi", "charge", "ptErr", "etaErr", "phiErr", "dxy", "dz", "vx", "vy", "vz", "chi2",
                  "ndof", "normChi2", "trkNumHits", "trkNumDTHits", "trkNumCSCHits", "trkNumPlanes", "displacedID",
                  "dzPV", "dzPVErr", "dxyPVTraj", "dxyPVTrajErr", "dxyPVSigned", "dxyPVSignedErr", "ip3DPVSigned",
@@ -486,10 +487,11 @@ def identity(name, rebuild=False):
 
 # ----------------------------------------------------------------------------- notebook 02: segment-level table
 
-# Development samples whose reference is the reference algorithm run by the maker's package on AOD, side by side
-# with the definition (tables DSAMuonMA, MuonMA, DSAMuonMASeg). Only these files carry, per segment match of a PF
-# muon, the reference's own verdict: isRef = 1 when the segment is one of the DSA track's own segments (from its
-# hits, which AOD keeps). The diagnostic files of the MiniAOD route have isRef = -1 everywhere.
+# Development samples whose reference columns come from the AOD-based producer, run by a development version of our
+# producer's package on the AOD of the same events, side by side with the definition (tables DSAMuonMA, MuonMA,
+# DSAMuonMASeg). Only these files carry, per segment match of a PF muon, the reference's own decision: isRef = 1 when
+# the segment is one of the DSA track's own segments (from its hits, which AOD keeps). The diagnostic files that our
+# producer writes from MiniAOD have isRef = -1 everywhere.
 SEG_TAGS = ["S1", "s2a", "s2b", "Muon0_2024D"]
 SEG_COLS = ["dsaIdx", "muIdx", "rawId", "subdet", "station", "dx", "dy", "hasPhi", "hasZed", "hitStation", "propOk",
             "isRef", "shared"]
@@ -500,7 +502,7 @@ def seg_files(tag):
 
 
 def build_segments(tag):
-    """Two tables of one development sample, from its AOD-route reference files.
+    """Two tables of one development sample, from its reference files (made from AOD).
     rows: one row per (selected DSA muon, PF muon among the first five, segment match of that PF muon) with
         the residuals dx, dy (cm) of the propagated DSA track at the segment, whether x and y are measured (xt, yt:
         a DT segment without a phi or z projection is not tested in that coordinate), live (the DSA track has hits
@@ -508,7 +510,8 @@ def build_segments(tag):
         shared_G (the stored flag of the fixed windows) and pass_G, pass_G2 (the windows of g2lib applied to dx, dy);
     pairs: one row per (selected DSA muon, PF muon among the first five) with the number of chambers counted as
         shared, per subdetector and in total, by the reference (chambers with an isRef segment), the fixed and the
-        scaled windows, and the stored match columns of the reference and of the fixed windows for the same PF muon."""
+        pT-scaled windows, and the stored match columns of the reference and of the fixed windows for the same PF
+        muon."""
     _, g2lib = tools()
     files = seg_files(tag)
     br = (["run", "luminosityBlock", "event", "DSAMuon_pt", "DSAMuon_eta", "DSAMuon_displacedID", "Muon_pt", "Muon_eta",
@@ -582,12 +585,13 @@ def segments(tag, rebuild=False):
     return tuple(pd.read_parquet(p) for p in paths)
 
 
-SEG_CHECK_DIAG = ["s2a"]   # the MiniAOD-route diagnostic file whose rows are compared with those of the AOD route
+SEG_CHECK_DIAG = ["s2a"]   # diagnostic file from MiniAOD whose rows are compared with the reference files (AOD)
 
 
 def seg_rows_vs_diag(tag="s2a"):
-    """Rows of the auxiliary table in the AOD-route reference files against those of the MiniAOD-route diagnostic
-    file of the same events (g5): number of events joined, rows compared, rows whose dx, dy or stored flag differ."""
+    """Rows of the auxiliary table in the reference files (made from AOD) against those of the diagnostic file that our
+    producer wrote from MiniAOD for the same events (g5): number of events joined, rows compared, rows whose dx, dy or
+    stored flag differ."""
     files = seg_files(tag)
     cols = ["dsaIdx", "muIdx", "rawId", "dx", "dy", "shared"]
     keys = ["run", "luminosityBlock", "event"]
@@ -637,8 +641,8 @@ def probe_output(rel):
 
 # ----------------------------------------------------------------------------- one naming of the samples
 
-# tag -> (what it is). Signal points: channel, m(Bs), m(Zd), ctau. The 2024 signal points of the out-of-sample
-# chunks are a to h (the groups of frozen_test/out_of_sample/), with the two collimated test points named after
+# tag -> (what it is). Signal points: channel, m(Bs), m(Zd), ctau. The 2024 signal points of the further events read
+# after the test are a to h (the groups of frozen_test/out_of_sample/), with the two collimated test points named after
 # their test files; 2018 signal samples are R01 to R18 in the order of probes/signal_columns/.
 _SIG = lambda ch, mbs, mzd, ct: f"{ch}, m(Bs) = {mbs} GeV, m(Zd) = {mzd} GeV, cτ = {ct} mm"
 KEY = {
@@ -702,12 +706,12 @@ SEGMATCH_COLS = ["dispMuIdx", "dispMuType", "cls", "rb3_nSegments", "G_nSegments
 
 def build_segmatch(tag):
     """One row per selected DSA muon (reference side, kinematics within 1e-3 of the rebuilt side, as in g2_report.py)
-    with the decisions of cut all for the reference, the fixed windows G (diagnostic file), the scaled windows (g2 file)
-    and the route through the displaced PAT muon's stored segment matches: the match columns rb3_muonMatch1..5(idx) of
-    the diagnostic file put in place of G's, everything else as in G (nSegments from the hit pattern, G's outer
-    directions); variant rb3own: the route's own segment count rb3_nSegments and its outer positions rb_outerEta/Phi
-    (DSA) and Muon_rbOuterEta/Phi (PF), as the first version of the route. The decisions are those of g_vs_ref.decide,
-    unchanged; only the input columns are swapped."""
+    with the decisions of cut all for the reference, the fixed windows G (diagnostic file), the pT-scaled windows
+    (g2 file) and the method that uses the displaced PAT muon's stored segment matches: the match columns
+    rb3_muonMatch1..5(idx) of the diagnostic file put in place of G's, everything else as in G (nSegments from the hit
+    pattern, G's outer directions); variant rb3own: the method's own segment count rb3_nSegments and its outer
+    positions rb_outerEta/Phi (DSA) and Muon_rbOuterEta/Phi (PF), as in the first version of the method. The
+    decisions are those of g_vs_ref.decide, unchanged; only the input columns are swapped."""
     gv, _ = tools()
     a = ref_args(tag)
     R = gv.load(a["ref"], a["dsa_table"], a["prefix"], a["mu_table"], a["mu_outer"], a["nseg_ceil6"])
@@ -784,7 +788,7 @@ AN_TEX = os.path.join(HERE, "an_text", "run3_miniaod_appendix.tex")
 def build_kept_near(tag):
     """Notebook 09, first figure: one row per selected DSA muon of the sample (the muons of build_tables) that cut all
     keeps with a good PF muon within dR < 0.4 (keep_nv & near_nv of g_vs_ref.decide), once for the reference's
-    columns (side "ref") and once for the scaled-window columns (side "G2"). For each row, the nearest good PF muon
+    columns (side "ref") and once for the pT-scaled-window columns (side "G2"). For each row, the nearest good PF muon
     within 0.4 (momentum directions at the vertex) among the PF muons of the five match slots, the ones cut all tries:
     its slot's shared count n, the DSA muon's nSegments, the outer dR and n / nSegments (0 when n = 0), computed as
     decide computes them from the columns of the same side. When no slot holds such a PF muon (slot_found False),

@@ -12,38 +12,47 @@ code = nbf.v4.new_code_cell
 cells = [
 md(r"""# 02. Rebuilding the cross-cleaning columns without the hits
 
-**Question.** How does the maker count the segments that a DSA muon shares with a PF muon when MiniAOD does not
-keep the hits of the DSA track, and why are the windows it uses scaled with the DSA muon's pT?
+**Question.** How does our producer (the CMSSW package in `cmssw/`) count the segments that a DSA muon shares with a
+PF muon when MiniAOD does not keep the hits of the DSA track, and why are the windows it uses scaled with the DSA
+muon's pT?
 
-**The idea.** The reference (notebook 01) decides that a segment of a PF muon is shared when it is one of the DSA
-track's own segments: it compares the hits. MiniAOD keeps the PF muon's segment matches (chamber, local position
-x, y of each segment) and the DSA track's parameters with their covariance, but not the DSA track's hits. The maker
-therefore propagates the DSA track from its reference point to every chamber in which the PF muon has a segment
-match (a stepping-helix propagation through the magnetic field and the iron), and calls the segment shared when the
-propagated track passes close to it: within a window abs(dx) < 3 cm and abs(dy) < 5 cm in the chamber's local
-coordinates (x is the precise bending coordinate, y the other one), and only in a station where the DSA track has
-valid hits. A chamber with at least one such segment counts once. dx and dy are the *residuals*: segment position
-minus propagated position.
+**The idea.** The reference, the cross-cleaning columns computed from AOD where the DSA hits exist (notebook 01),
+calls a segment of a PF muon shared when it is one of the DSA track's own segments: it compares the hits. MiniAOD
+keeps the PF muon's segment matches (chamber, local position x, y of each segment) and the DSA track's parameters
+with their covariance, but not the DSA track's hits. Our producer therefore propagates the DSA track from its
+reference point to every chamber in which the PF muon has a segment match (a stepping-helix propagation through the
+magnetic field and the iron). It calls the segment shared when the propagated track passes close to it: within a
+window abs(dx) < 3 cm and abs(dy) < 5 cm in the chamber's local coordinates (x is the precise bending coordinate,
+y the other one), and only in a station where the DSA track has valid hits. A chamber with at least one such segment
+counts once. dx and dy are the *residuals*: segment position minus propagated position.
 
 A muon of low momentum is deflected more by multiple scattering in the iron between the stations, so the
-propagated track misses its own segments by more. The *scaled windows* multiply both half-widths by
-max(1, 20 GeV / pT of the DSA muon); above 20 GeV they equal the *fixed windows*. The outer directions are taken
-from the propagated track as well (section 5).
+propagated track misses its own segments by more. The *pT-scaled windows* multiply both half-widths by
+max(1, 20 GeV / pT of the DSA muon); above 20 GeV they equal the *fixed windows* of 3 cm by 5 cm. The outer
+directions are taken from the propagated track as well (section 5).
 
-**Samples.** Development samples only: the window rule was chosen on them, and the test files are the subject of
-notebook 03. Sections 1 to 3 need the reference's verdict for each segment. It exists only where the reference was
-made by the maker's own package run on AOD, side by side with the rebuilt columns (table `DSAMuonMASeg`, column
-`isRef`: 1 when the segment is one of the DSA track's own segments): the development samples `S1` (SIDM signal,
-300 events), `s2a`, `s2b` (TTALPto2Mu, cτ 100 and 1000 mm) and `Muon0_2024D` (2024 data). These are their
-reference files of `frozen_test/samples/refs.txt`. The diagnostic files of the MiniAOD route
-(`verify/g5/out/<TAG>_diag.root`) carry the same table with `isRef` = -1 in every row, since MiniAOD has no hits; the
-first cell below shows that their rows are otherwise those of the AOD route. Sections 4 and 5 use all 17
-development samples.
+**Samples.** Only the development samples, the samples used while choosing the definition: the window size was
+chosen on them. The test, on files not used to choose the definition, is the subject of notebook 03. Sections 1 to
+3 need the reference's decision for each segment (shared or not). It exists only where the reference was made by
+running our producer on AOD, which then writes the AOD-based columns next to the rebuilt ones (table
+`DSAMuonMASeg`, column `isRef`: 1 when the segment is one of the DSA track's own segments). These are the
+development samples `S1` (SIDM signal, 300 events), `s2a`, `s2b` (TTALPto2Mu, cτ 100 and 1000 mm) and
+`Muon0_2024D` (2024 data); their AOD-based files are listed in `frozen_test/samples/refs.txt`. The diagnostic files
+made from MiniAOD (`verify/g5/out/<TAG>_diag.root`) carry the same table with `isRef` = -1 in every row, since
+MiniAOD has no hits; the first cell below shows that their rows are otherwise the same as those of the files made
+from AOD. Sections 4 and 5 use all 17 development samples.
 
-**Terms.** *Selected* DSA muon, *good* PF muon and *reference*: as in notebook 01. *Fixed windows* (`G` in the
-tools): 3 cm x 5 cm. *Scaled windows* (`G2`): the same times max(1, 20 GeV / pT). *Live* segment match: the DSA
-track has valid hits in that station and the propagation reached the chamber; only live matches can be shared. A
-DT segment without a φ (z) projection carries no measured x (y), and that coordinate is not tested.
+**Terms.**
+
+- *Selected* DSA muon, *good* PF muon and *reference*: as in notebook 01.
+- *Fixed windows*: 3 cm x 5 cm. *pT-scaled windows*: the same times max(1, 20 GeV / pT). The tools and their report
+  files call them `G` and `G2`.
+- *Live* segment match: the DSA track has valid hits in that station and the propagation reached the chamber; only
+  live matches can be shared. A DT segment without a φ (z) projection carries no measured x (y), and that coordinate
+  is not tested.
+- *Duplicate*: a selected DSA muon that is the same muon as a PF muon. *Kept next to a PF muon*: a selected DSA muon
+  that survives the cut with a good PF muon within dR < 0.4. On data, which have no generator truth, surviving
+  duplicates would show up in the count N of such muons.
 """),
 code(r"""import os, sys, json, re
 import numpy as np
@@ -69,17 +78,18 @@ for g in rows:
     print(f"{g}: segment matches of the first five PF muons {len(r)}, of selected DSA muons {int(r.sel.sum())}, live {int((r.sel & r.live).sum())}, "
           f"counted as shared by the reference {int((r.sel & (r.isRef == 1)).sum())}")
 """),
-md(r"""The rows of the two routes are the same rows, with the same stored flag of the fixed windows; the dx and dy values
-that differ do so in the last bit of a float (largest difference printed, in cm, on values of up to several metres
-for segments far from the track). Below, every `isRef` comes from the AOD-route files.
+md(r"""The rows made from AOD and from MiniAOD are the same rows, with the same stored flag of the fixed windows; the dx
+and dy values that differ do so in the last bit of a float (largest difference printed, in cm, on values of up to
+several metres for segments far from the track). Below, every `isRef` comes from the files made from AOD.
 
 ## 1. Residuals at the PF muon's segments
 
 ### How to read the next two figures
 
-Simulation (`S1`, `s2a`, `s2b`) in the first figure, 2024 data in the second. For every live segment match of a PF
-muon to a selected DSA muon: dx (left) and dy (right) for DT (top) and CSC (bottom) chambers, separately for the
-segments the reference counts as shared (red: they are the DSA track's own segments) and for the others (grey).
+Simulation (the SIDM signal file and the two TTALPto2Mu samples) in the first figure, 2024 data in the second. For
+every live segment match of a PF muon to a selected DSA muon: dx (left) and dy (right) for DT (top) and CSC (bottom)
+chambers, separately for the segments the reference counts as shared (red: they are the DSA track's own segments)
+and for the others (grey).
 Only measured coordinates are drawn; values beyond ±40 cm are put in the outermost bins. The dashed lines are the
 fixed windows, ±3 cm in x and ±5 cm in y.
 """),
@@ -127,7 +137,7 @@ figure studies.
 For the DSA muon's own segments (red in the previous figures), the 95% and 99% quantiles of abs(dx) (top) and
 abs(dy) (bottom) in bins of the DSA muon's pT, DT (left) and CSC (right), simulation (filled markers) and 2024 data
 (open markers, bins with at least 20 segments). The window must contain nearly all of them. The black lines are the
-half-widths of the two definitions: fixed (dashed, 3 cm and 5 cm) and scaled (solid, the same times
+half-widths of the two definitions: fixed (dashed, 3 cm and 5 cm) and pT-scaled (solid, the same times
 max(1, 20 GeV / pT)).
 """),
 code(r"""pt_edges = np.array([10, 12.5, 15, 20, 25, 30, 40, 50, 75, 100, 200, 1000])
@@ -149,7 +159,7 @@ for i, (c, w, meas) in enumerate((("dx", 3, "xt"), ("dy", 5, "yt"))):
                         label=f"{int(q*100)}% quantile, {'simulation' if g == 'sim' else '2024 data'}")
         x = np.geomspace(10, 1000, 200)
         ax.plot(x, w * np.ones_like(x), "k--", lw=2, label="fixed window (3 cm in x, 5 cm in y)")
-        ax.plot(x, w * np.maximum(1, 20 / x), "k-", lw=2, label="scaled window, the same × max(1, 20 GeV/pT)")
+        ax.plot(x, w * np.maximum(1, 20 / x), "k-", lw=2, label="pT-scaled window, the same × max(1, 20 GeV/pT)")
         ax.set_xscale("log"); ax.set_yscale("log"); L.log_minor(ax); L.log_minor(ax, "x")
         ax.set_ylim(0.05, 60)
         if j == 0:
@@ -166,22 +176,21 @@ print("pT bins [GeV]:", [f"{a:g}-{b:g}" for a, b in zip(pt_edges[:-1], pt_edges[
 for k in [("sim", "dx", "DT", 0.99), ("sim", "dx", "CSC", 0.99), ("data", "dx", "DT", 0.99), ("data", "dx", "CSC", 0.99)]:
     print(k, " ".join("-" if np.isnan(v) else f"{v:.2f}" for v in QT[k]))
 """),
-md(r"""**What the figure shows.** In the
-bending coordinate x the width of the own-segment residuals falls steadily with pT, as multiple scattering in the
-iron predicts: the 99% quantile of abs(dx) is a few millimetres above 75 GeV and exceeds the fixed half-width of
-3 cm in the lowest bin, 10 to 12.5 GeV (5.4 cm in DT and 4.4 cm in CSC chambers in simulation, 4.2 cm in both in
-data; printout), while the scaled half-width there is 4.8 to 6 cm. In y the DT residuals behave the same way, well
-inside 5 cm; the CSC y residuals level off near 2 cm above 20 GeV, the coarse resolution of the CSC wire groups
-rather than scattering. The scaled window widens only where the residuals are wide and keeps the fixed size above
-20 GeV. The next figure counts the own segments that fall outside each window.
+md(r"""**What the figure shows.** In the bending coordinate x the width of the own-segment residuals falls steadily
+with pT, as multiple scattering in the iron predicts. The 99% quantile of abs(dx) is a few millimetres above 75 GeV
+and exceeds the fixed half-width of 3 cm in the lowest bin, 10 to 12.5 GeV (5.4 cm in DT and 4.4 cm in CSC chambers
+in simulation, 4.2 cm in both in data; printout), where the pT-scaled half-width is 4.8 to 6 cm. In y the DT
+residuals behave the same way, well inside 5 cm. The CSC y residuals level off near 2 cm above 20 GeV: this is the
+coarse resolution of the CSC wire groups, not scattering. The pT-scaled window widens only where the residuals are
+wide and keeps the fixed size above 20 GeV. The next figure counts the own segments that fall outside each window.
 
 ### How to read the next figure
 
 The fraction of the DSA muon's own segments (live, measured coordinate) that fall outside the window, against pT,
-for the fixed windows (blue) and the scaled windows (red, drawn slightly to the right), simulation (left) and 2024
-data (right), DT and CSC together, in percent; 95% Clopper-Pearson intervals, bins with at least 20 segments; the
-bins above 50 GeV are merged into two (50-100 and 100-1000 GeV) so that no bin holds only a few segments. An own segment outside the window is a segment the rebuilt count misses. Above
-20 GeV the two windows are the same.
+for the fixed windows (blue) and the pT-scaled windows (red, drawn slightly to the right), simulation (left) and
+2024 data (right), DT and CSC together, in percent; 95% Clopper-Pearson intervals, bins with at least 20 segments.
+The bins above 50 GeV are merged into two (50-100 and 100-1000 GeV) so that no bin holds only a few segments. An own
+segment outside the window is a segment the rebuilt count misses. Above 20 GeV the two windows are the same.
 """),
 code(r"""LOSS_EDGES = np.array([10, 12.5, 15, 20, 25, 30, 40, 50, 100, 1000])   # coarser above 50 GeV: no bin with a few segments only
 fig, axs = plt.subplots(1, 2, figsize=(16, 8), layout="constrained", sharey=True)
@@ -189,7 +198,7 @@ LOSS = {}
 for ax, g in zip(axs, ("sim", "data")):
     r = rows[g]
     s = r[r.sel & r.live & (r.isRef == 1)]
-    for x, col, lab, sh in (("G", "#1f77b4", "fixed windows", 0.97), ("G2", "#d62728", "scaled windows", 1.03)):
+    for x, col, lab, sh in (("G", "#1f77b4", "fixed windows", 0.97), ("G2", "#d62728", "pT-scaled windows", 1.03)):
         c, w, k, n, p, lo, hi = L.eff_points(s.dsa_pt, ~s["pass_" + x], LOSS_EDGES)
         ax.errorbar(c * sh, 100 * p, yerr=[100 * (p - lo), 100 * (hi - p)], fmt="o", ms=8, color=col, label=lab)
         LOSS[(g, x)] = (int((~s["pass_" + x]).sum()), len(s), k, n)
@@ -206,7 +215,7 @@ for (g, x), (k, n, kb, nb) in LOSS.items():
           + " ".join(f"{a}/{b}" for a, b in zip(kb, nb)))
 """),
 md(r"""**What the figure shows.** Above 20 GeV the rebuilt count misses well below 1% of the own segments. Below 20 GeV
-the fixed windows miss up to about 3% of them in the lowest bin; the scaled windows reduce that to about 1% in
+the fixed windows miss up to about 3% of them in the lowest bin; the pT-scaled windows reduce that to about 1% in
 simulation and in data (per-bin counts in the printout). Over all pT the loss falls from 0.46% to 0.28% of the own
 segments in simulation and from 0.52% to 0.26% in data.
 
@@ -216,7 +225,7 @@ segments in simulation and from 0.52% to 0.26% in data.
 
 Each live segment match of a PF muon to a selected DSA muon is either shared in both (reference and rebuilt), in
 the reference only, in the rebuilt definition only, or in neither. The bars count the first three classes for the
-fixed (blue) and scaled (red) windows, DT and CSC separately, simulation (left) and 2024 data (right), on a
+fixed (blue) and pT-scaled (red) windows, DT and CSC separately, simulation (left) and 2024 data (right), on a
 logarithmic axis. Segments shared in neither are given in the printout.
 """),
 code(r"""fig, axs = plt.subplots(1, 2, figsize=(16, 8), layout="constrained", sharey=True)
@@ -250,17 +259,17 @@ for k, c in SEGCNT.items():
     print(k[0], L.DEFS[k[1]], "DT" if k[2] == 1 else "CSC", c)
 """),
 md(r"""**What the figure shows.** Almost every segment the reference counts as shared is also shared in the rebuilt
-definition (reference only: 68 and 62 of about 28,000 in simulation with the fixed windows, 41 and 39 with the
-scaled ones; printout). The rebuilt-only class is larger, 6 to 14% of the number shared in both: segments of the PF muon
-that lie inside the window around the propagated track without being one of the DSA track's own segments. The
-scaled windows add to it slightly at low pT. The cut does not use single segments but the number of chambers per
-PF muon, which the next figure compares.
+definition (reference only: 68 and 62, in DT and CSC, of about 28,000 in simulation with the fixed windows, 41 and
+39 with the pT-scaled ones; printout). The rebuilt-only class is larger, 6 to 14% of the number shared in both:
+segments of the PF muon that lie inside the window around the propagated track without being one of the DSA track's
+own segments. The pT-scaled windows add to it slightly at low pT. The cut does not use single segments but the
+number of chambers per PF muon, which the next figure compares.
 
 ### How to read the next figure
 
 For each selected DSA muon, the PF muon (among the first five, good or not) with the largest shared count in the
 reference; when the reference shares nothing with any of them, the one with the largest rebuilt count. The 2D
-histograms give its number of shared chambers in the reference (x) against the scaled windows (y), DT chambers
+histograms give its number of shared chambers in the reference (x) against the pT-scaled windows (y), DT chambers
 (left) and CSC chambers (right), simulation (top) and 2024 data (bottom); the number in each cell is the number of
 DSA muons. Entries on the diagonal agree.
 """),
@@ -288,7 +297,7 @@ for i, g in enumerate(("sim", "data")):
                 if h[a, c]:
                     ax.text(a, c, f"{int(h[a, c])}", ha="center", va="center", fontsize=15,
                             color="white" if h[a, c] > h.max() ** 0.6 else "black")
-        ax.set_xlabel(f"shared {sname} chambers, reference"); ax.set_ylabel(f"shared {sname} chambers, scaled windows")
+        ax.set_xlabel(f"shared {sname} chambers, reference"); ax.set_ylabel(f"shared {sname} chambers,\npT-scaled windows")
         ax.set_xticks(range(5)); ax.set_yticks(range(5))
         ax.text(0.97, 0.05, "simulation" if g == "sim" else "2024 data", transform=ax.transAxes, ha="right", fontsize=17)
 L.labels(axs.ravel(), data=[False, False, True, True])
@@ -299,30 +308,32 @@ for k, (ok, n) in DIAG.items():
 """),
 md(r"""**What the figure shows.** Most DSA muons lie on the diagonal; the printout gives the fractions per subdetector
 and in total, for both definitions (97.65% in simulation and 96.89% in data with the same total count for the
-scaled windows). The off-diagonal entries lie on both sides, almost all one chamber away from the diagonal. For
-the decision only three things matter: whether a good PF muon
-shares at least one chamber, whether the count reaches 0.34 of the DSA muon's segments, and whether it reaches all
-of them; a count that is one too high does not change the decision when the muon is removed anyway. The decision
+pT-scaled windows). The off-diagonal entries lie on both sides, almost all one chamber away from the diagonal. For
+the decision only three things matter: whether a good PF muon shares at least one chamber, whether the count
+reaches 0.34 of the DSA muon's segments, and whether it reaches all of them. A count that is one too high does not
+change the decision when the muon is removed anyway. The decision
 itself is compared in section 4 and in notebook 03.
 
-## 4. The choice of the scale
+## 4. How the scale was chosen
 
-The scaled form and its constant (20 GeV) were chosen by a rule written down before the collimated development
-points were read (`frozen_test/README.md`, "Order of events", step 3), applied by `frozen_test/window_rule/`. The
-inputs here are its printed outputs, read as they are:
+The pT-scaled form and its constant (20 GeV) were chosen by a rule written down before the development files of the
+collimated signal points (light, boosted dark photons, whose two muons are close together) were read
+(`frozen_test/README.md`, "Order of events", step 3). The scripts in `frozen_test/window_rule/` apply the rule; the
+inputs here are their printed outputs, read as they are:
 
 - `succ_sum_14sig_3data.txt`, block 2 (signal condition) and block 3 (data), PF direction `prop` (the propagated
   direction, the one adopted): per window variant and sample, "reference kept, variant removed" / "reference
-  removed, variant kept" on the 14 simulation samples, and N(variant) / N(reference) on the three data pairs, where
-  N counts selected DSA muons kept by the cut with a good PF muon within 0.4;
-- `win_rule_14samples_amended.txt`: the verdict of the signal condition per variant (the same 14 samples);
+  removed, variant kept" on the 14 simulation samples, and N(variant) / N(reference) on the three data pairs (each a
+  pair of files holding the same data events, one made from MiniAOD and one AOD-based), where N counts the selected
+  DSA muons kept next to a PF muon (within dR < 0.4);
+- `win_rule_14samples_amended.txt`: the result of the signal condition per variant (the same 14 samples);
 - `win_data_sum_3pairs_lumi616.txt`: the earlier data sum with lumi section 616 only of the 2024D pair.
 
 ### How to read the next figure
 
 Left: on the 14 simulation samples pooled, the number of selected DSA muons on which the variant and the reference
 disagree, minus that of the fixed windows (a negative value is fewer disagreements). Right: on the three
-development data pairs pooled, N(variant) / N(reference) (the dotted line is 1.10, the pass line of the requirement
+development data pairs pooled, N(variant) / N(reference) (the dotted line is 1.10, the limit set by the requirement
 of notebook 03). The x axis is the constant p of the window half-widths (3 cm × 5 cm) × max(1, p / pT); p = 0 stands
 for the fixed windows. Circles: the linear form; squares: (3 cm × 5 cm) × max(1, (p / pT)²). A filled marker meets
 the signal condition of the rule, an open one fails it. The chosen variant, p = 20 GeV in the linear form, is
@@ -395,17 +406,18 @@ for name in [g2lib.FROZEN] + [n for f in VARS.values() for _, n in f[1:]] + ["3 
     d = sum(a + b for a, b in SIG[name])
     print(f"{name:34s} | {d:4d} | {d - base:+4d} | {RULE[name]['verdict']:40s} | {DATR[name][0]}/{DATR[name][1]} = {DATR[name][2]:.3f}")
 """),
-md(r"""**What the figure shows.** On simulation every scaled variant leaves the agreement within a few muons of the fixed windows out of
-13,590, and the rule's signal condition, which caps the extra disagreements per sample, is met by p = 20 GeV and
-failed by every larger constant and by the squared forms (printout: the variants listed under "fails" lose
-agreement on single samples). On data, a larger constant always brings N closer to the reference (fewer kept
-duplicates), from 1.131 for the fixed windows to 1.076 at p = 20 GeV. p = 20 GeV is therefore the largest constant
-that meets the signal condition, and among the candidates that meet it, it leaves the fewest kept muons next to a
-PF muon on data (the y-only form, which also meets it, gives 570 against 551; printout of the full list above). The
-wider fixed windows (4 × 8 cm and beyond) fail the signal condition (last rows of the printout).
+md(r"""**What the figure shows.** On simulation, every pT-scaled variant agrees with the reference to within a few
+muons of the fixed windows, out of 13,590 muons. The signal condition of the rule caps the extra disagreements per
+sample. p = 20 GeV meets it; every larger constant and the squared forms fail it (printout: the variants listed
+under "fails" lose agreement on single samples). On data, a larger constant always brings N closer to the reference
+(fewer duplicates kept), from 1.131 for the fixed windows to 1.076 at p = 20 GeV. p = 20 GeV is therefore the
+largest constant that meets the signal condition. Among the candidates that meet it, it keeps the fewest muons next
+to a PF muon on data: the variant that widens only the y window, which also meets it, gives 570 where p = 20 GeV
+gives 551 (full list in the printout above). The wider fixed windows (4 × 8 cm and beyond) fail the signal condition
+(last rows of the printout).
 
-The same data sum made earlier with only lumi section 616 of the 2024D pair is printed below for completeness; it
-was superseded by the full pair.
+An earlier version of the data sum, with only lumi section 616 of the 2024D pair, is printed below; the full pair
+replaced it.
 """),
 code(r"""lumi616 = {}
 block = None
@@ -425,9 +437,10 @@ md(r"""## 5. The outer directions
 
 The cut compares the directions of the two muons at their outermost muon station (`outerEta`, `outerPhi`). The
 reference takes them from the hits: for the DSA muon the state of the track at its outermost hit, for the PF muon
-the measured direction of its outer (standalone) track. The maker takes the momentum direction of the propagated
-track at the outermost station layer with valid hits: for the DSA muon its own track, for the PF muon the global
-track propagated from the vertex. Both definitions (fixed and scaled windows) use the same directions.
+the measured direction of its outer (standalone) track. Our producer takes the momentum direction of the
+propagated track at the outermost station layer with valid hits: for the DSA muon its own track, for the PF muon
+the global track propagated from the vertex. Both definitions (fixed and pT-scaled windows) use the same
+directions.
 
 ### How to read the next two figures
 
@@ -478,17 +491,17 @@ md(r"""**What the figures show.** For the DSA muon both sides describe the same 
 difference is narrow: medians of 0.001 to 0.003 (printout). In the data endcap Δη has a broad tail, 5.2% of the
 muons beyond 0.05 against 1.4% in simulation; the study README (section 8) reports this tail per data pair and finds
 it smaller on 2023D, the one pair whose reference was made directly from the central AOD. For the PF muon the
-difference is wider, medians of 0.005 to 0.009 and 6 to 13% beyond 0.05: the
-reference measures the direction in the muon system, the maker extrapolates the global track from the vertex,
-through the material and field, to the outermost station. How far that extrapolation drifts depends on the PF
+difference is wider, medians of 0.005 to 0.009 and 6 to 13% beyond 0.05. The reference measures the direction in
+the muon system; our producer extrapolates the global track from the vertex, through the material and field, to the
+outermost station. How far that extrapolation drifts depends on the PF
 muon's momentum, which the next figure shows.
 
 ### How to read the next figure
 
 For good PF muons, the distance dR between the rebuilt and the reference outer direction: its median (circles)
 and the fraction above 0.1 (squares, right axis), in bins of the PF muon's pT, simulation (filled) and data (open).
-The cut value 0.1 of `dR_outer` is the scale against which these numbers are to be read: a PF muon whose rebuilt
-outer direction is more than 0.1 off can cross the cut on its own.
+Compare these numbers with the cut value 0.1 of `dR_outer`: a PF muon whose rebuilt outer direction is more than
+0.1 off can move `dR_outer` across the cut value on its own.
 """),
 code(r"""pf_edges = np.array([5, 6, 7, 8, 10, 12.5, 15, 20, 30, 50, 100, 300])
 pfc = np.sqrt(pf_edges[1:] * pf_edges[:-1])
@@ -520,23 +533,24 @@ for g, (dr, pt) in PFM.items():
         m = (pt >= lo) & (pt < hi)
         print(f"{g}, PF pT {lo}-{hi if hi < 1e8 else 'inf'} GeV: {int(m.sum())} muons, median dR {np.median(dr[m]):.4f}, above 0.1: {100*np.mean(dr[m] > 0.1):.2f}%")
 """),
-md(r"""**What the figure shows.** Above 20 GeV the
-median distance is below 0.012 and 1 to 2% of the PF muons (simulation; below 1% in data) are more than 0.1 away.
-Below 10 GeV the median grows to 0.04 to 0.1 and about a quarter of the PF muons are more than 0.1 away (24% in
-simulation, 25% in data between 5 and 10 GeV; printout). How much of the remaining differences of notebook 03 this
-accounts for depends on the sample. For the muons that the reference removes and the scaled windows keep,
-`frozen_test/results/discordant_muons/cause_split.txt` records which substitution of the reference's inputs restores
-the reference's decision: on 2022F data 76 muons, of which the shared count alone restores 36, the outer
-directions alone 25 and either of the two 15; on 2023D 36 muons (9, 20, 7); on 2024I 9 muons (2, 7, 0). On
-TTALPto2Mu (fixed windows, which take the same decisions there) all 7 are restored by the directions alone, and the
-PF muon that removes the DSA muon in the reference is below 10 GeV for none of them. Notebook 03 draws this split.
-The study README names a measured outer direction of the PF muon as the lead for a better definition; it would be a
-third definition with its own test.
+md(r"""**What the figure shows.** Above 20 GeV the median distance is below 0.012 and 1 to 2% of the PF muons
+(simulation; below 1% in data) are more than 0.1 away. Below 10 GeV the median grows to 0.04 to 0.1 and about a
+quarter of the PF muons are more than 0.1 away (24% in simulation, 25% in data between 5 and 10 GeV; printout). How
+much of the remaining differences of notebook 03 this accounts for depends on the sample. For the muons that the
+reference removes and the pT-scaled windows keep, `frozen_test/results/discordant_muons/cause_split.txt` records
+which of the reference's inputs, put in place of the rebuilt ones, restore the reference's decision: on 2022F data
+76 muons, of which the shared count alone restores 36, the outer directions alone 25 and either of the two 15; on
+2023D 36 muons (9, 20, 7); on 2024I 9 muons (2, 7, 0). On TTALPto2Mu (fixed windows, which take the same decisions
+there) all 7 are restored by the directions alone, and the PF muon that removes the DSA muon in the reference is
+below 10 GeV for none of them. Notebook 03 draws this split. The study README names a measured outer direction of
+the PF muon as the most promising change for a better definition; that would be a third definition, with its own
+test.
 """),
 md(r"""## Checks against the committed files
 
 - `validation/round2.md`, section d: the abs(dx) quantiles (50, 90, 95, 99%) of the DSA muon's own segments, per
-  subdetector and station, on `S1` and `s2a` (AOD route, selected DSA muons, live matches), recomputed from the rows
+  subdetector and station, on `S1` and `s2a` (files made from AOD, selected DSA muons, live matches), recomputed
+  from the rows
   used above; and `validation/round3_diagnostics.md`: "isRef rows, S1 + s2a: 0 of 17491".
 - Controls of the segment tables: the stored flag of the fixed windows equals the window applied to dx, dy; the
   chambers with an `isRef` segment per (DSA muon, PF muon) equal the reference's stored count; the chambers inside
@@ -544,7 +558,8 @@ md(r"""## Checks against the committed files
 - The window-rule numbers drawn in section 4, and the text of `frozen_test/README.md` ("551 against 512 in the
   reference, 570 for the y-only form, 579 for the fixed windows").
 - `frozen_test/results/report_dev_all.txt`: for each of the 17 development samples and both definitions, the
-  selected muons, the two kinds of disagreement, the agreement and N of `G3f`, recomputed from the tables of
+  selected muons, the two kinds of disagreement, the agreement and N (`G3f` in the report), recomputed from the
+  tables of
   section 5 (the same joins as the report).
 - `frozen_test/results/discordant_muons/pf_outer_medians.txt`: the PF outer-direction numbers of the two
   development data pairs it holds (`Muon_2022D`, `Muon0_2023C`).

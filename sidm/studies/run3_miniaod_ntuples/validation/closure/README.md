@@ -1,11 +1,11 @@
 # Closure of the maker against the offline evaluator
 
-Each table compares one output of the maker (scale 20) with the evaluator's file of the same events: the ten match
+Each table compares one output of our producer (window scale 20) with the evaluator's file of the same events: the ten match
 slots and `nSegments` of every DSA muon, the outer directions of DSA and PF muons, and the event and muon bookkeeping.
 The evaluator, `../../frozen_test/tools/g2_make.py`, runs on the diagnostic build's (d8734740) output of the same
 events. It recomputes offline only the ten match slots (from the residuals of the auxiliary table); its `nSegments`,
 DSA outer direction and PF outer direction are copies of the columns of the diagnostic build. For these three the
-closure compares the production layout with the diagnostic build, not with an offline calculation. Object-level counts
+comparison is between the production layout and the diagnostic build, not an offline calculation. Object-level counts
 only; no event selection.
 
 All tables were printed by `../closure_g2.py` of commit 3635bbe0; reprinted with that of fad1d15c, they are
@@ -18,12 +18,12 @@ One table, for example:
 
 ## Build of each set of outputs
 
-| tables | maker library (C++) | definition tag written into the files |
+| tables | producer library (C++) | definition tag written into the files |
 |---|---|---|
 | development samples s2a, s2b, Muon0_2024D, Muon_2022D, Muon0_2023C (both layouts) | ad962585 | `SIDMNano/MiniAODDSA@ad962585` |
 | development sample S1 (both layouts) | 6c1ed9d5 | `@6c1ed9d5` |
 | test samples T22F, T23D, T24I, T1000, TP1, TP2, TA1, TA2, TB1 | 6c1ed9d5 | `@2f33c554` |
-| era_2022, era_2022EE, era_2023, era_2023BPix (`*_sidmchain` kinds) | 6c1ed9d5 | `@3fd977a9` |
+| era_2022, era_2022EE, era_2023, era_2023BPix (`*_sidmchain` settings) | 6c1ed9d5 | `@3fd977a9` |
 
 Between ad962585 and 6c1ed9d5 only doc strings and the column list of the production layout changed; between 6c1ed9d5
 and dee86fd0 only doc strings, a default and a validity check of a diagnostic column; between dee86fd0 and 1a535ab8
@@ -39,9 +39,10 @@ one default of a parameter the configuration sets. `../regression.py` on outputs
 ## Totals
 
 25 sample tables (6 development samples in two layouts, 9 test samples, 4 era files): 218,016 events, 638,034 DSA
-muons, 397,064 PF muons; every one PASS, 0 differing. The three controls fail, as they must.
+muons, 397,064 PF muons; every one PASS, 0 differing. The three control runs, made to check that the comparison
+finds differences, fail.
 
-| table | events maker | events evaluator | DSA muons | PF muons | RESULT |
+| table | events, producer | events, evaluator | DSA muons | PF muons | RESULT |
 |---|---|---|---|---|---|
 | Muon0_2023C_development | 23556 | 23556 | 69490 | 43783 | PASS, 0 differing |
 | Muon0_2023C_production | 23556 | 23556 | 69490 | 43783 | PASS, 0 differing |

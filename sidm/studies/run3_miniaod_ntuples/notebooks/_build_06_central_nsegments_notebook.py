@@ -21,18 +21,28 @@ md(r"""# 06. The `nSegments` error of the central EXONanoAOD producer
 
 **Question.** The central `DSAMuonTableProducer` of CMSSW_16_0_10, which writes the `DSAMuon` table of EXONanoAOD,
 stores twice the number of DT segments and no CSC segments in `DSAMuon_nSegments` (study README, section 6). What
-does that do to the column and to the cross-cleaning decisions, how is it corrected, and why does the route made
-from MiniAOD not inherit it?
+does that do to the column and to the cross-cleaning decisions, how is it corrected, and why do ntuples made from
+MiniAOD not inherit it?
 
-**Why it matters.** The cut `all` (notebook 01) reads the fraction n / `nSegments`, the shared segments of a PF
-muon over the segments of the DSA muon. With `nSegments` too large the fraction is too small, so a duplicate can
-fall below the 0.34 or the 1 of the cut and be kept; with it too small the reverse. The existing v2 signal of the
-analysis is EXONanoAOD of this release, so it carries the error; the data made from MiniAOD do not.
+**Why it matters.** The DSA cross-cleaning cut `all` reads the fraction n / `nSegments`: the segments a PF muon
+shares with the DSA muon, over the segments of the DSA muon. With `nSegments` too large the fraction is too small,
+so a DSA muon that duplicates a PF muon can fall below the cut values (0.34 and 1) and be kept; with `nSegments` too
+small, the reverse. Our existing signal samples (second private production, kept as EXONanoAOD only) were made with
+this release, so they carry the error. Ntuples made from MiniAOD do not.
 
-**Terms.** A *segment* is the track stub a DT or CSC chamber fits; a standalone muon track is fitted from segments,
-so its valid muon "hits" are segments: one per DT chamber crossed, and one per CSC chamber, built from up to six
-CSC layer hits. *Reference*: the same algorithm with the CSC segments counted, written beside the central columns by
-a development version of the study's package run on AOD (`DSAMuonMA_ref_*`). *Selected* DSA muon: as in notebook 01.
+**Terms.**
+
+- *Segment*: the track stub a DT or CSC chamber fits. A standalone muon track is fitted from segments, so its valid
+  muon "hits" are segments: one per DT chamber crossed, and one per CSC chamber, built from up to six CSC layer hits.
+- *Cut `all`* (`sidm/definitions/cuts.py`): removes a selected DSA muon when, for a good PF muon among the first five
+  PF muons of the event, the two share at least one segment (n ≥ 1) and either n / `nSegments` ≥ 0.34 with their
+  directions at the outermost muon station within ΔR 0.1, or n / `nSegments` ≥ 1.
+- *Selected* DSA muon: pT > 10 GeV, |η| < 2.4 and the displaced ID. *Good* PF muon: loose ID, pT > 5 GeV,
+  |η| < 2.4, more than three DT plus CSC hits.
+- *The reference*: the cross-cleaning columns computed from AOD, where the DSA hits exist. Here: the central
+  algorithm with the CSC segments counted, written beside the central columns by a development version of our
+  producer run on AOD (`DSAMuonMA_ref_*`).
+- *Our producer*: the CMSSW package of this study (`cmssw/`), which writes the ntuples from MiniAOD.
 """),
 code(r"""import os, sys, re, json
 import numpy as np
@@ -51,11 +61,11 @@ SC = "probes/signal_columns/"
 md(r"""## 1. The code
 
 The central producer (`PhysicsTools/NanoAOD/plugins/DSAMuonTableProducer.cc` of CMSSW_16_0_10, read from cvmfs by
-the next cell) counts the valid DT and CSC hits of the DSA track's own extra. The second test asks for DT again
-instead of CSC, so the CSC counter receives the DT count, and the sum is twice the DT count. On MiniAOD the track
-has no extra, both counters stay 0.
+the next cell) counts the valid DT and CSC hits stored in the TrackExtra of the DSA track (the part of a track that
+holds its hits). The second test asks for DT again instead of CSC, so the CSC counter receives the DT count, and the
+sum is twice the DT count. In MiniAOD the DSA track has no TrackExtra, so both counters stay 0.
 
-The study's maker counts from the hit pattern of the track, which MiniAOD keeps: DT stations with valid hits, plus,
+Our producer counts from the hit pattern of the track, which MiniAOD keeps: DT stations with valid hits, plus,
 per CSC station, ceil(valid CSC hits / 6) (`cmssw/SIDMNano/MiniAODDSA/interface/GeometricMatchTools.h`).
 """),
 code(r"""CENTRAL = "/cvmfs/cms.cern.ch/el8_amd64_gcc13/cms/cmssw/CMSSW_16_0_10/src/PhysicsTools/NanoAOD/plugins/DSAMuonTableProducer.cc"
@@ -71,7 +81,7 @@ print("cmssw/SIDMNano/MiniAODDSA/interface/GeometricMatchTools.h:"); print(HPC)
 md(r"""## 2. What the error does to the column
 
 The sample: 300 events of the 2024 SIDM signal point 4mu, m(Bs) 200 GeV, m(Zd) 1.2 GeV, cτ 4.8 mm, made from AOD
-with the central EXO tables and, in the same file, the reference columns (the input of `probes/signal_columns/`,
+with the central EXONanoAOD tables and, in the same file, the reference columns (the input of `probes/signal_columns/`,
 check 1; `proto_work/s1/aod_nano.root`).
 
 ### How to read the next figure
@@ -169,21 +179,22 @@ duplicates kept that the reference removes, one muon removed that it keeps. The 
 wrong for 2 muons; the correction `nSegments = nDTSegments + ceil(trkNumCSCHits / 6)` reproduces the reference's
 count for 673 of the 674 selected muons and its decision for all 674; the other divisors tried get 1 or 2 decisions
 wrong. This is the correction the study proposes for EXONanoAOD made with the central producer, which counts the
-DT segments twice in every release that has it (notebook 10). It is not in the processor on main; the tests of
-notebook 03 apply it through `frozen_test/tools/run_proc_alias.py`.
+DT segments twice in every release that has it (notebook 10). It is not in the processor on main; the test in
+notebook 03 applies it through `frozen_test/tools/run_proc_alias.py`.
 
 ## 4. The same formula on the 2018 signal
 
 The 2018 signal LLPNanoAOD stores a correct `nSegments` (DT plus CSC count), so there the stored column is the
-reference. The probe `probes/signal_columns/` (check 2) applied the three ways of filling the column to the first two
-files of each of 18 signal samples. Its output, `ceil6_2018_signal.json`, is kept on the development branch of the
-study; a copy of it is read here (`inputs.txt`).
+reference. The measurement in `probes/signal_columns/` (check 2) applied the three ways of filling the column to the
+first two files of each of 18 signal samples. Its output, `ceil6_2018_signal.json`, is kept on the author's
+development branch of the study; a copy of it is read here (listed in `inputs.txt`).
 
 ### How to read the next figure
 
 Per sample, the number of selected DSA muons whose cut decision changes when the stored count is replaced by
-twice the DT count (the central error, red), by the DT count alone (grey) or by the correction (green); no eta-phi
-veto. Logarithmic axis; a sample with no change has no bar and is marked "0". The samples are tagged R01 to R18:
+twice the DT count (the central error, red), by the DT count alone (grey) or by the correction (green); without the
+eta-phi veto of the 2018 selection. Logarithmic axis; a sample with no change has no bar and is marked "0". The
+samples are tagged R01 to R18:
 
 """ + KEY_2018 + r"""
 """),
@@ -224,15 +235,16 @@ The 2018 points are 13 TeV simulation.
 
 ## 5. Effect on the event selection
 
-The processor on eight 2024 signal files, with the columns as produced and with the corrected count
+The SIDM processor run on eight 2024 signal files, with the columns as produced and with the corrected count
 (`probes/signal_columns/`, check 3; `nseg_event_table.txt`, read from a copy as above).
 
 ### How to read the next figure
 
 Per file, the events after "at least two lepton jets" and in the 4mu and 2mu2e channels, as produced (left bar of a
-pair) and with the correction (right bar); the number above the pair is the change. The probe names its files by its
-own tags (`p1`, file-style names, `S1`, `t000`); they are the development files below, whose reference cutflows in
-the test area hold the same corrected counts (checked in the last cell):
+pair) and with the correction (right bar); the number above the pair is the change. The measurement names its files
+by its own tags (`p1`, sample names, `S1`, `t000`). They are the files below, used while choosing the definition of
+our producer's cross-cleaning columns (development files). Their cutflows with the reference columns, kept with the
+processor outputs of the test of notebook 03, hold the same corrected counts (checked in the last cell):
 
 """ + KL.key_markdown(FILE_TAGS) + r"""
 """),
@@ -270,11 +282,11 @@ md(r"""**What it shows.** Per file the yields move by up to two events, in both 
 36 (2mu2e). The error is small for these samples, but it is a bias of a column the cut reads, and its size depends on
 the CSC content of a sample.
 
-## 6. Why the route made from MiniAOD does not inherit it
+## 6. Why ntuples made from MiniAOD do not inherit it
 
-The maker computes `nSegments` from the hit pattern (section 1), not from the central producer, and writes it under
-the standard name. On the same 300 events, made once from AOD (with the reference) and once from MiniAOD by the
-maker in its production layout:
+Our producer computes `nSegments` from the hit pattern (section 1), not with the central producer, and writes it
+under the standard name. On the same 300 events, made once from AOD (with the reference) and once from MiniAOD by
+our producer, with the output proposed for production:
 """),
 code(r"""P = os.path.join(L.PROTO_WORK, "r4s1f", "S1_production_ws20.root")
 M = gv.load([P])
@@ -288,12 +300,12 @@ MINI = dict(events=int(same.sum()), rows=len(eq), equal=int(eq.sum()), sel=int(s
 print(f"events joined {MINI['events']}; DSA muons {MINI['rows']}: nSegments of the MiniAOD route equal to the reference for {MINI['equal']} "
       f"({MINI['equal_sel']} of {MINI['sel']} selected)")
 """),
-md(r"""**What it shows.** The `nSegments` of the MiniAOD route equals the reference for every selected DSA muon of this
-sample (printout), because it is the corrected formula applied per CSC station from the hit pattern. Data and
-background made from MiniAOD therefore carry the right count, while the v2 signal, EXONanoAOD of CMSSW_16_0_10,
-needs the one-line correction in the processor. The two then differ only by the definition of the shared count and
-the outer directions, which notebook 03 measured on signal. The study found no report of the error upstream; who
-reports it is item 5 of section 7 of the study README.
+md(r"""**What it shows.** The `nSegments` of the ntuple made from MiniAOD equals the reference for every selected DSA
+muon of this sample (printout), because it is the corrected formula applied per CSC station from the hit pattern.
+Data and background made from MiniAOD carry the right count, while our existing signal samples, EXONanoAOD of
+CMSSW_16_0_10, need the one-line correction in the processor. The two then differ only in how the shared count and
+the outer directions are defined, which notebook 03 measured on signal. The study found no report of the error
+upstream; who reports it is item 5 of section 7 of the study README.
 
 ## Checks against the committed files
 
@@ -302,7 +314,7 @@ reports it is item 5 of section 7 of the study README.
   1,058; check 3: 559 to 557, 200 and 36), against the numbers computed here or read from the outputs.
 - `asprod_vs_ref_S1dev.json` and `nseg_as_produced_S1.txt` of the development branch, against the computation here.
 - The study README, section 6 (674 of 674; 159,150 of 159,155; 2,755; 2,666; 200 and 36).
-- The two code excerpts: the second DT test in the central `getSegments`, and ceil(n / 6) in the maker.
+- The two code excerpts: the second DT test in the central `getSegments`, and ceil(n / 6) in our producer.
 """),
 code(r"""sc = " ".join(open(os.path.join(L.STUDY, SC, "README.md")).read().split())
 assert (COL["rows"], COL["selected"], COL["differ"], COL["differ_sel"], COL["csc_eq_dt"], COL["twice"], COL["dt_eq_ref"]) == (1279, 674, 1206, 645, 1279, 1279, 1279)

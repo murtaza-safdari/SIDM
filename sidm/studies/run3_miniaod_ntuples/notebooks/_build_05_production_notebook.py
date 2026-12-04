@@ -20,24 +20,33 @@ _i = _cm.index("| kind | era list | global tag | run on |")
 KIND_TABLE = _cm[_i:_cm.index("\n\n", _i)]
 
 cells = [
-md(r"""# 05. The production: does the production code make what was tested, and what does it cost?
+md(r"""# 05. Production: does the production code write what was tested, and what does it cost?
 
-**Questions.** (1) The decisions of the test (notebook 03) were computed by an offline evaluator from a diagnostic
-build of the maker. Does the maker as it would run in a production (the *production layout*) write the same
-columns? (2) Apart from the rebuilt columns, how do the ntuples compare with central NanoAODv15 of the same events?
-(3) Which settings does the job maker use per era? (4) What does a production cost in CPU, disk and time?
+**Questions.** (1) In the test (notebook 03), the rebuilt cross-cleaning columns were computed by offline evaluation
+code from the output of a diagnostic build of our producer. Does our producer, set up as it would run in a
+production, write the same columns? (2) Apart from the rebuilt columns, how do the ntuples compare with central
+NanoAODv15 of the same events? (3) Which settings does the job script use per era? (4) What does a production cost
+in CPU, disk and time?
 
-**Background.** The maker is a CMSSW package run in the same job as the standard NANO step. Its job maker,
-`cmssw/make_nano_job.py`, writes one configuration per job from a table of *sample kinds* that fixes the era and
-the global tag. The *production layout* writes the definition under the standard column names (`DSAMuon_nSegments`,
-`muonMatch1..5`, `outerEta`, ...), so the processor reads it without change. The *evaluator* is
-`frozen_test/tools/g2_make.py`: it recomputes the match slots offline from the distances stored in the diagnostic
-build, with the window as a parameter. *Closure* here means: the production layout and the evaluator give the
-same columns on the same events.
+**Background.** Our producer is a CMSSW package (in `cmssw/`) that runs in the same job as the standard NANO step.
+The job script `cmssw/make_nano_job.py` writes one configuration per job; its option `--kind` selects a row of a
+table that fixes the era and the global tag. With its default `--layout production`, our producer writes the
+definition under the standard column names (`DSAMuon_nSegments`, `muonMatch1..5`, `outerEta`, ...), so the
+processor reads it without change; this is called the *production output* below. The *offline evaluation code* is
+`frozen_test/tools/g2_make.py`: it recomputes the match slots from the distances stored by the diagnostic build,
+with the window as a parameter. Section 1 checks that the production output and the offline evaluation code give
+the same columns on the same events.
 
-**Terms.** *Lean* configuration: the standard NANO step plus the maker's tables (the proposed production
-configuration). *EXO flavour*: the central EXONanoAOD step (`NANO:@EXO`). *Trigger filter*: a job option that keeps
-only events passing the analysis trigger paths (not yet an option of the job maker).
+**Terms.**
+
+- *Our configuration*: the standard NANO step plus our producer, as proposed for a production. *EXO flavour*: the
+  central EXONanoAOD step (`NANO:@EXO`). *Trigger filter*: a filter in the job that keeps only events passing the
+  analysis trigger paths (measured here, but not yet an option of the job script).
+- *pT-scaled windows*: the definition of a shared segment proposed in notebook 02 (windows of 3 cm by 5 cm around
+  each segment, times max(1, 20 GeV / pT of the DSA muon)).
+- *The test* (notebook 03): the comparison of the rebuilt columns with those computed from AOD, on files not used to
+  choose the definition, with the definition and the evaluation code committed before those files were read.
+  *Development samples*: the samples used while choosing the definition.
 """),
 code(r"""import os, sys, re
 import numpy as np
@@ -52,22 +61,23 @@ pd.set_option("display.width", 220); pd.set_option("display.max_colwidth", 80)
 README = " ".join(open(os.path.join(L.STUDY, "README.md")).read().split())
 MC = os.path.join(L.FROZEN, "maker_closure")
 """),
-md(r"""## 1. Closure of the production layout against the evaluator
+md(r"""## 1. Does our producer reproduce the offline evaluation code?
 
-`frozen_test/maker_closure/own_closure2.py` compares, event by event, the maker's production layout (scaled
-windows) with the evaluator's columns on the same events: the event lists, the DSA and PF muon kinematics, the five
-match slots with their indices, `nSegments`, and the side of 0.1 on which `dR_outer` falls for every (DSA muon,
-slot) pair. It stops with status 1 on any difference. Three logs: six development samples, the nine test samples
-(run through the production layout after the test), and the four 200-event signal files of the 2022 to 2023BPix
-eras made with the job maker's `*_sidmchain` kinds. Two controls must fail: the same maker with a window scale of
-30 instead of 20, and a sample with one of its two maker files left out.
+`frozen_test/maker_closure/own_closure2.py` compares, event by event, the production output of our producer
+(pT-scaled windows) with the columns of the offline evaluation code on the same events: the event lists, the DSA
+and PF muon kinematics, the five match slots with their indices, `nSegments`, and the side of 0.1 on which
+`dR_outer` falls for every (DSA muon, slot) pair. It stops with status 1 on any difference. There are three logs:
+six development samples, the nine test samples (run through the production output after the test), and the four
+200-event signal files of the 2022 to 2023BPix eras, made with the settings for our private signal production
+(`*_sidmchain`). Two controls must fail: our producer with a window scale of 30 instead of 20, and a sample with
+one of its two output files left out.
 
 ### How to read the next figure
 
 Left: per sample, the number of DSA muons compared (bars, logarithmic axis; darker: selected DSA muons), with the
 number that differ in a slot or in `nSegments` written at the end of each bar. Right: the two controls, which must
 show differences: DSA muons that differ (window scale 30) and events found on one side only (one file left out). The
-samples are named by their tags:
+samples are labelled by their tags:
 
 """ + KL.key_markdown(CLOSURE_TAGS) + r"""
 """),
@@ -126,25 +136,25 @@ for k in ("dev", "test", "era"):
 for n, d in CONTROLS.items():
     print(f"control {n}: {d['result']}; unequal {d['unequal']} (selected {d['unequal_sel']}), evaluator-only events {d['eval_only']}")
 """),
-md(r"""**What it shows.** No DSA muon of any of the 19 samples differs between the production layout and the evaluator
-in a match slot or in `nSegments`, and no (DSA muon, slot) pair lies on the other side of 0.1 in `dR_outer`: 182,643
-DSA muons of six development samples, 269,422 of the nine test samples (88,120 events) and 3,326 of the four era
-files (printout). Both controls end "NOT equal" as they must: with a window scale of 30, 1,257 DSA muons differ
-(207 of them selected); with one file left out, 11,032 events are found on one side only. So the definition the
-test judged is the definition the production code writes.
+md(r"""**What it shows.** No DSA muon of any of the 19 samples differs between the production output and the offline
+evaluation code in a match slot or in `nSegments`, and no (DSA muon, slot) pair lies on the other side of 0.1 in
+`dR_outer`: 182,643 DSA muons of six development samples, 269,422 of the nine test samples (88,120 events) and 3,326
+of the four era files (printout). Both controls end "NOT equal", as they must: with a window scale of 30, 1,257 DSA
+muons differ (207 of them selected); with one file left out, 11,032 events are found on one side only. The
+production code therefore writes the definition that was tested.
 
-The evaluator recomputes only the match slots. Its `nSegments` and its outer directions are copied from the
-diagnostic build of the maker (commit d8734740); for these the closure compares two builds of the same code. Both
-builds are recorded: the source files of each build area equal those of its commit
+The offline evaluation code recomputes only the match slots. Its `nSegments` and its outer directions are copied
+from the diagnostic build of our producer (commit d8734740); for these two quantities the check compares two builds
+of the same code. Both builds are recorded: the source files of each build area equal those of its commit
 (`frozen_test/build/build_snapshot_*.txt`, checked in the last cell).
 
 ## 2. The ntuples against central NanoAODv15 of the same events
 
-Everything in the ntuples that is not a maker table comes from the standard NANO step of CMSSW_16_0_10. For each of
-the four 2022-23 simulation campaigns, one DYto2Mu MiniAODv4 file was run through the job maker (`*_central`
-kinds) and compared branch by branch with the central NanoAODv15 of the same events (`validation/records/`,
-`validation/branch_diff.py`). Central NanoAODv15 has no DSA table and no `Muon_outerEta/Phi`, so those are not
-compared.
+Everything in the ntuples that our producer does not write comes from the standard NANO step of CMSSW_16_0_10. For
+each of the four 2022-23 simulation campaigns, one DYto2Mu MiniAODv4 file was run through the job script (with the
+`*_central` settings) and compared branch by branch with the central NanoAODv15 of the same events
+(`validation/records/`, `validation/branch_diff.py`). Central NanoAODv15 has no DSA table and no
+`Muon_outerEta/Phi`, so those are not compared.
 
 ### How to read the next figure
 
@@ -200,14 +210,14 @@ unequal).
 
 ## 3. Settings per era and the data global tag
 
-The job maker takes era and global tag from its table of kinds; the kind must be given, there is no default.
-Quoted from `cmssw/README.md` (the last cell checks it against the `KINDS` table of `make_nano_job.py`):
+The job script takes the era and the global tag from its table `KINDS`, selected with the option `--kind`, which has
+no default. Quoted from `cmssw/README.md` (the last cell checks it against `KINDS` in `make_nano_job.py`):
 
 """ + KIND_TABLE + r"""
 
-For 2022-23 data the test ran with the release's default tag `150X_dataRun3_v8`; the kinds now name `150X_dataRun3_v5`,
-the tag of central NanoAODv15. The two tags differ in two jet-correction records only, and the two data test samples
-made with either tag are equal in every branch:
+For 2022-23 data the test ran with the release's default tag `150X_dataRun3_v8`; the `data2022` and `data2023`
+settings now name `150X_dataRun3_v5`, the tag of central NanoAODv15. The two tags differ in two jet-correction
+records only, and the two data test samples made with either tag are equal in every branch:
 """),
 code(r"""KM = open(os.path.join(L.STUDY, "cmssw", "make_nano_job.py")).read()
 KINDS = dict((k, (e, g, d)) for k, e, g, d in re.findall(r'"(\w+)": \("([^"]+)", "([^"]+)", "(\w+)"\)', KM))
@@ -223,11 +233,11 @@ md(r"""## 4. Cost per event and size per event
 
 ### How to read the next figure
 
-Left: CPU per event on one thread, initialisation excluded, per input file, for the standard NANO step, the lean
-configuration and the lean configuration with a trigger filter on the four analysis paths, from the per-job table of
-`probes/production_cost/README.md` (logarithmic axis). The EXO flavour on the 2024 data file is drawn for
-comparison. Right: bytes per event of AOD and of the MiniAOD made from it, for four datasets
-(`probes/aod_location/README.md`), with the lean ntuple's 2.4 kB per data event.
+Left: CPU per event on one thread, initialisation excluded, per input file, for the standard NANO step, our
+configuration (the standard NANO step plus our producer) and our configuration with a trigger filter on the four
+analysis paths, from the per-job table of `probes/production_cost/README.md` (logarithmic axis). The EXO flavour on
+the 2024 data file is drawn for comparison. Right: bytes per event of AOD and of the MiniAOD made from it, for four
+datasets (`probes/aod_location/README.md`), with the 2.4 kB per data event of our ntuples.
 """),
 code(r"""pc = open(os.path.join(L.STUDY, "probes", "production_cost", "README.md")).read()
 blk = pc[pc.index("| input (events read) | `std` |"):]
@@ -247,7 +257,7 @@ SZ = re.findall(r"\| `?([^|`]+?)`?[^|]*\| (\d+) \| (\d+) \| ([\d.]+) \| ([\d.]+)
 lean_bytes = int(re.search(r"([\d,]+) bytes per written lean event", " ".join(pc.split())).group(1).replace(",", ""))
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(18, 8.5), width_ratios=[1.6, 1], layout="constrained")
 xs = np.arange(len(INPUTS))
-for off, key, colr, lab in ((-0.27, "std", "#bdbdbd", "standard NANO"), (0, "lean", "#2ca02c", "lean (proposed)"), (0.27, "trigC", "#9ecae1", "lean + trigger filter")):
+for off, key, colr, lab in ((-0.27, "std", "#bdbdbd", "standard NANO"), (0, "lean", "#2ca02c", "our configuration (proposed)"), (0.27, "trigC", "#9ecae1", "our configuration + trigger filter")):
     v = [COST[i][key] if COST[i][key] is not None else np.nan for i, _ in INPUTS]
     a1.bar(xs + off, v, 0.26, color=colr, label=lab)
 a1.plot([0.0], [np.mean(exo)], "*", color="#fd8d3c", ms=22, label=f"EXO flavour on the same file ({min(exo):.2f}-{max(exo):.2f} s)")
@@ -258,7 +268,7 @@ names = ["2022F data", "2024F data", "QCD 2022EE", "TTto2L2Nu 2024"]
 for i, (_, a, m, r, tb) in enumerate(SZ):
     a2.bar(i - 0.18, int(a), 0.35, color="#969696", label="AOD" if i == 0 else None)
     a2.bar(i + 0.18, int(m), 0.35, color="#6baed6", label="MiniAOD" if i == 0 else None)
-a2.axhline(lean_bytes / 1000, ls="--", color="#2ca02c", label=f"lean ntuple, 2024 data ({lean_bytes / 1000:.1f} kB)")
+a2.axhline(lean_bytes / 1000, ls="--", color="#2ca02c", label=f"our ntuples, 2024 data ({lean_bytes / 1000:.1f} kB)")
 a2.set_xticks(range(4), [n.replace(" ", "\n") for n in names], fontsize=13)
 a2.set_ylabel("size per event [kB]"); a2.set_yscale("log"); L.log_minor(a2); a2.set_ylim(1, 3000)
 a2.legend(loc="upper left", fontsize=14)
@@ -269,22 +279,22 @@ for i, lab in INPUTS:
     print(f"{i:7s} {lab.replace(chr(10), ' '):22s} std {COST[i]['std']}  lean {COST[i]['lean']}  lean+filter {COST[i]['trigC']}")
 print("EXO flavour on d24:", exo, "| lean bytes per written 2024 data event:", lean_bytes)
 """),
-md(r"""**What it shows.** On 2024 inputs the lean configuration costs little more than the standard NANO step (0.0304
+md(r"""**What it shows.** On 2024 inputs our configuration costs little more than the standard NANO step (0.0304
 against 0.0261 s on the data file, 0.0533 against 0.0513 s on TTto2L2Nu), and about 33 times less than the EXO
 flavour on the same file. The 2022 and 2023 inputs (22Sep2023 MiniAOD) cost four to five times more, 0.123 to
 0.221 s, because the era modifier needed to read them in this release (`run3_nanoAOD_pre142X`) runs PUPPI, the jet
 clustering and the taggers again (study README, section 4). A trigger filter divides the cost by 4 to 11 on data
-and background, since the maker's tables run only for the events kept; on signal, where most events pass, it saves
-little. The lean ntuple takes 2.4 kB per data event, 20 to 25 times less than the data MiniAOD (53 and 59 kB) and 160 to 190
-times less than AOD (392 and 452 kB).
+and background, since our producer's tables are made only for the events kept; on signal, where most events pass,
+it saves little. Our ntuples take 2.4 kB per data event, 20 to 25 times less than the data MiniAOD (53 and 59 kB)
+and 160 to 190 times less than AOD (392 and 452 kB).
 
 ## 5. What a production costs
 
 ### How to read the next figure
 
 Days of a production at 500 condor slots (bars) for the scenarios of `probes/production_cost/results/sizing.md`,
-with the requirement fixed before the measurement: within about two weeks met (dashed line, 14 days), beyond two
-months failed (dotted line, 61 days). The CPU-hours and output size are written on each bar. The days assume 500
+with the requirement set before the measurement: met within about two weeks (dashed line, 14 days), failed beyond
+two months (dotted line, 61 days). The CPU-hours and output size are written on each bar. The days assume 500
 slots held throughout, a wall-clock to CPU ratio of 1.10 and 120 s of overhead per job (study README, section 4).
 """),
 code(r"""sz = open(os.path.join(L.STUDY, "probes", "production_cost", "results", "sizing.md")).read()
@@ -322,16 +332,16 @@ print(f"filtered 2024 production with the DYto2Mu increment: {c4['cpuh'] + DY_CP
       f"{c4['tb'] + DY_TB:.1f} to {cd['tb'] + DY_TB:.1f} TB")
 """),
 md(r"""**What it shows.** All 2024 muon data, unfiltered, take 30,205 CPU-hours: 2.9 days at 500 slots and 8.06 TB of
-output (the figure of section 7 of the study README). The 2024 data and background simulation together take
+output (the number quoted in section 7 of the study README). The 2024 data and background simulation together take
 165,626 CPU-hours unfiltered (16.1 days, between the two lines of the requirement) and 40,692 to 43,008 with a
-trigger filter on both (4.6 to 4.8 days), to which the README adds about 3,300 CPU-hours and 1.3 TB for the
-DYto2Mu samples, which pass the filter more often than the TTto2L2Nu used for every background sample: 44,000 to
-46,000 CPU-hours and 6.1 to 6.8 TB. All of Run 3 unfiltered (58.5 days) is close to the failure line; with the
-filter it takes about 10 to 11 days. The read rate, not measured, can bound a production where the CPU does not:
-reading the 997 TB of 2024 input once takes 11.5 days at 1 GB/s.
+trigger filter on both (4.6 to 4.8 days). The README adds about 3,300 CPU-hours and 1.3 TB for the DYto2Mu samples,
+which pass the filter more often than the TTto2L2Nu used for every background sample: 44,000 to 46,000 CPU-hours and
+6.1 to 6.8 TB in total. All of Run 3 unfiltered (58.5 days) is close to the failure line; with the filter it takes
+about 10 to 11 days. The read rate was not measured, and it can limit a production where the CPU does not: reading
+the 997 TB of 2024 input once takes 11.5 days at 1 GB/s.
 
 What a filter needs before it can be used is listed in the study README (section 4): it is not yet an option of the
-job maker, and on simulation the processor would have to take the generator-weight sum from the Runs tree.
+job script, and on simulation the processor would have to take the generator-weight sum from the Runs tree.
 
 ## Checks against the committed files
 
@@ -341,7 +351,7 @@ job maker, and on simulation the processor would have to take the generator-weig
   its commit.
 - `validation/records/DY*_vs_central_NanoAODv15.txt` against the table of the study README, section 5, and the
   `Muon` statements; `T22F_tag_v8_vs_v5_branches.txt`, `T23D_...` (1,853 and 1,934 branches, all equal).
-- The kinds table quoted from `cmssw/README.md` against `KINDS` in `cmssw/make_nano_job.py`.
+- The table of `--kind` values quoted from `cmssw/README.md` against `KINDS` in `cmssw/make_nano_job.py`.
 - `probes/production_cost/README.md` (per-job CPU, bytes per event), `probes/aod_location/README.md` (sizes),
   `results/sizing.md` (scenarios) against the statements of sections 4 and 7 of the study README.
 """),
@@ -394,7 +404,7 @@ assert (COST["d24"]["lean"], COST["d24"]["std"], COST["d24"]["trigC"]) == (0.030
 assert (COST["tt24"]["lean"], COST["tt24"]["std"]) == (0.0533, 0.0513) and COST["data22"]["lean"] == 0.1230 and COST["data23"]["lean"] == 0.1427
 assert "| 2024 data (two files, 20,000 and 10,000 events) | 0.026, 0.020 s | 0.030, 0.025 s |" in README
 assert "| 2022D and 2023C data, 22Sep2023 MiniAOD | | 0.123, 0.143 s |" in README
-assert lean_bytes == 2377 and "The lean output is 2.4 kB per data event" in README
+assert lean_bytes == 2377 and "Our output is 2.4 kB per data event" in README
 assert [(int(a), int(m)) for _, a, m, r, _ in SZ] == [(392, 53), (452, 59), (408, 58), (491, 84)]
 assert (d24["cpuh"], d24["days"], d24["tb"]) == (30205, 2.9, 8.06)
 assert "all 2024 muon data unfiltered take 30,000 CPU-hours (2.9 days, 8 TB)" in README and "unfiltered 2024 data take 2.9 days at 500 slots" in README

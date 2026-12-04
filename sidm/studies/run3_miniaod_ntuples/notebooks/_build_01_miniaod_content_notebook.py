@@ -27,11 +27,17 @@ muon, reconstructed twice. The DSA cross-cleaning cut removes such duplicates. I
 segments (short track stubs fitted in one muon chamber) the two reconstructions share. That count is computed from
 the hits, which is why it is the one part of the `DSAMuon` table that MiniAOD cannot give directly.
 
-**Terms** (as in the study README). *Reference*: the cross-cleaning columns as an AOD-level producer writes them
-(EXONanoAOD or LLPNanoAOD, or the same algorithm run on AOD). *Selected* DSA muon: pT > 10 GeV, abs(η) < 2.4 and
-the displaced ID. *Good* PF muon: loose ID, pT > 5 GeV, abs(η) < 2.4, more than three DT plus CSC hits.
-*Maker*: the CMSSW package of the study (`cmssw/`) that writes the ntuples from MiniAOD; *production layout*: its
-output as proposed for a production.
+**Terms** (as in the study README).
+
+- *Reference*: the cross-cleaning columns computed from AOD, where the hits of the DSA tracks exist: as EXONanoAOD
+  or LLPNanoAOD write them, or as the AOD-based producer writes them when run on the AOD of the same events.
+- *Selected* DSA muon: pT > 10 GeV, abs(η) < 2.4 and the displaced ID. *Good* PF muon: loose ID, pT > 5 GeV,
+  abs(η) < 2.4, more than three DT plus CSC hits.
+- *Our producer*: the CMSSW package of the study (`cmssw/`) used to write the ntuples from MiniAOD. *Our
+  configuration*: the standard NANO step plus our producer, with the output as proposed for a production.
+- *pT-scaled windows*: the definition of a shared segment proposed in notebook 02: windows of 3 cm by 5 cm around
+  each segment, widened by 20 GeV / pT for DSA muons below 20 GeV.
+- *Development samples*: the samples used while choosing that definition.
 
 **Inputs.** Listed in `inputs.txt`. Per-muon tables are cached in the directory named by the environment variable
 `RUN3_MINIAOD_NB_DATA` (default in `nb_lib.py`).
@@ -49,15 +55,15 @@ L.set_style()
 pd.set_option("display.width", 200)
 ORACLE = {}   # numbers checked against committed files in the last cell
 """),
-md(r"""## 1. The DSA muon columns: MiniAOD route against EXONanoAOD, same events
+md(r"""## 1. The DSA muon columns: ntuples from MiniAOD against EXONanoAOD, same events
 
 Three pairs of files hold the same events on both sides:
 
-| pair | MiniAOD route (maker, production layout, scaled windows) | EXONanoAOD |
+| pair | ntuples from MiniAOD (our configuration, pT-scaled windows) | EXONanoAOD |
 |---|---|---|
-| TTALPto2Mu, cτ 100 mm, m(ALP) 7 GeV, 4 lumi sections | central MiniAODv6 of the 2024 campaign through the maker | central EXONanoAOD (NanoAODv15) of the same AODSIM |
+| TTALPto2Mu, cτ 100 mm, m(ALP) 7 GeV, 4 lumi sections | central MiniAODv6 of the 2024 campaign, then our configuration | central EXONanoAOD (NanoAODv15) of the same AODSIM |
 | TTALPto2Mu, cτ 1000 mm, 4 other lumi sections | same | same |
-| SIDM 4mu, m(Bs) 200 GeV, m(Zd) 1.2 GeV, cτ 4.8 mm, 300 events | MiniAODv6 recipe run on our AODSIM, then the maker | `PAT,NANO:@EXO` run on the same AODSIM |
+| SIDM 4mu, m(Bs) 200 GeV, m(Zd) 1.2 GeV, cτ 4.8 mm, 300 events | MiniAODv6 recipe run on our AODSIM, then our configuration | `PAT,NANO:@EXO` run on the same AODSIM |
 
 The first two are the samples of `probes/dsa_identity_central/`, the third that of `probes/dsa_identity_signal/`.
 Events are joined on (run, lumi section, event). Within an event the DSA muons are taken in the order of the
@@ -67,7 +73,7 @@ tracks if every column agrees.
 The columns compared are those computed from the track alone: kinematics and their uncertainties, impact
 parameters (`dxy`, `dz` at the beam line; `dzPV`, `dxyPVTraj`, `dxyPVSigned`, `ip3DPVSigned` with respect to the
 primary vertex), fit quality, hit-pattern counts and the displaced ID. The cross-cleaning columns are not compared
-here: the maker writes its own definition of them (notebook 02).
+here: our producer computes them in its own way (notebook 02).
 """),
 code(r"""ID = {}
 for name in L.IDENTITY_PAIRS:
@@ -83,11 +89,11 @@ for name in L.IDENTITY_PAIRS:
 md(r"""### How to read the next six figures
 
 One figure per sample and column group (track kinematics and impact parameters; fit quality and hit counts). Each
-column has two panels. Upper: the distribution of the column over all DSA muons, from the MiniAOD route (filled)
-and from EXONanoAOD (black line); identical inputs give lines that lie exactly on the filled histogram. Lower: for
-every muon, the MiniAOD-route value minus the EXONanoAOD value, plotted against the value; identical columns give a
-row of points on zero. The y range of the lower panel is ±1e-6 in units of the column, so a difference at the level
-of float32 rounding of a typical value would show.
+column has two panels. Upper: the distribution of the column over all DSA muons, from the ntuples made from MiniAOD
+(filled) and from EXONanoAOD (black line); identical inputs give lines that lie exactly on the filled histogram.
+Lower: for every muon, the value from MiniAOD minus the EXONanoAOD value, plotted against the value; identical
+columns give a row of points on zero. The y range of the lower panel is ±1e-6 in units of the column, so a
+difference at the level of float32 rounding of a typical value would show.
 """),
 code(r"""GROUPS = {
     "kinematics": [("pt", "pT [GeV]", np.geomspace(1, 2000, 41), True), ("eta", "η", np.linspace(-3, 3, 41), False),
@@ -110,7 +116,7 @@ def identity_figure(name, group):
         axd = fig.add_subplot(gs[r + 1, c], sharex=ax)
         ax.tick_params(labelbottom=False)
         a, b = df["mini_" + col].values.astype(float), df["nano_" + col].values.astype(float)
-        ax.hist(np.clip(a, edges[0], edges[-1]), edges, histtype="stepfilled", color="#9ecae1", label="MiniAOD route")
+        ax.hist(np.clip(a, edges[0], edges[-1]), edges, histtype="stepfilled", color="#9ecae1", label="from MiniAOD")
         ax.hist(np.clip(b, edges[0], edges[-1]), edges, histtype="step", color="black", lw=1.8, label="EXONanoAOD")
         if col in ("eta", "phi"):   # flat distributions: linear axis
             ax.set_ylim(0, ax.get_ylim()[1] * 1.15)
@@ -138,10 +144,10 @@ for name in L.IDENTITY_PAIRS:
     for group in GROUPS:
         identity_figure(name, group)
 """),
-md(r"""**What the figures show.** In every panel of the three samples the EXONanoAOD line lies on the MiniAOD-route
-histogram and every difference is zero (the table below counts them). The cell above printed the populations:
-13,240 DSA muons in 3,973 events (cτ 100 mm), 11,419 in 4,178 events (cτ 1000 mm) and 1,279 in 300 events (signal);
-every event of the MiniAOD-route file is found in the EXONanoAOD file with the same number of DSA muons.
+md(r"""**What the figures show.** In every panel of the three samples the EXONanoAOD line lies on the MiniAOD
+histogram and every difference is zero (the figure below counts them). The cell above printed the populations:
+13,240 DSA muons in 3,973 events (cτ 100 mm), 11,419 in 4,178 events (cτ 1000 mm) and 1,279 in 300 events (signal).
+Every event of the file made from MiniAOD is found in the EXONanoAOD file with the same number of DSA muons.
 """),
 md(r"""### Summary over all compared columns
 
@@ -201,15 +207,16 @@ the first five PF muons of the event,
 
 `n` is the shared-segment count of that PF muon, stored in one of the five match slots `muonMatch1..5` with the PF
 muon's index in `muonMatch1idx..5idx`; `nSegments` is the number of segments of the DSA muon; `dR_outer` is
-√(Δη² + Δφ²) between the `outerEta`, `outerPhi` columns of the two muons. Its emulation used throughout the study is
+√(Δη² + Δφ²) between the `outerEta`, `outerPhi` columns of the two muons. The study evaluates the cut with
 `decide()` of `frozen_test/tools/g_vs_ref.py`, which is used here unchanged.
 
-The figures in this section show these inputs as the **reference** writes them (AOD-level producer, from the hits),
-on the development samples of the study: twelve files of SIDM signal (`S1`, `P1`, `P2`, `PA` to `PD`, one 200-event
-file of each era) and three data samples (`Muon_2022D`, `Muon0_2023C`, `Muon0_2024D`). For the 2022 and 2023 data
-the reference is the private LLPNanoAOD of the same events, for 2024 data the reference algorithm run on AOD, for
-the signal files the EXONanoAOD of the same production job with the corrected segment count (study README,
-section 6). One entry per (selected DSA muon, match slot) whose PF muon exists and is good.
+The figures in this section show these inputs as the **reference** writes them (from AOD, using the hits), on the
+development samples of the study: twelve files of SIDM signal (one file of each of seven signal points, `S1`, `P1`,
+`P2`, `PA` to `PD`, and one 200-event file of each of the five eras) and three data samples (`Muon_2022D`,
+`Muon0_2023C`, `Muon0_2024D`). For the 2022 and 2023 data the reference is the private LLPNanoAOD of the same
+events; for 2024 data it is the AOD-based producer, run on the AOD of the same events; for the signal files it is
+the EXONanoAOD of the same production job with the corrected segment count (study README, section 6). One entry per
+(selected DSA muon, match slot) whose PF muon exists and is good.
 """),
 code(r"""M, P = {}, {}
 for tag in L.DEV_SIGNAL + L.DEV_DATA:
@@ -268,7 +275,7 @@ md(r"""**What the figure shows.** The printout above gives the counts. Most slot
 DSA muon's segments (fraction 1 and above: the PF muon's segments can outnumber the DSA muon's own count), and those
 remove the muon whatever its outer direction. In the band between 0.34 and 1 the outer directions of a duplicate
 are close: the removing slots pile up well below 0.1, and the slots of kept muons in that band lie above it. These
-two quantities, the shared count and the outer direction, are what a MiniAOD-based maker has to provide.
+two quantities, the shared count and the outer direction, are what a producer working from MiniAOD has to provide.
 """),
 md(r"""### How often the reference removes a DSA muon
 
@@ -327,7 +334,8 @@ length: about 90% of the signal DSA muons from decays within 10 cm of the beam l
 110 cm and almost none beyond. A PF muon needs a track in the inner tracker, whose outermost layers are at about
 1.1 m; the later the decay, the fewer tracker layers the muon crosses and the more rarely it is reconstructed twice.
 Against the distance to the nearest good PF muon the removed fraction is highest close to the PF muon and falls
-towards dR of 0.4 (dotted line, the "near" distance used in notebook 03). In data it is far higher than in signal
+towards dR of 0.4 (dotted line; notebook 03 counts the DSA muons the cut keeps with a good PF muon within this
+distance). In data it is far higher than in signal
 at every distance and does not fall to zero beyond 0.4. The distance here uses the directions at the vertex, while
 the cut reads the shared segments and the directions at the outermost muon station; this figure does not show why
 some removed muons lie at a large vertex distance. In signal, about one muon in six within 0.05 of a good PF muon is
@@ -347,9 +355,9 @@ and its column table `dsamuon_columns.md`, quoted:
 
 The study README (section 1) summarises: "The tracks come without their hits (no `TrackExtra`), except for those
 that became a displaced PAT muon with stored extras: 1.3 to 4.0% of the selected DSA tracks in data [...], 53 to 63%
-in simulation, none in UL18. Track parameters, covariance and the hit pattern are complete for all of them." Hence
-the maker of notebook 02: it keeps everything that needs only the track (section 1 above) and rebuilds the shared
-count and the outer directions from the track parameters, the hit pattern and the PF muons' segment matches.
+in simulation, none in UL18. Track parameters, covariance and the hit pattern are complete for all of them." Our
+producer (notebook 02) therefore keeps everything that needs only the track (section 1 above) and rebuilds the
+shared count and the outer directions from the track parameters, the hit pattern and the PF muons' segment matches.
 """),
 md(r"""## Checks against the committed files
 

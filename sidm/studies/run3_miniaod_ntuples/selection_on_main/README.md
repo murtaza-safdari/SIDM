@@ -7,9 +7,9 @@ Nothing under `frozen_test/` was changed.
 
 Flavours, per tag (same calls as `frozen_test/tools/run_g2_follow.sh`):
 
-- `ref`: `run_proc_alias.py --flavour asprod --nseg-correction` on the NANO of the AOD route (reference);
+- `ref`: `run_proc_alias.py --flavour asprod --nseg-correction` on the NANO made from AOD (reference);
 - `G`: `run_proc_g2.py --prefix G_` on the diagnostic NANO with its friend file (rebuilt columns, fixed windows);
-- `G2`: `run_proc_g2.py --prefix G2_`, same files (rebuilt columns, scaled windows).
+- `G2`: `run_proc_g2.py --prefix G2_`, same files (rebuilt columns, pT-scaled windows).
 
 Channels `base,4mu,2mu2e`, histogram collection `muon_base` (the tools' defaults). The counts below are raw
 (unweighted) events.
