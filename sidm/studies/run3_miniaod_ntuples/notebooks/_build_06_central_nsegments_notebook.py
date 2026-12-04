@@ -168,8 +168,9 @@ md(r"""**What it shows.** As produced, the column takes 17 decisions that differ
 duplicates kept that the reference removes, one muon removed that it keeps. The DT count alone gets the decision
 wrong for 2 muons; the correction `nSegments = nDTSegments + ceil(trkNumCSCHits / 6)` reproduces the reference's
 count for 673 of the 674 selected muons and its decision for all 674; the other divisors tried get 1 or 2 decisions
-wrong. This is the correction the study proposes, for EXONanoAOD of this release only (it is not in the processor on
-main; the tests of notebook 03 apply it through `frozen_test/tools/run_proc_alias.py`).
+wrong. This is the correction the study proposes for EXONanoAOD made with the central producer, which counts the
+DT segments twice in every release that has it (notebook 10). It is not in the processor on main; the tests of
+notebook 03 apply it through `frozen_test/tools/run_proc_alias.py`.
 
 ## 4. The same formula on the 2018 signal
 

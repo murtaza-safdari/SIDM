@@ -28,8 +28,8 @@ the last cell. The details are in notebooks 01 to 03 and in the study README.
 **Words used below.** *DSA muon*: a displaced standalone muon, reconstructed from the muon chambers alone so that
 muons from decays far from the beam line are found. *PF muon*: a muon of the standard list. *Cross-cleaning*: the
 cut that removes a DSA muon that is the same muon as a PF muon. *Reference*: the cross-cleaning inputs as the
-AOD-based producers (EXONanoAOD, LLPNanoAOD) write them. *Rebuilt*: the same inputs made from MiniAOD by our own
-CMSSW package.
+AOD-based producers (EXONanoAOD, LLPNanoAOD) write them; on the 2024 signal the stored `nSegments` of EXONanoAOD is
+replaced by the correction of notebook 06. *Rebuilt*: the same inputs made from MiniAOD by our own CMSSW package.
 """),
 code(r"""import os, sys, re
 import numpy as np
@@ -49,8 +49,9 @@ md(r"""## 1. Where the ntuples come from
 
 Boxes are data formats, arrows are production steps. The analysis processor (right) reads either EXONanoAOD, made
 centrally from AOD, or the ntuples of this study, made from MiniAOD; both carry the same column names, so the
-processor needs no change to read them. AOD appears in this study only as the yardstick: the AOD-based ntuples of
-the same events are what the new ones were compared with.
+processor reads both with the same code, apart from the `nSegments` correction that EXONanoAOD needs (notebook 06).
+AOD appears in this study only as the yardstick: the AOD-based ntuples of the same events are what the new ones were
+compared with.
 """),
 code(r"""fig, ax = plt.subplots(figsize=(16, 7), layout="constrained")
 ax.set_xlim(0, 16); ax.set_ylim(0, 7); ax.axis("off")
@@ -104,7 +105,7 @@ code(r"""ROWS = [
     ("PF muons, electrons, photons, jets,\nMET, trigger bits, MET-filter flags", "as is", "standard NanoAOD content; equal to central NanoAODv15 of the same\nevents except jet tagger scores and a few generator branches"),
     ("generator particles with\nproduction vertices", "as is", "written by our package as in EXONanoAOD; displacement\nquantiles of the dark-photon muons the same as from AOD"),
     ("DSA muons: kinematic and\nquality columns", "as is", "identical to EXONanoAOD for all 24,659 DSA muons of two\ncentral 2024 samples (notebook 01)"),
-    ("cross-cleaning inputs\n(nSegments, muonMatch1..5, outer directions)", "rebuilt", "same keep-or-remove decision as EXONanoAOD for 99.35 to 99.82%\nof the selected DSA muons of the test (notebooks 02, 03)"),
+    ("cross-cleaning inputs\n(nSegments, muonMatch1..5, outer directions)", "rebuilt", "same keep-or-remove decision as the AOD-level reference\nfor 99.35 to 99.82% of the selected DSA muons of the test (notebooks 02, 03)"),
     ("dimuon vertex tables,\nmuon-shower cluster tables", "not made: inputs dropped", "need tracker tracks and muon rec hits, which MiniAOD drops;\nno selection reads them (the vertex-fit study does)"),
     ("electron vertex table, displaced-jet\ntables (DispJet*), JetCHS", "not made: by choice", "no selection reads them; the EXO NANO step writes them\nfrom 2024 MiniAOD, content not checked"),
 ]

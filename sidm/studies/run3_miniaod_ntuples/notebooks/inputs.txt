@@ -2,7 +2,7 @@
 # Columns: size in bytes, notebooks that read the file, path. Derived per-muon tables are cached under
 # $RUN3_MINIAOD_NB_DATA (default /uscms_data/d3/murtazas/run3_miniaod_notebooks/cache) and rebuilt from these.
 # The sidm package of the test, used only to unpickle the processor outputs: /uscms_data/d3/murtazas/miniaod_probe/verify/g4/pkg
-       14933 06        /cvmfs/cms.cern.ch/el8_amd64_gcc13/cms/cmssw/CMSSW_16_0_10/src/PhysicsTools/NanoAOD/plugins/DSAMuonTableProducer.cc
+       14933 06,10     /cvmfs/cms.cern.ch/el8_amd64_gcc13/cms/cmssw/CMSSW_16_0_10/src/PhysicsTools/NanoAOD/plugins/DSAMuonTableProducer.cc
      5594220 01        /uscms_data/d3/murtazas/miniaod_probe/C1/out/exo16_inNANOAODSIM.root
   1884727088 01        /uscms_data/d3/murtazas/miniaod_probe/C2/data/nano_ctau-1e2mm-MALP-7_91a2867c.root
   2399014251 01        /uscms_data/d3/murtazas/miniaod_probe/C2/data/nano_ctau-1e3mm-MALP-7_1526d8aa.root
@@ -304,3 +304,54 @@
        20858 06        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/signal_columns/ceil6_2018_signal.json
          263 06        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/signal_columns/nseg_as_produced_S1.txt
         1235 06        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/signal_columns/nseg_event_table.txt
+# Outputs of probes/exonano_nsegments/: copies of files committed on the study's development branch
+# (run3-miniaod-ntuples), and the per-DSA-muon tables it wrote, which are not committed:
+       28123 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/das/inventory.csv
+        7677 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/das/queries.txt
+         349 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/fix/DSAMuonTableProducer_nCSCSegments.patch
+         284 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/fix/diff_vs_release.txt
+       20870 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/results/central_summary.csv
+        4481 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/results/release_scan.txt
+       14712 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/results/rerun_checks.json
+      247756 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2022EE_exopilot_ctau-1e-5mm_MALP-0p35.parquet
+      164971 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2022_exopilot_ctau-1e-5mm_MALP-0p35.parquet
+       90592 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2023BPix_exopilot_ctau-1e0mm_MALP-2.parquet
+      174917 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2023_exopilot_ctau-1e0mm_MALP-2.parquet
+      440284 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e-1mm_MALP-0p35.parquet
+      436596 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e-1mm_MALP-12.parquet
+      429881 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e-1mm_MALP-2.parquet
+      175914 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e-1mm_MALP-30.parquet
+      450093 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e-1mm_MALP-60.parquet
+      427921 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e-1mm_MALP-7.parquet
+      440600 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e-2mm_MALP-0p35.parquet
+      436812 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e-2mm_MALP-12.parquet
+      433822 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e-2mm_MALP-2.parquet
+      448880 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e-2mm_MALP-30.parquet
+      446675 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e-2mm_MALP-60.parquet
+      425092 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e-2mm_MALP-7.parquet
+      442967 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e0mm_MALP-12.parquet
+      433770 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e0mm_MALP-2.parquet
+      178508 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e0mm_MALP-30.parquet
+      448318 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e0mm_MALP-60.parquet
+      433999 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e0mm_MALP-7.parquet
+      449006 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e1mm_MALP-30.parquet
+      446740 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e1mm_MALP-60.parquet
+      429379 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e1mm_MALP-7.parquet
+      418097 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e2mm_MALP-7.parquet
+      339972 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e3mm_MALP-7.parquet
+      283714 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e4mm_MALP-0p35.parquet
+      298881 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e4mm_MALP-12.parquet
+      283269 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e4mm_MALP-2.parquet
+       69586 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e4mm_MALP-30.parquet
+      339458 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e4mm_MALP-60.parquet
+      293778 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e4mm_MALP-7.parquet
+      280140 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e5mm_MALP-0p35.parquet
+      284105 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e5mm_MALP-12.parquet
+      227809 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e5mm_MALP-2.parquet
+      288266 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e5mm_MALP-30.parquet
+      290630 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e5mm_MALP-60.parquet
+      281956 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exo_ctau-1e5mm_MALP-7.parquet
+       89259 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_exopilot_ctau-1e0mm_MALP-2.parquet
+       89274 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/2024_pilot_ctau-1e0mm_MALP-2.parquet
+      445526 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/central/UL18_exopilot_ctau-1e-2mm_MALP-7.parquet
+      362806 10        /uscms_data/d3/murtazas/miniaod_probe/probe_outputs/exonano_nsegments/rerun/dsamuon_central_asis_fixed.parquet

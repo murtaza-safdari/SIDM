@@ -1,5 +1,8 @@
 # Where the AOD behind the Run 3 MiniAOD is kept, and its size
 
+On this branch only the Markdown files of this measurement are kept. The scripts and output files named below
+are on the author's development branch of the study ([`../README.md`](../README.md)).
+
 Queried with `dasgoclient` on cmslpc on 2026-11-30 (Rucio replicas as DAS reports them). This is a snapshot:
 disk copies of AOD are placed and removed over time. A *complete disk copy* is a disk site that holds 100% of the
 files (`replica_fraction`), the classification of `../datasets_and_triggers/` (its `scripts/das.py`).
