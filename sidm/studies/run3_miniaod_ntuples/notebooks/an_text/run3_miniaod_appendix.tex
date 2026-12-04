@@ -17,12 +17,13 @@ For Run~3 the inputs of the DSA-to-PF cross-cleaning can be rebuilt from the cen
 % README.md (At a glance; section 2); cmssw/README.md; README.md section 8, first item (the changes to the analysis
 % code, applied in the study's runs only, frozen_test/build/pkg_provenance.txt: placeholder luminosities, a guard
 % for the absent Muon_dsaMatch* columns, zero photon mass; the electron identification column, rho and the golden
-% JSON concern every route).
+% JSON concern every route); README.md section 6 (the N_segments correction, for EXONanoAOD only, not in the
+% processor on main).
 MiniAOD is produced for all central Run~3 data and simulated samples, so ntuples made from it need no dedicated production from AOD.
 This section describes such ntuples of data and simulated backgrounds and compares their DSA-to-PF cross-cleaning with that of AOD-level inputs on the same events.
 The ntuples are written in CMSSW\_16\_0\_10 by the standard NanoAOD step and a dedicated producer, which adds the DSA muon table, the extended PF muon columns and, in simulation, the production vertices of the generator particles, under the column names of EXONanoAOD.
 The job reads MiniAOD only.
-Reading Run~3 ntuples needs a few changes to the analysis code, not yet committed, which are the same for these ntuples and for EXONanoAOD.
+Reading Run~3 ntuples needs a few changes to the analysis code, not yet committed, which are the same for these ntuples and for EXONanoAOD, apart from the correction of $N_{\mathrm{segments}}^{\mathrm{DSA}}$ that EXONanoAOD needs (Eq.~\ref{eq:run3_nseg_recovery}).
 
 % README.md section 1; probes/miniaod_content/dsamuon_columns.md and results/probe_summary.md (DSA muons with
 % pT > 10 GeV, |eta| < 2.4 and the displaced ID; stored extras: data 2022 31/1348, 2023 16/1266, 2024 44/1359,
