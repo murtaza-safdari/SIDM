@@ -2,7 +2,7 @@
 
 Question: what happens when the unmodified EXONanoAOD step (`--step NANO:@EXO`, CMSSW_16_0_10) is run on
 central 2024 MiniAOD instead of AOD, which EXO tables survive once the failing modules are removed, how the
-output compares with our v2 EXONanoAOD 2024 files, and what it costs in CPU and bytes per event compared with
+output compares with the EXONanoAOD 2024 files of our second signal production (v2), and what it costs in CPU and bytes per event compared with
 the standard nano step on the same events.
 
 ## Inputs

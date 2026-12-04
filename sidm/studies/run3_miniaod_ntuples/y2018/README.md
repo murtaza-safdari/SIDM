@@ -23,7 +23,7 @@ LLPNanoAOD ntuples; no cross-cleaning definition is run here.
   `/DoubleMuon/Run2018C-15Feb2022_UL2018-v1/AOD`) and by its process history
   (`edmProvDump <file>`: process RECO in CMSSW_10_6_30 with global tag `106X_dataRun2_v36`, the release of that AOD
   in DAS).
-- The study reads the GT36 MiniAOD over `root://cmsxrootd-site.fnal.gov/`. The comparison is a reference for
+- The study reads the GT36 MiniAOD over `root://cmsxrootd-site.fnal.gov/`. The comparison holds for
   MiniAOD of the 15Feb2022 RECO pass (the GT36 dataset) only.
 - Column definitions were read from the LLPNanoAOD producers (`DSAMuonTableProducer`, `MuonExtendedTableProducer`,
   github.com/kerstinlovisa/LLPNanoAOD) at commit `277cd694c9`, their last change in that repository. The ntuples

@@ -2,7 +2,7 @@
 
 Question: for the central 2024 `TTALPto2Mu` samples, which displaced standalone (DSA) muon tracks of the
 central EXONanoAOD (`DSAMuon` rows) can be found, as the identical track, in the central standard
-MiniAODv6 made from the same AODSIM; and the AOD positive control (C0).
+MiniAODv6 made from the same AODSIM; and, as a positive control, the same comparison against the AOD (C0).
 
 ## Inputs
 

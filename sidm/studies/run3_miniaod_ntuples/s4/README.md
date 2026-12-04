@@ -44,7 +44,7 @@ Check: `bash check_s4.sh` (exit 0 when all 40 jobs are found in condor_q or cond
   22,400 events over eight points, each with AODSIM, MINIAODSIM and EXONanoAOD, in the output directory named
   above, next to the 11 interactive files.
 - The MINIAODSIM this chain writes comes from a CMSSW_16_0_10 job whose process is already called `NANO`. A
-  second job that reads it, such as the maker of `../cmssw/`, needs another process name
+  second job that reads it, such as our producer in `../cmssw/`, needs another process name
   (`make_nano_job.py --process-name SIDMNANO`).
 - Comments at the top of `chain_job_keep_tiers.sh` are those of the production script it was copied from: they
   name `chain_job_v2.sh` and say that only the EXONanoAOD file is kept. In mode `TEST=2` all three tiers are
