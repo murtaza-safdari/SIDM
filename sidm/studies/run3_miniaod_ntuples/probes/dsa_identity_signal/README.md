@@ -14,11 +14,11 @@ track by track, in the same events, with the AOD `displacedStandAloneMuons` and 
 - `outputs/2024_aodsim/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8/..._2024_t000.root`: the only 2024 AODSIM,
   a test file of the production setup: 300 events, 4Mu, m(bound state) = 200 GeV, m(dark photon) = 1.2 GeV,
   cτ = 4.8 mm; SIM, HLT and RECO in CMSSW_14_0_21 with 140X_mcRun3_2024_realistic_v26. Generator Lxy of the
-  dark-photon muons: median 18.7 cm, 67% above 10 cm, maximum 225 cm (1200 muons). This is the C1 sample
+  dark-photon muons: median 18.7 cm, 67% above 10 cm, maximum 225 cm (1200 muons). It was used
   because it is the only one; no 2Mu2E sample could be measured.
 - `outputs_v2/test/2024/SIDM_BsTo2DpTo4Mu_MBs-200_MDp-1p2_ctau-4p8/` (`results/eos_outputs_v2_test_files.txt`):
-  the v2 test job's EXONanoAOD and MiniAOD, written by the same cmsRun (PAT,NANO:@EXO in CMSSW_16_0_10),
-  200 other events of the same point. Used for the nano-vs-MiniAOD comparison on genuine v2 rows.
+  the EXONanoAOD and MiniAOD of a test job of the second production (v2), written by the same cmsRun (PAT,NANO:@EXO in CMSSW_16_0_10),
+  200 other events of the same point. Used to compare EXONanoAOD rows of the v2 production with MiniAOD.
 
 ## MiniAOD recipe
 
@@ -61,7 +61,7 @@ central + `l1bits`). Both configurations are in `configs/`.
 
 | comparison | retrieved |
 |---|---|
-| C0: AOD DSA -> EXONanoAOD DSAMuon | 1279/1279 = 1.0000 (-0.0014); 0 nano rows without an AOD track; `DSAMuon_idx` = AOD index for all |
+| positive control: AOD DSA -> EXONanoAOD DSAMuon | 1279/1279 = 1.0000 (-0.0014); 0 nano rows without an AOD track; `DSAMuon_idx` = AOD index for all |
 | AOD DSA -> MiniAOD `recoTracks_displacedStandAloneMuons__RECO` (both recipes) | 1279/1279 = 1.0000 (-0.0014) |
 | AOD DSA -> MiniAOD `slimmedDisplacedMuons` standalone track (both recipes) | 1018/1279 = 0.796 (-0.012 +0.011) |
 | same, v2 test pair, nano rows -> MiniAOD (200 events, 855 rows) | 668/855 = 0.781 (-0.015 +0.014); recoTracks 855/855 |
