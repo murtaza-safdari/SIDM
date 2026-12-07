@@ -80,13 +80,52 @@ def _is_mc(process):
     return hasattr(process, "nanoSequenceMC") and process.schedule.contains(process.nanoSequenceMC)
 
 
+def add_analysis_columns(process):
+    """Columns the analysis asked for that the NANO step writes without new code:
+    - Electron_mvaFall17V2Iso, mvaFall17V2noIso and their WP80, WP90, WPL flags, under the names of Run 2 NanoAOD.
+      The Run 3 NANO step computes them as user data of the electrons but writes only the Winter22 identification.
+      Fall17V2 is a Run 2 training; EGM gives no Run 3 support for it.
+    - Muon_time* and Muon_rpcTime*: the reco::MuonTime of the PF muon (DT and CSC combined, and RPC).
+    - the PF candidates of the AK4 PUPPI jets of the Jet table (pt > 15 GeV), added to the PFCand table of standard
+      NANO (which holds those of the AK8 jets above 170 GeV with |eta| <= 2.5), and the JetPFCand table of jet to
+      candidate index pairs: PhysicsTools/NanoAOD jetConstituents_cff.SaveAK4JetConstituents. PFCand gets the PUPPI
+      weights, the vertex association and the impact parameters of each candidate as well. FatJetPFCand then also
+      pairs forward AK8 jets with those of their candidates that are AK4 constituents."""
+    from PhysicsTools.NanoAOD.common_cff import Var
+    from PhysicsTools.NanoAOD.jetConstituents_cff import SaveAK4JetConstituents
+    for iso, src in (("Iso", "mvaIso_Fall17V2"), ("noIso", "mvaNoIso_Fall17V2")):
+        setattr(process.electronTable.variables, "mvaFall17V2" + iso,
+                Var("userFloat('%s')" % src, float, doc="MVA %s ID score, Fall17V2 (Run 2 training)" % iso))
+        for wp, wpdoc in (("WP80", "WP80"), ("WP90", "WP90"), ("WPL", "loose WP")):
+            setattr(process.electronTable.variables, "mvaFall17V2%s_%s" % (iso, wp),
+                    Var("userInt('%s_%s')" % (src, wp), bool, doc="MVA %s ID %s, Fall17V2 (Run 2 training)" % (iso, wpdoc)))
+    v = process.muonTable.variables
+    for prefix, what in (("time", "DT and CSC combined"), ("rpcTime", "RPC")):
+        setattr(v, prefix + "AtIpInOut", Var("%s().timeAtIpInOut" % prefix, float,
+                doc="time at the IP for a muon moving outwards, %s (ns); 0 if %sNDof is 0" % (what, prefix)))
+        setattr(v, prefix + "AtIpInOutErr", Var("%s().timeAtIpInOutErr" % prefix, float, doc="its uncertainty (ns)"))
+        setattr(v, prefix + "AtIpOutIn", Var("%s().timeAtIpOutIn" % prefix, float,
+                doc="time at the IP for a muon moving inwards, %s (ns); 0 if %sNDof is 0" % (what, prefix)))
+        setattr(v, prefix + "AtIpOutInErr", Var("%s().timeAtIpOutInErr" % prefix, float, doc="its uncertainty (ns)"))
+        setattr(v, prefix + "NDof", Var("%s().nDof" % prefix, "int", doc="number of measurements of the %s time" % what))
+    SaveAK4JetConstituents(process)
+    c = process.pfCandidatesTable.variables
+    c.puppiWeight = Var("puppiWeight()", float, doc="PUPPI weight (pt and mass are weighted with it)", precision=10)
+    c.puppiWeightNoLep = Var("puppiWeightNoLep()", float, doc="PUPPI weight computed without leptons", precision=10)
+    c.fromPV = Var("fromPV()", "uint8", doc="association to the leading vertex: 0 none, 1 loose, 2 tight, 3 used in its fit")
+    c.dz = Var("?hasTrackDetails()?dz():-999", float, doc="dz of the track (cm); -999 without track details", precision=10)
+    c.d0 = Var("?hasTrackDetails()?dxy():-999", float, doc="dxy of the track (cm); -999 without track details", precision=10)
+    return process
+
+
 def add_production_tables(process, windowScalePt, definitionTag, diagnostics=False):
     """Standard NANO plus what SIDM reads from the EXO customisation: the DSA muon kinematics and the central PF muon
     extension (simple tables), the generator vertex and momentum precision (MC), and the two tables in the production
     layout, as extensions of DSAMuon and Muon: the definition under the standard names (DSAMuon_nSegments,
-    nDTSegments, nCSCSegments, muonMatch1..5, muonMatch1..5idx, outerEta, outerPhi; Muon_outerEta, outerPhi) and the
-    counters. windowScalePt: 0 = definition G, 20 = its successor (no default on purpose). diagnostics=True adds the
-    auxiliary table DSAMuonSeg and the diagnostic columns."""
+    nDTSegments, nCSCSegments, muonMatch1..5, muonMatch1..5idx, outerEta, outerPhi; Muon_outerEta, outerPhi), the
+    counters and the timing of the DSA muons; plus the columns of add_analysis_columns. windowScalePt: 0 = definition
+    G, 20 = its successor (no default on purpose). diagnostics=True adds the auxiliary table DSAMuonSeg and the
+    diagnostic columns."""
     from PhysicsTools.NanoAOD.custom_exo_cff import DSAmuonsSimpleTable, PATmuonExtendedSimpleTable, update_genParticleTable
     process.DSAmuonsSimpleTable = DSAmuonsSimpleTable.clone()
     process.PATmuonExtendedSimpleTable = PATmuonExtendedSimpleTable.clone()
@@ -100,7 +139,7 @@ def add_production_tables(process, windowScalePt, definitionTag, diagnostics=Fal
     process.miniAODDSATask.add(process.DSAmuonsSimpleTable, process.PATmuonExtendedSimpleTable)
     if _is_mc(process):
         process = update_genParticleTable(process)
-    return process
+    return add_analysis_columns(process)
 
 
 def add_lean_diag_tables(process, windowScalePt, definitionTag="unspecified"):
