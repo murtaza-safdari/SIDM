@@ -84,7 +84,9 @@ What is missing or not yet shown:
   Run 3 golden JSON or luminosities), a replacement for the electron identification `MVANonIsoWPL` (Run 3 NanoAOD
   has WP80 and WP90 only), whether the trigger paths of the 2018 analysis suit 2022 to 2024, a Run 3 working point
   for the b-jet cut of the two ttbar control regions (0.7100 is the tight DeepJet point of 2018), the Run 3 list of
-  MET filters (JME does not require the two HBHE noise filters in Run 3), and a production at scale (section 8).
+  MET filters (JME does not require the two HBHE noise filters in Run 3), and a production at scale (section 8). Since
+  2026-12-07 the ntuples made from MiniAOD carry the 2018 identification itself under its 2018 name,
+  `Electron_mvaFall17V2noIso_WPL`, which is a Run 2 training without Run 3 support from EGM (section 4).
 
 What the group has to decide is in section 7.
 
@@ -409,6 +411,25 @@ columns and, on simulation, the generator vertex columns. CPU per event on one t
   of its 1.5 million files free on 2026-11-24 (quota printout, not kept), and the 2024 data and background are
   320,000 input files.
 
+### Columns added after the test (2026-12-07)
+
+Asked for by the analysis after the test. The production layout now also writes (list and doc strings in
+[`cmssw/README.md`](cmssw/README.md), "Output"):
+- `Electron_mvaFall17V2Iso`, `Electron_mvaFall17V2noIso` and their `_WP80`, `_WP90`, `_WPL` flags under their 2018
+  names, among them the `Electron_mvaFall17V2noIso_WPL` that the cut `MVANonIsoWPL` reads (section 7, item 6);
+- the time of the PF muons (`Muon_time*`, `Muon_rpcTime*`) and of the DSA muons (`DSAMuon_time*`,
+  `DSAMuon_rpcTime*`, from the displaced PAT muon linked to the DSA track);
+- the PF candidates of the AK4 jets, through the option of standard NANO for them: they join the AK8 candidates in
+  `PFCand`, with `JetPFCand` pairing each jet with its candidates.
+
+`Muon_numberInnerHitsMissing`, also asked about, was already written; it is 0 for a muon without an inner track
+too, so it is read for tracker or global muons only. On the same events of six MiniAOD files (2022F, 2023D and 2024F
+data, DYto2Mu, two signal points) every column outside `PFCand` and `FatJetPFCand` is identical to the output of
+the configuration tested above, and the new columns are filled in all three years
+([`probes/analysis_columns/`](probes/analysis_columns/README.md)). The output grows by about 0.5 kB per data event,
+measured on 300-event files; the sizes and production totals above were measured before and do not include it.
+
+
 ## 5. 2022 and 2023
 
 Our configuration runs on the 22Sep2023 MiniAOD data of 2022 and 2023 in CMSSW_16_0_10, and the test above
@@ -513,9 +534,13 @@ so our producer has to run on it under another process name.
 4. Whether the effect of the surviving duplicates on the background is measured before a production or in
    parallel with it (third item of section 8).
 5. Who reports the `nSegments` error of the central producer upstream.
-6. The electron identification of the lepton-jet sources: `MVANonIsoWPL` does not exist in Run 3 NanoAOD (WP80
-   and WP90 only). This is the same for any Run 3 ntuple. The other changes the processor needs before it runs on
-   Run 3 ntuples are in the first item of section 8; of those, only `bs` and `met` depend on how the ntuples are
+6. The electron identification of the lepton-jet sources: the cut `MVANonIsoWPL` reads
+   `Electron_mvaFall17V2noIso_WPL`, which Run 3 NanoAOD does not write (it has the Winter22 WP80 and WP90 only),
+   EXONanoAOD included. Since 2026-12-07 the ntuples made from MiniAOD write it (section 4): the Run 3 NANO step
+   computes this Fall17V2 identification but does not write it. It is a Run 2 training, and EGM gives no Run 3
+   support or scale factor for it (the analysis had no scale factor for it in 2018 either). The choice is between
+   keeping it in Run 3 and moving to a Winter22 working point. The other changes the processor needs before it runs
+   on Run 3 ntuples are in the first item of section 8; of those, only `bs` and `met` depend on how the ntuples are
    made.
 
 ## 8. Not established
