@@ -26,7 +26,8 @@ CMSSW_16_0_10, `el8_amd64_gcc13`, inside the el8 container:
   outer direction. `interface/MuonSegmentTools.h`, `interface/DiagnosticsV2Tools.h`: development and diagnostic
   columns.
 - `python/miniaod_dsa_cff.py`: `add_production_tables(process, windowScalePt, definitionTag, diagnostics=False)`, the
-  production content; `add_lean_diag_tables`, `add_miniaod_dsa_tables`: development layouts used in the validation.
+  production content, which includes `add_analysis_columns` (the electron, timing and PF-candidate columns of the
+  next section); `add_lean_diag_tables`, `add_miniaod_dsa_tables`: development layouts used in the validation.
 
 ## The definition and its parameters
 
@@ -141,9 +142,36 @@ Standard NANO of the release and era, plus:
   definition under the standard names: `nSegments`, `nDTSegments`, `nCSCSegments`, `muonMatch1..5`,
   `muonMatch1..5idx`, `outerEta`, `outerPhi`. The central algorithm's hit-based columns are not written.
 - `Muon_*`: the central PF muon extension (simple and C++ tables of the EXO customisation) with `outerEta/outerPhi`
-  replaced by the rebuilt direction; one `Muon_jetIdx` (the standard one).
+  replaced by the rebuilt direction; one `Muon_jetIdx` (the standard one). The extension includes
+  `Muon_numberInnerHitsMissing`, which is 0 also for a muon without an inner track: read it for tracker or global
+  muons only.
 - MC: the generator vertex and momentum precision of the EXO customisation (`GenPart_vx`, `px`, ...); `genWeight`,
   LHE and parton-shower weights and the `Runs` tree as in standard NANO.
+
+Added on 2026-12-07 at the analysis's request (`add_analysis_columns`, and the DSA timing in the producer). Apart
+from `PFCand` and `FatJetPFCand` (below), none of them changes a column written before
+(`../probes/analysis_columns/`):
+- `Electron_mvaFall17V2Iso`, `Electron_mvaFall17V2noIso` (scores) and their `_WP80`, `_WP90`, `_WPL` flags, under the
+  names of Run 2 NanoAOD and of the 2018 LLPNanoAOD. The Run 3 NANO step computes them as user data of the electrons
+  but writes only the Run 3 identification (`mvaIso`, `mvaNoIso` with `_WP80` and `_WP90`, `mvaHZZIso`,
+  `mvaIso_WPHZZ`), as does EXONanoAOD. Fall17V2 is a Run 2 training; EGM gives no Run 3 support or
+  scale factor for it.
+- `Muon_timeAtIpInOut`, `timeAtIpInOutErr`, `timeAtIpOutIn`, `timeAtIpOutInErr`, `timeNDof`: the time of the PF muon
+  from DT and CSC combined (`reco::MuonTime`, ns; 0 when `timeNDof` is 0); `Muon_rpcTime*`: the same from RPC.
+- `DSAMuon_time*`, `DSAMuon_rpcTime*`: the same columns for the displaced PAT muon linked to the DSA track by its
+  standalone track (the DSA track itself carries no time); -999 and `timeNDof` = -1 when no displaced PAT muon is
+  linked.
+- The PF candidates of the AK4 PUPPI jets of the `Jet` table (pt > 15 GeV), through the option of standard NANO for
+  them (`SaveAK4JetConstituents` in `PhysicsTools/NanoAOD/python/jetConstituents_cff.py`). They go into the `PFCand`
+  table, which standard NANO fills with the constituents of the AK8 jets above 170 GeV with |eta| <= 2.5; the table
+  is then ordered differently, and `FatJetPFCand_pfCandIdx` points into the new order. `FatJetPFCand` also gains
+  the pairs of forward AK8 jets (|eta| > 2.5) with those of their candidates that are AK4 constituents, which
+  standard NANO leaves out (14 of 1,492 pairs in 300 events of 2024 data). `JetPFCand` has one row per AK4 jet and candidate
+  (`JetPFCand_jetIdx`, `JetPFCand_pfCandIdx`). `PFCand_pt` and `PFCand_mass` are weighted with the PUPPI weight;
+  we add `PFCand_puppiWeight`, `puppiWeightNoLep`, `fromPV` (0 to 3: no, loose, tight, fit association with the
+  leading vertex) and the impact parameters `dz`, `d0` (-999 for candidates without track details). The b-tagging
+  option `custom_btv_cff.addPFCands` writes the same candidates in a second table with b-tagging features per jet
+  and candidate; it costs about three times as many bytes (`../probes/analysis_columns/`).
 
 Every definition column says in its doc string what it is, including the window, the scale and the definition tag, and
 the configuration is stored in the file (`ParameterSets` tree; `../validation/read_definition.py FILE.root` prints the

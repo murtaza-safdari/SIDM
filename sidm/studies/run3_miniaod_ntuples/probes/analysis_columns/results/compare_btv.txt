@@ -1,0 +1,90 @@
+
+### d22: 300 events; old branches 1856, identical 1856, differ 0 [], missing in new []
+  Events tree: old 2.96 kB/event, new 4.39 kB/event (+1.42)
+  table sizes old -> new [kB/event]: PFCand 0.034 -> 0.036, JetPFCand 0.000 -> 0.002, FatJetPFCand 0.007 -> 0.007, Muon 0.526 -> 0.567, DSAMuon 0.342 -> 0.392, Electron 0.101 -> 0.110
+    added PFCands       0.699 kB/event
+    added JetPFCands    0.576 kB/event
+    added DSAMuon       0.050 kB/event
+    added JetSVs        0.049 kB/event
+    added Muon          0.041 kB/event
+    added Electron      0.009 kB/event
+  added branches: DSAMuon_rpcTimeAtIpInOut DSAMuon_rpcTimeAtIpInOutErr DSAMuon_rpcTimeAtIpOutIn DSAMuon_rpcTimeAtIpOutInErr DSAMuon_rpcTimeNDof DSAMuon_timeAtIpInOut DSAMuon_timeAtIpInOutErr DSAMuon_timeAtIpOutIn DSAMuon_timeAtIpOutInErr DSAMuon_timeNDof Electron_mvaFall17V2Iso Electron_mvaFall17V2Iso_WP80 Electron_mvaFall17V2Iso_WP90 Electron_mvaFall17V2Iso_WPL Electron_mvaFall17V2noIso Electron_mvaFall17V2noIso_WP80 Electron_mvaFall17V2noIso_WP90 Electron_mvaFall17V2noIso_WPL JetSVs_chi2 JetSVs_costhetasvpv JetSVs_d3d JetSVs_d3dsig JetSVs_deltaR JetSVs_dxy JetSVs_dxysig JetSVs_enration JetSVs_jetIdx JetSVs_mass JetSVs_normchi2 JetSVs_ntracks JetSVs_phirel JetSVs_pt JetSVs_ptrel JetSVs_sVIdx Muon_rpcTimeAtIpInOut Muon_rpcTimeAtIpInOutErr Muon_rpcTimeAtIpOutIn Muon_rpcTimeAtIpOutInErr Muon_rpcTimeNDof Muon_timeAtIpInOut Muon_timeAtIpInOutErr Muon_timeAtIpOutIn Muon_timeAtIpOutInErr Muon_timeNDof nJetPFCands nJetSVs nPFCands | PFCands_* 26 | JetPFCands_* 15
+  electrons 79: Fall17V2 noIso WPL 8, WP90 6, WP80 4; iso WPL 5; Winter22 noIso WP90 5; score range -1.000..0.999
+  PF muons 533: time nDof>0 470, RPC nDof>0 312, median InOut error 1.11 ns
+  DSA muons 873: unlinked (-1) 356, nDof 0 35, nDof>0 482, RPC nDof>0 358; pt>10 and nSegments>=2: 240, of them nDof>0 240; median InOut error 1.10 ns
+  PFCands per event: mean 28, median 21, max 125; JetPFCands pairs mean 28; nJet mean 2.6
+
+### d23: 300 events; old branches 1937, identical 1937, differ 0 [], missing in new []
+  Events tree: old 3.07 kB/event, new 4.45 kB/event (+1.38)
+  table sizes old -> new [kB/event]: PFCand 0.025 -> 0.026, JetPFCand 0.000 -> 0.002, FatJetPFCand 0.005 -> 0.005, Muon 0.543 -> 0.586, DSAMuon 0.352 -> 0.403, Electron 0.091 -> 0.100
+    added PFCands       0.677 kB/event
+    added JetPFCands    0.554 kB/event
+    added DSAMuon       0.050 kB/event
+    added JetSVs        0.049 kB/event
+    added Muon          0.043 kB/event
+    added Electron      0.009 kB/event
+  added branches: DSAMuon_rpcTimeAtIpInOut DSAMuon_rpcTimeAtIpInOutErr DSAMuon_rpcTimeAtIpOutIn DSAMuon_rpcTimeAtIpOutInErr DSAMuon_rpcTimeNDof DSAMuon_timeAtIpInOut DSAMuon_timeAtIpInOutErr DSAMuon_timeAtIpOutIn DSAMuon_timeAtIpOutInErr DSAMuon_timeNDof Electron_mvaFall17V2Iso Electron_mvaFall17V2Iso_WP80 Electron_mvaFall17V2Iso_WP90 Electron_mvaFall17V2Iso_WPL Electron_mvaFall17V2noIso Electron_mvaFall17V2noIso_WP80 Electron_mvaFall17V2noIso_WP90 Electron_mvaFall17V2noIso_WPL JetSVs_chi2 JetSVs_costhetasvpv JetSVs_d3d JetSVs_d3dsig JetSVs_deltaR JetSVs_dxy JetSVs_dxysig JetSVs_enration JetSVs_jetIdx JetSVs_mass JetSVs_normchi2 JetSVs_ntracks JetSVs_phirel JetSVs_pt JetSVs_ptrel JetSVs_sVIdx Muon_rpcTimeAtIpInOut Muon_rpcTimeAtIpInOutErr Muon_rpcTimeAtIpOutIn Muon_rpcTimeAtIpOutInErr Muon_rpcTimeNDof Muon_timeAtIpInOut Muon_timeAtIpInOutErr Muon_timeAtIpOutIn Muon_timeAtIpOutInErr Muon_timeNDof nJetPFCands nJetSVs nPFCands | PFCands_* 26 | JetPFCands_* 15
+  electrons 61: Fall17V2 noIso WPL 6, WP90 4, WP80 2; iso WPL 2; Winter22 noIso WP90 7; score range -1.000..0.996
+  PF muons 564: time nDof>0 500, RPC nDof>0 323, median InOut error 1.15 ns
+  DSA muons 900: unlinked (-1) 384, nDof 0 31, nDof>0 485, RPC nDof>0 362; pt>10 and nSegments>=2: 248, of them nDof>0 247; median InOut error 1.11 ns
+  PFCands per event: mean 26, median 19, max 118; JetPFCands pairs mean 26; nJet mean 3.3
+
+### d24: 300 events; old branches 2755, identical 2755, differ 0 [], missing in new []
+  Events tree: old 3.74 kB/event, new 5.20 kB/event (+1.47)
+  table sizes old -> new [kB/event]: PFCand 0.041 -> 0.043, JetPFCand 0.000 -> 0.002, FatJetPFCand 0.007 -> 0.007, Muon 0.525 -> 0.568, DSAMuon 0.358 -> 0.409, Electron 0.098 -> 0.107
+    added PFCands       0.734 kB/event
+    added JetPFCands    0.576 kB/event
+    added JetSVs        0.053 kB/event
+    added DSAMuon       0.051 kB/event
+    added Muon          0.042 kB/event
+    added Electron      0.009 kB/event
+  added branches: DSAMuon_rpcTimeAtIpInOut DSAMuon_rpcTimeAtIpInOutErr DSAMuon_rpcTimeAtIpOutIn DSAMuon_rpcTimeAtIpOutInErr DSAMuon_rpcTimeNDof DSAMuon_timeAtIpInOut DSAMuon_timeAtIpInOutErr DSAMuon_timeAtIpOutIn DSAMuon_timeAtIpOutInErr DSAMuon_timeNDof Electron_mvaFall17V2Iso Electron_mvaFall17V2Iso_WP80 Electron_mvaFall17V2Iso_WP90 Electron_mvaFall17V2Iso_WPL Electron_mvaFall17V2noIso Electron_mvaFall17V2noIso_WP80 Electron_mvaFall17V2noIso_WP90 Electron_mvaFall17V2noIso_WPL JetSVs_chi2 JetSVs_costhetasvpv JetSVs_d3d JetSVs_d3dsig JetSVs_deltaR JetSVs_dxy JetSVs_dxysig JetSVs_enration JetSVs_jetIdx JetSVs_mass JetSVs_normchi2 JetSVs_ntracks JetSVs_phirel JetSVs_pt JetSVs_ptrel JetSVs_sVIdx Muon_rpcTimeAtIpInOut Muon_rpcTimeAtIpInOutErr Muon_rpcTimeAtIpOutIn Muon_rpcTimeAtIpOutInErr Muon_rpcTimeNDof Muon_timeAtIpInOut Muon_timeAtIpInOutErr Muon_timeAtIpOutIn Muon_timeAtIpOutInErr Muon_timeNDof nJetPFCands nJetSVs nPFCands | PFCands_* 26 | JetPFCands_* 15
+  electrons 73: Fall17V2 noIso WPL 8, WP90 4, WP80 3; iso WPL 6; Winter22 noIso WP90 5; score range -1.000..1.000
+  PF muons 536: time nDof>0 489, RPC nDof>0 325, median InOut error 1.10 ns
+  DSA muons 923: unlinked (-1) 393, nDof 0 33, nDof>0 497, RPC nDof>0 357; pt>10 and nSegments>=2: 247, of them nDof>0 247; median InOut error 1.10 ns
+  PFCands per event: mean 30, median 23, max 140; JetPFCands pairs mean 30; nJet mean 4.0
+
+### dy24: 300 events; old branches 2110, identical 2110, differ 0 [], missing in new []
+  Events tree: old 3.47 kB/event, new 4.30 kB/event (+0.83)
+  table sizes old -> new [kB/event]: PFCand 0.003 -> 0.005, JetPFCand 0.000 -> 0.002, FatJetPFCand 0.002 -> 0.002, Muon 0.453 -> 0.491, DSAMuon 0.281 -> 0.327, Electron 0.067 -> 0.074
+    added PFCands       0.410 kB/event
+    added JetPFCands    0.314 kB/event
+    added DSAMuon       0.045 kB/event
+    added Muon          0.037 kB/event
+    added JetSVs        0.020 kB/event
+    added Electron      0.007 kB/event
+  added branches: DSAMuon_rpcTimeAtIpInOut DSAMuon_rpcTimeAtIpInOutErr DSAMuon_rpcTimeAtIpOutIn DSAMuon_rpcTimeAtIpOutInErr DSAMuon_rpcTimeNDof DSAMuon_timeAtIpInOut DSAMuon_timeAtIpInOutErr DSAMuon_timeAtIpOutIn DSAMuon_timeAtIpOutInErr DSAMuon_timeNDof Electron_mvaFall17V2Iso Electron_mvaFall17V2Iso_WP80 Electron_mvaFall17V2Iso_WP90 Electron_mvaFall17V2Iso_WPL Electron_mvaFall17V2noIso Electron_mvaFall17V2noIso_WP80 Electron_mvaFall17V2noIso_WP90 Electron_mvaFall17V2noIso_WPL JetSVs_chi2 JetSVs_costhetasvpv JetSVs_d3d JetSVs_d3dsig JetSVs_deltaR JetSVs_dxy JetSVs_dxysig JetSVs_enration JetSVs_jetIdx JetSVs_mass JetSVs_normchi2 JetSVs_ntracks JetSVs_phirel JetSVs_pt JetSVs_ptrel JetSVs_sVIdx Muon_rpcTimeAtIpInOut Muon_rpcTimeAtIpInOutErr Muon_rpcTimeAtIpOutIn Muon_rpcTimeAtIpOutInErr Muon_rpcTimeNDof Muon_timeAtIpInOut Muon_timeAtIpInOutErr Muon_timeAtIpOutIn Muon_timeAtIpOutInErr Muon_timeNDof nJetPFCands nJetSVs nPFCands | PFCands_* 26 | JetPFCands_* 15
+  electrons 27: Fall17V2 noIso WPL 3, WP90 1, WP80 1; iso WPL 2; Winter22 noIso WP90 2; score range -1.000..0.995
+  PF muons 443: time nDof>0 422, RPC nDof>0 315, median InOut error 1.09 ns
+  DSA muons 670: unlinked (-1) 209, nDof 0 18, nDof>0 443, RPC nDof>0 332; pt>10 and nSegments>=2: 354, of them nDof>0 353; median InOut error 1.08 ns
+  PFCands per event: mean 15, median 13, max 74; JetPFCands pairs mean 15; nJet mean 3.3
+
+### s4mu: 200 events; old branches 2523, identical 2523, differ 0 [], missing in new []
+  Events tree: old 5.04 kB/event, new 6.34 kB/event (+1.30)
+  table sizes old -> new [kB/event]: PFCand 0.050 -> 0.052, JetPFCand 0.000 -> 0.002, FatJetPFCand 0.009 -> 0.009, Muon 0.522 -> 0.569, DSAMuon 0.367 -> 0.425, Electron 0.126 -> 0.138
+    added PFCands       0.637 kB/event
+    added JetPFCands    0.502 kB/event
+    added DSAMuon       0.058 kB/event
+    added Muon          0.046 kB/event
+    added JetSVs        0.046 kB/event
+    added Electron      0.012 kB/event
+  added branches: DSAMuon_rpcTimeAtIpInOut DSAMuon_rpcTimeAtIpInOutErr DSAMuon_rpcTimeAtIpOutIn DSAMuon_rpcTimeAtIpOutInErr DSAMuon_rpcTimeNDof DSAMuon_timeAtIpInOut DSAMuon_timeAtIpInOutErr DSAMuon_timeAtIpOutIn DSAMuon_timeAtIpOutInErr DSAMuon_timeNDof Electron_mvaFall17V2Iso Electron_mvaFall17V2Iso_WP80 Electron_mvaFall17V2Iso_WP90 Electron_mvaFall17V2Iso_WPL Electron_mvaFall17V2noIso Electron_mvaFall17V2noIso_WP80 Electron_mvaFall17V2noIso_WP90 Electron_mvaFall17V2noIso_WPL JetSVs_chi2 JetSVs_costhetasvpv JetSVs_d3d JetSVs_d3dsig JetSVs_deltaR JetSVs_dxy JetSVs_dxysig JetSVs_enration JetSVs_jetIdx JetSVs_mass JetSVs_normchi2 JetSVs_ntracks JetSVs_phirel JetSVs_pt JetSVs_ptrel JetSVs_sVIdx Muon_rpcTimeAtIpInOut Muon_rpcTimeAtIpInOutErr Muon_rpcTimeAtIpOutIn Muon_rpcTimeAtIpOutInErr Muon_rpcTimeNDof Muon_timeAtIpInOut Muon_timeAtIpInOutErr Muon_timeAtIpOutIn Muon_timeAtIpOutInErr Muon_timeNDof nJetPFCands nJetSVs nPFCands | PFCands_* 26 | JetPFCands_* 15
+  electrons 47: Fall17V2 noIso WPL 5, WP90 2, WP80 0; iso WPL 5; Winter22 noIso WP90 5; score range -1.000..1.000
+  PF muons 354: time nDof>0 343, RPC nDof>0 300, median InOut error 0.96 ns
+  DSA muons 586: unlinked (-1) 201, nDof 0 11, nDof>0 374, RPC nDof>0 317; pt>10 and nSegments>=2: 292, of them nDof>0 292; median InOut error 0.99 ns
+  PFCands per event: mean 25, median 22, max 93; JetPFCands pairs mean 25; nJet mean 3.5
+
+### s2mu2e: 200 events; old branches 2523, identical 2523, differ 0 [], missing in new []
+  Events tree: old 5.24 kB/event, new 6.46 kB/event (+1.22)
+  table sizes old -> new [kB/event]: PFCand 0.065 -> 0.067, JetPFCand 0.000 -> 0.002, FatJetPFCand 0.011 -> 0.011, Muon 0.401 -> 0.436, DSAMuon 0.285 -> 0.329, Electron 0.134 -> 0.147
+    added PFCands       0.611 kB/event
+    added JetPFCands    0.479 kB/event
+    added DSAMuon       0.044 kB/event
+    added JetSVs        0.041 kB/event
+    added Muon          0.035 kB/event
+    added Electron      0.013 kB/event
+  added branches: DSAMuon_rpcTimeAtIpInOut DSAMuon_rpcTimeAtIpInOutErr DSAMuon_rpcTimeAtIpOutIn DSAMuon_rpcTimeAtIpOutInErr DSAMuon_rpcTimeNDof DSAMuon_timeAtIpInOut DSAMuon_timeAtIpInOutErr DSAMuon_timeAtIpOutIn DSAMuon_timeAtIpOutInErr DSAMuon_timeNDof Electron_mvaFall17V2Iso Electron_mvaFall17V2Iso_WP80 Electron_mvaFall17V2Iso_WP90 Electron_mvaFall17V2Iso_WPL Electron_mvaFall17V2noIso Electron_mvaFall17V2noIso_WP80 Electron_mvaFall17V2noIso_WP90 Electron_mvaFall17V2noIso_WPL JetSVs_chi2 JetSVs_costhetasvpv JetSVs_d3d JetSVs_d3dsig JetSVs_deltaR JetSVs_dxy JetSVs_dxysig JetSVs_enration JetSVs_jetIdx JetSVs_mass JetSVs_normchi2 JetSVs_ntracks JetSVs_phirel JetSVs_pt JetSVs_ptrel JetSVs_sVIdx Muon_rpcTimeAtIpInOut Muon_rpcTimeAtIpInOutErr Muon_rpcTimeAtIpOutIn Muon_rpcTimeAtIpOutInErr Muon_rpcTimeNDof Muon_timeAtIpInOut Muon_timeAtIpInOutErr Muon_timeAtIpOutIn Muon_timeAtIpOutInErr Muon_timeNDof nJetPFCands nJetSVs nPFCands | PFCands_* 26 | JetPFCands_* 15
+  electrons 55: Fall17V2 noIso WPL 15, WP90 7, WP80 3; iso WPL 14; Winter22 noIso WP90 7; score range -1.000..1.000
+  PF muons 212: time nDof>0 207, RPC nDof>0 189, median InOut error 0.95 ns
+  DSA muons 415: unlinked (-1) 187, nDof 0 12, nDof>0 216, RPC nDof>0 195; pt>10 and nSegments>=2: 156, of them nDof>0 154; median InOut error 0.93 ns
+  PFCands per event: mean 24, median 21, max 110; JetPFCands pairs mean 24; nJet mean 4.1

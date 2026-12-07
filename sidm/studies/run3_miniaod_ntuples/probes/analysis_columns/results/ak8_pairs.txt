@@ -1,0 +1,21 @@
+## d22
+events 300: AK8 pair sets equal in 300; pairs old 1194, new 1194
+pairs only in old, all events: 0
+## d23
+events 300: AK8 pair sets equal in 298; pairs old 813, new 822
+pairs only in old, all events: 0
+  first differing event 208: only old 0, only new 6; e.g. [((0, 78.0, -3.264, 2.878, 1), 1), ((0, 24.53, -3.089, 2.704, 1), 1)] []
+## d24
+events 300: AK8 pair sets equal in 298; pairs old 1478, new 1492
+pairs only in old, all events: 0
+  first differing event 259: only old 0, only new 9; e.g. [((0, 55.06, -2.745, -2.687, 130), 1), ((0, 29.36, -2.688, -2.719, 22), 1)] []
+## dy24
+events 300: AK8 pair sets equal in 300; pairs old 0, new 0
+pairs only in old, all events: 0
+## s4mu
+events 200: AK8 pair sets equal in 200; pairs old 1099, new 1099
+pairs only in old, all events: 0
+## s2mu2e
+events 200: AK8 pair sets equal in 191; pairs old 1405, new 1442
+pairs only in old, all events: 0
+  first differing event 28: only old 0, only new 2; e.g. [((0, 154.75, 3.083, 1.484, 1), 1), ((0, 5.4, 2.847, 1.615, 130), 1)] []
