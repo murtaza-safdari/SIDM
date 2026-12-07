@@ -19,6 +19,8 @@
 // The DSA track is linked to its displaced PAT muon by identical kinematics of the standalone track embedded in the
 // PAT muon (pt, eta, phi, charge, chi2, ndof). Where the original reco::Muon is still reachable (AOD), the link
 // through its outer-track reference is written as well (dispMuIdxRef) to check the kinematic link.
+// The production layout also writes the timing of the linked displaced PAT muon (reco::MuonTime of DT and CSC
+// combined, and of RPC), which MiniAOD keeps; the DSA track itself carries no time.
 
 #include <memory>
 #include <set>
@@ -313,6 +315,9 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
   std::vector<int> dsaClass, dispMuIdx, dispMuIdxRef, dispMuNCand, dispMuType;
   std::vector<float> dispMuPt, dispMuTrkPt, dispMuTrkEta, dispMuTrkPhi;
   std::vector<int> nDTStations, nCSCStations;
+  // timing of the linked displaced PAT muon: [0] DT and CSC combined, [1] RPC
+  std::vector<float> tInOut[2], tInOutErr[2], tOutIn[2], tOutInErr[2];
+  std::vector<int> tNDof[2];
 
   for (unsigned int i = 0; i < nDSAMuons; i++) {
     const reco::Track& dsaMuon = dsaMuons[i];
@@ -438,6 +443,14 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
       const pat::Muon& dmu = dispMuons[link];
       dispMuType.push_back(dmu.type());
       dispMuPt.push_back(dmu.pt());
+      const reco::MuonTime times[2] = {dmu.time(), dmu.rpcTime()};
+      for (int t = 0; t < 2; t++) {
+        tInOut[t].push_back(times[t].timeAtIpInOut);
+        tInOutErr[t].push_back(times[t].timeAtIpInOutErr);
+        tOutIn[t].push_back(times[t].timeAtIpOutIn);
+        tOutInErr[t].push_back(times[t].timeAtIpOutInErr);
+        tNDof[t].push_back(times[t].nDof);
+      }
       if (dmu.innerTrack().isNonnull()) {
         dispMuTrkPt.push_back(dmu.innerTrack()->pt());
         dispMuTrkEta.push_back(dmu.innerTrack()->eta());
@@ -478,6 +491,13 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
       dispMuTrkPt.push_back(-1);
       dispMuTrkEta.push_back(-999);
       dispMuTrkPhi.push_back(-999);
+      for (int t = 0; t < 2; t++) {
+        tInOut[t].push_back(-999);
+        tInOutErr[t].push_back(-999);
+        tOutIn[t].push_back(-999);
+        tOutInErr[t].push_back(-999);
+        tNDof[t].push_back(-1);
+      }
       exCols.fill(nullptr, patMuons, minPositionDiffForMatching);
       rb3Cols.fill(nullptr, patMuons, minPositionDiffForMatching);
       rbOuterEta.push_back(-999);
@@ -708,6 +728,25 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
                                    std::vector<uint8_t>(cNPropFailNear.begin(), cNPropFailNear.end()),
                                    "chambers with segment matches of the first five PAT muons within dR < 0.5, in "
                                    "stations with DSA hits, where the propagation of the DSA track failed (never shared)");
+    const std::string tPrefix[2] = {"time", "rpcTime"}, tWhat[2] = {"DT and CSC combined", "RPC"};
+    for (int t = 0; t < 2; t++) {
+      const std::string& p = tPrefix[t];
+      const std::string none = "; -999 if no displaced PAT muon is linked, 0 if " + p + "NDof is 0";
+      dsaMuonTab->addColumn<float>(p + "AtIpInOut",
+                                   tInOut[t],
+                                   "time at the IP for a muon moving outwards, " + tWhat[t] +
+                                       ", of the linked displaced PAT muon (ns)" + none);
+      dsaMuonTab->addColumn<float>(p + "AtIpInOutErr", tInOutErr[t], "its uncertainty (ns)" + none);
+      dsaMuonTab->addColumn<float>(p + "AtIpOutIn",
+                                   tOutIn[t],
+                                   "time at the IP for a muon moving inwards, " + tWhat[t] +
+                                       ", of the linked displaced PAT muon (ns)" + none);
+      dsaMuonTab->addColumn<float>(p + "AtIpOutInErr", tOutInErr[t], "its uncertainty (ns)" + none);
+      dsaMuonTab->addColumn<int>(p + "NDof",
+                                 tNDof[t],
+                                 "number of measurements of the " + tWhat[t] +
+                                     " time; -1 if no displaced PAT muon is linked");
+    }
   }
   if (writeDiagnosticsV2_) {
     dsaMuonTab->addColumn<int>("dtStationMask", dDTStationMask, "bit s-1: DT station s has valid hits (hit pattern)");
