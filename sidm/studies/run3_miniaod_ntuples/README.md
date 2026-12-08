@@ -429,6 +429,12 @@ the configuration tested above, and the new columns are filled in all three year
 ([`probes/analysis_columns/`](probes/analysis_columns/README.md)). The output grows by about 0.5 kB per data event,
 measured on 300-event files; the sizes and production totals above were measured before and do not include it.
 
+On 2026-12-08 `TrigObj` gained the HLT muons of the four paths of the trigger selection (bits 32 to 35 of
+`TrigObj_filterBits`), which standard NANO and EXONanoAOD leave out. On the same six files no branch outside
+`TrigObj` changes, and per event and path the new rows equal the HLT objects that MiniAOD holds, apart from objects
+closer than ΔR = 0.001, which NANO merges into one row (two events of the 4mu signal). `TrigObj` grows by 1 to 2
+bytes per data event ([`probes/trigger_objects/`](probes/trigger_objects/README.md)).
+
 
 ## 5. 2022 and 2023
 
