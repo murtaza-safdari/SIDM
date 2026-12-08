@@ -76,6 +76,11 @@ def add_miniaod_dsa_tables(process, replace=False):
     return process
 
 
+# the paths of the cut "pass triggers" in sidm/definitions/cuts.py
+TRIGGER_PATHS = ("DoubleL2Mu23NoVtx_2Cha", "DoubleL2Mu23NoVtx_2Cha_CosmicSeed", "DoubleL2Mu25NoVtx_2Cha_Eta2p4",
+                 "DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4")
+
+
 def _is_mc(process):
     return hasattr(process, "nanoSequenceMC") and process.schedule.contains(process.nanoSequenceMC)
 
@@ -90,7 +95,12 @@ def add_analysis_columns(process):
       NANO (which holds those of the AK8 jets above 170 GeV with |eta| <= 2.5), and the JetPFCand table of jet to
       candidate index pairs: PhysicsTools/NanoAOD jetConstituents_cff.SaveAK4JetConstituents. PFCand gets the PUPPI
       weights, the vertex association and the impact parameters of each candidate as well. FatJetPFCand then also
-      pairs forward AK8 jets with those of their candidates that are AK4 constituents."""
+      pairs forward AK8 jets with those of their candidates that are AK4 constituents.
+    - in TrigObj, the HLT muons that passed the last filter of one of the four paths of the trigger selection
+      (DoubleL2Mu23NoVtx_2Cha, DoubleL2Mu25NoVtx_2Cha_Eta2p4 and their CosmicSeed versions). They are L2 muons
+      reconstructed without the vertex constraint, which the muon selection of standard NANO (L3 muons) leaves
+      out. Each path gets a bit of TrigObj_filterBits, 32 to 35, above the bits of standard NANO, so the number is
+      the same in every era."""
     from PhysicsTools.NanoAOD.common_cff import Var
     from PhysicsTools.NanoAOD.jetConstituents_cff import SaveAK4JetConstituents
     for iso, src in (("Iso", "mvaIso_Fall17V2"), ("noIso", "mvaNoIso_Fall17V2")):
@@ -115,6 +125,11 @@ def add_analysis_columns(process):
     c.fromPV = Var("fromPV()", "uint8", doc="association to the leading vertex: 0 none, 1 loose, 2 tight, 3 used in its fit")
     c.dz = Var("?hasTrackDetails()?dz():-999", float, doc="dz of the track (cm); -999 without track details", precision=10)
     c.d0 = Var("?hasTrackDetails()?dxy():-999", float, doc="dxy of the track (cm); -999 without track details", precision=10)
+    m = process.triggerObjectTable.selections.Muon
+    passed = [(p, "path('HLT_%s_v*',1,0)" % p) for p in TRIGGER_PATHS]
+    m.sel = "(%s) || (type(83) && (%s))" % (m.sel.value(), " || ".join(s for _, s in passed))
+    for bit, (p, s) in enumerate(passed, start=32):
+        m.qualityBits.append(cms.PSet(selection=cms.string(s), doc=cms.string(p + " (last filter)"), bit=cms.uint32(bit)))
     return process
 
 
