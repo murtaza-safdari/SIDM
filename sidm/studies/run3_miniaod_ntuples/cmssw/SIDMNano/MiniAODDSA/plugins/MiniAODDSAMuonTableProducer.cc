@@ -140,9 +140,6 @@ public:
         extension_(iConfig.getParameter<bool>("extension")),
         dsaMuonTag_(consumes<std::vector<reco::Track>>(iConfig.getParameter<edm::InputTag>("dsaMuons"))),
         muonTag_(consumes<std::vector<pat::Muon>>(iConfig.getParameter<edm::InputTag>("muons"))),
-        displacedMuonTag_(consumes<std::vector<pat::Muon>>(iConfig.getParameter<edm::InputTag>("displacedMuons"))),
-        displacedExtrasTag_(
-            consumes<reco::TrackExtraCollection>(iConfig.getParameter<edm::InputTag>("displacedMuonTrackExtras"))),
         vtxTag_(consumes<reco::VertexCollection>(iConfig.getParameter<edm::InputTag>("primaryVertex"))),
         bsTag_(consumes<reco::BeamSpot>(iConfig.getParameter<edm::InputTag>("beamspot"))),
         transientTrackBuilderToken_(esConsumes(edm::ESInputTag("", "TransientTrackBuilder"))),
@@ -168,6 +165,13 @@ public:
       throw cms::Exception("Configuration") << "layout must be full or production";
     if (windowScalePt_ < 0)
       throw cms::Exception("Configuration") << "windowScalePt must be >= 0";
+    // optional: an empty tag reads nothing (UL MiniAOD has no displaced PAT muons)
+    const auto dispTag = iConfig.getParameter<edm::InputTag>("displacedMuons");
+    const auto extrasTag = iConfig.getParameter<edm::InputTag>("displacedMuonTrackExtras");
+    if (!dispTag.label().empty())
+      displacedMuonTag_ = consumes<std::vector<pat::Muon>>(dispTag);
+    if (!extrasTag.label().empty())
+      displacedExtrasTag_ = consumes<reco::TrackExtraCollection>(extrasTag);
     produces<nanoaod::FlatTable>();
     if (writeAux_)
       produces<nanoaod::FlatTable>("seg");
@@ -181,9 +185,12 @@ public:
     desc.add<bool>("extension", false)->setComment("whether the table extends an existing one");
     desc.add<edm::InputTag>("dsaMuons")->setComment("input displaced standalone muon collection");
     desc.add<edm::InputTag>("muons")->setComment("input muon collection (match indices refer to it)");
-    desc.add<edm::InputTag>("displacedMuons")->setComment("displaced PAT muons");
+    desc.add<edm::InputTag>("displacedMuons")
+        ->setComment("displaced PAT muons; empty: none read (no link: index -1, timing -999, NDof -1; ex_ and rb3_ not "
+                     "available). Definition G does not use them");
     desc.add<edm::InputTag>("displacedMuonTrackExtras")
-        ->setComment("TrackExtras stored with the displaced PAT muons; only extras of this product are used for ex_");
+        ->setComment("TrackExtras stored with the displaced PAT muons; only extras of this product are used for ex_; "
+                     "empty: none read");
     desc.add<edm::InputTag>("primaryVertex")->setComment("input primary vertex collection");
     desc.add<edm::InputTag>("beamspot")->setComment("input beamspot collection");
     desc.add<std::string>("propagator", "SteppingHelixPropagatorAlong")->setComment("propagator for definition G");
@@ -247,8 +254,11 @@ void MiniAODDSAMuonTableProducer::produce(edm::StreamID, edm::Event& iEvent, con
   auto dsaHandle = iEvent.getHandle(dsaMuonTag_);
   const std::vector<reco::Track>& dsaMuons = *dsaHandle;
   const std::vector<pat::Muon>& patMuons = iEvent.get(muonTag_);
-  const std::vector<pat::Muon>& dispMuons = iEvent.get(displacedMuonTag_);
-  const edm::ProductID displacedExtrasID = iEvent.getHandle(displacedExtrasTag_).id();
+  static const std::vector<pat::Muon> noMuons;
+  const std::vector<pat::Muon>& dispMuons =
+      displacedMuonTag_.isUninitialized() ? noMuons : iEvent.get(displacedMuonTag_);
+  const edm::ProductID displacedExtrasID =
+      displacedExtrasTag_.isUninitialized() ? edm::ProductID() : iEvent.getHandle(displacedExtrasTag_).id();
 
   const reco::VertexCollection& primaryVertices = iEvent.get(vtxTag_);
   const auto& pv = primaryVertices.at(0);
