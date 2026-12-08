@@ -2,7 +2,9 @@
 
 Event matching and identity checks of the DSA and PF muon inputs of the cross-cleaning between the 2018 LLPNanoAOD
 data ntuples (made from AOD) and the central UL18 MiniAOD of the same events. 2018 analysis stays on the existing
-LLPNanoAOD ntuples; no cross-cleaning definition is run here.
+LLPNanoAOD ntuples. [`rebuild_check/`](rebuild_check/README.md) runs the rebuild of the MiniAOD route on these events
+and compares its cross-cleaning decision with the one from the hit-based LLPNanoAOD columns: the same for 99.779% of
+the 95,568 selected DSA muons outside the veto region with definition G and 99.842% with G2.
 
 ## Inputs
 
