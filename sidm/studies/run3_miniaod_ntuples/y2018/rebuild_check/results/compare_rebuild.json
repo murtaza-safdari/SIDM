@@ -1,0 +1,929 @@
+{
+ "ref_files": [
+  "ref/output_300.root",
+  "ref/output_420.root",
+  "ref/output_556.root"
+ ],
+ "g0": "run/rebuild_ws0.root",
+ "g20": "run/rebuild_ws20.root",
+ "events": {
+  "ref": 114133,
+  "g0": 114133,
+  "g20": 114133
+ },
+ "dsa_rows": 345722,
+ "muon_rows": 256283,
+ "confounder_kept_all_near_good_beyond_row4": 29,
+ "tables": {
+  "analysis configuration (veto), outside the DSA veto region": {
+   "G": {
+    "n": 95568,
+    "kept_both": 3858,
+    "kept_ref_removed_reb": 24,
+    "removed_ref_kept_reb": 187,
+    "removed_both": 91499,
+    "kept_near_ref": 1200,
+    "kept_near_reb": 1327,
+    "agreement": 0.9977921479993304,
+    "err": 0.00015182691627086163,
+    "cp68": [
+     0.9976296385995346,
+     0.9979438800427036
+    ],
+    "removed_also_removed": 0.99796043016382,
+    "kept_near_ratio": 1.1058333333333332
+   },
+   "G | DT only": {
+    "n": 47597,
+    "kept_both": 2353,
+    "kept_ref_removed_reb": 1,
+    "removed_ref_kept_reb": 82,
+    "removed_both": 45161,
+    "kept_near_ref": 564,
+    "kept_near_reb": 627,
+    "agreement": 0.9982561926171818,
+    "err": 0.00019124076501680052,
+    "cp68": [
+     0.9980432100721731,
+     0.9984470857717718
+    ],
+    "removed_also_removed": 0.9981875649271711,
+    "kept_near_ratio": 1.1117021276595744
+   },
+   "G | CSC only": {
+    "n": 37046,
+    "kept_both": 1175,
+    "kept_ref_removed_reb": 16,
+    "removed_ref_kept_reb": 74,
+    "removed_both": 35781,
+    "kept_near_ref": 520,
+    "kept_near_reb": 563,
+    "agreement": 0.9975705879177239,
+    "err": 0.00025577126436580866,
+    "cp68": [
+     0.997286942285098,
+     0.9978259503455305
+    ],
+    "removed_also_removed": 0.9979361316413331,
+    "kept_near_ratio": 1.0826923076923076
+   },
+   "G | DT and CSC": {
+    "n": 10925,
+    "kept_both": 330,
+    "kept_ref_removed_reb": 7,
+    "removed_ref_kept_reb": 31,
+    "removed_both": 10557,
+    "kept_near_ref": 116,
+    "kept_near_reb": 137,
+    "agreement": 0.9965217391304347,
+    "err": 0.0005632662649291067,
+    "cp68": [
+     0.9958623628599532,
+     0.9970828176042242
+    ],
+    "removed_also_removed": 0.997072157159048,
+    "kept_near_ratio": 1.1810344827586208
+   },
+   "G | events with > 5 Muon rows": {
+    "n": 610,
+    "kept_both": 131,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 479,
+    "kept_near_ref": 58,
+    "kept_near_reb": 58,
+    "agreement": 1.0,
+    "err": 0.0,
+    "cp68": [
+     0.9969864273943612,
+     1.0
+    ],
+    "removed_also_removed": 1.0,
+    "kept_near_ratio": 1.0
+   },
+   "G | the kept-beyond-row-4 muons": {
+    "n": 29,
+    "kept_both": 29,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 0,
+    "kept_near_ref": 29,
+    "kept_near_reb": 29,
+    "agreement": 1.0,
+    "err": 0.0,
+    "cp68": [
+     0.9384885278706707,
+     1.0
+    ],
+    "removed_also_removed": null,
+    "kept_near_ratio": 1.0
+   },
+   "G | without those two": {
+    "n": 94958,
+    "kept_both": 3727,
+    "kept_ref_removed_reb": 24,
+    "removed_ref_kept_reb": 187,
+    "removed_both": 91020,
+    "kept_near_ref": 1142,
+    "kept_near_reb": 1269,
+    "agreement": 0.9977779649950504,
+    "err": 0.00015280115008619165,
+    "cp68": [
+     0.9976144129002896,
+     0.9979306708077568
+    ],
+    "removed_also_removed": 0.9979497187715856,
+    "kept_near_ratio": 1.1112084063047285
+   },
+   "G2": {
+    "n": 95568,
+    "kept_both": 3853,
+    "kept_ref_removed_reb": 29,
+    "removed_ref_kept_reb": 122,
+    "removed_both": 91564,
+    "kept_near_ref": 1200,
+    "kept_near_reb": 1263,
+    "agreement": 0.9984199732127909,
+    "err": 0.0001284791357215757,
+    "cp68": [
+     0.9982807614777534,
+     0.9985483284820378
+    ],
+    "removed_also_removed": 0.9986693715507274,
+    "kept_near_ratio": 1.0525
+   },
+   "G2 | DT only": {
+    "n": 47597,
+    "kept_both": 2352,
+    "kept_ref_removed_reb": 2,
+    "removed_ref_kept_reb": 54,
+    "removed_both": 45189,
+    "kept_near_ref": 564,
+    "kept_near_reb": 601,
+    "agreement": 0.9988234552597853,
+    "err": 0.00015712988740073936,
+    "cp68": [
+     0.9986444045742556,
+     0.9989801406000736
+    ],
+    "removed_also_removed": 0.9988064451959419,
+    "kept_near_ratio": 1.0656028368794326
+   },
+   "G2 | CSC only": {
+    "n": 37046,
+    "kept_both": 1172,
+    "kept_ref_removed_reb": 19,
+    "removed_ref_kept_reb": 48,
+    "removed_both": 35807,
+    "kept_near_ref": 520,
+    "kept_near_reb": 535,
+    "agreement": 0.9981914376720834,
+    "err": 0.00022075116238808991,
+    "cp68": [
+     0.9979426442916192,
+     0.9984116866259849
+    ],
+    "removed_also_removed": 0.998661274578162,
+    "kept_near_ratio": 1.0288461538461537
+   },
+   "G2 | DT and CSC": {
+    "n": 10925,
+    "kept_both": 329,
+    "kept_ref_removed_reb": 8,
+    "removed_ref_kept_reb": 20,
+    "removed_both": 10568,
+    "kept_near_ref": 116,
+    "kept_near_reb": 127,
+    "agreement": 0.9974370709382151,
+    "err": 0.00048372699303461675,
+    "cp68": [
+     0.9968563311763385,
+     0.9979181120165442
+    ],
+    "removed_also_removed": 0.9981110691348697,
+    "kept_near_ratio": 1.0948275862068966
+   },
+   "G2 | events with > 5 Muon rows": {
+    "n": 610,
+    "kept_both": 131,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 479,
+    "kept_near_ref": 58,
+    "kept_near_reb": 58,
+    "agreement": 1.0,
+    "err": 0.0,
+    "cp68": [
+     0.9969864273943612,
+     1.0
+    ],
+    "removed_also_removed": 1.0,
+    "kept_near_ratio": 1.0
+   },
+   "G2 | the kept-beyond-row-4 muons": {
+    "n": 29,
+    "kept_both": 29,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 0,
+    "kept_near_ref": 29,
+    "kept_near_reb": 29,
+    "agreement": 1.0,
+    "err": 0.0,
+    "cp68": [
+     0.9384885278706707,
+     1.0
+    ],
+    "removed_also_removed": null,
+    "kept_near_ratio": 1.0
+   },
+   "G2 | without those two": {
+    "n": 94958,
+    "kept_both": 3722,
+    "kept_ref_removed_reb": 29,
+    "removed_ref_kept_reb": 122,
+    "removed_both": 91085,
+    "kept_near_ref": 1142,
+    "kept_near_reb": 1205,
+    "agreement": 0.9984098232902968,
+    "err": 0.00012930381464423547,
+    "cp68": [
+     0.9982697180489262,
+     0.9985390025459185
+    ],
+    "removed_also_removed": 0.9986623833696975,
+    "kept_near_ratio": 1.0551663747810858
+   },
+   "G_pfref": {
+    "n": 95568,
+    "kept_both": 3858,
+    "kept_ref_removed_reb": 24,
+    "removed_ref_kept_reb": 130,
+    "removed_both": 91556,
+    "kept_near_ref": 1200,
+    "kept_near_reb": 1279,
+    "agreement": 0.9983885819521179,
+    "err": 0.00012974710184084526,
+    "cp68": [
+     0.9982481053481195,
+     0.9985182069378802
+    ],
+    "removed_also_removed": 0.9985821172261851,
+    "kept_near_ratio": 1.0658333333333334
+   },
+   "ctl_half": {
+    "n": 95568,
+    "kept_both": 3863,
+    "kept_ref_removed_reb": 19,
+    "removed_ref_kept_reb": 704,
+    "removed_both": 90982,
+    "kept_near_ref": 1200,
+    "kept_near_reb": 1835,
+    "agreement": 0.9924347061778,
+    "err": 0.00028029001252699186,
+    "cp68": [
+     0.9921438990559198,
+     0.9927150150882094
+    ],
+    "removed_also_removed": 0.9923216194402635,
+    "kept_near_ratio": 1.5291666666666666
+   },
+   "ctl_shift": {
+    "n": 95568,
+    "kept_both": 3878,
+    "kept_ref_removed_reb": 4,
+    "removed_ref_kept_reb": 63207,
+    "removed_both": 28479,
+    "kept_near_ref": 1200,
+    "kept_near_reb": 64242,
+    "agreement": 0.3385756738657291,
+    "err": 0.0015307762263716133,
+    "cp68": [
+     0.3370413348828874,
+     0.34011340268026613
+    ],
+    "removed_also_removed": 0.31061448858059026,
+    "kept_near_ratio": 53.535
+   }
+  },
+  "analysis configuration (veto), inside the DSA veto region": {
+   "G": {
+    "n": 2419,
+    "kept_both": 2168,
+    "kept_ref_removed_reb": 1,
+    "removed_ref_kept_reb": 1,
+    "removed_both": 249,
+    "kept_near_ref": 79,
+    "kept_near_reb": 79,
+    "agreement": 0.9991732120711038,
+    "err": 0.0005843856197318211,
+    "cp68": [
+     0.9980837611343026,
+     0.9997072289745771
+    ],
+    "removed_also_removed": 0.996,
+    "kept_near_ratio": 1.0
+   },
+   "G | DT only": {
+    "n": 1800,
+    "kept_both": 1625,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 1,
+    "removed_both": 174,
+    "kept_near_ref": 57,
+    "kept_near_reb": 58,
+    "agreement": 0.9994444444444445,
+    "err": 0.0005554012131284629,
+    "cp68": [
+     0.9981680762572263,
+     0.9999040337526329
+    ],
+    "removed_also_removed": 0.9942857142857143,
+    "kept_near_ratio": 1.0175438596491229
+   },
+   "G | CSC only": {
+    "n": 277,
+    "kept_both": 238,
+    "kept_ref_removed_reb": 1,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 38,
+    "kept_near_ref": 15,
+    "kept_near_reb": 14,
+    "agreement": 0.9963898916967509,
+    "err": 0.0036035859703640915,
+    "cp68": [
+     0.9881375351388857,
+     0.9993765571131701
+    ],
+    "removed_also_removed": 1.0,
+    "kept_near_ratio": 0.9333333333333333
+   },
+   "G | DT and CSC": {
+    "n": 342,
+    "kept_both": 305,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 37,
+    "kept_near_ref": 7,
+    "kept_near_reb": 7,
+    "agreement": 1.0,
+    "err": 0.0,
+    "cp68": [
+     0.994631262406504,
+     1.0
+    ],
+    "removed_also_removed": 1.0,
+    "kept_near_ratio": 1.0
+   },
+   "G | events with > 5 Muon rows": {
+    "n": 22,
+    "kept_both": 21,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 1,
+    "kept_near_ref": 0,
+    "kept_near_reb": 0,
+    "agreement": 1.0,
+    "err": 0.0,
+    "cp68": [
+     0.919721559637017,
+     1.0
+    ],
+    "removed_also_removed": 1.0,
+    "kept_near_ratio": null
+   },
+   "G | the kept-beyond-row-4 muons": {
+    "n": 0,
+    "kept_both": 0,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 0,
+    "kept_near_ref": 0,
+    "kept_near_reb": 0,
+    "agreement": null,
+    "err": null,
+    "cp68": [
+     null,
+     null
+    ],
+    "removed_also_removed": null,
+    "kept_near_ratio": null
+   },
+   "G | without those two": {
+    "n": 2397,
+    "kept_both": 2147,
+    "kept_ref_removed_reb": 1,
+    "removed_ref_kept_reb": 1,
+    "removed_both": 248,
+    "kept_near_ref": 79,
+    "kept_near_reb": 79,
+    "agreement": 0.999165623696287,
+    "err": 0.0005897469529037254,
+    "cp68": [
+     0.9980661833057651,
+     0.9997045417176219
+    ],
+    "removed_also_removed": 0.9959839357429718,
+    "kept_near_ratio": 1.0
+   },
+   "G2": {
+    "n": 2419,
+    "kept_both": 2168,
+    "kept_ref_removed_reb": 1,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 250,
+    "kept_near_ref": 79,
+    "kept_near_reb": 78,
+    "agreement": 0.9995866060355518,
+    "err": 0.00041330850833055076,
+    "cp68": [
+     0.9986366259771462,
+     0.9999285897617549
+    ],
+    "removed_also_removed": 1.0,
+    "kept_near_ratio": 0.9873417721518988
+   },
+   "G2 | DT only": {
+    "n": 1800,
+    "kept_both": 1625,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 175,
+    "kept_near_ref": 57,
+    "kept_near_reb": 57,
+    "agreement": 1.0,
+    "err": 0.0,
+    "cp68": [
+     0.9989777146894908,
+     1.0
+    ],
+    "removed_also_removed": 1.0,
+    "kept_near_ratio": 1.0
+   },
+   "G2 | CSC only": {
+    "n": 277,
+    "kept_both": 238,
+    "kept_ref_removed_reb": 1,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 38,
+    "kept_near_ref": 15,
+    "kept_near_reb": 14,
+    "agreement": 0.9963898916967509,
+    "err": 0.0036035859703640915,
+    "cp68": [
+     0.9881375351388857,
+     0.9993765571131701
+    ],
+    "removed_also_removed": 1.0,
+    "kept_near_ratio": 0.9333333333333333
+   },
+   "G2 | DT and CSC": {
+    "n": 342,
+    "kept_both": 305,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 37,
+    "kept_near_ref": 7,
+    "kept_near_reb": 7,
+    "agreement": 1.0,
+    "err": 0.0,
+    "cp68": [
+     0.994631262406504,
+     1.0
+    ],
+    "removed_also_removed": 1.0,
+    "kept_near_ratio": 1.0
+   },
+   "G2 | events with > 5 Muon rows": {
+    "n": 22,
+    "kept_both": 21,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 1,
+    "kept_near_ref": 0,
+    "kept_near_reb": 0,
+    "agreement": 1.0,
+    "err": 0.0,
+    "cp68": [
+     0.919721559637017,
+     1.0
+    ],
+    "removed_also_removed": 1.0,
+    "kept_near_ratio": null
+   },
+   "G2 | the kept-beyond-row-4 muons": {
+    "n": 0,
+    "kept_both": 0,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 0,
+    "kept_near_ref": 0,
+    "kept_near_reb": 0,
+    "agreement": null,
+    "err": null,
+    "cp68": [
+     null,
+     null
+    ],
+    "removed_also_removed": null,
+    "kept_near_ratio": null
+   },
+   "G2 | without those two": {
+    "n": 2397,
+    "kept_both": 2147,
+    "kept_ref_removed_reb": 1,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 249,
+    "kept_near_ref": 79,
+    "kept_near_reb": 78,
+    "agreement": 0.9995828118481435,
+    "err": 0.0004171011198013565,
+    "cp68": [
+     0.9986241187426147,
+     0.9999279343722548
+    ],
+    "removed_also_removed": 1.0,
+    "kept_near_ratio": 0.9873417721518988
+   },
+   "G_pfref": {
+    "n": 2419,
+    "kept_both": 2169,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 1,
+    "removed_both": 249,
+    "kept_near_ref": 79,
+    "kept_near_reb": 80,
+    "agreement": 0.9995866060355518,
+    "err": 0.00041330850833055076,
+    "cp68": [
+     0.9986366259771462,
+     0.9999285897617549
+    ],
+    "removed_also_removed": 0.996,
+    "kept_near_ratio": 1.0126582278481013
+   },
+   "ctl_half": {
+    "n": 2419,
+    "kept_both": 2168,
+    "kept_ref_removed_reb": 1,
+    "removed_ref_kept_reb": 3,
+    "removed_both": 247,
+    "kept_near_ref": 79,
+    "kept_near_reb": 80,
+    "agreement": 0.9983464241422075,
+    "err": 0.0008261040677958509,
+    "cp68": [
+     0.9970408710812146,
+     0.9991376489116173
+    ],
+    "removed_also_removed": 0.988,
+    "kept_near_ratio": 1.0126582278481013
+   },
+   "ctl_shift": {
+    "n": 2419,
+    "kept_both": 2169,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 161,
+    "removed_both": 89,
+    "kept_near_ref": 79,
+    "kept_near_reb": 236,
+    "agreement": 0.9334435717238528,
+    "err": 0.005067819103275682,
+    "cp68": [
+     0.9279815144107677,
+     0.9385327116057178
+    ],
+    "removed_also_removed": 0.356,
+    "kept_near_ratio": 2.9873417721518987
+   }
+  },
+  "no eta-phi veto, all selected": {
+   "G": {
+    "n": 97987,
+    "kept_both": 3753,
+    "kept_ref_removed_reb": 25,
+    "removed_ref_kept_reb": 194,
+    "removed_both": 94015,
+    "kept_near_ref": 1231,
+    "kept_near_reb": 1364,
+    "agreement": 0.9977650096441365,
+    "err": 0.0001508577864199307,
+    "cp68": [
+     0.9976037376169418,
+     0.9979157774141658
+    ],
+    "removed_also_removed": 0.9979407487607341,
+    "kept_near_ratio": 1.10804224207961
+   },
+   "G | DT only": {
+    "n": 49397,
+    "kept_both": 2275,
+    "kept_ref_removed_reb": 1,
+    "removed_ref_kept_reb": 86,
+    "removed_both": 47035,
+    "kept_near_ref": 584,
+    "kept_near_reb": 651,
+    "agreement": 0.9982387594388323,
+    "err": 0.0001886584520130217,
+    "cp68": [
+     0.9980291688746192,
+     0.9984270921246585
+    ],
+    "removed_also_removed": 0.9981749113983149,
+    "kept_near_ratio": 1.1147260273972603
+   },
+   "G | CSC only": {
+    "n": 37323,
+    "kept_both": 1169,
+    "kept_ref_removed_reb": 16,
+    "removed_ref_kept_reb": 76,
+    "removed_both": 36062,
+    "kept_near_ref": 529,
+    "kept_near_reb": 574,
+    "agreement": 0.9975350320177906,
+    "err": 0.00025667374491684643,
+    "cp68": [
+     0.9972507019847077,
+     0.9977913061617517
+    ],
+    "removed_also_removed": 0.9978969505783386,
+    "kept_near_ratio": 1.0850661625708884
+   },
+   "G | DT and CSC": {
+    "n": 11267,
+    "kept_both": 309,
+    "kept_ref_removed_reb": 8,
+    "removed_ref_kept_reb": 32,
+    "removed_both": 10918,
+    "kept_near_ref": 118,
+    "kept_near_reb": 139,
+    "agreement": 0.9964498091772432,
+    "err": 0.0005603371482435152,
+    "cp68": [
+     0.9957964059809981,
+     0.997008093530624
+    ],
+    "removed_also_removed": 0.9970776255707763,
+    "kept_near_ratio": 1.1779661016949152
+   },
+   "G | events with > 5 Muon rows": {
+    "n": 632,
+    "kept_both": 131,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 501,
+    "kept_near_ref": 59,
+    "kept_near_reb": 59,
+    "agreement": 1.0,
+    "err": 0.0,
+    "cp68": [
+     0.997091177515531,
+     1.0
+    ],
+    "removed_also_removed": 1.0,
+    "kept_near_ratio": 1.0
+   },
+   "G | the kept-beyond-row-4 muons": {
+    "n": 29,
+    "kept_both": 29,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 0,
+    "kept_near_ref": 29,
+    "kept_near_reb": 29,
+    "agreement": 1.0,
+    "err": 0.0,
+    "cp68": [
+     0.9384885278706707,
+     1.0
+    ],
+    "removed_also_removed": null,
+    "kept_near_ratio": 1.0
+   },
+   "G | without those two": {
+    "n": 97355,
+    "kept_both": 3622,
+    "kept_ref_removed_reb": 25,
+    "removed_ref_kept_reb": 194,
+    "removed_both": 93514,
+    "kept_near_ref": 1172,
+    "kept_near_reb": 1305,
+    "agreement": 0.9977505007446973,
+    "err": 0.00015183600679282588,
+    "cp68": [
+     0.9975881830523218,
+     0.9979022462954725
+    ],
+    "removed_also_removed": 0.9979297391898238,
+    "kept_near_ratio": 1.113481228668942
+   },
+   "G2": {
+    "n": 97987,
+    "kept_both": 3748,
+    "kept_ref_removed_reb": 30,
+    "removed_ref_kept_reb": 125,
+    "removed_both": 94084,
+    "kept_near_ref": 1231,
+    "kept_near_reb": 1296,
+    "agreement": 0.9984181575106902,
+    "err": 0.0001269561146964666,
+    "cp68": [
+     0.9982807373126767,
+     0.9985449946895956
+    ],
+    "removed_also_removed": 0.9986731628612977,
+    "kept_near_ratio": 1.0528025995125914
+   },
+   "G2 | DT only": {
+    "n": 49397,
+    "kept_both": 2274,
+    "kept_ref_removed_reb": 2,
+    "removed_ref_kept_reb": 56,
+    "removed_both": 47065,
+    "kept_near_ref": 584,
+    "kept_near_reb": 623,
+    "agreement": 0.9988258396258882,
+    "err": 0.00015408427076857046,
+    "cp68": [
+     0.9986506488074555,
+     0.9989795035318709
+    ],
+    "removed_also_removed": 0.9988115702128563,
+    "kept_near_ratio": 1.0667808219178083
+   },
+   "G2 | CSC only": {
+    "n": 37323,
+    "kept_both": 1166,
+    "kept_ref_removed_reb": 19,
+    "removed_ref_kept_reb": 48,
+    "removed_both": 36090,
+    "kept_near_ref": 529,
+    "kept_near_reb": 544,
+    "agreement": 0.9982048602738258,
+    "err": 0.00021911428732291507,
+    "cp68": [
+     0.9979579114736966,
+     0.9984234757393363
+    ],
+    "removed_also_removed": 0.9986717582600033,
+    "kept_near_ratio": 1.0283553875236295
+   },
+   "G2 | DT and CSC": {
+    "n": 11267,
+    "kept_both": 308,
+    "kept_ref_removed_reb": 9,
+    "removed_ref_kept_reb": 21,
+    "removed_both": 10929,
+    "kept_near_ref": 118,
+    "kept_near_reb": 129,
+    "agreement": 0.9973373568829325,
+    "err": 0.0004854822726657999,
+    "cp68": [
+     0.9967580034137677,
+     0.9978203405658954
+    ],
+    "removed_also_removed": 0.9980821917808219,
+    "kept_near_ratio": 1.0932203389830508
+   },
+   "G2 | events with > 5 Muon rows": {
+    "n": 632,
+    "kept_both": 131,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 501,
+    "kept_near_ref": 59,
+    "kept_near_reb": 59,
+    "agreement": 1.0,
+    "err": 0.0,
+    "cp68": [
+     0.997091177515531,
+     1.0
+    ],
+    "removed_also_removed": 1.0,
+    "kept_near_ratio": 1.0
+   },
+   "G2 | the kept-beyond-row-4 muons": {
+    "n": 29,
+    "kept_both": 29,
+    "kept_ref_removed_reb": 0,
+    "removed_ref_kept_reb": 0,
+    "removed_both": 0,
+    "kept_near_ref": 29,
+    "kept_near_reb": 29,
+    "agreement": 1.0,
+    "err": 0.0,
+    "cp68": [
+     0.9384885278706707,
+     1.0
+    ],
+    "removed_also_removed": null,
+    "kept_near_ratio": 1.0
+   },
+   "G2 | without those two": {
+    "n": 97355,
+    "kept_both": 3617,
+    "kept_ref_removed_reb": 30,
+    "removed_ref_kept_reb": 125,
+    "removed_both": 93583,
+    "kept_near_ref": 1172,
+    "kept_near_reb": 1237,
+    "agreement": 0.9984078886549227,
+    "err": 0.00012777961929914583,
+    "cp68": [
+     0.9982695771385163,
+     0.99853554866818
+    ],
+    "removed_also_removed": 0.9986660690656081,
+    "kept_near_ratio": 1.0554607508532423
+   },
+   "G_pfref": {
+    "n": 97987,
+    "kept_both": 3753,
+    "kept_ref_removed_reb": 25,
+    "removed_ref_kept_reb": 134,
+    "removed_both": 94075,
+    "kept_near_ref": 1231,
+    "kept_near_reb": 1313,
+    "agreement": 0.9983773357690305,
+    "err": 0.0001285811949612536,
+    "cp68": [
+     0.9982382943534281,
+     0.9985058002158242
+    ],
+    "removed_also_removed": 0.9985776305873112,
+    "kept_near_ratio": 1.066612510154346
+   },
+   "ctl_half": {
+    "n": 97987,
+    "kept_both": 3759,
+    "kept_ref_removed_reb": 19,
+    "removed_ref_kept_reb": 725,
+    "removed_both": 93484,
+    "kept_near_ref": 1231,
+    "kept_near_reb": 1886,
+    "agreement": 0.9924071560513129,
+    "err": 0.0002773083520685884,
+    "cp68": [
+     0.9921195921833474,
+     0.9926844841166494
+    ],
+    "removed_also_removed": 0.992304344595527,
+    "kept_near_ratio": 1.5320877335499594
+   },
+   "ctl_shift": {
+    "n": 97987,
+    "kept_both": 3774,
+    "kept_ref_removed_reb": 4,
+    "removed_ref_kept_reb": 64878,
+    "removed_both": 29331,
+    "kept_near_ref": 1231,
+    "kept_near_reb": 65935,
+    "agreement": 0.33785093941032995,
+    "err": 0.0015109713107792936,
+    "cp68": [
+     0.3363365001601983,
+     0.33936869951678195
+    ],
+    "removed_also_removed": 0.3113396809222049,
+    "kept_near_ratio": 53.562144597887894
+   }
+  }
+ },
+ "columns": {
+  "G": {
+   "nSegments": 97984,
+   "nDTSegments": 97987,
+   "nCSCSegments": 97984,
+   "muonMatch1": 94119,
+   "muonMatch2": 97711,
+   "muonMatch3": 97956,
+   "muonMatch4": 97986,
+   "muonMatch5": 97987,
+   "muonMatch1idx": 97956,
+   "muonMatch2idx": 97925,
+   "muonMatch3idx": 97947,
+   "muonMatch4idx": 97976,
+   "muonMatch5idx": 97985,
+   "all ten match columns": 94033,
+   "shared count per PF index (first five)": 94033
+  },
+  "G2": {
+   "nSegments": 97984,
+   "nDTSegments": 97987,
+   "nCSCSegments": 97984,
+   "muonMatch1": 94939,
+   "muonMatch2": 97733,
+   "muonMatch3": 97951,
+   "muonMatch4": 97986,
+   "muonMatch5": 97987,
+   "muonMatch1idx": 97953,
+   "muonMatch2idx": 97917,
+   "muonMatch3idx": 97942,
+   "muonMatch4idx": 97975,
+   "muonMatch5idx": 97984,
+   "all ten match columns": 94818,
+   "shared count per PF index (first five)": 94818
+  }
+ },
+ "fails": []
+}
