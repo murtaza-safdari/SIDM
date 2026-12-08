@@ -1,0 +1,114 @@
+PASS g_vs_ref.py is the frozen file 8a62d2ce7faa7daa
+events: ref 114133, rebuild ws0 114133, ws20 114133
+PASS no duplicated event key
+PASS same event set on the three sides
+PASS ws0: same DSA and Muon multiplicity in every event
+PASS ws0: DSA pt, eta, phi identical row by row 345722/345722
+PASS ws0: Muon pt and charge identical row by row 256283/256283
+PASS ws20: same DSA and Muon multiplicity in every event
+PASS ws20: DSA pt, eta, phi identical row by row 345722/345722
+PASS ws20: Muon pt and charge identical row by row 256283/256283
+PASS offline rebuild from DSAMuonSeg gives the stored G (ws0) match columns 0 values differ
+PASS offline rebuild from DSAMuonSeg gives the stored G2 (ws20) match columns 0 values differ
+PASS selection identical on both sides
+selected DSA muons kept (analysis configuration) whose good PF muons within dR < 0.4 are all at row >= 5: 29 (y2018 README: 29)
+
+K->R: kept by the stored columns, removed by the rebuilt ones; R->K the other way. KN: kept and near a good PF muon (dR < 0.4).
+
+== analysis configuration (veto), outside the DSA veto region ==
+                                      n  agreement +- binomial [CP 68%]             K->R   R->K   KNref  KNreb  ratio
+G                                 95568  0.99779 +- 0.00015 [0.99763, 0.99794]      24    187    1200   1327  1.106
+  G | DT only                     47597  0.99826 +- 0.00019 [0.99804, 0.99845]       1     82     564    627  1.112
+  G | CSC only                    37046  0.99757 +- 0.00026 [0.99729, 0.99783]      16     74     520    563  1.083
+  G | DT and CSC                  10925  0.99652 +- 0.00056 [0.99586, 0.99708]       7     31     116    137  1.181
+  G | events with > 5 Muon row      610  1.00000 +- 0.00000 [0.99699, 1.00000]       0      0      58     58  1.000
+  G | the kept-beyond-row-4 mu       29  1.00000 +- 0.00000 [0.93849, 1.00000]       0      0      29     29  1.000
+  G | without those two           94958  0.99778 +- 0.00015 [0.99761, 0.99793]      24    187    1142   1269  1.111
+G2                                95568  0.99842 +- 0.00013 [0.99828, 0.99855]      29    122    1200   1263  1.052
+  G2 | DT only                    47597  0.99882 +- 0.00016 [0.99864, 0.99898]       2     54     564    601  1.066
+  G2 | CSC only                   37046  0.99819 +- 0.00022 [0.99794, 0.99841]      19     48     520    535  1.029
+  G2 | DT and CSC                 10925  0.99744 +- 0.00048 [0.99686, 0.99792]       8     20     116    127  1.095
+  G2 | events with > 5 Muon ro      610  1.00000 +- 0.00000 [0.99699, 1.00000]       0      0      58     58  1.000
+  G2 | the kept-beyond-row-4 m       29  1.00000 +- 0.00000 [0.93849, 1.00000]       0      0      29     29  1.000
+  G2 | without those two          94958  0.99841 +- 0.00013 [0.99827, 0.99854]      29    122    1142   1205  1.055
+G_pfref                           95568  0.99839 +- 0.00013 [0.99825, 0.99852]      24    130    1200   1279  1.066
+ctl_half                          95568  0.99243 +- 0.00028 [0.99214, 0.99272]      19    704    1200   1835  1.529
+ctl_shift                         95568  0.33858 +- 0.00153 [0.33704, 0.34011]       4  63207    1200  64242  53.535
+
+== analysis configuration (veto), inside the DSA veto region ==
+                                      n  agreement +- binomial [CP 68%]             K->R   R->K   KNref  KNreb  ratio
+G                                  2419  0.99917 +- 0.00058 [0.99808, 0.99971]       1      1      79     79  1.000
+  G | DT only                      1800  0.99944 +- 0.00056 [0.99817, 0.99990]       0      1      57     58  1.018
+  G | CSC only                      277  0.99639 +- 0.00360 [0.98814, 0.99938]       1      0      15     14  0.933
+  G | DT and CSC                    342  1.00000 +- 0.00000 [0.99463, 1.00000]       0      0       7      7  1.000
+  G | events with > 5 Muon row       22  1.00000 +- 0.00000 [0.91972, 1.00000]       0      0       0      0  -
+  G | the kept-beyond-row-4 mu        0  (empty)
+  G | without those two            2397  0.99917 +- 0.00059 [0.99807, 0.99970]       1      1      79     79  1.000
+G2                                 2419  0.99959 +- 0.00041 [0.99864, 0.99993]       1      0      79     78  0.987
+  G2 | DT only                     1800  1.00000 +- 0.00000 [0.99898, 1.00000]       0      0      57     57  1.000
+  G2 | CSC only                     277  0.99639 +- 0.00360 [0.98814, 0.99938]       1      0      15     14  0.933
+  G2 | DT and CSC                   342  1.00000 +- 0.00000 [0.99463, 1.00000]       0      0       7      7  1.000
+  G2 | events with > 5 Muon ro       22  1.00000 +- 0.00000 [0.91972, 1.00000]       0      0       0      0  -
+  G2 | the kept-beyond-row-4 m        0  (empty)
+  G2 | without those two           2397  0.99958 +- 0.00042 [0.99862, 0.99993]       1      0      79     78  0.987
+G_pfref                            2419  0.99959 +- 0.00041 [0.99864, 0.99993]       0      1      79     80  1.013
+ctl_half                           2419  0.99835 +- 0.00083 [0.99704, 0.99914]       1      3      79     80  1.013
+ctl_shift                          2419  0.93344 +- 0.00507 [0.92798, 0.93853]       0    161      79    236  2.987
+
+== no eta-phi veto, all selected ==
+                                      n  agreement +- binomial [CP 68%]             K->R   R->K   KNref  KNreb  ratio
+G                                 97987  0.99777 +- 0.00015 [0.99760, 0.99792]      25    194    1231   1364  1.108
+  G | DT only                     49397  0.99824 +- 0.00019 [0.99803, 0.99843]       1     86     584    651  1.115
+  G | CSC only                    37323  0.99754 +- 0.00026 [0.99725, 0.99779]      16     76     529    574  1.085
+  G | DT and CSC                  11267  0.99645 +- 0.00056 [0.99580, 0.99701]       8     32     118    139  1.178
+  G | events with > 5 Muon row      632  1.00000 +- 0.00000 [0.99709, 1.00000]       0      0      59     59  1.000
+  G | the kept-beyond-row-4 mu       29  1.00000 +- 0.00000 [0.93849, 1.00000]       0      0      29     29  1.000
+  G | without those two           97355  0.99775 +- 0.00015 [0.99759, 0.99790]      25    194    1172   1305  1.113
+G2                                97987  0.99842 +- 0.00013 [0.99828, 0.99854]      30    125    1231   1296  1.053
+  G2 | DT only                    49397  0.99883 +- 0.00015 [0.99865, 0.99898]       2     56     584    623  1.067
+  G2 | CSC only                   37323  0.99820 +- 0.00022 [0.99796, 0.99842]      19     48     529    544  1.028
+  G2 | DT and CSC                 11267  0.99734 +- 0.00049 [0.99676, 0.99782]       9     21     118    129  1.093
+  G2 | events with > 5 Muon ro      632  1.00000 +- 0.00000 [0.99709, 1.00000]       0      0      59     59  1.000
+  G2 | the kept-beyond-row-4 m       29  1.00000 +- 0.00000 [0.93849, 1.00000]       0      0      29     29  1.000
+  G2 | without those two          97355  0.99841 +- 0.00013 [0.99827, 0.99854]      30    125    1172   1237  1.055
+G_pfref                           97987  0.99838 +- 0.00013 [0.99824, 0.99851]      25    134    1231   1313  1.067
+ctl_half                          97987  0.99241 +- 0.00028 [0.99212, 0.99268]      19    725    1231   1886  1.532
+ctl_shift                         97987  0.33785 +- 0.00151 [0.33634, 0.33937]       4  64878    1231  65935  53.562
+
+== per-column agreement, selected DSA muons (n = 97987) ==
+G    nSegments         97984 / 97987  0.99997 +- 0.00002
+G    nDTSegments       97987 / 97987  1.00000 +- 0.00000
+G    nCSCSegments      97984 / 97987  0.99997 +- 0.00002
+G    muonMatch1        94119 / 97987  0.96053 +- 0.00062
+G    muonMatch2        97711 / 97987  0.99718 +- 0.00017
+G    muonMatch3        97956 / 97987  0.99968 +- 0.00006
+G    muonMatch4        97986 / 97987  0.99999 +- 0.00001
+G    muonMatch5        97987 / 97987  1.00000 +- 0.00000
+G    muonMatch1idx     97956 / 97987  0.99968 +- 0.00006
+G    muonMatch2idx     97925 / 97987  0.99937 +- 0.00008
+G    muonMatch3idx     97947 / 97987  0.99959 +- 0.00006
+G    muonMatch4idx     97976 / 97987  0.99989 +- 0.00003
+G    muonMatch5idx     97985 / 97987  0.99998 +- 0.00001
+G    all 10 match      94033 / 97987  0.95965
+G    count per idx     94033 / 97987  0.95965
+G2   nSegments         97984 / 97987  0.99997 +- 0.00002
+G2   nDTSegments       97987 / 97987  1.00000 +- 0.00000
+G2   nCSCSegments      97984 / 97987  0.99997 +- 0.00002
+G2   muonMatch1        94939 / 97987  0.96889 +- 0.00055
+G2   muonMatch2        97733 / 97987  0.99741 +- 0.00016
+G2   muonMatch3        97951 / 97987  0.99963 +- 0.00006
+G2   muonMatch4        97986 / 97987  0.99999 +- 0.00001
+G2   muonMatch5        97987 / 97987  1.00000 +- 0.00000
+G2   muonMatch1idx     97953 / 97987  0.99965 +- 0.00006
+G2   muonMatch2idx     97917 / 97987  0.99929 +- 0.00009
+G2   muonMatch3idx     97942 / 97987  0.99954 +- 0.00007
+G2   muonMatch4idx     97975 / 97987  0.99988 +- 0.00004
+G2   muonMatch5idx     97984 / 97987  0.99997 +- 0.00002
+G2   all 10 match      94818 / 97987  0.96766
+G2   count per idx     94818 / 97987  0.96766
+
+362 discordant rows (G and G2, analysis configuration, outside the region) written to discordant.txt
+PASS control ctl_half lowers the agreement by > 3 sigma 0.99779 -> 0.99243 (16.8 sigma)
+PASS control ctl_shift lowers the agreement by > 3 sigma 0.99779 -> 0.33858 (428.5 sigma)
+
+RESULT: checks pass
