@@ -3,9 +3,10 @@
 LLPNanoAOD columns needs.
 
   cmsRun rebuild_2018_cfg.py inputFiles=<MiniAOD> [inputFiles=...] outputFile=OUT.root windowScalePt=0|20 \
-      lumiJSON=lumis.json [maxEvents=N]
+      [lumiJSON=lumis.json] [globalTag=GT] [maxEvents=N]
 
-- era Run2_2018, global tag 106X_dataRun2_v36 (the RECO global tag of the 15Feb2022 pass);
+- era Run2_2018; global tag 106X_dataRun2_v36 (the RECO global tag of the 15Feb2022 pass) by default, for simulation
+  the tag of its PAT step (106X_upgrade2018_realistic_v16_L1v1 for UL18 MiniAODv2);
 - Muon: slimmedMuons passing the NanoAODv9 finalMuons cut, in slimmedMuons order, so that Muon rows and the muon
   indices of the segment matches are those of LLPNanoAOD (../README.md: 256283 of 256283 rows identical); pt, eta,
   phi, charge, and the PF muon extension of ../../cmssw (production layout: outerEta, outerPhi propagated);
@@ -31,6 +32,8 @@ opts.register("lumiJSON", "", VarParsing.multiplicity.singleton, VarParsing.varT
               "{run: [lumi, ...]} of the events to read; empty: all")
 opts.register("definitionTag", "unspecified", VarParsing.multiplicity.singleton, VarParsing.varType.string,
               "written into the doc strings")
+opts.register("globalTag", "106X_dataRun2_v36", VarParsing.multiplicity.singleton, VarParsing.varType.string,
+              "global tag: the RECO tag of the data (default), or for simulation the tag of its PAT step")
 opts.register("threads", 1, VarParsing.multiplicity.singleton, VarParsing.varType.int, "threads")
 opts.parseArguments()
 if opts.windowScalePt < 0:
@@ -43,7 +46,7 @@ process.load("Configuration.StandardSequences.GeometryRecoDB_cff")
 process.load("Configuration.StandardSequences.MagneticField_cff")
 process.load("Configuration.StandardSequences.FrontierConditions_GlobalTag_cff")
 from Configuration.AlCa.GlobalTag import GlobalTag  # noqa: E402
-process.GlobalTag = GlobalTag(process.GlobalTag, "106X_dataRun2_v36", "")
+process.GlobalTag = GlobalTag(process.GlobalTag, opts.globalTag, "")
 
 process.source = cms.Source("PoolSource", fileNames=cms.untracked.vstring(opts.inputFiles))
 if opts.lumiJSON:

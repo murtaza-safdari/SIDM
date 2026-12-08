@@ -1,0 +1,8 @@
+AOD files 126, events 16608; LLPNanoAOD files 56, events 144262
+distinct run:lumi:event: AOD 250, LLPNanoAOD 250
+AOD events matched to LLPNanoAOD events: {'exactly one': 16579, 'several': 29}
+  of which without DSA tracks: {'several': 29, 'exactly one': 14}
+LLPNanoAOD events claimed by more than one AOD event: 0
+AOD files by the number of LLPNanoAOD files their uniquely matched events land in: {1: 126}
+AOD files whose events all match exactly one LLPNanoAOD event: 102
+chose 30 AOD files (3937 events) -> aod_subset.txt; their LLPNanoAOD files (7) -> nano_parts.txt

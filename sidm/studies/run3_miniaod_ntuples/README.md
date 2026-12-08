@@ -151,7 +151,7 @@ What the group has to decide is listed in section 7, and what is not established
 | `validation/` | development of the definition: comparison scripts and the notes of each development round (`round1.md`, `round2.md`, `round3_diagnostics.md`) |
 | [`frozen_test/`](frozen_test/README.md) | the test of the definition committed in advance: the evaluation code as it was run (with checksums), sample lists, reference jobs, every result file |
 | [`probes/`](probes/README.md) | the measurements besides our producer: MiniAOD content, identity of the DSA columns, cost of the nano flavours, dataset inventory, production cost, the columns of the existing signal ntuples, the 2022-23 LLPNanoAOD, where the AOD is kept, the `nSegments` error of central EXONanoAOD |
-| [`y2018/`](y2018/README.md) | 2018: same-event sample of UL18 MiniAOD and the 2018 LLPNanoAOD data ntuples (inventory and identity checks), and the rebuilt cross-cleaning columns against the hit-based ones of LLPNanoAOD (`y2018/rebuild_check/`) |
+| [`y2018/`](y2018/README.md) | 2018: same-event sample of UL18 MiniAOD and the 2018 LLPNanoAOD data ntuples (inventory and identity checks), and the rebuilt cross-cleaning columns against the hit-based ones of LLPNanoAOD, on 2018 data and on one 2018 signal point with MiniAOD made from its AOD (`y2018/rebuild_check/`) |
 | [`s4/`](s4/README.md) | condor job that makes 2024 signal with AODSIM, MINIAODSIM and EXONanoAOD kept for the same events |
 | [`selection_on_main/`](selection_on_main/README.md) | the processor comparison of the test, repeated with the selection of the main branch at 727bca88, and the counts of the MET-filter flags |
 
@@ -193,6 +193,7 @@ those DAS gives for each dataset.
 | 2022 and 2023 simulation: one DYto2Mu file of each of the four MiniAODv4 campaigns | MiniAODv4 (CMSSW_13_0_13) | central NanoAODv15 of the same events, standard NanoAOD content only; no cross-cleaning reference (sections 5 and 8) |
 | our signal: `TP1`, `TP2`, `TA1`, `TA2`, `TB1` (test); `S1`, `P1`, `P2`, `PA` to `PD` and one 200-event file per era, `era_2022` to `era_2024` (development); the 52 condor jobs of `s4/` (read after the test) | MINIAODSIM of the chain (CMSSW_16_0_10) | EXONanoAOD of the same production job, `nSegments` corrected (section 6) |
 | 2018 data: `DoubleMuon` 2018C | `/DoubleMuon/Run2018C-UL2018_MiniAODv2_GT36-v1/MINIAOD` (CMSSW_10_6_30) | the 2018 LLPNanoAOD data ntuples; inputs of the cross-cleaning, and definitions G and G2 against the hit-based LLPNanoAOD columns ([`y2018/`](y2018/README.md)) |
+| 2018 signal: 4Mu, m(Bs) 500 GeV, m(Zd) 1.2 GeV, ctau 19 mm | made here from 30 of the 126 files of its private AOD with the PAT step of RunIISummer20UL18MiniAODv2 (CMSSW_10_6_20) | the 2018 signal LLPNanoAOD of the same events; definitions G and G2 against the hit-based columns ([`y2018/rebuild_check/signal/`](y2018/rebuild_check/signal/README.md)) |
 
 The measurements in `probes/` read files of these versions only, apart from one 2024 PromptReco MiniAOD file
 (CMSSW_14_0_X) in `probes/miniaod_content/`; the dataset inventories of `probes/` work on DAS and DBS records. Each
