@@ -3,7 +3,7 @@
 AOD, against the same cut from the columns the MiniAOD route rebuilds (rebuild_2018_cfg.py) on the same events.
 
 usage: python -I compare_rebuild.py --ref REF.root [...] --g0 REBUILD_WS0.root --g20 REBUILD_WS20.root
-                                    [--json OUT.json] [--discordant OUT.txt]
+                                    [--json OUT.json] [--discordant OUT.txt] [--sim] [--gen-lxy EDGE ...]
 
 The decision is that of the frozen test, g_vs_ref.decide (../../frozen_test/tools, imported unchanged; its sha256 is
 checked against tools.sha256). Each rebuilt record is the reference record with only the rebuilt columns replaced:
@@ -23,6 +23,15 @@ Exit code 0 only if: the events, DSA rows and Muon rows of the two sides line up
 identical DSA pt, eta, phi and Muon pt, charge), the offline rebuild reproduces both stored definitions, and each
 control's agreement is below that of G by more than three standard errors (analysis configuration). The agreement
 itself is a measurement and has no threshold.
+
+--sim (privately produced simulation, where every job numbered its events from 1, so that run:lumi:event repeats
+across jobs): events are keyed by (run, luminosityBlock, event, hash of the list of DSA pt in float32), events without
+DSA tracks are dropped on both sides (counted; they hold no DSA muon), and the reference may hold more events than the
+rebuild (ntuple files that merge several jobs). The event condition is then: every rebuilt event is found exactly
+once in the reference, and no key repeats on either side.
+--gen-lxy EDGE ... (simulation): the agreement is also split by the transverse decay length (cm) of the dark photon
+(pdgId 32) whose daughter muon is nearest the DSA muon within dR < 0.3 (eta, phi at the vertex); bins between the
+edges, the last one open; DSA muons with no such muon are a bin of their own.
 """
 import argparse
 import hashlib
@@ -62,6 +71,30 @@ def tool_checksum():
     check("g_vs_ref.py is the frozen file", got == want.get("g_vs_ref.py"), got[:16])
 
 
+def simkeys(a):
+    """(run, lumi, event, hash of the DSA pt list in float32) per event."""
+    fp = [hash(tuple(np.asarray(x, dtype=np.float32).tolist())) for x in ak.to_list(a.DSAMuon_pt)]
+    return np.rec.fromarrays([ak.to_numpy(a.run).astype(np.int64), ak.to_numpy(a.luminosityBlock).astype(np.int64),
+                              ak.to_numpy(a.event).astype(np.int64), np.array(fp, dtype=np.int64)],
+                             names="run,lumi,event,fp")
+
+
+def gen_lxy(G):
+    """Per DSA row: Lxy (cm) of the dark photon of the nearest of its daughter muons within dR < 0.3, else -1."""
+    mom = G.GenPart_genPartIdxMother
+    pad = lambda x: ak.fill_none(ak.pad_none(x, 1, clip=False), 0)
+    safe = ak.where(mom >= 0, mom, 0)
+    is_d = (abs(G.GenPart_pdgId) == 13) & (mom >= 0) & (pad(G.GenPart_pdgId)[safe] == 32)
+    lxy = np.hypot(G.GenPart_vx - pad(G.GenPart_vx)[safe], G.GenPart_vy - pad(G.GenPart_vy)[safe])
+    mu = ak.zip({"eta": G.GenPart_eta[is_d], "phi": G.GenPart_phi[is_d], "lxy": lxy[is_d]})
+    pairs = ak.cartesian({"d": ak.zip({"eta": G.DSAMuon_eta, "phi": G.DSAMuon_phi}), "m": mu}, nested=True)
+    dr = np.sqrt((pairs.d.eta - pairs.m.eta) ** 2 + dphi(pairs.d.phi, pairs.m.phi) ** 2)
+    best = ak.argmin(dr, axis=2, keepdims=True)
+    drb = ak.fill_none(ak.flatten(dr[best], axis=2), np.inf)
+    lb = ak.fill_none(ak.flatten(pairs.m.lxy[best], axis=2), -1)
+    return ak.where(drb < 0.3, lb, -1)
+
+
 def read_rebuild(f):
     t = uproot.open(f)["Events"]
     br = (["run", "luminosityBlock", "event", "DSAMuon_pt", "DSAMuon_eta", "DSAMuon_phi", "Muon_pt", "Muon_charge",
@@ -70,8 +103,11 @@ def read_rebuild(f):
     return t.arrays(br)
 
 
-def read_ref_extra(files):
+def read_ref_extra(files, gen=False):
     cols = ["DSAMuon_trkNumDTHits", "DSAMuon_trkNumCSCHits", "DSAMuon_nDTSegments", "DSAMuon_nCSCSegments", "Muon_charge"]
+    if gen:
+        cols += ["DSAMuon_eta", "DSAMuon_phi"] + [f"GenPart_{c}" for c in
+                                                   ("pdgId", "genPartIdxMother", "eta", "phi", "vx", "vy")]
     return ak.concatenate([uproot.open(f)["Events"].arrays(cols) for f in files])
 
 
@@ -167,21 +203,38 @@ def main():
     ap.add_argument("--g20", required=True)
     ap.add_argument("--json", default="")
     ap.add_argument("--discordant", default="")
+    ap.add_argument("--sim", action="store_true", help="privately produced simulation: see the module doc")
+    ap.add_argument("--gen-lxy", nargs="+", type=float, default=None, help="bin edges (cm) of the dark-photon Lxy split")
     a = ap.parse_args()
     tool_checksum()
 
     R = load(a.ref)
-    RX = read_ref_extra(a.ref)
+    RX = read_ref_extra(a.ref, gen=a.gen_lxy is not None)
     G0, G20 = read_rebuild(a.g0), read_rebuild(a.g20)
-    res = {"ref_files": a.ref, "g0": a.g0, "g20": a.g20}
+    res = {"ref_files": a.ref, "g0": a.g0, "g20": a.g20, "sim": a.sim}
 
     # ---- line-up ----
-    kR, k0, k20 = keyrec(R), keyrec(G0), keyrec(G20)
+    if a.sim:
+        has = lambda x: ak.to_numpy(ak.num(x.DSAMuon_pt) > 0)
+        res["events_without_dsa_dropped"] = {"ref": int((~has(R)).sum()), "g0": int((~has(G0)).sum()),
+                                             "g20": int((~has(G20)).sum())}
+        print("events without DSA tracks, dropped:", res["events_without_dsa_dropped"])
+        mR = has(R)
+        R, RX, G0, G20 = R[mR], RX[mR], G0[has(G0)], G20[has(G20)]
+        kR, k0, k20 = simkeys(R), simkeys(G0), simkeys(G20)
+    else:
+        kR, k0, k20 = keyrec(R), keyrec(G0), keyrec(G20)
     res["events"] = {"ref": len(kR), "g0": len(k0), "g20": len(k20)}
     print("events: ref %d, rebuild ws0 %d, ws20 %d" % (len(kR), len(k0), len(k20)))
     check("no duplicated event key", all(len(k) == len(np.unique(k)) for k in (kR, k0, k20)))
-    check("same event set on the three sides", len(kR) == len(k0) == len(k20) and
-          len(np.intersect1d(kR, k0)) == len(kR) and len(np.intersect1d(kR, k20)) == len(kR))
+    if a.sim:
+        n0, n20 = len(np.intersect1d(kR, k0)), len(np.intersect1d(kR, k20))
+        check("every rebuilt event found once in the reference", n0 == len(k0) == len(k20) == n20,
+              "%d/%d, %d/%d; reference events not rebuilt: %d" % (n0, len(k0), n20, len(k20), len(kR) - n0))
+        res["ref_events_not_rebuilt"] = len(kR) - n0
+    else:
+        check("same event set on the three sides", len(kR) == len(k0) == len(k20) and
+              len(np.intersect1d(kR, k0)) == len(kR) and len(np.intersect1d(kR, k20)) == len(kR))
     _, iR, i0 = np.intersect1d(kR, k0, return_indices=True)
     _, iR2, i20 = np.intersect1d(kR, k20, return_indices=True)
     assert np.array_equal(iR, iR2)
@@ -218,6 +271,13 @@ def main():
     ndt, ncsc = RX.DSAMuon_trkNumDTHits, RX.DSAMuon_trkNumCSCHits
     sub = {"DT only": (ndt > 0) & (ncsc == 0), "CSC only": (ndt == 0) & (ncsc > 0), "DT and CSC": (ndt > 0) & (ncsc > 0)}
     many = ak.broadcast_arrays(ak.num(R.Muon_pt) > NPAT, R.DSAMuon_pt)[0]
+    lxybins = {}
+    if a.gen_lxy is not None:
+        lxy = gen_lxy(RX)
+        e = list(a.gen_lxy)
+        for lo, hi in zip(e, e[1:] + [np.inf]):
+            lxybins["gen Lxy %g-%g cm" % (lo, hi)] = (lxy >= lo) & (lxy < hi)
+        lxybins["no gen muon dR<0.3"] = lxy < 0
 
     # the 29 of the y2018 README: kept (analysis configuration), all good PF muons within dR < 0.4 at row >= 5
     good_v = ((R.Muon_looseId > 0) & (R.Muon_pt > 5) & (abs(R.Muon_eta) < 2.4) &
@@ -235,7 +295,7 @@ def main():
     pops = {"analysis configuration (veto), outside the DSA veto region": ("v", sel & ~reg),
             "analysis configuration (veto), inside the DSA veto region": ("v", sel & reg),
             "no eta-phi veto, all selected": ("nv", sel)}
-    hdr = "%-30s %8s  %-40s %6s %6s  %6s %6s  %s" % ("", "n", "agreement +- binomial [CP 68%]", "K->R", "R->K",
+    hdr = "%-36s %8s  %-40s %6s %6s  %6s %6s  %s" % ("", "n", "agreement +- binomial [CP 68%]", "K->R", "R->K",
                                                     "KNref", "KNreb", "ratio")
     print("\nK->R: kept by the stored columns, removed by the rebuilt ones; R->K the other way. KN: kept and near a good"
           " PF muon (dR < 0.4).")
@@ -246,18 +306,18 @@ def main():
         for vn, dG in dV.items():
             t = table(dR, dG, m, lab)
             res["tables"][pname][vn] = t
-            print("%-30s %s" % (vn, fmt(t)))
+            print("%-36s %s" % (vn, fmt(t)))
             if vn not in ("G", "G2"):
                 continue
             for sn, sm in sub.items():
                 t = table(dR, dG, m & sm, lab)
                 res["tables"][pname][f"{vn} | {sn}"] = t
-                print("%-30s %s" % (f"  {vn} | {sn}", fmt(t)))
-            for cn, cm in (("events with > 5 Muon rows", m & many), ("the kept-beyond-row-4 muons", m & conf),
-                           ("without those two", m & ~many & ~conf)):
+                print("%-36s %s" % (f"  {vn} | {sn}", fmt(t)))
+            for cn, cm in [("events with > 5 Muon rows", m & many), ("the kept-beyond-row-4 muons", m & conf),
+                           ("without those two", m & ~many & ~conf)] + [(k, m & v) for k, v in lxybins.items()]:
                 t = table(dR, dG, cm, lab)
                 res["tables"][pname][f"{vn} | {cn}"] = t
-                print("%-30s %s" % (f"  {vn} | {cn}"[:30], fmt(t)))
+                print("%-36s %s" % (f"  {vn} | {cn}", fmt(t)))
 
     # ---- per-column agreement on the selected DSA muons ----
     print("\n== per-column agreement, selected DSA muons (n = %d) ==" % int(ak.sum(sel)))
