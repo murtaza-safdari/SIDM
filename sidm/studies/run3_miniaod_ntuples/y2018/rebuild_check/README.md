@@ -118,6 +118,11 @@ DSA track, the PF muons, the geometry and the propagator. Run 3 is unchanged: th
 identical (`results/run3_before_after.txt`). Only the 10 doc strings that carry the commit tag differ. Control: the
 same file at window scale 0 against scale 20 differs in 6 match branches (`results/run3_control_ws0.txt`).
 
+## Signal
+
+The same check on 2018 simulated signal (4Mu, 500 GeV, 1.2 GeV, 19 mm), with MiniAOD made from its AOD:
+[`signal/README.md`](signal/README.md).
+
 ## Caveats
 
 - One run (2018C), three files, one detector-condition period.
