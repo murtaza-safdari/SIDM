@@ -173,6 +173,16 @@ from `PFCand` and `FatJetPFCand` (below), none of them changes a column written 
   option `custom_btv_cff.addPFCands` writes the same candidates in a second table with b-tagging features per jet
   and candidate; it costs about three times as many bytes (`../probes/analysis_columns/`).
 
+Added on 2026-12-08 (`add_analysis_columns`): the HLT muons that passed the last filter of one of the four paths of
+the trigger selection (`TRIGGER_PATHS`: `DoubleL2Mu23NoVtx_2Cha`, `DoubleL2Mu25NoVtx_2Cha_Eta2p4` and their
+`CosmicSeed` versions, the cut `pass triggers` of the processor), in `TrigObj` with `id` 13 and one bit of
+`TrigObj_filterBits` per path, 32 to 35 in that order. They are L2 muons reconstructed without the vertex constraint
+(`hltL2MuonCandidatesNoVtx`, and `hltL2MuonCandidatesNoVtxMeanTimerCosmicSeed` for the cosmic-seeded paths), which
+the muon selection of standard NANO (L3 muons) leaves out, as does EXONanoAOD. No column outside `TrigObj` changes.
+As for every `TrigObj` row, objects of the same `id` closer than ΔR = 0.001 share one row, with the kinematics of
+the first and the bits of both: an L2 muon on top of an L3 muon adds its bits to the L3 row, and two L2 muons that
+close give one row (`../probes/trigger_objects/`).
+
 Every definition column says in its doc string what it is, including the window, the scale and the definition tag, and
 the configuration is stored in the file (`ParameterSets` tree; `../validation/read_definition.py FILE.root` prints the
 parameters of the DSA table).
