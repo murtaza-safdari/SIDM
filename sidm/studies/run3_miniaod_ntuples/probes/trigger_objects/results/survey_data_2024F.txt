@@ -1,0 +1,201 @@
+file root://cmsxrootd.fnal.gov//store/data/Run2024F/Muon0/MINIAOD/MINIv6NANOv15-v1/2530002/202d742f-0058-4cd8-b2a6-ddf446cba90a.root events read 3000
+
+== HLT_DoubleL2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm: fired 60, events with >= 2 last-filter objects 60, objects 121, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtxMeanTimerCosmicSeed::HLT': 121}
+  types: {(83,): 121}
+  filter labels: {'hltL2fL1sMuORL1f0DoubleL2NoVtx10Q2ChaCosmicSeed': 121, 'hltL2fL1sMuORL1f0DoubleL2NoVtx12Q2ChaCosmicSeed': 102, 'hltL2fL1sMuORL1f0L2NoVtx10Q2ChaCosmicSeed': 30, 'hltL2fL1sMuORL1f0DoubleL2NoVtx23Q2ChaCosmicSeed': 17, 'hltL2fL1sMuORL1f0DoubleL2NoVtx25Q2ChaCosmicSeed': 16, 'hltL2fL1sMuORL1f0DoubleL2NoVtx25Q2ChaCosmicSeedEta2p4': 16}
+
+== HLT_DoubleL2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm: fired 42, events with >= 2 last-filter objects 42, objects 85, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtx::HLT': 85}
+  types: {(83,): 85}
+  filter labels: {'hltL2fDoubleMu10NoVertexL2Filtered': 85, 'hltL2fL1DoubleMuf0L2DoubleMuNoVtx2ChaFiltered7': 85, 'hltL2fL1DoubleMuf0L2DoubleMuNoVtxFiltered7': 85, 'hltL2fL1fMuf0DoubleL2MuNoVtx10Q': 85, 'hltL2fL1sL1DoubleMuonScouting': 79, 'hltL2fL1DoubleMuf0L2DoubleMuDisplacedFiltered7': 69}
+
+== HLT_DoubleL2Mu12NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm: fired 41, events with >= 2 last-filter objects 41, objects 83, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtxMeanTimerCosmicSeed::HLT': 83}
+  types: {(83,): 83}
+  filter labels: {'hltL2fL1sMuORL1f0DoubleL2NoVtx10Q2ChaCosmicSeed': 83, 'hltL2fL1sMuORL1f0DoubleL2NoVtx12Q2ChaCosmicSeed': 83, 'hltL2fL1sMuORL1f0L2NoVtx10Q2ChaCosmicSeed': 20, 'hltL2fL1sMuORL1f0DoubleL2NoVtx23Q2ChaCosmicSeed': 14, 'hltL2fL1sMuORL1f0DoubleL2NoVtx25Q2ChaCosmicSeed': 14, 'hltL2fL1sMuORL1f0DoubleL2NoVtx25Q2ChaCosmicSeedEta2p4': 14}
+
+== HLT_DoubleL2Mu12NoVtx_2Cha_VetoL3Mu0DxyMax1cm: fired 25, events with >= 2 last-filter objects 25, objects 51, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtx::HLT': 51}
+  types: {(83,): 51}
+  filter labels: {'hltL2fDoubleMu10NoVertexL2Filtered': 51, 'hltL2fDoubleMu12NoVertexL2Filtered': 51, 'hltL2fL1DoubleMuf0L2DoubleMuNoVtx2ChaFiltered7': 51, 'hltL2fL1DoubleMuf0L2DoubleMuNoVtxFiltered7': 51, 'hltL2fL1fMuf0DoubleL2MuNoVtx10Q': 51, 'hltL2fL1sL1DoubleMuonScouting': 49}
+
+== HLT_DoubleL2Mu14NoVtx_2Cha_VetoL3Mu0DxyMax1cm: fired 17, events with >= 2 last-filter objects 17, objects 35, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtx::HLT': 35}
+  types: {(83,): 35}
+  filter labels: {'hltL2fDoubleMu10NoVertexL2Filtered': 35, 'hltL2fDoubleMu12NoVertexL2Filtered': 35, 'hltL2fDoubleMu14NoVertexL2Filtered': 35, 'hltL2fL1DoubleMuf0L2DoubleMuNoVtx2ChaFiltered7': 35, 'hltL2fL1DoubleMuf0L2DoubleMuNoVtxFiltered7': 35, 'hltL2fL1fMuf0DoubleL2MuNoVtx10Q': 35}
+
+== HLT_DoubleL2Mu23NoVtx_2Cha: fired 91, events with >= 2 last-filter objects 91, objects 183, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtx::HLT': 183}
+  types: {(83,): 183}
+  filter labels: {'hltL2DoubleMu23NoVertexL2Filtered2Cha': 183, 'hltL2fDoubleMu10NoVertexL2Filtered': 183, 'hltL2fDoubleMu12NoVertexL2Filtered': 183, 'hltL2fDoubleMu14NoVertexL2Filtered': 183, 'hltL2fL1DoubleMuf0L2DoubleMuNoVtx2ChaFiltered7': 183, 'hltL2fL1DoubleMuf0L2DoubleMuNoVtxFiltered7': 183}
+
+== HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed: fired 68, events with >= 2 last-filter objects 68, objects 136, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtxMeanTimerCosmicSeed::HLT': 136}
+  types: {(83,): 136}
+  filter labels: {'hltL2fL1sMuORL1f0DoubleL2NoVtx10Q2ChaCosmicSeed': 136, 'hltL2fL1sMuORL1f0DoubleL2NoVtx12Q2ChaCosmicSeed': 136, 'hltL2fL1sMuORL1f0DoubleL2NoVtx23Q2ChaCosmicSeed': 136, 'hltL2fL1sMuORL1f0DoubleL2NoVtx25Q2ChaCosmicSeed': 122, 'hltL2fL1sMuORL1f0DoubleL2NoVtx25Q2ChaCosmicSeedEta2p4': 122, 'hltL2fL1sMuORL1f0L2NoVtx10Q2ChaCosmicSeed': 122}
+
+== HLT_DoubleL2Mu25NoVtx_2Cha: fired 81, events with >= 2 last-filter objects 81, objects 163, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtx::HLT': 163}
+  types: {(83,): 163}
+  filter labels: {'hltL2DoubleMu23NoVertexL2Filtered2Cha': 163, 'hltL2DoubleMu25NoVtxFiltered2Cha': 163, 'hltL2DoubleMu25NoVtxFiltered2ChaEta2p4': 163, 'hltL2fDoubleMu10NoVertexL2Filtered': 163, 'hltL2fDoubleMu12NoVertexL2Filtered': 163, 'hltL2fDoubleMu14NoVertexL2Filtered': 163}
+
+== HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed: fired 54, events with >= 2 last-filter objects 54, objects 108, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtxMeanTimerCosmicSeed::HLT': 108}
+  types: {(83,): 108}
+  filter labels: {'hltL2fL1sMuORL1f0DoubleL2NoVtx10Q2ChaCosmicSeed': 108, 'hltL2fL1sMuORL1f0DoubleL2NoVtx12Q2ChaCosmicSeed': 108, 'hltL2fL1sMuORL1f0DoubleL2NoVtx23Q2ChaCosmicSeed': 108, 'hltL2fL1sMuORL1f0DoubleL2NoVtx25Q2ChaCosmicSeed': 108, 'hltL2fL1sMuORL1f0DoubleL2NoVtx25Q2ChaCosmicSeedEta2p4': 108, 'hltL2fL1sMuORL1f0L2NoVtx10Q2ChaCosmicSeed': 98}
+
+== HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4: fired 62, events with >= 2 last-filter objects 62, objects 124, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtxMeanTimerCosmicSeed::HLT': 124}
+  types: {(83,): 124}
+  filter labels: {'hltL2fL1sMuORL1f0DoubleL2NoVtx25Q2ChaCosmicSeedEta2p4': 124, 'hltL2fL1sMuORL1f0DoubleL2NoVtx10Q2ChaCosmicSeed': 115, 'hltL2fL1sMuORL1f0DoubleL2NoVtx12Q2ChaCosmicSeed': 115, 'hltL2fL1sMuORL1f0DoubleL2NoVtx23Q2ChaCosmicSeed': 115, 'hltL2fL1sMuORL1f0DoubleL2NoVtx25Q2ChaCosmicSeed': 115, 'hltL2fL1sMuORL1f0DoubleL2NoVtx30Q2ChaCosmicSeedEta2p4': 106}
+
+== HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4: fired 110, events with >= 2 last-filter objects 110, objects 223, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtx::HLT': 223}
+  types: {(83,): 223}
+  filter labels: {'hltL2DoubleMu25NoVtxFiltered2ChaEta2p4': 223, 'hltL2fL1DoubleMuf0L2DoubleMuNoVtxFiltered7': 223, 'hltL2fL1DoubleMuf0L2SingleMuNoVtxFiltered15': 223, 'hltL2fL1fMuf0DoubleL2MuNoVtx10Q': 220, 'hltL2fL1sMuORL1f0DoubleL2NoVtx23Q': 220, 'hltL2fL1sMuORL1f0DoubleL2NoVtx25Q': 220}
+
+== HLT_DoubleL2Mu30NoVtx_2Cha_CosmicSeed_Eta2p4: fired 45, events with >= 2 last-filter objects 45, objects 90, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtxMeanTimerCosmicSeed::HLT': 90}
+  types: {(83,): 90}
+  filter labels: {'hltL2fL1sMuORL1f0DoubleL2NoVtx25Q2ChaCosmicSeedEta2p4': 90, 'hltL2fL1sMuORL1f0DoubleL2NoVtx30Q2ChaCosmicSeedEta2p4': 90, 'hltL2fL1sMuORL1f0DoubleL2NoVtx10Q2ChaCosmicSeed': 85, 'hltL2fL1sMuORL1f0DoubleL2NoVtx12Q2ChaCosmicSeed': 85, 'hltL2fL1sMuORL1f0DoubleL2NoVtx23Q2ChaCosmicSeed': 85, 'hltL2fL1sMuORL1f0DoubleL2NoVtx25Q2ChaCosmicSeed': 85}
+
+== HLT_DoubleL2Mu30NoVtx_2Cha_Eta2p4: fired 72, events with >= 2 last-filter objects 72, objects 146, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtx::HLT': 146}
+  types: {(83,): 146}
+  filter labels: {'hltL2DoubleMu25NoVtxFiltered2ChaEta2p4': 146, 'hltL2DoubleMu30NoVtxFiltered2ChaEta2p4': 146, 'hltL2fL1DoubleMuf0L2DoubleMuNoVtxFiltered7': 146, 'hltL2fL1DoubleMuf0L2SingleMuNoVtxFiltered15': 146, 'hltL2fL1fMuf0DoubleL2MuNoVtx10Q': 145, 'hltL2fL1sMuORL1f0DoubleL2NoVtx23Q': 145}
+
+== HLT_DoubleL2Mu_L3Mu16NoVtx_VetoL3Mu0DxyMax0p1cm: fired 102, events with >= 2 last-filter objects 14, objects 116, in a TrigObj muon collection 0
+  collections: {'hltL3NoFiltersNoVtxMuonCandidates::HLT': 116}
+  types: {(83,): 116}
+  filter labels: {'hltL3fL1DoubleMuf0L2NVf15f7L3DoubleMuNVf10Displaced': 116, 'hltL3fL1DoubleMuf0L2NVf15f7L3SingleMuNVf16DisplacedHybDxy0p1cm': 116, 'hltL3fL1DoubleMuf0L2NVf15f7L3SingleMuNVf18DisplacedHybDxy0p1cm': 101, 'hltL3fL1Muf0L2NVf15f7L3MuNVf10': 58, 'hltL3fL1Muf0L2NVf7L3MuNVf10DxyMin0p01': 58, 'hltL3fL1DoubleMuf0L2NVf15f7L3SingleMuNVf16Displaced': 51}
+
+== HLT_DoubleL2Mu_L3Mu18NoVtx_VetoL3Mu0DxyMax0p1cm: fired 91, events with >= 2 last-filter objects 10, objects 101, in a TrigObj muon collection 0
+  collections: {'hltL3NoFiltersNoVtxMuonCandidates::HLT': 101}
+  types: {(83,): 101}
+  filter labels: {'hltL3fL1DoubleMuf0L2NVf15f7L3DoubleMuNVf10Displaced': 101, 'hltL3fL1DoubleMuf0L2NVf15f7L3SingleMuNVf16DisplacedHybDxy0p1cm': 101, 'hltL3fL1DoubleMuf0L2NVf15f7L3SingleMuNVf18DisplacedHybDxy0p1cm': 101, 'hltL3fL1Muf0L2NVf15f7L3MuNVf10': 52, 'hltL3fL1Muf0L2NVf7L3MuNVf10DxyMin0p01': 52, 'hltL3fL1DoubleMuf0L2NVf15f7L3SingleMuNVf16Displaced': 42}
+
+== HLT_DoubleL3Mu16_10NoVtx_DxyMin0p01cm: fired 129, events with >= 2 last-filter objects 39, objects 168, in a TrigObj muon collection 0
+  collections: {'hltL3NoFiltersNoVtxMuonCandidates::HLT': 168}
+  types: {(83,): 168}
+  filter labels: {'hltL3fL1DoubleMuf0L2NVf15f7L3DoubleMuNVf10Displaced': 168, 'hltL3fL1DoubleMuf0L2NVf15f7L3SingleMuNVf16Displaced': 168, 'hltL3fL1DoubleMuf0L2NVf15f7L3SingleMuNVf18Displaced': 142, 'hltL3fL1DoubleMuf0L2NVf15f7L3SingleMuNVf20Displaced': 119, 'hltL3fL1Muf0L2NVf15f7L3MuNVf10': 101, 'hltL3fL1Muf0L2NVf7L3MuNVf10DxyMin0p01': 101}
+
+== HLT_DoubleL3Mu18_10NoVtx_DxyMin0p01cm: fired 115, events with >= 2 last-filter objects 27, objects 142, in a TrigObj muon collection 0
+  collections: {'hltL3NoFiltersNoVtxMuonCandidates::HLT': 142}
+  types: {(83,): 142}
+  filter labels: {'hltL3fL1DoubleMuf0L2NVf15f7L3DoubleMuNVf10Displaced': 142, 'hltL3fL1DoubleMuf0L2NVf15f7L3SingleMuNVf16Displaced': 142, 'hltL3fL1DoubleMuf0L2NVf15f7L3SingleMuNVf18Displaced': 142, 'hltL3fL1DoubleMuf0L2NVf15f7L3SingleMuNVf20Displaced': 119, 'hltL3fL1Muf0L2NVf15f7L3MuNVf10': 88, 'hltL3fL1Muf0L2NVf7L3MuNVf10DxyMin0p01': 88}
+
+== HLT_DoubleL3Mu20_10NoVtx_DxyMin0p01cm: fired 97, events with >= 2 last-filter objects 22, objects 119, in a TrigObj muon collection 0
+  collections: {'hltL3NoFiltersNoVtxMuonCandidates::HLT': 119}
+  types: {(83,): 119}
+  filter labels: {'hltL3fL1DoubleMuf0L2NVf15f7L3DoubleMuNVf10Displaced': 119, 'hltL3fL1DoubleMuf0L2NVf15f7L3SingleMuNVf16Displaced': 119, 'hltL3fL1DoubleMuf0L2NVf15f7L3SingleMuNVf18Displaced': 119, 'hltL3fL1DoubleMuf0L2NVf15f7L3SingleMuNVf20Displaced': 119, 'hltL3fL1Muf0L2NVf15f7L3MuNVf10': 72, 'hltL3fL1Muf0L2NVf7L3MuNVf10DxyMin0p01': 72}
+
+== HLT_DoubleL3dTksMu16_10NoVtx_DxyMin0p01cm: fired 107, events with >= 2 last-filter objects 38, objects 146, in a TrigObj muon collection 0
+  collections: {'hltIterL3DisplacedMuonCandidates::HLT': 146}
+  types: {(83,): 146}
+  filter labels: {'hltL3dTkfL1DoubleMuf0L2NVf15f7L3DoubleMuNVf10Displaced': 146, 'hltL3dTkfL1DoubleMuf0L2NVf15f7L3SingleMuNVf16Displaced': 146, 'hltL3fSingleMuL1f0L2NVf20L3GlbDispl24': 12, 'hltHpsOverlapFilterDisplacedMu24DisplPFTau24': 3}
+
+== HLT_DoubleMu43NoFiltersNoVtx: fired 13, events with >= 2 last-filter objects 13, objects 26, in a TrigObj muon collection 0
+  collections: {'hltL3NoFiltersNoVtxMuonCandidates::HLT': 26}
+  types: {(83,): 26}
+  filter labels: {'hltL3fDimuonL1f0L2NVf16L3NoFiltersNoVtxFiltered43': 26, 'hltL3fL1Muf0L2NVf15f7L3MuNVf10': 26, 'hltL3fL1sMu5EG20orMu20EG15L1f5L2NVf16L3NoFiltersNoVtxFiltered43': 24, 'hltL3fDimuonL1f0L2NVf16L3NoFiltersNoVtxFiltered48': 11, 'hltL3fL1sMu5EG20orMu20EG15L1f5L2NVf16L3NoFiltersNoVtxFiltered48': 11, 'hltL3fL1DoubleMuf0L2NVf15f7L3DoubleMuNVf10Displaced': 5}
+
+== HLT_DoubleMu48NoFiltersNoVtx: fired 3, events with >= 2 last-filter objects 3, objects 6, in a TrigObj muon collection 0
+  collections: {'hltL3NoFiltersNoVtxMuonCandidates::HLT': 6}
+  types: {(83,): 6}
+  filter labels: {'hltL3fDimuonL1f0L2NVf16L3NoFiltersNoVtxFiltered43': 6, 'hltL3fDimuonL1f0L2NVf16L3NoFiltersNoVtxFiltered48': 6, 'hltL3fL1Muf0L2NVf15f7L3MuNVf10': 6, 'hltL3fL1sMu5EG20orMu20EG15L1f5L2NVf16L3NoFiltersNoVtxFiltered43': 6, 'hltL3fL1sMu5EG20orMu20EG15L1f5L2NVf16L3NoFiltersNoVtxFiltered48': 6, 'hltL3fL1DoubleMuf0L2NVf15f7L3DoubleMuNVf10Displaced': 3}
+
+== HLT_L2Mu10NoVtx_2Cha: fired 1899, events with >= 2 last-filter objects 242, objects 2146, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtx::HLT': 2146}
+  types: {(83,): 2146}
+  filter labels: {'hltL2fL1sMuORL1f0L2NoVtx10Q2Cha': 2146, 'hltL2fL1Muf0L2MuNoVtxFiltered7': 2000, 'hltL2fL1sMu5EG20orMu20EG15L1f5L2NoVtxFiltered16': 1750, 'hltL2fL1sMu5EG20orMu20EG15L1f5L2NoVtxFiltered20': 1635, 'hltL2fL1sMuORL1f0L2NoVtx23Q2Cha': 1545, 'hltL2fL1DoubleMuf0L2DoubleMuNoVtx2ChaFiltered7': 695}
+
+== HLT_L2Mu10NoVtx_2Cha_CosmicSeed: fired 1736, events with >= 2 last-filter objects 214, objects 1952, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtxMeanTimerCosmicSeed::HLT': 1952}
+  types: {(83,): 1952}
+  filter labels: {'hltL2fL1sMuORL1f0L2NoVtx10Q2ChaCosmicSeed': 1952, 'hltL2fL1sMuORL1f0L2NoVtx23Q2ChaCosmicSeed': 1289, 'hltL2fL1sMuORL1f0DoubleL2NoVtx10Q2ChaCosmicSeed': 628, 'hltL2fL1sMuORL1f0DoubleL2NoVtx12Q2ChaCosmicSeed': 570, 'hltL2fL1sMuORL1f0DoubleL2NoVtx23Q2ChaCosmicSeed': 337, 'hltL2fL1sMuORL1f0DoubleL2NoVtx25Q2ChaCosmicSeed': 309}
+
+== HLT_L2Mu10NoVtx_2Cha_CosmicSeed_VetoL3Mu0DxyMax1cm: fired 201, events with >= 2 last-filter objects 18, objects 219, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtxMeanTimerCosmicSeed::HLT': 219}
+  types: {(83,): 219}
+  filter labels: {'hltL2fL1sMuORL1f0L2NoVtx10Q2ChaCosmicSeed': 219, 'hltL2fL1sMuSingleMuUpt15OR20L1f0L2NoVtx50Q3ChaCosmicSeed': 87, 'hltL2fL1sMuORL1f0L2NoVtx23Q2ChaCosmicSeed': 58, 'hltL2fL1sMuORL1f0DoubleL2NoVtx10Q2ChaCosmicSeed': 41, 'hltL2fL1sMuORL1f0DoubleL2NoVtx12Q2ChaCosmicSeed': 35, 'hltL2fL1sMuORL1f0DoubleL2NoVtx23Q2ChaCosmicSeed': 11}
+
+== HLT_L2Mu10NoVtx_2Cha_VetoL3Mu0DxyMax1cm: fired 266, events with >= 2 last-filter objects 19, objects 286, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtx::HLT': 286}
+  types: {(83,): 286}
+  filter labels: {'hltL2fL1sMuORL1f0L2NoVtx10Q2Cha': 286, 'hltL2fL1Muf0L2MuNoVtxFiltered7': 273, 'hltL2fL1sMu5EG20orMu20EG15L1f5L2NoVtxFiltered16': 147, 'hltL2fL1sMu5EG20orMu20EG15L1f5L2NoVtxFiltered20': 131, 'hltL2fL1sMuORL1f0L2NoVtx23Q2Cha': 125, 'hltL2fL1DoubleMuf0L2DoubleMuNoVtx2ChaFiltered7': 65}
+
+== HLT_L2Mu23NoVtx_2Cha: fired 1449, events with >= 2 last-filter objects 96, objects 1545, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtx::HLT': 1545}
+  types: {(83,): 1545}
+  filter labels: {'hltL2fL1sMuORL1f0L2NoVtx10Q2Cha': 1545, 'hltL2fL1sMuORL1f0L2NoVtx23Q2Cha': 1545, 'hltL2fL1Muf0L2MuNoVtxFiltered7': 1516, 'hltL2fL1sMu5EG20orMu20EG15L1f5L2NoVtxFiltered16': 1511, 'hltL2fL1sMu5EG20orMu20EG15L1f5L2NoVtxFiltered20': 1511, 'hltL2fL1SingleMuf0L2NoVtxFiltered20DisplTau': 620}
+
+== HLT_L2Mu23NoVtx_2Cha_CosmicSeed: fired 1228, events with >= 2 last-filter objects 61, objects 1289, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtxMeanTimerCosmicSeed::HLT': 1289}
+  types: {(83,): 1289}
+  filter labels: {'hltL2fL1sMuORL1f0L2NoVtx10Q2ChaCosmicSeed': 1289, 'hltL2fL1sMuORL1f0L2NoVtx23Q2ChaCosmicSeed': 1289, 'hltL2fL1sMuORL1f0DoubleL2NoVtx10Q2ChaCosmicSeed': 323, 'hltL2fL1sMuORL1f0DoubleL2NoVtx12Q2ChaCosmicSeed': 323, 'hltL2fL1sMuORL1f0DoubleL2NoVtx23Q2ChaCosmicSeed': 323, 'hltL2fL1sMuORL1f0DoubleL2NoVtx25Q2ChaCosmicSeed': 296}
+
+== HLT_L2Mu50NoVtx_3Cha_CosmicSeed_VetoL3Mu0DxyMax1cm: fired 87, events with >= 2 last-filter objects 0, objects 87, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtxMeanTimerCosmicSeed::HLT': 87}
+  types: {(83,): 87}
+  filter labels: {'hltL2fL1sMuORL1f0L2NoVtx10Q2ChaCosmicSeed': 87, 'hltL2fL1sMuSingleMuUpt15OR20L1f0L2NoVtx50Q3ChaCosmicSeed': 87, 'hltL2fL1sMuORL1f0L2NoVtx23Q2ChaCosmicSeed': 9, 'hltL2fL1sMuOpenNotBptxORNoHaloMu3BXL1f0NoVtxCosmicSeedMeanTimerL2Filtered40Sta3': 4, 'hltL2fL1sMuOpenNotBptxORNoHaloMu3BXL1f0NoVtxCosmicSeedMeanTimerL2Filtered45Sta3': 4, 'hltL2fL1sMuORL1f0DoubleL2NoVtx10Q2ChaCosmicSeed': 3}
+
+== HLT_L2Mu50NoVtx_3Cha_VetoL3Mu0DxyMax1cm: fired 23, events with >= 2 last-filter objects 0, objects 23, in a TrigObj muon collection 0
+  collections: {'hltL2MuonCandidatesNoVtx::HLT': 23}
+  types: {(83,): 23}
+  filter labels: {'hltL2fL1sMuORL1f0L2NoVtx10Q2Cha': 23, 'hltL2fL1sSingleMuUpt15OR20L1f0L2NoVtx50Q3Cha': 23, 'hltL2fL1Muf0L2MuNoVtxFiltered7': 21, 'hltL2fL1Muf0L2MuNoVtxFiltered27': 20, 'hltL2fL1Muf0L2MuNoVtxFiltered47': 20, 'hltL2fL1sMu5EG20orMu20EG15L1f5L2NoVtxFiltered16': 4}
+
+== HLT_L3Mu10NoVtx: fired 1886, events with >= 2 last-filter objects 250, objects 2139, in a TrigObj muon collection 0
+  collections: {'hltL3NoFiltersNoVtxMuonCandidates::HLT': 2139}
+  types: {(83,): 2139}
+  filter labels: {'hltL3fL1Muf0L2NVf15f7L3MuNVf10': 2139, 'hltL3fL1Muf0L2NVf7L3MuNVf10DxyMin0p01': 960, 'hltL3fL1sMu5EG20orMu20EG15L1f5L2NVf16L3NoFiltersNoVtxFiltered20Displaced': 501, 'hltL3fL1sMu5EG20orMu20EG15L1f5L2NVf16L3NoFiltersNoVtxFiltered43': 472, 'hltL3fL1sMu5EG20orMu20EG15L1f5L2NVf16L3NoFiltersNoVtxFiltered48': 367, 'hltL3fL1DoubleMuf0L2NVf15f7L3DoubleMuNVf10Displaced': 299}
+
+== HLT_L3Mu10NoVtx_DxyMin0p01cm: fired 871, events with >= 2 last-filter objects 88, objects 960, in a TrigObj muon collection 0
+  collections: {'hltL3NoFiltersNoVtxMuonCandidates::HLT': 960}
+  types: {(83,): 960}
+  filter labels: {'hltL3fL1Muf0L2NVf15f7L3MuNVf10': 960, 'hltL3fL1Muf0L2NVf7L3MuNVf10DxyMin0p01': 960, 'hltL3fL1sMu5EG20orMu20EG15L1f5L2NVf16L3NoFiltersNoVtxFiltered20Displaced': 501, 'hltL3fL1DoubleMuf0L2NVf15f7L3DoubleMuNVf10Displaced': 299, 'hltL3fL1sMu5EG20orMu20EG15L1f5L2NVf16L3NoFiltersNoVtxFiltered38Displaced': 247, 'hltL3fL1Muf0L2NVf27L3MuNVf30DxyMin0p01': 207}
+
+== HLT_L3Mu30NoVtx_DxyMin0p01cm: fired 206, events with >= 2 last-filter objects 1, objects 207, in a TrigObj muon collection 0
+  collections: {'hltL3NoFiltersNoVtxMuonCandidates::HLT': 207}
+  types: {(83,): 207}
+  filter labels: {'hltL3fL1Muf0L2NVf15f7L3MuNVf10': 207, 'hltL3fL1Muf0L2NVf27L3MuNVf30DxyMin0p01': 207, 'hltL3fL1Muf0L2NVf7L3MuNVf10DxyMin0p01': 207, 'hltL3fL1sMu5EG20orMu20EG15L1f5L2NVf16L3NoFiltersNoVtxFiltered20Displaced': 186, 'hltL3fL1sMu5EG20orMu20EG15L1f5L2NVf16L3NoFiltersNoVtxFiltered38Displaced': 114, 'hltL3fL1sMu5EG20orMu20EG15L1f5L2NVf16L3NoFiltersNoVtxFiltered43': 83}
+
+== HLT_L3Mu50NoVtx_DxyMin0p01cm: fired 21, events with >= 2 last-filter objects 0, objects 21, in a TrigObj muon collection 0
+  collections: {'hltL3NoFiltersNoVtxMuonCandidates::HLT': 21}
+  types: {(83,): 21}
+  filter labels: {'hltL3fL1Muf0L2NVf15f7L3MuNVf10': 21, 'hltL3fL1Muf0L2NVf27L3MuNVf30DxyMin0p01': 21, 'hltL3fL1Muf0L2NVf47L3MuNVf50DxyMin0p01': 21, 'hltL3fL1Muf0L2NVf7L3MuNVf10DxyMin0p01': 21, 'hltL3fL1sMu5EG20orMu20EG15L1f5L2NVf16L3NoFiltersNoVtxFiltered20Displaced': 18, 'hltL3fL1sMu5EG20orMu20EG15L1f5L2NVf16L3NoFiltersNoVtxFiltered38Displaced': 18}
+
+== HLT_L3dTksMu10_NoVtx_DxyMin0p01cm: fired 5, events with >= 2 last-filter objects 0, objects 5, in a TrigObj muon collection 0
+  collections: {'hltIterL3DisplacedMuonCandidates::HLT': 5}
+  types: {(83,): 5}
+  filter labels: {'hltL3fL1f0L2f0Filtered10GlbDisplaceddTks': 5}
+
+== HLT_Mu20NoFiltersNoVtxDisplaced_Photon20_CaloCustomId: fired 12, events with >= 2 last-filter objects 0, objects 12, in a TrigObj muon collection 0
+  collections: {'hltEgammaCandidates::HLT': 12}
+  types: {(92, 81): 9, (81, 92): 2, (92, 81, 82): 1}
+  filter labels: {'hltEGL1Mu5EG20FilterEtalt2p5': 12, 'hltMu20NoFiltersNoVtxPhoton20CaloIdLClusterShapeFilter': 12, 'hltMu20NoFiltersNoVtxPhoton20CaloIdLEcalIsoFilter': 12, 'hltMu20NoFiltersNoVtxPhoton20CaloIdLEtFilter': 12, 'hltMu20NoFiltersNoVtxPhoton20CaloIdLHEFilter': 12, 'hltMu17Photon30IsoCaloIdPhotonlegFilter': 10}
+
+== HLT_Mu38NoFiltersNoVtxDisplaced_Photon38_CaloIdL: fired 2, events with >= 2 last-filter objects 0, objects 2, in a TrigObj muon collection 0
+  collections: {'hltEgammaCandidates::HLT': 2}
+  types: {(81, 92): 1, (92, 81, 82): 1}
+  filter labels: {'hltEG25CaloIdLClusterShapeFilter': 2, 'hltEG25EtFilter': 2, 'hltEG25HEFilter': 2, 'hltEG27CaloIdLClusterShapeFilter': 2, 'hltEG27EtFilter': 2, 'hltEG27HEFilter': 2}
+
+== HLT_Mu43NoFiltersNoVtxDisplaced_Photon43_CaloIdL: fired 1, events with >= 2 last-filter objects 0, objects 1, in a TrigObj muon collection 0
+  collections: {'hltEgammaCandidates::HLT': 1}
+  types: {(81, 92): 1}
+  filter labels: {'hltEG25CaloIdLClusterShapeFilter': 1, 'hltEG25EtFilter': 1, 'hltEG25HEFilter': 1, 'hltEG27CaloIdLClusterShapeFilter': 1, 'hltEG27EtFilter': 1, 'hltEG27HEFilter': 1}
+
+== HLT_Mu43NoFiltersNoVtx_Photon43_CaloIdL: fired 4, events with >= 2 last-filter objects 0, objects 4, in a TrigObj muon collection 0
+  collections: {'hltEgammaCandidates::HLT': 4}
+  types: {(81, 92): 4}
+  filter labels: {'hltEG25CaloIdLClusterShapeFilter': 4, 'hltEG25EtFilter': 4, 'hltEG25HEFilter': 4, 'hltEG27CaloIdLClusterShapeFilter': 4, 'hltEG27EtFilter': 4, 'hltEG27HEFilter': 4}
+
+== HLT_Mu48NoFiltersNoVtx_Photon48_CaloIdL: fired 3, events with >= 2 last-filter objects 0, objects 3, in a TrigObj muon collection 0
+  collections: {'hltEgammaCandidates::HLT': 3}
+  types: {(81, 92): 3}
+  filter labels: {'hltEG10CaloIdLClusterShapeFilter': 3, 'hltEG10EtFilter': 3, 'hltEG10HEFilter': 3, 'hltEG25CaloIdLClusterShapeFilter': 3, 'hltEG25EtFilter': 3, 'hltEG25HEFilter': 3}
+
+== HLT_TrkMu12_DoubleTrkMu5NoFiltersNoVtx: fired 86, events with >= 2 last-filter objects 70, objects 183, in a TrigObj muon collection 0
+  collections: {'hltGlbTrkMuonCandsNoVtx::HLT': 183}
+  types: {(83,): 183}
+  filter labels: {'hltSingleTrkMuFiltered12NoVtx': 183, 'hltTripleTrkMuFiltered5NoVtx': 183}

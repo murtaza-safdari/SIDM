@@ -1,0 +1,11 @@
+file root://cmsxrootd.fnal.gov//store/data/Run2024F/Muon0/MINIAOD/MINIv6NANOv15-v1/2530002/202d742f-0058-4cd8-b2a6-ddf446cba90a.root events read 1000
+
+== HLT_IsoMu24: fired 417, events with >= 2 last-filter objects 19, objects 436, in a TrigObj muon collection 436
+  collections: {'hltIterL3MuonCandidates::HLT': 436}
+  types: {(83,): 436}
+  filter labels: {'hltL3crIsoL1sSingleMu22L1f0L2f10QL3f24QL3pfecalIsoRhoFiltered': 436, 'hltL3crIsoL1sSingleMu22L1f0L2f10QL3f24QL3pfhcalIsoRhoFiltered': 436, 'hltL3crIsoL1sSingleMu22L1f0L2f10QL3f24QL3trkIsoFiltered': 436, 'hltL3fL1sSingleMu22L1f0L2f10QL3Filtered24Q': 436, 'hltMu23TrkIsoVVLEle12CaloIdLTrackIdLIsoVLMuonlegL3Filtered23': 436, 'hltMu23TrkIsoVVLEle12CaloIdLTrackIdLIsoVLMuonlegL3IsoFiltered23': 435}
+
+== HLT_Mu50: fired 87, events with >= 2 last-filter objects 0, objects 87, in a TrigObj muon collection 87
+  collections: {'hltIterL3MuonCandidates::HLT': 87}
+  types: {(83,): 87}
+  filter labels: {'hltL3fL1sMu16orMu18erorMu20L1f0L2f0L3Filtered25': 87, 'hltL3fL1sMu16orMu25L1f0L2f25L3Filtered37': 87, 'hltL3fL1sMu22Or25L1f0L2f10QL3Filtered27Q': 87, 'hltL3fL1sMu22Or25L1f0L2f10QL3Filtered50Q': 87, 'hltL3fL1sMu22orMu20erorMu25L1f0L2f0L3Filtered30': 87, 'hltL3fL1sSingleMu22L1f0L2f10QL3Filtered24Q': 87}

@@ -4,7 +4,7 @@ Question: do the columns added on 2026-12-07 (`add_analysis_columns` in `cmssw/S
 and the DSA timing of the producer; list in `cmssw/README.md`, "Output") leave the columns written before unchanged,
 are they filled, and how many bytes do they add?
 
-Method: the package as committed before (6dd636d4 of the lean branch) and the package with the additions, each built
+Method: the package as committed before (6dd636d4 of branch `run3-miniaod-ntuples-pr`) and the package with the additions, each built
 in CMSSW_16_0_10, run on the same events through `make_nano_job.py` (production layout, pT-scaled windows): 300 events
 each of 2022F, 2023D and 2024F muon data and of 2024 DYto2Mu, and 200 events each of two 2024 signal points of our
 chain (4mu and 2mu2e, m_A = 1000 GeV, m_Zd = 0.25 GeV, ctau 2 mm). Every branch of the old output is compared with
