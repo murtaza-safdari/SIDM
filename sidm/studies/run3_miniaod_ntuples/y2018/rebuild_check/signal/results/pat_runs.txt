@@ -1,0 +1,61 @@
+mini_10281794 exit 0
+97.94 s wall 72.73 s user 1755412 kB maxrss
+mini_10817155 exit 0
+86.90 s wall 69.65 s user 1753556 kB maxrss
+mini_10837297 exit 0
+85.67 s wall 69.36 s user 1746640 kB maxrss
+mini_10883065 exit 0
+89.95 s wall 75.32 s user 1750600 kB maxrss
+mini_11160487 exit 0
+86.96 s wall 70.57 s user 1773748 kB maxrss
+mini_11326483 exit 0
+90.12 s wall 74.24 s user 1763836 kB maxrss
+mini_1193363 exit 0
+99.10 s wall 75.65 s user 1759176 kB maxrss
+mini_12161259 exit 0
+85.02 s wall 70.80 s user 1739124 kB maxrss
+mini_12820181 exit 0
+84.94 s wall 69.16 s user 1752376 kB maxrss
+mini_12840882 exit 0
+86.96 s wall 71.35 s user 1764772 kB maxrss
+mini_13401226 exit 0
+98.14 s wall 71.75 s user 1766548 kB maxrss
+mini_13676688 exit 0
+83.34 s wall 69.95 s user 1776960 kB maxrss
+mini_14483092 exit 0
+88.00 s wall 73.28 s user 1753092 kB maxrss
+mini_14589522 exit 0
+86.03 s wall 73.59 s user 1792896 kB maxrss
+mini_15302987 exit 0
+85.55 s wall 70.72 s user 1754248 kB maxrss
+mini_1581507 exit 0
+96.92 s wall 76.00 s user 1789636 kB maxrss
+mini_15841391 exit 0
+84.30 s wall 70.69 s user 1743800 kB maxrss
+mini_15860921 exit 0
+93.99 s wall 71.46 s user 1758188 kB maxrss
+mini_16087775 exit 0
+87.27 s wall 72.72 s user 1766588 kB maxrss
+mini_1686634 exit 0
+92.50 s wall 77.52 s user 1766128 kB maxrss
+mini_16900586 exit 0
+91.45 s wall 72.04 s user 1784120 kB maxrss
+mini_17093425 exit 0
+92.19 s wall 76.69 s user 1770488 kB maxrss
+mini_17825461 exit 0
+91.66 s wall 68.25 s user 1739528 kB maxrss
+mini_17877846 exit 0
+85.61 s wall 72.50 s user 1747236 kB maxrss
+mini_20206745 exit 0
+95.31 s wall 78.94 s user 1762240 kB maxrss
+mini_20267524 exit 0
+82.79 s wall 68.66 s user 1761500 kB maxrss
+mini_2033670 exit 0
+89.58 s wall 72.02 s user 1754568 kB maxrss
+mini_21176334 exit 0
+93.08 s wall 77.10 s user 1772200 kB maxrss
+mini_21287238 exit 0
+104.22 s wall 80.16 s user 1792272 kB maxrss
+mini_21508284 exit 0
+97.17 s wall 77.96 s user 1748664 kB maxrss
+ALLDONE
