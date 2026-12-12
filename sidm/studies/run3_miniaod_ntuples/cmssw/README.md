@@ -161,7 +161,8 @@ from `PFCand` and `FatJetPFCand` (below), none of them changes a column written 
   `mvaIso_WPHZZ`), as does EXONanoAOD. Fall17V2 is a Run 2 training; EGM gives no Run 3 support or
   scale factor for it.
 - `Muon_timeAtIpInOut`, `timeAtIpInOutErr`, `timeAtIpOutIn`, `timeAtIpOutInErr`, `timeNDof`: the time of the PF muon
-  from DT and CSC combined (`reco::MuonTime`, ns; 0 when `timeNDof` is 0); `Muon_rpcTime*`: the same from RPC.
+  from DT and CSC combined (`reco::MuonTime`, ns; 0 when `timeNDof` is 0); `Muon_rpcTime*`: the same from RPC. The two out-in RPC columns
+  are 0 for every muon: the reconstruction does not fill them (`MuonTimingFiller.cc`).
 - `DSAMuon_time*`, `DSAMuon_rpcTime*`: the same columns for the displaced PAT muon linked to the DSA track by its
   standalone track (the DSA track itself carries no time); -999 and `timeNDof` = -1 when no displaced PAT muon is
   linked.
