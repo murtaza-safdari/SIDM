@@ -1,0 +1,1516 @@
+part,item,sample,selection,bin,quantity,numerator,denominator,value,low,high,upper95
+census,checks,five files,,,ref_ours_differ,10,1547,0.006464124111182934,,,
+census,checks,52 chunks,,,ref_ours_differ,83,24813,0.0033450207552492644,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",dark_photons,3207,36183,0.08863278335129757,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_ref=0,3000,3207,0.9354536950420954,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_ref=1,189,3207,0.05893358278765201,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_ref=2,18,3207,0.005612722170252572,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_ref=>2,0,3207,0.0,,,0.0009336867845346486
+census,classes,all,"(2, k>=1)","Classes, summed and per set",ideal_ref,3000,3207,0.9354536950420954,0.9308172826704074,0.9398088189625314,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_ours=0,3001,3207,0.9357655129404427,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_ours=1,188,3207,0.058621764889304644,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_ours=2,18,3207,0.005612722170252572,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_ours=>2,0,3207,0.0,,,0.0009336867845346486
+census,classes,all,"(2, k>=1)","Classes, summed and per set",ideal_ours,3001,3207,0.9357655129404427,0.9311387544663857,0.940110759438486,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D0=0,2916,3207,0.9092609915809168,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D0=1,259,3207,0.08076083567196757,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D0=2,32,3207,0.009978172747115684,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D0=>2,0,3207,0.0,,,0.0009336867845346486
+census,classes,all,"(2, k>=1)","Classes, summed and per set",ideal_D0,2916,3207,0.9092609915809168,0.9039010769324056,0.9143578662497804,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D1=0,289,314,0.9203821656050956,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D1=1,24,314,0.07643312101910828,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D1=2,1,314,0.0031847133757961785,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D1=>2,0,314,0.0,,,0.009495181996557966
+census,classes,all,"(2, k>=1)","Classes, summed and per set",ideal_D1,289,314,0.9203821656050956,0.9020285087315573,0.9357847064824864,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D2pp=0,303,314,0.964968152866242,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D2pp=1,10,314,0.03184713375796178,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D2pp=2,1,314,0.0031847133757961785,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D2pp=>2,0,314,0.0,,,0.009495181996557966
+census,classes,all,"(2, k>=1)","Classes, summed and per set",ideal_D2pp,303,314,0.964968152866242,0.9512487893324165,0.9752782547663778,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D3=0,287,314,0.9140127388535032,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D3=1,26,314,0.08280254777070063,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D3=2,1,314,0.0031847133757961785,,,
+census,classes,all,"(2, k>=1)","Classes, summed and per set",n_kept_D3=>2,0,314,0.0,,,0.009495181996557966
+census,classes,all,"(2, k>=1)","Classes, summed and per set",ideal_D3,287,314,0.9140127388535032,0.8951451391688993,0.9299833813467981,
+census,classes,all,"(1, 2)","Classes, summed and per set",dark_photons,1983,36183,0.05480474255866014,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_ref=0,28,1983,0.014120020171457387,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_ref=1,1670,1983,0.8421583459404942,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_ref=2,285,1983,0.1437216338880484,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_ref=>2,0,1983,0.0,,,0.001509566603903001
+census,classes,all,"(1, 2)","Classes, summed and per set",ideal_ref,1670,1983,0.8421583459404942,0.8335417884074057,0.8504192771950475,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_ours=0,30,1983,0.015128593040847202,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_ours=1,1673,1983,0.843671205244579,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_ours=2,280,1983,0.14120020171457387,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_ours=>2,0,1983,0.0,,,0.001509566603903001
+census,classes,all,"(1, 2)","Classes, summed and per set",ideal_ours,1673,1983,0.843671205244579,0.8350858335249083,0.8518993362758647,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D0=0,235,1983,0.11850731215330308,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D0=1,1372,1983,0.691880988401412,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D0=2,376,1983,0.18961169944528491,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D0=>2,0,1983,0.0,,,0.001509566603903001
+census,classes,all,"(1, 2)","Classes, summed and per set",ideal_D0,1372,1983,0.691880988401412,0.6811635290095783,0.7024002703611376,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D1=0,41,181,0.2265193370165746,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D1=1,124,181,0.6850828729281768,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D1=2,16,181,0.08839779005524862,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D1=>2,0,181,0.0,,,0.01641479165519244
+census,classes,all,"(1, 2)","Classes, summed and per set",ideal_D1,124,181,0.6850828729281768,0.6467953823443355,0.7211693139880013,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D2pp=0,156,181,0.861878453038674,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D2pp=1,24,181,0.13259668508287292,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D2pp=2,1,181,0.0055248618784530384,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D2pp=>2,0,181,0.0,,,0.01641479165519244
+census,classes,all,"(1, 2)","Classes, summed and per set",ideal_D2pp,24,181,0.13259668508287292,0.10690226313131253,0.1627800971470495,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D3=0,20,181,0.11049723756906077,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D3=1,141,181,0.7790055248618785,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D3=2,20,181,0.11049723756906077,,,
+census,classes,all,"(1, 2)","Classes, summed and per set",n_kept_D3=>2,0,181,0.0,,,0.01641479165519244
+census,classes,all,"(1, 2)","Classes, summed and per set",ideal_D3,141,181,0.7790055248618785,0.7438037215099842,0.8108599161418171,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",dark_photons,10264,36183,0.28366912638531905,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_ref=0,28,10264,0.0027279812938425566,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_ref=1,7955,10264,0.7750389711613406,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_ref=2,2278,10264,0.22194076383476227,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_ref=>2,3,10264,0.00029228371005455964,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",ideal_ref,10233,10264,0.9969797349961029,0.9963351925336053,0.9975187097999133,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_ours=0,17,10264,0.001656274356975838,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_ours=1,7965,10264,0.7760132501948558,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_ours=2,2279,10264,0.2220381917381138,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_ours=>2,3,10264,0.00029228371005455964,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",ideal_ours,10241,10264,0.997759158222915,0.9971885127675179,0.9982226677515195,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D0=0,39,10264,0.0037996882307092753,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D0=1,7944,10264,0.7739672642244739,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D0=2,2278,10264,0.22194076383476227,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D0=>2,3,10264,0.00029228371005455964,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",ideal_D0,10221,10264,0.9958106001558846,0.9950711549373173,0.9964460367266184,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D1=0,27,181,0.14917127071823205,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D1=1,123,181,0.6795580110497238,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D1=2,31,181,0.1712707182320442,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D1=>2,0,181,0.0,,,0.01641479165519244
+census,classes,all,"(0, k>=1)","Classes, summed and per set",ideal_D1,148,181,0.8176795580110497,0.7843596554572817,0.8471646476014527,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D2pp=0,34,181,0.1878453038674033,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D2pp=1,117,181,0.6464088397790055,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D2pp=2,30,181,0.16574585635359115,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D2pp=>2,0,181,0.0,,,0.01641479165519244
+census,classes,all,"(0, k>=1)","Classes, summed and per set",ideal_D2pp,143,181,0.7900552486187845,0.7553488410081182,0.8212762944961293,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D3=0,2,181,0.011049723756906077,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D3=1,140,181,0.7734806629834254,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D3=2,39,181,0.2154696132596685,,,
+census,classes,all,"(0, k>=1)","Classes, summed and per set",n_kept_D3=>2,0,181,0.0,,,0.01641479165519244
+census,classes,all,"(0, k>=1)","Classes, summed and per set",ideal_D3,178,181,0.9834254143646409,0.9675655482667687,0.9924327098236233,
+census,classes,all,"(1, 1)","Classes, summed and per set",dark_photons,3281,36183,0.09067794268026422,,,
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_ref=0,2012,3281,0.6132276744894849,,,
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_ref=1,1269,3281,0.3867723255105151,,,
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_ref=2,0,3281,0.0,,,0.000912637932360294
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_ref=>2,0,3281,0.0,,,0.000912637932360294
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_ours=0,2039,3281,0.6214568729046023,,,
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_ours=1,1242,3281,0.3785431270953977,,,
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_ours=2,0,3281,0.0,,,0.000912637932360294
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_ours=>2,0,3281,0.0,,,0.000912637932360294
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D0=0,2164,3281,0.6595550137153307,,,
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D0=1,1117,3281,0.3404449862846693,,,
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D0=2,0,3281,0.0,,,0.000912637932360294
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D0=>2,0,3281,0.0,,,0.000912637932360294
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D1=0,336,418,0.8038277511961722,,,
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D1=1,82,418,0.19617224880382775,,,
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D1=2,0,418,0.0,,,0.007141203182792877
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D1=>2,0,418,0.0,,,0.007141203182792877
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D2pp=0,399,418,0.9545454545454546,,,
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D2pp=1,19,418,0.045454545454545456,,,
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D2pp=2,0,418,0.0,,,0.007141203182792877
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D2pp=>2,0,418,0.0,,,0.007141203182792877
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D3=0,317,418,0.7583732057416268,,,
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D3=1,101,418,0.24162679425837322,,,
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D3=2,0,418,0.0,,,0.007141203182792877
+census,classes,all,"(1, 1)","Classes, summed and per set",n_kept_D3=>2,0,418,0.0,,,0.007141203182792877
+census,classes,all,"(any, 0)","Classes, summed and per set",dark_photons,17439,36183,0.4819666694303955,,,
+census,classes,all,other,"Classes, summed and per set",dark_photons,9,36183,0.0002487355940635105,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",dark_photons,314,1666,0.18847539015606243,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_ref=0,299,314,0.9522292993630573,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_ref=1,14,314,0.044585987261146494,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_ref=2,1,314,0.0031847133757961785,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_ref=>2,0,314,0.0,,,0.009495181996557966
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",ideal_ref,299,314,0.9522292993630573,0.9369413610788119,0.9642619586369893,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_ours=0,299,314,0.9522292993630573,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_ours=1,14,314,0.044585987261146494,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_ours=2,1,314,0.0031847133757961785,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_ours=>2,0,314,0.0,,,0.009495181996557966
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",ideal_ours,299,314,0.9522292993630573,0.9369413610788119,0.9642619586369893,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D0=0,291,314,0.9267515923566879,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D0=1,22,314,0.07006369426751592,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D0=2,1,314,0.0031847133757961785,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D0=>2,0,314,0.0,,,0.009495181996557966
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",ideal_D0,291,314,0.9267515923566879,0.9089396808343579,0.9415566462054932,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D1=0,289,314,0.9203821656050956,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D1=1,24,314,0.07643312101910828,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D1=2,1,314,0.0031847133757961785,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D1=>2,0,314,0.0,,,0.009495181996557966
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",ideal_D1,289,314,0.9203821656050956,0.9020285087315573,0.9357847064824864,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D2pp=0,303,314,0.964968152866242,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D2pp=1,10,314,0.03184713375796178,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D2pp=2,1,314,0.0031847133757961785,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D2pp=>2,0,314,0.0,,,0.009495181996557966
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",ideal_D2pp,303,314,0.964968152866242,0.9512487893324165,0.9752782547663778,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D3=0,287,314,0.9140127388535032,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D3=1,26,314,0.08280254777070063,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D3=2,1,314,0.0031847133757961785,,,
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",n_kept_D3=>2,0,314,0.0,,,0.009495181996557966
+census,classes,five files,"(2, k>=1)","Classes, summed and per set",ideal_D3,287,314,0.9140127388535032,0.8951451391688993,0.9299833813467981,
+census,classes,five files,"(1, 2)","Classes, summed and per set",dark_photons,181,1666,0.10864345738295318,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_ref=0,2,181,0.011049723756906077,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_ref=1,173,181,0.9558011049723757,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_ref=2,6,181,0.03314917127071823,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_ref=>2,0,181,0.0,,,0.01641479165519244
+census,classes,five files,"(1, 2)","Classes, summed and per set",ideal_ref,173,181,0.9558011049723757,0.9347250248062686,0.9709527187878121,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_ours=0,2,181,0.011049723756906077,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_ours=1,173,181,0.9558011049723757,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_ours=2,6,181,0.03314917127071823,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_ours=>2,0,181,0.0,,,0.01641479165519244
+census,classes,five files,"(1, 2)","Classes, summed and per set",ideal_ours,173,181,0.9558011049723757,0.9347250248062686,0.9709527187878121,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D0=0,21,181,0.11602209944751381,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D0=1,142,181,0.7845303867403315,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D0=2,18,181,0.09944751381215469,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D0=>2,0,181,0.0,,,0.01641479165519244
+census,classes,five files,"(1, 2)","Classes, summed and per set",ideal_D0,142,181,0.7845303867403315,0.7495722929546178,0.8160722071907496,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D1=0,41,181,0.2265193370165746,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D1=1,124,181,0.6850828729281768,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D1=2,16,181,0.08839779005524862,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D1=>2,0,181,0.0,,,0.01641479165519244
+census,classes,five files,"(1, 2)","Classes, summed and per set",ideal_D1,124,181,0.6850828729281768,0.6467953823443355,0.7211693139880013,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D2pp=0,156,181,0.861878453038674,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D2pp=1,24,181,0.13259668508287292,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D2pp=2,1,181,0.0055248618784530384,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D2pp=>2,0,181,0.0,,,0.01641479165519244
+census,classes,five files,"(1, 2)","Classes, summed and per set",ideal_D2pp,24,181,0.13259668508287292,0.10690226313131253,0.1627800971470495,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D3=0,20,181,0.11049723756906077,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D3=1,141,181,0.7790055248618785,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D3=2,20,181,0.11049723756906077,,,
+census,classes,five files,"(1, 2)","Classes, summed and per set",n_kept_D3=>2,0,181,0.0,,,0.01641479165519244
+census,classes,five files,"(1, 2)","Classes, summed and per set",ideal_D3,141,181,0.7790055248618785,0.7438037215099842,0.8108599161418171,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",dark_photons,181,1666,0.10864345738295318,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_ref=0,3,181,0.016574585635359115,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_ref=1,139,181,0.7679558011049724,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_ref=2,39,181,0.2154696132596685,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_ref=>2,0,181,0.0,,,0.01641479165519244
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",ideal_ref,178,181,0.9834254143646409,0.9675655482667687,0.9924327098236233,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_ours=0,3,181,0.016574585635359115,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_ours=1,139,181,0.7679558011049724,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_ours=2,39,181,0.2154696132596685,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_ours=>2,0,181,0.0,,,0.01641479165519244
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",ideal_ours,178,181,0.9834254143646409,0.9675655482667687,0.9924327098236233,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D0=0,3,181,0.016574585635359115,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D0=1,139,181,0.7679558011049724,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D0=2,39,181,0.2154696132596685,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D0=>2,0,181,0.0,,,0.01641479165519244
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",ideal_D0,178,181,0.9834254143646409,0.9675655482667687,0.9924327098236233,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D1=0,27,181,0.14917127071823205,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D1=1,123,181,0.6795580110497238,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D1=2,31,181,0.1712707182320442,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D1=>2,0,181,0.0,,,0.01641479165519244
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",ideal_D1,148,181,0.8176795580110497,0.7843596554572817,0.8471646476014527,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D2pp=0,34,181,0.1878453038674033,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D2pp=1,117,181,0.6464088397790055,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D2pp=2,30,181,0.16574585635359115,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D2pp=>2,0,181,0.0,,,0.01641479165519244
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",ideal_D2pp,143,181,0.7900552486187845,0.7553488410081182,0.8212762944961293,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D3=0,2,181,0.011049723756906077,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D3=1,140,181,0.7734806629834254,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D3=2,39,181,0.2154696132596685,,,
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",n_kept_D3=>2,0,181,0.0,,,0.01641479165519244
+census,classes,five files,"(0, k>=1)","Classes, summed and per set",ideal_D3,178,181,0.9834254143646409,0.9675655482667687,0.9924327098236233,
+census,classes,five files,"(1, 1)","Classes, summed and per set",dark_photons,418,1666,0.25090036014405764,,,
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_ref=0,265,418,0.6339712918660287,,,
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_ref=1,153,418,0.3660287081339713,,,
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_ref=2,0,418,0.0,,,0.007141203182792877
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_ref=>2,0,418,0.0,,,0.007141203182792877
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_ours=0,269,418,0.6435406698564593,,,
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_ours=1,149,418,0.35645933014354064,,,
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_ours=2,0,418,0.0,,,0.007141203182792877
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_ours=>2,0,418,0.0,,,0.007141203182792877
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D0=0,321,418,0.7679425837320574,,,
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D0=1,97,418,0.23205741626794257,,,
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D0=2,0,418,0.0,,,0.007141203182792877
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D0=>2,0,418,0.0,,,0.007141203182792877
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D1=0,336,418,0.8038277511961722,,,
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D1=1,82,418,0.19617224880382775,,,
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D1=2,0,418,0.0,,,0.007141203182792877
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D1=>2,0,418,0.0,,,0.007141203182792877
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D2pp=0,399,418,0.9545454545454546,,,
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D2pp=1,19,418,0.045454545454545456,,,
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D2pp=2,0,418,0.0,,,0.007141203182792877
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D2pp=>2,0,418,0.0,,,0.007141203182792877
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D3=0,317,418,0.7583732057416268,,,
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D3=1,101,418,0.24162679425837322,,,
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D3=2,0,418,0.0,,,0.007141203182792877
+census,classes,five files,"(1, 1)","Classes, summed and per set",n_kept_D3=>2,0,418,0.0,,,0.007141203182792877
+census,classes,five files,"(any, 0)","Classes, summed and per set",dark_photons,570,1666,0.34213685474189676,,,
+census,classes,five files,other,"Classes, summed and per set",dark_photons,2,1666,0.0012004801920768306,,,
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",dark_photons,2893,34517,0.08381377292348698,,,
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",n_kept_ref=0,2701,2893,0.9336329070169375,,,
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",n_kept_ref=1,175,2893,0.060490839958520566,,,
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",n_kept_ref=2,17,2893,0.005876253024541998,,,
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",n_kept_ref=>2,0,2893,0.0,,,0.0010349746811185723
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",ideal_ref,2701,2893,0.9336329070169375,0.9286757875060953,0.9382790935472787,
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",n_kept_ours=0,2702,2893,0.9339785689595576,,,
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",n_kept_ours=1,174,2893,0.06014517801590045,,,
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",n_kept_ours=2,17,2893,0.005876253024541998,,,
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",n_kept_ours=>2,0,2893,0.0,,,0.0010349746811185723
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",ideal_ours,2702,2893,0.9339785689595576,0.9290325170249818,0.9386134127714677,
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",n_kept_D0=0,2625,2893,0.9073625993778085,,,
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",n_kept_D0=1,237,2893,0.08192188040096786,,,
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",n_kept_D0=2,31,2893,0.010715520221223643,,,
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",n_kept_D0=>2,0,2893,0.0,,,0.0010349746811185723
+census,classes,52 chunks,"(2, k>=1)","Classes, summed and per set",ideal_D0,2625,2893,0.9073625993778085,0.9016538606680394,0.9127807332468579,
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",dark_photons,1802,34517,0.052206159283831155,,,
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",n_kept_ref=0,26,1802,0.014428412874583796,,,
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",n_kept_ref=1,1497,1802,0.8307436182019978,,,
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",n_kept_ref=2,279,1802,0.15482796892341844,,,
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",n_kept_ref=>2,0,1802,0.0,,,0.0016610674403476633
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",ideal_ref,1497,1802,0.8307436182019978,0.8214446270413466,0.839664104783535,
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",n_kept_ours=0,28,1802,0.01553829078801332,,,
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",n_kept_ours=1,1500,1802,0.832408435072142,,,
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",n_kept_ours=2,274,1802,0.15205327413984462,,,
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",n_kept_ours=>2,0,1802,0.0,,,0.0016610674403476633
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",ideal_ours,1500,1802,0.832408435072142,0.8231431889378267,0.8412932255327679,
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",n_kept_D0=0,214,1802,0.11875693673695893,,,
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",n_kept_D0=1,1230,1802,0.6825749167591565,,,
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",n_kept_D0=2,358,1802,0.19866814650388456,,,
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",n_kept_D0=>2,0,1802,0.0,,,0.0016610674403476633
+census,classes,52 chunks,"(1, 2)","Classes, summed and per set",ideal_D0,1230,1802,0.6825749167591565,0.6712309991352245,0.6937111348559463,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",dark_photons,10083,34517,0.2921169278906046,,,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",n_kept_ref=0,25,10083,0.002479420807299415,,,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",n_kept_ref=1,7816,10083,0.775166121194089,,,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",n_kept_ref=2,2239,10083,0.22205692750173558,,,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",n_kept_ref=>2,3,10083,0.0002975304968759298,,,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",ideal_ref,10055,10083,0.9972230486958247,0.9965938959735333,0.9977442232383152,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",n_kept_ours=0,14,10083,0.0013884756520876724,,,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",n_kept_ours=1,7826,10083,0.7761578895170088,,,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",n_kept_ours=2,2240,10083,0.22215610433402758,,,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",n_kept_ours=>2,3,10083,0.0002975304968759298,,,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",ideal_ours,10063,10083,0.9980164633541605,0.9974670629473369,0.99845600290742,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",n_kept_D0=0,36,10083,0.0035703659625111574,,,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",n_kept_D0=1,7805,10083,0.7740751760388773,,,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",n_kept_D0=2,2239,10083,0.22205692750173558,,,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",n_kept_D0=>2,3,10083,0.0002975304968759298,,,
+census,classes,52 chunks,"(0, k>=1)","Classes, summed and per set",ideal_D0,10043,10083,0.9960329267083209,0.9953029782644848,0.9966566753060134,
+census,classes,52 chunks,"(1, 1)","Classes, summed and per set",dark_photons,2863,34517,0.08294463597647536,,,
+census,classes,52 chunks,"(1, 1)","Classes, summed and per set",n_kept_ref=0,1747,2863,0.6101990918616835,,,
+census,classes,52 chunks,"(1, 1)","Classes, summed and per set",n_kept_ref=1,1116,2863,0.38980090813831647,,,
+census,classes,52 chunks,"(1, 1)","Classes, summed and per set",n_kept_ref=2,0,2863,0.0,,,0.001045814010121271
+census,classes,52 chunks,"(1, 1)","Classes, summed and per set",n_kept_ref=>2,0,2863,0.0,,,0.001045814010121271
+census,classes,52 chunks,"(1, 1)","Classes, summed and per set",n_kept_ours=0,1770,2863,0.6182326231225986,,,
+census,classes,52 chunks,"(1, 1)","Classes, summed and per set",n_kept_ours=1,1093,2863,0.3817673768774013,,,
+census,classes,52 chunks,"(1, 1)","Classes, summed and per set",n_kept_ours=2,0,2863,0.0,,,0.001045814010121271
+census,classes,52 chunks,"(1, 1)","Classes, summed and per set",n_kept_ours=>2,0,2863,0.0,,,0.001045814010121271
+census,classes,52 chunks,"(1, 1)","Classes, summed and per set",n_kept_D0=0,1843,2863,0.6437303527768076,,,
+census,classes,52 chunks,"(1, 1)","Classes, summed and per set",n_kept_D0=1,1020,2863,0.35626964722319243,,,
+census,classes,52 chunks,"(1, 1)","Classes, summed and per set",n_kept_D0=2,0,2863,0.0,,,0.001045814010121271
+census,classes,52 chunks,"(1, 1)","Classes, summed and per set",n_kept_D0=>2,0,2863,0.0,,,0.001045814010121271
+census,classes,52 chunks,"(any, 0)","Classes, summed and per set",dark_photons,16869,34517,0.4887157053046325,,,
+census,classes,52 chunks,other,"Classes, summed and per set",dark_photons,7,34517,0.00020279862096937742,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,dark_photons,611,15325,0.0398694942903752,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ref=0,569,611,0.9312602291325696,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ref=1,39,611,0.06382978723404255,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ref=2,3,611,0.004909983633387889,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ref=>2,0,611,0.0,,,0.004890998732517526
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,ideal_ref,569,611,0.9312602291325696,0.9194380399491344,0.94155924758893,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ours=0,571,611,0.9345335515548282,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ours=1,37,611,0.060556464811783964,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ours=2,3,611,0.004909983633387889,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ours=>2,0,611,0.0,,,0.004890998732517526
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,ideal_ours,571,611,0.9345335515548282,0.9229326243242056,0.9445971388887969,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D0=0,544,611,0.8903436988543372,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D0=1,61,611,0.09983633387888707,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D0=2,6,611,0.009819967266775777,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D0=>2,0,611,0.0,,,0.004890998732517526
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,ideal_D0,544,611,0.8903436988543372,0.8762057096444335,0.9031225030479912,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D1=0,117,129,0.9069767441860465,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D1=1,12,129,0.09302325581395349,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D1=2,0,129,0.0,,,0.022955158445512658
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D1=>2,0,129,0.0,,,0.022955158445512658
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,ideal_D1,117,129,0.9069767441860465,0.8739172062364473,0.9328072688312472,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D2pp=0,123,129,0.9534883720930233,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D2pp=1,6,129,0.046511627906976744,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D2pp=2,0,129,0.0,,,0.022955158445512658
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D2pp=>2,0,129,0.0,,,0.022955158445512658
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,ideal_D2pp,123,129,0.9534883720930233,0.9267399508055549,0.971784893929983,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D3=0,116,129,0.8992248062015504,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D3=1,13,129,0.10077519379844961,,,
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D3=2,0,129,0.0,,,0.022955158445512658
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D3=>2,0,129,0.0,,,0.022955158445512658
+census,classes,m(Zd) 0.25 GeV,"(2, k>=1)",Classes by dark-photon mass,ideal_D3,116,129,0.8992248062015504,0.8653323522623518,0.9260584914809908,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,dark_photons,687,15325,0.044828711256117454,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ref=0,8,687,0.011644832605531296,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ref=1,603,687,0.8777292576419214,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ref=2,76,687,0.11062590975254731,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ref=>2,0,687,0.0,,,0.00435110649471393
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,ideal_ref,603,687,0.8777292576419214,0.8639233253073663,0.8903724600378284,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ours=0,8,687,0.011644832605531296,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ours=1,604,687,0.8791848617176128,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ours=2,75,687,0.1091703056768559,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ours=>2,0,687,0.0,,,0.00435110649471393
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,ideal_ours,604,687,0.8791848617176128,0.8654406957018879,0.8917614838725827,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D0=0,93,687,0.13537117903930132,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D0=1,487,687,0.7088791848617176,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D0=2,107,687,0.15574963609898107,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D0=>2,0,687,0.0,,,0.00435110649471393
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,ideal_D0,487,687,0.7088791848617176,0.6905145531572708,0.7266107383664073,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D1=0,24,105,0.22857142857142856,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D1=1,73,105,0.6952380952380952,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D1=2,8,105,0.0761904761904762,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D1=>2,0,105,0.0,,,0.02812762400367641
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,ideal_D1,73,105,0.6952380952380952,0.6437452667787493,0.7426431755619463,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D2pp=0,93,105,0.8857142857142857,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D2pp=1,12,105,0.11428571428571428,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D2pp=2,0,105,0.0,,,0.02812762400367641
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D2pp=>2,0,105,0.0,,,0.02812762400367641
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,ideal_D2pp,12,105,0.11428571428571428,0.08274017571071943,0.15425155697995777,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D3=0,13,105,0.12380952380952381,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D3=1,81,105,0.7714285714285715,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D3=2,11,105,0.10476190476190476,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D3=>2,0,105,0.0,,,0.02812762400367641
+census,classes,m(Zd) 0.25 GeV,"(1, 2)",Classes by dark-photon mass,ideal_D3,81,105,0.7714285714285715,0.7230076816095878,0.814114163295455,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,dark_photons,4402,15325,0.28724306688417617,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ref=0,14,4402,0.0031803725579282144,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ref=1,3703,4402,0.8412085415720127,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ref=2,685,4402,0.15561108587005906,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ref=>2,0,4402,0.0,,,0.0006803073940405691
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,ideal_ref,4387,4402,0.9965924579736484,0.9954685158439021,0.9974615753809322,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ours=0,8,4402,0.001817355747387551,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ours=1,3709,4402,0.8425715583825534,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ours=2,685,4402,0.15561108587005906,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ours=>2,0,4402,0.0,,,0.0006803073940405691
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,ideal_ours,4390,4402,0.9972739663789186,0.9962400426875507,0.9980492886502312,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D0=0,21,4402,0.004770558836892321,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D0=1,3696,4402,0.8396183552930486,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D0=2,685,4402,0.15561108587005906,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D0=>2,0,4402,0.0,,,0.0006803073940405691
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,ideal_D0,4379,4402,0.9947751022262608,0.9934470443589086,0.9958548389037705,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D1=0,13,86,0.1511627906976744,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D1=1,62,86,0.7209302325581395,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D1=2,11,86,0.12790697674418605,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D1=>2,0,86,0.0,,,0.03423437284912023
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,ideal_D1,70,86,0.813953488372093,0.7622632577156689,0.8573944144427736,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D2pp=0,16,86,0.18604651162790697,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D2pp=1,59,86,0.686046511627907,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D2pp=2,11,86,0.12790697674418605,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D2pp=>2,0,86,0.0,,,0.03423437284912023
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,ideal_D2pp,69,86,0.8023255813953488,0.749832791992427,0.8468965768027217,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D3=0,1,86,0.011627906976744186,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D3=1,71,86,0.8255813953488372,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D3=2,14,86,0.16279069767441862,,,
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D3=>2,0,86,0.0,,,0.03423437284912023
+census,classes,m(Zd) 0.25 GeV,"(0, k>=1)",Classes by dark-photon mass,ideal_D3,84,86,0.9767441860465116,0.9468930903211643,0.9917513389146625,
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,dark_photons,1205,15325,0.07862969004893965,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ref=0,725,1205,0.6016597510373444,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ref=1,480,1205,0.3983402489626556,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ref=2,0,1205,0.0,,,0.002482997124650166
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ref=>2,0,1205,0.0,,,0.002482997124650166
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ours=0,740,1205,0.6141078838174274,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ours=1,465,1205,0.38589211618257263,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ours=2,0,1205,0.0,,,0.002482997124650166
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ours=>2,0,1205,0.0,,,0.002482997124650166
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D0=0,822,1205,0.6821576763485477,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D0=1,383,1205,0.31784232365145226,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D0=2,0,1205,0.0,,,0.002482997124650166
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D0=>2,0,1205,0.0,,,0.002482997124650166
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D1=0,218,270,0.8074074074074075,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D1=1,52,270,0.1925925925925926,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D1=2,0,270,0.0,,,0.01103397884279489
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D1=>2,0,270,0.0,,,0.01103397884279489
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D2pp=0,259,270,0.9592592592592593,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D2pp=1,11,270,0.040740740740740744,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D2pp=2,0,270,0.0,,,0.01103397884279489
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D2pp=>2,0,270,0.0,,,0.01103397884279489
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D3=0,207,270,0.7666666666666667,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D3=1,63,270,0.23333333333333334,,,
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D3=2,0,270,0.0,,,0.01103397884279489
+census,classes,m(Zd) 0.25 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D3=>2,0,270,0.0,,,0.01103397884279489
+census,classes,m(Zd) 0.25 GeV,"(any, 0)",Classes by dark-photon mass,dark_photons,8419,15325,0.5493637846655791,,,
+census,classes,m(Zd) 0.25 GeV,other,Classes by dark-photon mass,dark_photons,1,15325,6.525285481239805e-05,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,dark_photons,1888,11151,0.1693121693121693,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ref=0,1788,1888,0.9470338983050848,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ref=1,92,1888,0.048728813559322036,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ref=2,8,1888,0.00423728813559322,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ref=>2,0,1888,0.0,,,0.00158546442375751
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,ideal_ref,1788,1888,0.9470338983050848,0.9413635331983637,0.9522064892028693,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ours=0,1785,1888,0.9454449152542372,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ours=1,95,1888,0.05031779661016949,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ours=2,8,1888,0.00423728813559322,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ours=>2,0,1888,0.0,,,0.00158546442375751
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,ideal_ours,1785,1888,0.9454449152542372,0.9397033409150145,0.9506908213425013,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D0=0,1735,1888,0.9189618644067796,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D0=1,138,1888,0.07309322033898305,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D0=2,15,1888,0.007944915254237288,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D0=>2,0,1888,0.0,,,0.00158546442375751
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,ideal_D0,1735,1888,0.9189618644067796,0.9121844140868117,0.9252768991008803,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D1=0,172,185,0.9297297297297298,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D1=1,12,185,0.06486486486486487,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D1=2,1,185,0.005405405405405406,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D1=>2,0,185,0.0,,,0.01606274324636847
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,ideal_D1,172,185,0.9297297297297298,0.9055599773063483,0.9486039919847407,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D2pp=0,180,185,0.972972972972973,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D2pp=1,4,185,0.021621621621621623,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D2pp=2,1,185,0.005405405405405406,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D2pp=>2,0,185,0.0,,,0.01606274324636847
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,ideal_D2pp,180,185,0.972972972972973,0.9551029512375494,0.984598519758228,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D3=0,171,185,0.9243243243243243,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D3=1,13,185,0.07027027027027027,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D3=2,1,185,0.005405405405405406,,,
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D3=>2,0,185,0.0,,,0.01606274324636847
+census,classes,m(Zd) 1.2 GeV,"(2, k>=1)",Classes by dark-photon mass,ideal_D3,171,185,0.9243243243243243,0.8995531670011259,0.9438885638786473,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,dark_photons,975,11151,0.08743610438525692,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ref=0,17,975,0.017435897435897435,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ref=1,832,975,0.8533333333333334,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ref=2,126,975,0.12923076923076923,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ref=>2,0,975,0.0,,,0.0030678304830771275
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,ideal_ref,832,975,0.8533333333333334,0.8411143661634268,0.8647951391505501,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ours=0,17,975,0.017435897435897435,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ours=1,835,975,0.8564102564102564,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ours=2,123,975,0.12615384615384614,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ours=>2,0,975,0.0,,,0.0030678304830771275
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,ideal_ours,835,975,0.8564102564102564,0.8442869767269926,0.8677694879137,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D0=0,116,975,0.11897435897435897,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D0=1,690,975,0.7076923076923077,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D0=2,169,975,0.17333333333333334,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D0=>2,0,975,0.0,,,0.0030678304830771275
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,ideal_D0,690,975,0.7076923076923077,0.6923997585588442,0.722544085108944,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D1=0,17,76,0.2236842105263158,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D1=1,51,76,0.6710526315789473,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D1=2,8,76,0.10526315789473684,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D1=>2,0,76,0.0,,,0.03865076672572554
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,ideal_D1,51,76,0.6710526315789473,0.6084883908770216,0.7286094793195241,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D2pp=0,63,76,0.8289473684210527,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D2pp=1,12,76,0.15789473684210525,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D2pp=2,1,76,0.013157894736842105,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D2pp=>2,0,76,0.0,,,0.03865076672572554
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,ideal_D2pp,12,76,0.15789473684210525,0.11486198721299153,0.21125472716232077,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D3=0,7,76,0.09210526315789473,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D3=1,60,76,0.7894736842105263,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D3=2,9,76,0.11842105263157894,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D3=>2,0,76,0.0,,,0.03865076672572554
+census,classes,m(Zd) 1.2 GeV,"(1, 2)",Classes by dark-photon mass,ideal_D3,60,76,0.7894736842105263,0.7321199199641668,0.8382134887786021,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,dark_photons,2537,11151,0.2275132275132275,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ref=0,7,2537,0.0027591643673630273,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ref=1,1740,2537,0.6858494284588096,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ref=2,789,2537,0.3109972408356326,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ref=>2,1,2537,0.00039416633819471815,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,ideal_ref,2529,2537,0.9968466692944422,0.9952952577304585,0.9979371725410079,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ours=0,3,2537,0.0011824990145841545,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ours=1,1744,2537,0.6874260938115885,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ours=2,789,2537,0.3109972408356326,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ours=>2,1,2537,0.00039416633819471815,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,ideal_ours,2532,2537,0.9980291683090264,0.9966980877635636,0.9988802028514634,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D0=0,10,2537,0.003941663381947182,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D0=1,1736,2537,0.6842727631060307,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D0=2,790,2537,0.31139140717382735,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D0=>2,1,2537,0.00039416633819471815,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,ideal_D0,2527,2537,0.9960583366180528,0.9943811453746881,0.9972825698872461,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D1=0,14,95,0.14736842105263157,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D1=1,61,95,0.6421052631578947,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D1=2,20,95,0.21052631578947367,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D1=>2,0,95,0.0,,,0.031042011867954855
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,ideal_D1,78,95,0.8210526315789474,0.7728272413185543,0.8616671826511982,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D2pp=0,18,95,0.18947368421052632,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D2pp=1,58,95,0.6105263157894737,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D2pp=2,19,95,0.2,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D2pp=>2,0,95,0.0,,,0.031042011867954855
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,ideal_D2pp,74,95,0.7789473684210526,0.7280486110177762,0.8232927445911895,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D3=0,1,95,0.010526315789473684,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D3=1,69,95,0.7263157894736842,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D3=2,25,95,0.2631578947368421,,,
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D3=>2,0,95,0.0,,,0.031042011867954855
+census,classes,m(Zd) 1.2 GeV,"(0, k>=1)",Classes by dark-photon mass,ideal_D3,94,95,0.9894736842105263,0.9656854606304264,0.998183257180194,
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,dark_photons,1444,11151,0.12949511254596,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ref=0,903,1444,0.6253462603878116,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ref=1,541,1444,0.37465373961218834,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ref=2,0,1444,0.0,,,0.002072456328286787
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ref=>2,0,1444,0.0,,,0.002072456328286787
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ours=0,912,1444,0.631578947368421,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ours=1,532,1444,0.3684210526315789,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ours=2,0,1444,0.0,,,0.002072456328286787
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ours=>2,0,1444,0.0,,,0.002072456328286787
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D0=0,967,1444,0.6696675900277008,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D0=1,477,1444,0.3303324099722992,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D0=2,0,1444,0.0,,,0.002072456328286787
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D0=>2,0,1444,0.0,,,0.002072456328286787
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D1=0,118,148,0.7972972972972973,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D1=1,30,148,0.20270270270270271,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D1=2,0,148,0.0,,,0.02003795168910416
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D1=>2,0,148,0.0,,,0.02003795168910416
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D2pp=0,140,148,0.9459459459459459,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D2pp=1,8,148,0.05405405405405406,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D2pp=2,0,148,0.0,,,0.02003795168910416
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D2pp=>2,0,148,0.0,,,0.02003795168910416
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D3=0,110,148,0.7432432432432432,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D3=1,38,148,0.25675675675675674,,,
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D3=2,0,148,0.0,,,0.02003795168910416
+census,classes,m(Zd) 1.2 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D3=>2,0,148,0.0,,,0.02003795168910416
+census,classes,m(Zd) 1.2 GeV,"(any, 0)",Classes by dark-photon mass,dark_photons,4306,11151,0.38615370818760647,,,
+census,classes,m(Zd) 1.2 GeV,other,Classes by dark-photon mass,dark_photons,1,11151,8.96780557797507e-05,,,
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,dark_photons,708,9707,0.07293705573297621,,,
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ref=0,643,708,0.9081920903954802,,,
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ref=1,58,708,0.08192090395480225,,,
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ref=2,7,708,0.009887005649717515,,,
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ref=>2,0,708,0.0,,,0.004222321104059179
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,ideal_ref,643,708,0.9081920903954802,0.8960185285919611,0.9191384729967346,
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ours=0,645,708,0.9110169491525424,,,
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ours=1,56,708,0.07909604519774012,,,
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ours=2,7,708,0.009887005649717515,,,
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_ours=>2,0,708,0.0,,,0.004222321104059179
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,ideal_ours,645,708,0.9110169491525424,0.8989898725027156,0.9218072807243426,
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D0=0,637,708,0.8997175141242938,,,
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D0=1,60,708,0.0847457627118644,,,
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D0=2,11,708,0.015536723163841809,,,
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,n_kept_D0=>2,0,708,0.0,,,0.004222321104059179
+census,classes,m(Zd) 5.0 GeV,"(2, k>=1)",Classes by dark-photon mass,ideal_D0,637,708,0.8997175141242938,0.8871224336257514,0.9111137426395265,
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,dark_photons,321,9707,0.033068919336561246,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ref=0,3,321,0.009345794392523364,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ref=1,235,321,0.7320872274143302,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ref=2,83,321,0.2585669781931464,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ref=>2,0,321,0.0,,,0.009289086677389258
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,ideal_ref,235,321,0.7320872274143302,0.7050796966774964,0.757560552334594,
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ours=0,5,321,0.01557632398753894,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ours=1,234,321,0.7289719626168224,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ours=2,82,321,0.2554517133956386,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_ours=>2,0,321,0.0,,,0.009289086677389258
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,ideal_ours,234,321,0.7289719626168224,0.7018848978591838,0.7545457425678189,
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D0=0,26,321,0.08099688473520249,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D0=1,195,321,0.6074766355140186,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D0=2,100,321,0.3115264797507788,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,n_kept_D0=>2,0,321,0.0,,,0.009289086677389258
+census,classes,m(Zd) 5.0 GeV,"(1, 2)",Classes by dark-photon mass,ideal_D0,195,321,0.6074766355140186,0.5783562213025649,0.6358905086017496,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,dark_photons,3325,9707,0.342536314000206,,,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ref=0,7,3325,0.002105263157894737,,,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ref=1,2512,3325,0.7554887218045113,,,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ref=2,804,3325,0.2418045112781955,,,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ref=>2,2,3325,0.0006015037593984962,,,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,ideal_ref,3317,3325,0.997593984962406,0.9964095841139289,0.9984261773711454,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ours=0,6,3325,0.0018045112781954887,,,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ours=1,2512,3325,0.7554887218045113,,,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ours=2,805,3325,0.24210526315789474,,,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_ours=>2,2,3325,0.0006015037593984962,,,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,ideal_ours,3319,3325,0.9981954887218045,0.9971192337682253,0.9989110428617615,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D0=0,8,3325,0.002406015037593985,,,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D0=1,2512,3325,0.7554887218045113,,,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D0=2,803,3325,0.24150375939849625,,,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,n_kept_D0=>2,2,3325,0.0006015037593984962,,,
+census,classes,m(Zd) 5.0 GeV,"(0, k>=1)",Classes by dark-photon mass,ideal_D0,3315,3325,0.9969924812030075,0.9957119160935044,0.9979267850472895,
+census,classes,m(Zd) 5.0 GeV,"(1, 1)",Classes by dark-photon mass,dark_photons,632,9707,0.06510765427011435,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ref=0,384,632,0.6075949367088608,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ref=1,248,632,0.3924050632911392,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ref=2,0,632,0.0,,,0.004728866248583152
+census,classes,m(Zd) 5.0 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ref=>2,0,632,0.0,,,0.004728866248583152
+census,classes,m(Zd) 5.0 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ours=0,387,632,0.6123417721518988,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ours=1,245,632,0.3876582278481013,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ours=2,0,632,0.0,,,0.004728866248583152
+census,classes,m(Zd) 5.0 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_ours=>2,0,632,0.0,,,0.004728866248583152
+census,classes,m(Zd) 5.0 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D0=0,375,632,0.5933544303797469,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D0=1,257,632,0.40664556962025317,,,
+census,classes,m(Zd) 5.0 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D0=2,0,632,0.0,,,0.004728866248583152
+census,classes,m(Zd) 5.0 GeV,"(1, 1)",Classes by dark-photon mass,n_kept_D0=>2,0,632,0.0,,,0.004728866248583152
+census,classes,m(Zd) 5.0 GeV,"(any, 0)",Classes by dark-photon mass,dark_photons,4714,9707,0.4856289275780365,,,
+census,classes,m(Zd) 5.0 GeV,other,Classes by dark-photon mass,dark_photons,7,9707,0.000721129082105697,,,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],dark_photons,172,338,0.5088757396449705,,,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=0,171,172,0.9941860465116279,,,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=1,1,172,0.005813953488372093,,,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=2,0,172,0.0,,,0.01726624808604449
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=>2,0,172,0.0,,,0.01726624808604449
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],ideal_ref,171,172,0.9941860465116279,0.9809442554550215,0.9989961580567694,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=0,171,172,0.9941860465116279,,,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=1,1,172,0.005813953488372093,,,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=2,0,172,0.0,,,0.01726624808604449
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=>2,0,172,0.0,,,0.01726624808604449
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],ideal_ours,171,172,0.9941860465116279,0.9809442554550215,0.9989961580567694,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=0,162,172,0.9418604651162791,,,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=1,10,172,0.05813953488372093,,,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=2,0,172,0.0,,,0.01726624808604449
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=>2,0,172,0.0,,,0.01726624808604449
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D0,162,172,0.9418604651162791,0.9180853683605609,0.9596835866000644,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=0,21,21,1.0,,,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=1,0,21,0.0,,,0.13294591102652342
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=2,0,21,0.0,,,0.13294591102652342
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=>2,0,21,0.0,,,0.13294591102652342
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D1,21,21,1.0,0.9160637924400802,1.0,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=0,21,21,1.0,,,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=1,0,21,0.0,,,0.13294591102652342
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=2,0,21,0.0,,,0.13294591102652342
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,21,0.0,,,0.13294591102652342
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D2pp,21,21,1.0,0.9160637924400802,1.0,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=0,21,21,1.0,,,
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=1,0,21,0.0,,,0.13294591102652342
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=2,0,21,0.0,,,0.13294591102652342
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=>2,0,21,0.0,,,0.13294591102652342
+census,classes,Lxy 0-1,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D3,21,21,1.0,0.9160637924400802,1.0,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],dark_photons,29,338,0.08579881656804733,,,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=0,1,29,0.034482758620689655,,,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=1,28,29,0.9655172413793104,,,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=2,0,29,0.0,,,0.0981446276772957
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=>2,0,29,0.0,,,0.0981446276772957
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],ideal_ref,28,29,0.9655172413793104,0.8906428250673016,0.9940608950963653,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=0,1,29,0.034482758620689655,,,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=1,28,29,0.9655172413793104,,,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=2,0,29,0.0,,,0.0981446276772957
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=>2,0,29,0.0,,,0.0981446276772957
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],ideal_ours,28,29,0.9655172413793104,0.8906428250673016,0.9940608950963653,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=0,2,29,0.06896551724137931,,,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=1,26,29,0.896551724137931,,,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=2,1,29,0.034482758620689655,,,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=>2,0,29,0.0,,,0.0981446276772957
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],ideal_D0,26,29,0.896551724137931,0.8060590367470826,0.9523153262998261,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=0,2,3,0.6666666666666666,,,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=1,1,3,0.3333333333333333,,,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=2,0,3,0.0,,,0.6315968501359612
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=>2,0,3,0.0,,,0.6315968501359612
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],ideal_D1,1,3,0.3333333333333333,0.0559560072690086,0.7478726835190033,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=0,2,3,0.6666666666666666,,,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=1,1,3,0.3333333333333333,,,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=2,0,3,0.0,,,0.6315968501359612
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,3,0.0,,,0.6315968501359612
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],ideal_D2pp,1,3,0.3333333333333333,0.0559560072690086,0.7478726835190033,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=0,0,3,0.0,,,0.6315968501359612
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=1,3,3,1.0,,,
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=2,0,3,0.0,,,0.6315968501359612
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=>2,0,3,0.0,,,0.6315968501359612
+census,classes,Lxy 0-1,"(1, 2)",Classes by generated Lxy [cm],ideal_D3,3,3,1.0,0.5413523488727173,1.0,
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],dark_photons,2,338,0.005917159763313609,,,
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=0,0,2,0.0,,,0.7763932022500211
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=1,1,2,0.5,,,
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=2,1,2,0.5,,,
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=>2,0,2,0.0,,,0.7763932022500211
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],ideal_ref,2,2,1.0,0.3983089253330887,1.0,
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=0,0,2,0.0,,,0.7763932022500211
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=1,1,2,0.5,,,
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=2,1,2,0.5,,,
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=>2,0,2,0.0,,,0.7763932022500211
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],ideal_ours,2,2,1.0,0.3983089253330887,1.0,
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=0,0,2,0.0,,,0.7763932022500211
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=1,1,2,0.5,,,
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=2,1,2,0.5,,,
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=>2,0,2,0.0,,,0.7763932022500211
+census,classes,Lxy 0-1,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D0,2,2,1.0,0.3983089253330887,1.0,
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],dark_photons,48,338,0.14201183431952663,,,
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=0,37,48,0.7708333333333334,,,
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=1,11,48,0.22916666666666666,,,
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=2,0,48,0.0,,,0.06050340934889431
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=>2,0,48,0.0,,,0.06050340934889431
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=0,39,48,0.8125,,,
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=1,9,48,0.1875,,,
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=2,0,48,0.0,,,0.06050340934889431
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=>2,0,48,0.0,,,0.06050340934889431
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=0,39,48,0.8125,,,
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=1,9,48,0.1875,,,
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=2,0,48,0.0,,,0.06050340934889431
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=>2,0,48,0.0,,,0.06050340934889431
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=0,11,12,0.9166666666666666,,,
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=1,1,12,0.08333333333333333,,,
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=2,0,12,0.0,,,0.22092219194555585
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=>2,0,12,0.0,,,0.22092219194555585
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=0,12,12,1.0,,,
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=1,0,12,0.0,,,0.22092219194555585
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=2,0,12,0.0,,,0.22092219194555585
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,12,0.0,,,0.22092219194555585
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=0,10,12,0.8333333333333334,,,
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=1,2,12,0.16666666666666666,,,
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=2,0,12,0.0,,,0.22092219194555585
+census,classes,Lxy 0-1,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=>2,0,12,0.0,,,0.22092219194555585
+census,classes,Lxy 0-1,"(any, 0)",Classes by generated Lxy [cm],dark_photons,85,338,0.2514792899408284,,,
+census,classes,Lxy 0-1,other,Classes by generated Lxy [cm],dark_photons,2,338,0.005917159763313609,,,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],dark_photons,1110,2495,0.44488977955911824,,,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=0,1093,1110,0.9846846846846847,,,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=1,17,1110,0.015315315315315315,,,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=2,0,1110,0.0,,,0.002695219261238835
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=>2,0,1110,0.0,,,0.002695219261238835
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],ideal_ref,1093,1110,0.9846846846846847,0.9800435271944519,0.9883461508133932,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=0,1092,1110,0.9837837837837838,,,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=1,18,1110,0.016216216216216217,,,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=2,0,1110,0.0,,,0.002695219261238835
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=>2,0,1110,0.0,,,0.002695219261238835
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],ideal_ours,1092,1110,0.9837837837837838,0.979040443732742,0.9875522037317884,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=0,1068,1110,0.9621621621621622,,,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=1,42,1110,0.03783783783783784,,,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=2,0,1110,0.0,,,0.002695219261238835
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=>2,0,1110,0.0,,,0.002695219261238835
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D0,1068,1110,0.9621621621621622,0.9555286622282411,0.9678977901694716,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=0,149,159,0.9371069182389937,,,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=1,10,159,0.06289308176100629,,,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=2,0,159,0.0,,,0.018664699758660808
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=>2,0,159,0.0,,,0.018664699758660808
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D1,149,159,0.9371069182389937,0.9114797741573409,0.9563645439407283,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=0,154,159,0.9685534591194969,,,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=1,5,159,0.031446540880503145,,,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=2,0,159,0.0,,,0.018664699758660808
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,159,0.0,,,0.018664699758660808
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D2pp,154,159,0.9685534591194969,0.9478400061482389,0.9820706684504255,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=0,147,159,0.9245283018867925,,,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=1,12,159,0.07547169811320754,,,
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=2,0,159,0.0,,,0.018664699758660808
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=>2,0,159,0.0,,,0.018664699758660808
+census,classes,Lxy 1-10,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D3,147,159,0.9245283018867925,0.8973534654682108,0.9455866843021156,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],dark_photons,265,2495,0.1062124248496994,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=0,0,265,0.0,,,0.011240992632960078
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=1,264,265,0.9962264150943396,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=2,1,265,0.0037735849056603774,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=>2,0,265,0.0,,,0.011240992632960078
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],ideal_ref,264,265,0.9962264150943396,0.987602697135552,0.9993483349378189,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=0,1,265,0.0037735849056603774,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=1,263,265,0.9924528301886792,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=2,1,265,0.0037735849056603774,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=>2,0,265,0.0,,,0.011240992632960078
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],ideal_ours,263,265,0.9924528301886792,0.982585395251294,0.9973261823915196,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=0,23,265,0.08679245283018867,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=1,231,265,0.8716981132075472,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=2,11,265,0.04150943396226415,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=>2,0,265,0.0,,,0.011240992632960078
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],ideal_D0,231,265,0.8716981132075472,0.8477539378623031,0.8925864018352506,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=0,14,52,0.2692307692307692,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=1,35,52,0.6730769230769231,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=2,3,52,0.057692307692307696,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=>2,0,52,0.0,,,0.05598218012623557
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],ideal_D1,35,52,0.6730769230769231,0.5953989034554783,0.7432119940670316,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=0,49,52,0.9423076923076923,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=1,3,52,0.057692307692307696,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=2,0,52,0.0,,,0.05598218012623557
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,52,0.0,,,0.05598218012623557
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],ideal_D2pp,3,52,0.057692307692307696,0.026457590392358763,0.11064223321434619,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=0,5,52,0.09615384615384616,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=1,41,52,0.7884615384615384,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=2,6,52,0.11538461538461539,,,
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=>2,0,52,0.0,,,0.05598218012623557
+census,classes,Lxy 1-10,"(1, 2)",Classes by generated Lxy [cm],ideal_D3,41,52,0.7884615384615384,0.7163703916556223,0.8477429866666604,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],dark_photons,25,2495,0.01002004008016032,,,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=0,0,25,0.0,,,0.11292814500684323
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=1,20,25,0.8,,,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=2,5,25,0.2,,,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=>2,0,25,0.0,,,0.11292814500684323
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],ideal_ref,25,25,1.0,0.9290040409081268,1.0,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=0,0,25,0.0,,,0.11292814500684323
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=1,20,25,0.8,,,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=2,5,25,0.2,,,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=>2,0,25,0.0,,,0.11292814500684323
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],ideal_ours,25,25,1.0,0.9290040409081268,1.0,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=0,0,25,0.0,,,0.11292814500684323
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=1,20,25,0.8,,,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=2,5,25,0.2,,,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=>2,0,25,0.0,,,0.11292814500684323
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D0,25,25,1.0,0.9290040409081268,1.0,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=0,3,7,0.42857142857142855,,,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=1,4,7,0.5714285714285714,,,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=2,0,7,0.0,,,0.3481636551311609
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=>2,0,7,0.0,,,0.3481636551311609
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D1,4,7,0.5714285714285714,0.32358400425120254,0.7939191501391869,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=0,4,7,0.5714285714285714,,,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=1,3,7,0.42857142857142855,,,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=2,0,7,0.0,,,0.3481636551311609
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,7,0.0,,,0.3481636551311609
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D2pp,3,7,0.42857142857142855,0.20608084986081315,0.6764159957487974,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=0,0,7,0.0,,,0.3481636551311609
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=1,6,7,0.8571428571428571,,,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=2,1,7,0.14285714285714285,,,
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=>2,0,7,0.0,,,0.3481636551311609
+census,classes,Lxy 1-10,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D3,7,7,1.0,0.7687358834719897,1.0,
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],dark_photons,483,2495,0.1935871743486974,,,
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=0,355,483,0.7349896480331263,,,
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=1,128,483,0.2650103519668737,,,
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=2,0,483,0.0,,,0.006183149419378586
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=>2,0,483,0.0,,,0.006183149419378586
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=0,358,483,0.7412008281573499,,,
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=1,125,483,0.2587991718426501,,,
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=2,0,483,0.0,,,0.006183149419378586
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=>2,0,483,0.0,,,0.006183149419378586
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=0,374,483,0.7743271221532091,,,
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=1,109,483,0.22567287784679088,,,
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=2,0,483,0.0,,,0.006183149419378586
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=>2,0,483,0.0,,,0.006183149419378586
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=0,85,100,0.85,,,
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=1,15,100,0.15,,,
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=2,0,100,0.0,,,0.029513049607039932
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=>2,0,100,0.0,,,0.029513049607039932
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=0,98,100,0.98,,,
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=1,2,100,0.02,,,
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=2,0,100,0.0,,,0.029513049607039932
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,100,0.0,,,0.029513049607039932
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=0,76,100,0.76,,,
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=1,24,100,0.24,,,
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=2,0,100,0.0,,,0.029513049607039932
+census,classes,Lxy 1-10,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=>2,0,100,0.0,,,0.029513049607039932
+census,classes,Lxy 1-10,"(any, 0)",Classes by generated Lxy [cm],dark_photons,612,2495,0.24529058116232466,,,
+census,classes,Lxy 1-10,other,Classes by generated Lxy [cm],dark_photons,0,2495,0.0,,,0.0011999737530326016
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],dark_photons,1268,4029,0.31471829238024324,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=0,1220,1268,0.9621451104100947,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=1,46,1268,0.03627760252365931,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=2,2,1268,0.0015772870662460567,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=>2,0,1268,0.0,,,0.0023597762246517773
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],ideal_ref,1220,1268,0.9621451104100947,0.9559942814626207,0.9675136287639123,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=0,1219,1268,0.9613564668769716,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=1,47,1268,0.03706624605678233,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=2,2,1268,0.0015772870662460567,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=>2,0,1268,0.0,,,0.0023597762246517773
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],ideal_ours,1219,1268,0.9613564668769716,0.9551533767138617,0.9667791102253109,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=0,1186,1268,0.9353312302839116,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=1,78,1268,0.061514195583596214,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=2,4,1268,0.0031545741324921135,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=>2,0,1268,0.0,,,0.0023597762246517773
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D0,1186,1268,0.9353312302839116,0.9276646548710503,0.9422722335872852,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=0,97,107,0.9065420560747663,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=1,10,107,0.09345794392523364,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=2,0,107,0.0,,,0.027609200166909376
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=>2,0,107,0.0,,,0.027609200166909376
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D1,97,107,0.9065420560747663,0.8693405848316254,0.9349383269397374,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=0,103,107,0.9626168224299065,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=1,4,107,0.037383177570093455,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=2,0,107,0.0,,,0.027609200166909376
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,107,0.0,,,0.027609200166909376
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D2pp,103,107,0.9626168224299065,0.9340448111922833,0.9804235517071287,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=0,97,107,0.9065420560747663,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=1,10,107,0.09345794392523364,,,
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=2,0,107,0.0,,,0.027609200166909376
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=>2,0,107,0.0,,,0.027609200166909376
+census,classes,Lxy 10-30,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D3,97,107,0.9065420560747663,0.8693405848316254,0.9349383269397374,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],dark_photons,592,4029,0.14693472325639118,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=0,7,592,0.011824324324324325,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=1,578,592,0.9763513513513513,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=2,7,592,0.011824324324324325,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=>2,0,592,0.0,,,0.005047576525428643
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],ideal_ref,578,592,0.9763513513513513,0.9683218438523024,0.9825555771817369,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=0,6,592,0.010135135135135136,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=1,578,592,0.9763513513513513,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=2,8,592,0.013513513513513514,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=>2,0,592,0.0,,,0.005047576525428643
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],ideal_ours,578,592,0.9763513513513513,0.9683218438523024,0.9825555771817369,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=0,91,592,0.15371621621621623,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=1,460,592,0.777027027027027,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=2,41,592,0.06925675675675676,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=>2,0,592,0.0,,,0.005047576525428643
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],ideal_D0,460,592,0.777027027027027,0.7585957733570357,0.7944771542504899,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=0,20,82,0.24390243902439024,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=1,58,82,0.7073170731707317,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=2,4,82,0.04878048780487805,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=>2,0,82,0.0,,,0.03587403171067116
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],ideal_D1,58,82,0.7073170731707317,0.6485017415022959,0.760507412040206,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=0,70,82,0.8536585365853658,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=1,12,82,0.14634146341463414,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=2,0,82,0.0,,,0.03587403171067116
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,82,0.0,,,0.03587403171067116
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],ideal_D2pp,12,82,0.14634146341463414,0.1063206694345897,0.19625452178253142,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=0,12,82,0.14634146341463414,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=1,65,82,0.7926829268292683,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=2,5,82,0.06097560975609756,,,
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=>2,0,82,0.0,,,0.03587403171067116
+census,classes,Lxy 10-30,"(1, 2)",Classes by generated Lxy [cm],ideal_D3,65,82,0.7926829268292683,0.7380524083283844,0.8392675212105246,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],dark_photons,96,4029,0.023827252419955324,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=0,1,96,0.010416666666666666,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=1,61,96,0.6354166666666666,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=2,33,96,0.34375,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=>2,1,96,0.010416666666666666,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],ideal_ref,95,96,0.9895833333333334,0.9660386235658237,0.9982021645628271,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=0,1,96,0.010416666666666666,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=1,61,96,0.6354166666666666,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=2,33,96,0.34375,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=>2,1,96,0.010416666666666666,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],ideal_ours,95,96,0.9895833333333334,0.9660386235658237,0.9982021645628271,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=0,1,96,0.010416666666666666,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=1,61,96,0.6354166666666666,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=2,33,96,0.34375,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=>2,1,96,0.010416666666666666,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D0,95,96,0.9895833333333334,0.9660386235658237,0.9982021645628271,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=0,6,14,0.42857142857142855,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=1,6,14,0.42857142857142855,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=2,2,14,0.14285714285714285,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=>2,0,14,0.0,,,0.19263617565013536
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D1,6,14,0.42857142857142855,0.274012647523841,0.5954438138050413,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=0,6,14,0.42857142857142855,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=1,6,14,0.42857142857142855,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=2,2,14,0.14285714285714285,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,14,0.0,,,0.19263617565013536
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D2pp,6,14,0.42857142857142855,0.274012647523841,0.5954438138050413,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=0,0,14,0.0,,,0.19263617565013536
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=1,10,14,0.7142857142857143,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=2,4,14,0.2857142857142857,,,
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=>2,0,14,0.0,,,0.19263617565013536
+census,classes,Lxy 10-30,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D3,14,14,1.0,0.8767758456253171,1.0,
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],dark_photons,1002,4029,0.2486969471332837,,,
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=0,678,1002,0.6766467065868264,,,
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=1,324,1002,0.32335329341317365,,,
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=2,0,1002,0.0,,,0.0029852879079286243
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=>2,0,1002,0.0,,,0.0029852879079286243
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=0,679,1002,0.6776447105788423,,,
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=1,323,1002,0.3223552894211577,,,
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=2,0,1002,0.0,,,0.0029852879079286243
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=>2,0,1002,0.0,,,0.0029852879079286243
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=0,757,1002,0.7554890219560878,,,
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=1,245,1002,0.24451097804391217,,,
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=2,0,1002,0.0,,,0.0029852879079286243
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=>2,0,1002,0.0,,,0.0029852879079286243
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=0,146,177,0.8248587570621468,,,
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=1,31,177,0.1751412429378531,,,
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=2,0,177,0.0,,,0.016782617227451335
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=>2,0,177,0.0,,,0.016782617227451335
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=0,172,177,0.9717514124293786,,,
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=1,5,177,0.02824858757062147,,,
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=2,0,177,0.0,,,0.016782617227451335
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,177,0.0,,,0.016782617227451335
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=0,139,177,0.7853107344632768,,,
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=1,38,177,0.21468926553672316,,,
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=2,0,177,0.0,,,0.016782617227451335
+census,classes,Lxy 10-30,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=>2,0,177,0.0,,,0.016782617227451335
+census,classes,Lxy 10-30,"(any, 0)",Classes by generated Lxy [cm],dark_photons,1068,4029,0.265078183172003,,,
+census,classes,Lxy 10-30,other,Classes by generated Lxy [cm],dark_photons,3,4029,0.0007446016381236039,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],dark_photons,582,3937,0.1478282956565913,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=0,493,582,0.8470790378006873,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=1,81,582,0.13917525773195877,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=2,8,582,0.013745704467353952,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=>2,0,582,0.0,,,0.005134081631038012
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],ideal_ref,493,582,0.8470790378006873,0.8306771532775712,0.862220783102852,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=0,495,582,0.8505154639175257,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=1,79,582,0.13573883161512026,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=2,8,582,0.013745704467353952,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=>2,0,582,0.0,,,0.005134081631038012
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],ideal_ours,495,582,0.8505154639175257,0.8342453574366859,0.8655123023497063,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=0,480,582,0.8247422680412371,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=1,91,582,0.1563573883161512,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=2,11,582,0.018900343642611683,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=>2,0,582,0.0,,,0.005134081631038012
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D0,480,582,0.8247422680412371,0.8075442300528523,0.8407646991070961,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=0,22,27,0.8148148148148148,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=1,4,27,0.14814814814814814,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=2,1,27,0.037037037037037035,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D1=>2,0,27,0.0,,,0.10501923017634429
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D1,22,27,0.8148148148148148,0.708937855962854,0.8923650007710022,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=0,25,27,0.9259259259259259,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=1,1,27,0.037037037037037035,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=2,1,27,0.037037037037037035,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,27,0.0,,,0.10501923017634429
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D2pp,25,27,0.9259259259259259,0.8364643344320177,0.9736247739819278,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=0,22,27,0.8148148148148148,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=1,4,27,0.14814814814814814,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=2,1,27,0.037037037037037035,,,
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D3=>2,0,27,0.0,,,0.10501923017634429
+census,classes,Lxy 30-60,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D3,22,27,0.8148148148148148,0.708937855962854,0.8923650007710022,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],dark_photons,714,3937,0.18135636271272543,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=0,9,714,0.012605042016806723,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=1,598,714,0.8375350140056023,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=2,107,714,0.14985994397759103,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=>2,0,714,0.0,,,0.004186913797822656
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],ideal_ref,598,714,0.8375350140056023,0.8225385374846048,0.851538850696116,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=0,10,714,0.014005602240896359,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=1,601,714,0.8417366946778712,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=2,103,714,0.14425770308123248,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=>2,0,714,0.0,,,0.004186913797822656
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],ideal_ours,601,714,0.8417366946778712,0.8268790356611239,0.8555888387735672,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=0,98,714,0.13725490196078433,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=1,486,714,0.680672268907563,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=2,130,714,0.18207282913165265,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=>2,0,714,0.0,,,0.004186913797822656
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],ideal_D0,486,714,0.680672268907563,0.6622729185888707,0.6985456606153798,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=0,5,43,0.11627906976744186,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=1,30,43,0.6976744186046512,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=2,8,43,0.18604651162790697,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=>2,0,43,0.0,,,0.06729675341386787
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],ideal_D1,30,43,0.6976744186046512,0.6117291506158664,0.7730668891156267,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=0,34,43,0.7906976744186046,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=1,8,43,0.18604651162790697,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=2,1,43,0.023255813953488372,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,43,0.0,,,0.06729675341386787
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],ideal_D2pp,8,43,0.18604651162790697,0.12435880967439022,0.26491776014463947,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=0,3,43,0.06976744186046512,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=1,32,43,0.7441860465116279,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=2,8,43,0.18604651162790697,,,
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=>2,0,43,0.0,,,0.06729675341386787
+census,classes,Lxy 30-60,"(1, 2)",Classes by generated Lxy [cm],ideal_D3,32,43,0.7441860465116279,0.6603542071499375,0.8148857469636133,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],dark_photons,450,3937,0.1143002286004572,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=0,2,450,0.0044444444444444444,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=1,290,450,0.6444444444444445,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=2,158,450,0.3511111111111111,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=>2,0,450,0.0,,,0.006635072879038639
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],ideal_ref,447,450,0.9933333333333333,0.9868909571933184,0.9969594730235909,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=0,2,450,0.0044444444444444444,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=1,290,450,0.6444444444444445,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=2,158,450,0.3511111111111111,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=>2,0,450,0.0,,,0.006635072879038639
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],ideal_ours,447,450,0.9933333333333333,0.9868909571933184,0.9969594730235909,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=0,3,450,0.006666666666666667,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=1,290,450,0.6444444444444445,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=2,157,450,0.3488888888888889,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=>2,0,450,0.0,,,0.006635072879038639
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D0,445,450,0.9888888888888889,0.9814421268428052,0.9936801074403773,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=0,9,31,0.2903225806451613,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=1,15,31,0.4838709677419355,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=2,7,31,0.22580645161290322,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=>2,0,31,0.0,,,0.09211405994732369
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D1,21,31,0.6774193548387096,0.5724265714433663,0.7690671374183308,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=0,11,31,0.3548387096774194,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=1,13,31,0.41935483870967744,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=2,7,31,0.22580645161290322,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,31,0.0,,,0.09211405994732369
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D2pp,20,31,0.6451612903225806,0.5394978251113446,0.7399457989122367,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=0,0,31,0.0,,,0.09211405994732369
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=1,21,31,0.6774193548387096,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=2,10,31,0.3225806451612903,,,
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=>2,0,31,0.0,,,0.09211405994732369
+census,classes,Lxy 30-60,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D3,31,31,1.0,0.942340256399168,1.0,
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],dark_photons,1090,3937,0.27686055372110746,,,
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=0,670,1090,0.6146788990825688,,,
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=1,420,1090,0.3853211009174312,,,
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=2,0,1090,0.0,,,0.002744604898804681
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=>2,0,1090,0.0,,,0.002744604898804681
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=0,681,1090,0.6247706422018349,,,
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=1,409,1090,0.37522935779816513,,,
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=2,0,1090,0.0,,,0.002744604898804681
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=>2,0,1090,0.0,,,0.002744604898804681
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=0,763,1090,0.7,,,
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=1,327,1090,0.3,,,
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=2,0,1090,0.0,,,0.002744604898804681
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=>2,0,1090,0.0,,,0.002744604898804681
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=0,87,117,0.7435897435897436,,,
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=1,30,117,0.2564102564102564,,,
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=2,0,117,0.0,,,0.025279532749551303
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=>2,0,117,0.0,,,0.025279532749551303
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=0,107,117,0.9145299145299145,,,
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=1,10,117,0.08547008547008547,,,
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=2,0,117,0.0,,,0.025279532749551303
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,117,0.0,,,0.025279532749551303
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=0,85,117,0.7264957264957265,,,
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=1,32,117,0.27350427350427353,,,
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=2,0,117,0.0,,,0.025279532749551303
+census,classes,Lxy 30-60,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=>2,0,117,0.0,,,0.025279532749551303
+census,classes,Lxy 30-60,"(any, 0)",Classes by generated Lxy [cm],dark_photons,1098,3937,0.27889255778511557,,,
+census,classes,Lxy 30-60,other,Classes by generated Lxy [cm],dark_photons,3,3937,0.000762001524003048,,,
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],dark_photons,42,4280,0.009813084112149532,,,
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=0,15,42,0.35714285714285715,,,
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=1,23,42,0.5476190476190477,,,
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=2,4,42,0.09523809523809523,,,
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=>2,0,42,0.0,,,0.06884260784039486
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],ideal_ref,15,42,0.35714285714285715,0.2763085996629653,0.4457490135611138,
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=0,15,42,0.35714285714285715,,,
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=1,23,42,0.5476190476190477,,,
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=2,4,42,0.09523809523809523,,,
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=>2,0,42,0.0,,,0.06884260784039486
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],ideal_ours,15,42,0.35714285714285715,0.2763085996629653,0.4457490135611138,
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=0,12,42,0.2857142857142857,,,
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=1,20,42,0.47619047619047616,,,
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=2,10,42,0.23809523809523808,,,
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=>2,0,42,0.0,,,0.06884260784039486
+census,classes,Lxy 60-110,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D0,12,42,0.2857142857142857,0.21098317622142354,0.3722001055785443,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],dark_photons,213,4280,0.049766355140186916,,,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=0,5,213,0.023474178403755867,,,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=1,124,213,0.5821596244131455,,,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=2,84,213,0.39436619718309857,,,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=>2,0,213,0.0,,,0.013966028153697407
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],ideal_ref,124,213,0.5821596244131455,0.545695479044653,0.6178011665147173,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=0,6,213,0.028169014084507043,,,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=1,123,213,0.5774647887323944,,,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=2,84,213,0.39436619718309857,,,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=>2,0,213,0.0,,,0.013966028153697407
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],ideal_ours,123,213,0.5774647887323944,0.5409724523176548,0.6131816053857682,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=0,11,213,0.051643192488262914,,,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=1,102,213,0.4788732394366197,,,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=2,100,213,0.4694835680751174,,,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=>2,0,213,0.0,,,0.013966028153697407
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],ideal_D0,102,213,0.4788732394366197,0.4424933504335796,0.5154644799422394,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=0,0,1,0.0,,,0.95
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=1,0,1,0.0,,,0.95
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=2,1,1,1.0,,,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D1=>2,0,1,0.0,,,0.95
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],ideal_D1,0,1,0.0,0.0,0.6827,0.95
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=0,1,1,1.0,,,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=1,0,1,0.0,,,0.95
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=2,0,1,0.0,,,0.95
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,1,0.0,,,0.95
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],ideal_D2pp,0,1,0.0,0.0,0.6827,0.95
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=0,0,1,0.0,,,0.95
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=1,0,1,0.0,,,0.95
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=2,1,1,1.0,,,
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],n_kept_D3=>2,0,1,0.0,,,0.95
+census,classes,Lxy 60-110,"(1, 2)",Classes by generated Lxy [cm],ideal_D3,0,1,0.0,0.0,0.6827,0.95
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],dark_photons,2501,4280,0.5843457943925233,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=0,7,2501,0.0027988804478208716,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=1,1516,2501,0.6061575369852059,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=2,977,2501,0.3906437425029988,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=>2,1,2501,0.00039984006397441024,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],ideal_ref,2493,2501,0.9968012794882047,0.9952275900002993,0.9979074691835904,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=0,5,2501,0.001999200319872051,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=1,1518,2501,0.6069572171131548,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=2,977,2501,0.3906437425029988,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=>2,1,2501,0.00039984006397441024,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],ideal_ours,2494,2501,0.9972011195521792,0.9956968265858707,0.9982327525500153,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=0,9,2501,0.003598560575769692,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=1,1513,2501,0.6049580167932826,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=2,978,2501,0.3910435825669732,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=>2,1,2501,0.00039984006397441024,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D0,2491,2501,0.9960015993602559,0.9943003353109667,0.9972434380082352,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=0,6,98,0.061224489795918366,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=1,73,98,0.7448979591836735,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=2,19,98,0.19387755102040816,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=>2,0,98,0.0,,,0.030106198694773156
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D1,89,98,0.9081632653061225,0.8690433777346365,0.9375644230658866,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=0,9,98,0.09183673469387756,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=1,71,98,0.7244897959183674,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=2,18,98,0.1836734693877551,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,98,0.0,,,0.030106198694773156
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D2pp,87,98,0.8877551020408163,0.8462669612095359,0.9201262341196286,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=0,2,98,0.02040816326530612,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=1,75,98,0.7653061224489796,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=2,21,98,0.21428571428571427,,,
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=>2,0,98,0.0,,,0.030106198694773156
+census,classes,Lxy 60-110,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D3,95,98,0.9693877551020408,0.9405053641741551,0.9860026165586081,
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],dark_photons,247,4280,0.057710280373831774,,,
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=0,110,247,0.44534412955465585,,,
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=1,137,247,0.5546558704453441,,,
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=2,0,247,0.0,,,0.012055217291709885
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=>2,0,247,0.0,,,0.012055217291709885
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=0,116,247,0.46963562753036436,,,
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=1,131,247,0.5303643724696356,,,
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=2,0,247,0.0,,,0.012055217291709885
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=>2,0,247,0.0,,,0.012055217291709885
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=0,99,247,0.4008097165991903,,,
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=1,148,247,0.5991902834008097,,,
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=2,0,247,0.0,,,0.012055217291709885
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=>2,0,247,0.0,,,0.012055217291709885
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=0,7,12,0.5833333333333334,,,
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=1,5,12,0.4166666666666667,,,
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=2,0,12,0.0,,,0.22092219194555585
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D1=>2,0,12,0.0,,,0.22092219194555585
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=0,10,12,0.8333333333333334,,,
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=1,2,12,0.16666666666666666,,,
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=2,0,12,0.0,,,0.22092219194555585
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,12,0.0,,,0.22092219194555585
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=0,7,12,0.5833333333333334,,,
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=1,5,12,0.4166666666666667,,,
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=2,0,12,0.0,,,0.22092219194555585
+census,classes,Lxy 60-110,"(1, 1)",Classes by generated Lxy [cm],n_kept_D3=>2,0,12,0.0,,,0.22092219194555585
+census,classes,Lxy 60-110,"(any, 0)",Classes by generated Lxy [cm],dark_photons,1276,4280,0.29813084112149535,,,
+census,classes,Lxy 60-110,other,Classes by generated Lxy [cm],dark_photons,1,4280,0.00023364485981308412,,,
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],dark_photons,33,21104,0.0015636846095526914,,,
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=0,8,33,0.24242424242424243,,,
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=1,21,33,0.6363636363636364,,,
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=2,4,33,0.12121212121212122,,,
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ref=>2,0,33,0.0,,,0.08678118929147494
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],ideal_ref,8,33,0.24242424242424243,0.16322058208241122,0.34001669156332204,
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=0,9,33,0.2727272727272727,,,
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=1,20,33,0.6060606060606061,,,
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=2,4,33,0.12121212121212122,,,
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_ours=>2,0,33,0.0,,,0.08678118929147494
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],ideal_ours,9,33,0.2727272727272727,0.18956941346901898,0.37200932814017396,
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=0,8,33,0.24242424242424243,,,
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=1,18,33,0.5454545454545454,,,
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=2,7,33,0.21212121212121213,,,
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],n_kept_D0=>2,0,33,0.0,,,0.08678118929147494
+census,classes,Lxy 110-1e+09,"(2, k>=1)",Classes by generated Lxy [cm],ideal_D0,8,33,0.24242424242424243,0.16322058208241122,0.34001669156332204,
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],dark_photons,170,21104,0.008055344958301744,,,
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=0,6,170,0.03529411764705882,,,
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=1,78,170,0.4588235294117647,,,
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=2,86,170,0.5058823529411764,,,
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],n_kept_ref=>2,0,170,0.0,,,0.0174675959392927
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],ideal_ref,78,170,0.4588235294117647,0.4180528919964703,0.5001139300809605,
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=0,6,170,0.03529411764705882,,,
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=1,80,170,0.47058823529411764,,,
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=2,84,170,0.49411764705882355,,,
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],n_kept_ours=>2,0,170,0.0,,,0.0174675959392927
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],ideal_ours,80,170,0.47058823529411764,0.42967990047874666,0.5118677852385775,
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=0,10,170,0.058823529411764705,,,
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=1,67,170,0.3941176470588235,,,
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=2,93,170,0.5470588235294118,,,
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],n_kept_D0=>2,0,170,0.0,,,0.0174675959392927
+census,classes,Lxy 110-1e+09,"(1, 2)",Classes by generated Lxy [cm],ideal_D0,67,170,0.3941176470588235,0.3544907472462385,0.4350829688591923,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],dark_photons,7190,21104,0.34069370735405613,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=0,18,7190,0.0025034770514603616,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=1,6067,7190,0.8438108484005563,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=2,1104,7190,0.15354659248956884,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ref=>2,1,7190,0.00013908205841446454,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],ideal_ref,7171,7190,0.9973574408901251,0.9966027721616078,0.9979578451265028,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=0,9,7190,0.0012517385257301808,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=1,6075,7190,0.844923504867872,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=2,1105,7190,0.15368567454798332,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_ours=>2,1,7190,0.00013908205841446454,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],ideal_ours,7178,7190,0.9983310152990265,0.9976975439252593,0.9988058252184387,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=0,26,7190,0.0036161335187760778,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=1,6059,7190,0.8426981919332406,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=2,1104,7190,0.15354659248956884,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D0=>2,1,7190,0.00013908205841446454,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D0,7163,7190,0.9962447844228095,0.9953760939106175,0.9969621054827241,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=0,3,31,0.0967741935483871,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=1,25,31,0.8064516129032258,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=2,3,31,0.0967741935483871,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D1=>2,0,31,0.0,,,0.09211405994732369
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D1,28,31,0.9032258064516129,0.8179665948981261,0.9554255412887956,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=0,4,31,0.12903225806451613,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=1,24,31,0.7741935483870968,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=2,3,31,0.0967741935483871,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D2pp=>2,0,31,0.0,,,0.09211405994732369
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D2pp,27,31,0.8709677419354839,0.7806404142035881,0.9316747477765608,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=0,0,31,0.0,,,0.09211405994732369
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=1,28,31,0.9032258064516129,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=2,3,31,0.0967741935483871,,,
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],n_kept_D3=>2,0,31,0.0,,,0.09211405994732369
+census,classes,Lxy 110-1e+09,"(0, k>=1)",Classes by generated Lxy [cm],ideal_D3,31,31,1.0,0.942340256399168,1.0,
+census,classes,Lxy 110-1e+09,"(1, 1)",Classes by generated Lxy [cm],dark_photons,411,21104,0.019474981046247158,,,
+census,classes,Lxy 110-1e+09,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=0,162,411,0.39416058394160586,,,
+census,classes,Lxy 110-1e+09,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=1,249,411,0.6058394160583942,,,
+census,classes,Lxy 110-1e+09,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=2,0,411,0.0,,,0.007262386801584864
+census,classes,Lxy 110-1e+09,"(1, 1)",Classes by generated Lxy [cm],n_kept_ref=>2,0,411,0.0,,,0.007262386801584864
+census,classes,Lxy 110-1e+09,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=0,166,411,0.40389294403892945,,,
+census,classes,Lxy 110-1e+09,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=1,245,411,0.5961070559610706,,,
+census,classes,Lxy 110-1e+09,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=2,0,411,0.0,,,0.007262386801584864
+census,classes,Lxy 110-1e+09,"(1, 1)",Classes by generated Lxy [cm],n_kept_ours=>2,0,411,0.0,,,0.007262386801584864
+census,classes,Lxy 110-1e+09,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=0,132,411,0.32116788321167883,,,
+census,classes,Lxy 110-1e+09,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=1,279,411,0.6788321167883211,,,
+census,classes,Lxy 110-1e+09,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=2,0,411,0.0,,,0.007262386801584864
+census,classes,Lxy 110-1e+09,"(1, 1)",Classes by generated Lxy [cm],n_kept_D0=>2,0,411,0.0,,,0.007262386801584864
+census,classes,Lxy 110-1e+09,"(any, 0)",Classes by generated Lxy [cm],dark_photons,13300,21104,0.6302122820318423,,,
+census,classes,Lxy 110-1e+09,other,Classes by generated Lxy [cm],dark_photons,0,21104,0.0,,,0.00014194084818675012
+census,disagreements,five files,"ours removes, reference keeps","(1, 1)",toward,0,7,0.0,,,0.3481636551311609
+census,disagreements,five files,"ours removes, reference keeps","(1, 1)",away,0,7,0.0,,,0.3481636551311609
+census,disagreements,five files,"ours removes, reference keeps","(1, 1)",undetermined (class),7,7,1.0,,,
+census,disagreements,five files,"ours removes, reference keeps","(1, 1)",undetermined (removing PF muon),0,7,0.0,,,0.3481636551311609
+census,disagreements_charge_label,five files,"ours removes, reference keeps","(1, 1)",duplicate,4,7,0.5714285714285714,,,
+census,disagreements_charge_label,five files,"ours removes, reference keeps","(1, 1)",distinct,3,7,0.42857142857142855,,,
+census,disagreements_charge_label,five files,"ours removes, reference keeps","(1, 1)",unmatched,0,7,0.0,,,0.3481636551311609
+census,disagreements,five files,"ours keeps, reference removes","(1, 1)",toward,0,3,0.0,,,0.6315968501359612
+census,disagreements,five files,"ours keeps, reference removes","(1, 1)",away,0,3,0.0,,,0.6315968501359612
+census,disagreements,five files,"ours keeps, reference removes","(1, 1)",undetermined (class),3,3,1.0,,,
+census,disagreements,five files,"ours keeps, reference removes","(1, 1)",undetermined (removing PF muon),0,3,0.0,,,0.6315968501359612
+census,disagreements_charge_label,five files,"ours keeps, reference removes","(1, 1)",duplicate,1,3,0.3333333333333333,,,
+census,disagreements_charge_label,five files,"ours keeps, reference removes","(1, 1)",distinct,2,3,0.6666666666666666,,,
+census,disagreements_charge_label,five files,"ours keeps, reference removes","(1, 1)",unmatched,0,3,0.0,,,0.6315968501359612
+census,disagreements,52 chunks,"ours removes, reference keeps","(1, 1)",toward,0,31,0.0,,,0.09211405994732369
+census,disagreements,52 chunks,"ours removes, reference keeps","(1, 1)",away,0,31,0.0,,,0.09211405994732369
+census,disagreements,52 chunks,"ours removes, reference keeps","(1, 1)",undetermined (class),31,31,1.0,,,
+census,disagreements,52 chunks,"ours removes, reference keeps","(1, 1)",undetermined (removing PF muon),0,31,0.0,,,0.09211405994732369
+census,disagreements_charge_label,52 chunks,"ours removes, reference keeps","(1, 1)",duplicate,8,31,0.25806451612903225,,,
+census,disagreements_charge_label,52 chunks,"ours removes, reference keeps","(1, 1)",distinct,23,31,0.7419354838709677,,,
+census,disagreements_charge_label,52 chunks,"ours removes, reference keeps","(1, 1)",unmatched,0,31,0.0,,,0.09211405994732369
+census,disagreements,52 chunks,"ours removes, reference keeps","(1, 2)",toward,8,12,0.6666666666666666,,,
+census,disagreements,52 chunks,"ours removes, reference keeps","(1, 2)",away,4,12,0.3333333333333333,,,
+census,disagreements,52 chunks,"ours removes, reference keeps","(1, 2)",undetermined (class),0,12,0.0,,,0.22092219194555585
+census,disagreements,52 chunks,"ours removes, reference keeps","(1, 2)",undetermined (removing PF muon),0,12,0.0,,,0.22092219194555585
+census,disagreements_charge_label,52 chunks,"ours removes, reference keeps","(1, 2)",duplicate,7,12,0.5833333333333334,,,
+census,disagreements_charge_label,52 chunks,"ours removes, reference keeps","(1, 2)",distinct,5,12,0.4166666666666667,,,
+census,disagreements_charge_label,52 chunks,"ours removes, reference keeps","(1, 2)",unmatched,0,12,0.0,,,0.22092219194555585
+census,disagreements,52 chunks,"ours removes, reference keeps","(2, k>=1)",toward,5,5,1.0,,,
+census,disagreements,52 chunks,"ours removes, reference keeps","(2, k>=1)",away,0,5,0.0,,,0.4507197283469412
+census,disagreements,52 chunks,"ours removes, reference keeps","(2, k>=1)",undetermined (class),0,5,0.0,,,0.4507197283469412
+census,disagreements,52 chunks,"ours removes, reference keeps","(2, k>=1)",undetermined (removing PF muon),0,5,0.0,,,0.4507197283469412
+census,disagreements_charge_label,52 chunks,"ours removes, reference keeps","(2, k>=1)",duplicate,5,5,1.0,,,
+census,disagreements_charge_label,52 chunks,"ours removes, reference keeps","(2, k>=1)",distinct,0,5,0.0,,,0.4507197283469412
+census,disagreements_charge_label,52 chunks,"ours removes, reference keeps","(2, k>=1)",unmatched,0,5,0.0,,,0.4507197283469412
+census,disagreements,52 chunks,"ours removes, reference keeps",no dark photon in acceptance,toward,0,3,0.0,,,0.6315968501359612
+census,disagreements,52 chunks,"ours removes, reference keeps",no dark photon in acceptance,away,0,3,0.0,,,0.6315968501359612
+census,disagreements,52 chunks,"ours removes, reference keeps",no dark photon in acceptance,undetermined (class),3,3,1.0,,,
+census,disagreements,52 chunks,"ours removes, reference keeps",no dark photon in acceptance,undetermined (removing PF muon),0,3,0.0,,,0.6315968501359612
+census,disagreements_charge_label,52 chunks,"ours removes, reference keeps",no dark photon in acceptance,duplicate,0,3,0.0,,,0.6315968501359612
+census,disagreements_charge_label,52 chunks,"ours removes, reference keeps",no dark photon in acceptance,distinct,1,3,0.3333333333333333,,,
+census,disagreements_charge_label,52 chunks,"ours removes, reference keeps",no dark photon in acceptance,unmatched,2,3,0.6666666666666666,,,
+census,disagreements,52 chunks,"ours keeps, reference removes","(0, k>=1)",toward,0,12,0.0,,,0.22092219194555585
+census,disagreements,52 chunks,"ours keeps, reference removes","(0, k>=1)",away,0,12,0.0,,,0.22092219194555585
+census,disagreements,52 chunks,"ours keeps, reference removes","(0, k>=1)",undetermined (class),0,12,0.0,,,0.22092219194555585
+census,disagreements,52 chunks,"ours keeps, reference removes","(0, k>=1)",undetermined (removing PF muon),12,12,1.0,,,
+census,disagreements_charge_label,52 chunks,"ours keeps, reference removes","(0, k>=1)",duplicate,0,12,0.0,,,0.22092219194555585
+census,disagreements_charge_label,52 chunks,"ours keeps, reference removes","(0, k>=1)",distinct,12,12,1.0,,,
+census,disagreements_charge_label,52 chunks,"ours keeps, reference removes","(0, k>=1)",unmatched,0,12,0.0,,,0.22092219194555585
+census,disagreements,52 chunks,"ours keeps, reference removes","(1, 1)",toward,0,8,0.0,,,0.31234397806636793
+census,disagreements,52 chunks,"ours keeps, reference removes","(1, 1)",away,0,8,0.0,,,0.31234397806636793
+census,disagreements,52 chunks,"ours keeps, reference removes","(1, 1)",undetermined (class),8,8,1.0,,,
+census,disagreements,52 chunks,"ours keeps, reference removes","(1, 1)",undetermined (removing PF muon),0,8,0.0,,,0.31234397806636793
+census,disagreements_charge_label,52 chunks,"ours keeps, reference removes","(1, 1)",duplicate,6,8,0.75,,,
+census,disagreements_charge_label,52 chunks,"ours keeps, reference removes","(1, 1)",distinct,2,8,0.25,,,
+census,disagreements_charge_label,52 chunks,"ours keeps, reference removes","(1, 1)",unmatched,0,8,0.0,,,0.31234397806636793
+census,disagreements,52 chunks,"ours keeps, reference removes","(1, 2)",toward,0,5,0.0,,,0.4507197283469412
+census,disagreements,52 chunks,"ours keeps, reference removes","(1, 2)",away,3,5,0.6,,,
+census,disagreements,52 chunks,"ours keeps, reference removes","(1, 2)",undetermined (class),0,5,0.0,,,0.4507197283469412
+census,disagreements,52 chunks,"ours keeps, reference removes","(1, 2)",undetermined (removing PF muon),2,5,0.4,,,
+census,disagreements_charge_label,52 chunks,"ours keeps, reference removes","(1, 2)",duplicate,3,5,0.6,,,
+census,disagreements_charge_label,52 chunks,"ours keeps, reference removes","(1, 2)",distinct,2,5,0.4,,,
+census,disagreements_charge_label,52 chunks,"ours keeps, reference removes","(1, 2)",unmatched,0,5,0.0,,,0.4507197283469412
+census,disagreements,52 chunks,"ours keeps, reference removes","(2, k>=1)",toward,0,4,0.0,,,0.5271291954984121
+census,disagreements,52 chunks,"ours keeps, reference removes","(2, k>=1)",away,4,4,1.0,,,
+census,disagreements,52 chunks,"ours keeps, reference removes","(2, k>=1)",undetermined (class),0,4,0.0,,,0.5271291954984121
+census,disagreements,52 chunks,"ours keeps, reference removes","(2, k>=1)",undetermined (removing PF muon),0,4,0.0,,,0.5271291954984121
+census,disagreements_charge_label,52 chunks,"ours keeps, reference removes","(2, k>=1)",duplicate,4,4,1.0,,,
+census,disagreements_charge_label,52 chunks,"ours keeps, reference removes","(2, k>=1)",distinct,0,4,0.0,,,0.5271291954984121
+census,disagreements_charge_label,52 chunks,"ours keeps, reference removes","(2, k>=1)",unmatched,0,4,0.0,,,0.5271291954984121
+census,disagreements,52 chunks,"ours keeps, reference removes",no dark photon in acceptance,toward,0,3,0.0,,,0.6315968501359612
+census,disagreements,52 chunks,"ours keeps, reference removes",no dark photon in acceptance,away,0,3,0.0,,,0.6315968501359612
+census,disagreements,52 chunks,"ours keeps, reference removes",no dark photon in acceptance,undetermined (class),3,3,1.0,,,
+census,disagreements,52 chunks,"ours keeps, reference removes",no dark photon in acceptance,undetermined (removing PF muon),0,3,0.0,,,0.6315968501359612
+census,disagreements_charge_label,52 chunks,"ours keeps, reference removes",no dark photon in acceptance,duplicate,0,3,0.0,,,0.6315968501359612
+census,disagreements_charge_label,52 chunks,"ours keeps, reference removes",no dark photon in acceptance,distinct,0,3,0.0,,,0.6315968501359612
+census,disagreements_charge_label,52 chunks,"ours keeps, reference removes",no dark photon in acceptance,unmatched,3,3,1.0,,,
+census,disagreements_summary,five files,,,ours_removes_toward,0,10,0.0,,,0.2588655508930523
+census,disagreements_summary,five files,,,ours_removes_away,0,10,0.0,,,0.2588655508930523
+census,disagreements_summary,five files,,,ours_removes_undetermined_class,7,10,0.7,,,
+census,disagreements_summary,five files,,,ours_removes_undetermined_removing_pf,0,10,0.0,,,0.2588655508930523
+census,disagreements_summary,five files,,,ours_keeps_toward,0,10,0.0,,,0.2588655508930523
+census,disagreements_summary,five files,,,ours_keeps_away,0,10,0.0,,,0.2588655508930523
+census,disagreements_summary,five files,,,ours_keeps_undetermined_class,3,10,0.3,,,
+census,disagreements_summary,five files,,,ours_keeps_undetermined_removing_pf,0,10,0.0,,,0.2588655508930523
+census,disagreements_summary,52 chunks,,,ours_removes_toward,13,83,0.1566265060240964,,,
+census,disagreements_summary,52 chunks,,,ours_removes_away,4,83,0.04819277108433735,,,
+census,disagreements_summary,52 chunks,,,ours_removes_undetermined_class,34,83,0.40963855421686746,,,
+census,disagreements_summary,52 chunks,,,ours_removes_undetermined_removing_pf,0,83,0.0,,,0.03544956814588507
+census,disagreements_summary,52 chunks,,,ours_keeps_toward,0,83,0.0,,,0.03544956814588507
+census,disagreements_summary,52 chunks,,,ours_keeps_away,7,83,0.08433734939759036,,,
+census,disagreements_summary,52 chunks,,,ours_keeps_undetermined_class,11,83,0.13253012048192772,,,
+census,disagreements_summary,52 chunks,,,ours_keeps_undetermined_removing_pf,14,83,0.1686746987951807,,,
+census,disagreements_removing_pf,52 chunks,,,unassigned,14,38,0.3684210526315789,,,
+census,disagreements_removing_pf,52 chunks,,,same dark photon,24,38,0.631578947368421,,,
+census,disagreements_removing_pf,52 chunks,,,other dark photon,0,38,0.0,,,0.07580765168296455
+census,disagreements_count_only,52 chunks,,,toward,27,38,0.7105263157894737,,,
+census,disagreements_count_only,52 chunks,,,away,11,38,0.2894736842105263,,,
+census,charge_labels,all,"(2, k>=1)",,duplicate,5047,5120,0.9857421875,,,
+census,charge_labels,all,"(2, k>=1)",,distinct,69,5120,0.0134765625,,,
+census,charge_labels,all,"(2, k>=1)",,unmatched,4,5120,0.00078125,,,
+census,charge_labels,all,"(1, 2)",,duplicate,2015,3966,0.5080685829551185,,,
+census,charge_labels,all,"(1, 2)",,distinct,1947,3966,0.4909228441754917,,,
+census,charge_labels,all,"(1, 2)",,unmatched,4,3966,0.0010085728693898135,,,
+census,charge_labels,all,"(0, k>=1)",,duplicate,0,12557,0.0,,,0.00023854224376829158
+census,charge_labels,all,"(0, k>=1)",,distinct,12525,12557,0.9974516206100184,,,
+census,charge_labels,all,"(0, k>=1)",,unmatched,32,12557,0.0025483793899816836,,,
+census,charge_labels,all,"(1, 1)",,duplicate,2309,3281,0.7037488570557757,,,
+census,charge_labels,all,"(1, 1)",,distinct,971,3281,0.2959463578177385,,,
+census,charge_labels,all,"(1, 1)",,unmatched,1,3281,0.00030478512648582747,,,
+census,charge_labels,all,other,,duplicate,15,24,0.625,,,
+census,charge_labels,all,other,,distinct,9,24,0.375,,,
+census,charge_labels,all,other,,unmatched,0,24,0.0,,,0.11734615615494881
+census,events_4mu,frozen,4mu,,events_reference,865,22400,865.0,,,
+census,events_4mu,frozen,4mu,,events_ours,858,22400,858.0,,,
+census,events_4mu,frozen,4mu,,ours_loses,9,,9.0,,,
+census,events_4mu,frozen,4mu,,ours_gains,2,,2.0,,,
+census,events_4mu,frozen,4mu,,net,7,,7.0,,,
+census,events_4mu,frozen,4mu_sr,,events_reference,852,22400,852.0,,,
+census,events_4mu,frozen,4mu_sr,,events_ours,845,22400,845.0,,,
+census,events_4mu,frozen,4mu_sr,,ours_loses,9,,9.0,,,
+census,events_4mu,frozen,4mu_sr,,ours_gains,2,,2.0,,,
+census,events_4mu,frozen,4mu_sr,,net,7,,7.0,,,
+census,events_4mu,main,4mu,,events_reference,686,22400,686.0,,,
+census,events_4mu,main,4mu,,events_ours,677,22400,677.0,,,
+census,events_4mu,main,4mu,,ours_loses,10,,10.0,,,
+census,events_4mu,main,4mu,,ours_gains,1,,1.0,,,
+census,events_4mu,main,4mu,,net,9,,9.0,,,
+census,events_4mu,main,4mu_sr,,events_reference,611,22400,611.0,,,
+census,events_4mu,main,4mu_sr,,events_ours,603,22400,603.0,,,
+census,events_4mu,main,4mu_sr,,ours_loses,9,,9.0,,,
+census,events_4mu,main,4mu_sr,,ours_gains,1,,1.0,,,
+census,events_4mu,main,4mu_sr,,net,8,,8.0,,,
+census,events_4mu_ptratio_window,frozen,4mu,loses,inside,1,,1.0,,,
+census,events_4mu_ptratio_window,frozen,4mu,loses,outside,8,,8.0,,,
+census,events_4mu_ptratio_window,frozen,4mu,gains,inside,1,,1.0,,,
+census,events_4mu_ptratio_window,frozen,4mu,gains,outside,1,,1.0,,,
+census,events_4mu_ptratio_window,frozen,4mu_sr,loses,inside,1,,1.0,,,
+census,events_4mu_ptratio_window,frozen,4mu_sr,loses,outside,8,,8.0,,,
+census,events_4mu_ptratio_window,frozen,4mu_sr,gains,inside,1,,1.0,,,
+census,events_4mu_ptratio_window,frozen,4mu_sr,gains,outside,1,,1.0,,,
+census,events_4mu_ptratio_window,main,4mu,loses,inside,1,,1.0,,,
+census,events_4mu_ptratio_window,main,4mu,loses,outside,9,,9.0,,,
+census,events_4mu_ptratio_window,main,4mu,gains,inside,1,,1.0,,,
+census,events_4mu_ptratio_window,main,4mu,gains,outside,0,,0.0,,,
+census,events_4mu_ptratio_window,main,4mu_sr,loses,inside,1,,1.0,,,
+census,events_4mu_ptratio_window,main,4mu_sr,loses,outside,8,,8.0,,,
+census,events_4mu_ptratio_window,main,4mu_sr,gains,inside,1,,1.0,,,
+census,events_4mu_ptratio_window,main,4mu_sr,gains,outside,0,,0.0,,,
+census,events_4mu_truth,frozen,4mu,,dR_diff_below_0.02,11,11,11.0,,,
+census,events_4mu_truth,frozen,4mu,,pt_ratio_below_0.67,9,11,9.0,,,
+census,events_4mu_truth,frozen,4mu,,median_pt_ratio,,11,0.1,,,
+census,events_4mu_truth,frozen,4mu,,median_rel_pt_error,,11,0.5327849588719155,,,
+census,events_4mu_truth,main,4mu,,dR_diff_below_0.02,11,11,11.0,,,
+census,events_4mu_truth,main,4mu,,pt_ratio_below_0.67,9,11,9.0,,,
+census,events_4mu_truth,main,4mu,,median_pt_ratio,,11,0.257,,,
+census,events_4mu_truth,main,4mu,,median_rel_pt_error,,11,0.5327849588719155,,,
+census,events_4mu_sample,frozen,4mu,4Mu_1000GeV_1p2GeV_0p96mm,ours_loses,7,,7.0,,,
+census,events_4mu_sample,frozen,4mu,4Mu_1000GeV_1p2GeV_0p96mm,ours_gains,2,,2.0,,,
+census,events_4mu_sample,frozen,4mu,4Mu_1000GeV_1p2GeV_0p96mm,net,5,,5.0,,,
+census,events_4mu_sample,frozen,4mu,4Mu_1000GeV_5p0GeV_40p0mm,ours_loses,1,,1.0,,,
+census,events_4mu_sample,frozen,4mu,4Mu_1000GeV_5p0GeV_40p0mm,ours_gains,0,,0.0,,,
+census,events_4mu_sample,frozen,4mu,4Mu_1000GeV_5p0GeV_40p0mm,net,1,,1.0,,,
+census,events_4mu_sample,frozen,4mu,4Mu_500GeV_0p25GeV_4p0mm,ours_loses,1,,1.0,,,
+census,events_4mu_sample,frozen,4mu,4Mu_500GeV_0p25GeV_4p0mm,ours_gains,0,,0.0,,,
+census,events_4mu_sample,frozen,4mu,4Mu_500GeV_0p25GeV_4p0mm,net,1,,1.0,,,
+census,events_4mu_sample,frozen,4mu_sr,4Mu_1000GeV_1p2GeV_0p96mm,ours_loses,7,,7.0,,,
+census,events_4mu_sample,frozen,4mu_sr,4Mu_1000GeV_1p2GeV_0p96mm,ours_gains,2,,2.0,,,
+census,events_4mu_sample,frozen,4mu_sr,4Mu_1000GeV_1p2GeV_0p96mm,net,5,,5.0,,,
+census,events_4mu_sample,frozen,4mu_sr,4Mu_1000GeV_5p0GeV_40p0mm,ours_loses,1,,1.0,,,
+census,events_4mu_sample,frozen,4mu_sr,4Mu_1000GeV_5p0GeV_40p0mm,ours_gains,0,,0.0,,,
+census,events_4mu_sample,frozen,4mu_sr,4Mu_1000GeV_5p0GeV_40p0mm,net,1,,1.0,,,
+census,events_4mu_sample,frozen,4mu_sr,4Mu_500GeV_0p25GeV_4p0mm,ours_loses,1,,1.0,,,
+census,events_4mu_sample,frozen,4mu_sr,4Mu_500GeV_0p25GeV_4p0mm,ours_gains,0,,0.0,,,
+census,events_4mu_sample,frozen,4mu_sr,4Mu_500GeV_0p25GeV_4p0mm,net,1,,1.0,,,
+census,events_4mu_sample,main,4mu,4Mu_1000GeV_1p2GeV_0p96mm,ours_loses,8,,8.0,,,
+census,events_4mu_sample,main,4mu,4Mu_1000GeV_1p2GeV_0p96mm,ours_gains,1,,1.0,,,
+census,events_4mu_sample,main,4mu,4Mu_1000GeV_1p2GeV_0p96mm,net,7,,7.0,,,
+census,events_4mu_sample,main,4mu,4Mu_1000GeV_5p0GeV_40p0mm,ours_loses,1,,1.0,,,
+census,events_4mu_sample,main,4mu,4Mu_1000GeV_5p0GeV_40p0mm,ours_gains,0,,0.0,,,
+census,events_4mu_sample,main,4mu,4Mu_1000GeV_5p0GeV_40p0mm,net,1,,1.0,,,
+census,events_4mu_sample,main,4mu,4Mu_500GeV_0p25GeV_4p0mm,ours_loses,1,,1.0,,,
+census,events_4mu_sample,main,4mu,4Mu_500GeV_0p25GeV_4p0mm,ours_gains,0,,0.0,,,
+census,events_4mu_sample,main,4mu,4Mu_500GeV_0p25GeV_4p0mm,net,1,,1.0,,,
+census,events_4mu_sample,main,4mu_sr,4Mu_1000GeV_1p2GeV_0p96mm,ours_loses,7,,7.0,,,
+census,events_4mu_sample,main,4mu_sr,4Mu_1000GeV_1p2GeV_0p96mm,ours_gains,1,,1.0,,,
+census,events_4mu_sample,main,4mu_sr,4Mu_1000GeV_1p2GeV_0p96mm,net,6,,6.0,,,
+census,events_4mu_sample,main,4mu_sr,4Mu_1000GeV_5p0GeV_40p0mm,ours_loses,1,,1.0,,,
+census,events_4mu_sample,main,4mu_sr,4Mu_1000GeV_5p0GeV_40p0mm,ours_gains,0,,0.0,,,
+census,events_4mu_sample,main,4mu_sr,4Mu_1000GeV_5p0GeV_40p0mm,net,1,,1.0,,,
+census,events_4mu_sample,main,4mu_sr,4Mu_500GeV_0p25GeV_4p0mm,ours_loses,1,,1.0,,,
+census,events_4mu_sample,main,4mu_sr,4Mu_500GeV_0p25GeV_4p0mm,ours_gains,0,,0.0,,,
+census,events_4mu_sample,main,4mu_sr,4Mu_500GeV_0p25GeV_4p0mm,net,1,,1.0,,,
+census,events_4mu_cause,frozen,4mu,"class (1, 1), charge label distinct",net,8,,8.0,,,
+census,events_4mu_cause,frozen,4mu,"class (1, 1), charge label distinct",ours_loses,8,,8.0,,,
+census,events_4mu_cause,frozen,4mu,"class (1, 1), charge label distinct",ours_gains,0,,0.0,,,
+census,events_4mu_cause,frozen,4mu,"class (1, 1), charge label duplicate",net,-1,,-1.0,,,
+census,events_4mu_cause,frozen,4mu,"class (1, 1), charge label duplicate",ours_loses,1,,1.0,,,
+census,events_4mu_cause,frozen,4mu,"class (1, 1), charge label duplicate",ours_gains,2,,2.0,,,
+census,events_4mu_cause,frozen,4mu_sr,"class (1, 1), charge label distinct",net,8,,8.0,,,
+census,events_4mu_cause,frozen,4mu_sr,"class (1, 1), charge label distinct",ours_loses,8,,8.0,,,
+census,events_4mu_cause,frozen,4mu_sr,"class (1, 1), charge label distinct",ours_gains,0,,0.0,,,
+census,events_4mu_cause,frozen,4mu_sr,"class (1, 1), charge label duplicate",net,-1,,-1.0,,,
+census,events_4mu_cause,frozen,4mu_sr,"class (1, 1), charge label duplicate",ours_loses,1,,1.0,,,
+census,events_4mu_cause,frozen,4mu_sr,"class (1, 1), charge label duplicate",ours_gains,2,,2.0,,,
+census,events_4mu_cause,main,4mu,"class (1, 1), charge label distinct",net,8,,8.0,,,
+census,events_4mu_cause,main,4mu,"class (1, 1), charge label distinct",ours_loses,8,,8.0,,,
+census,events_4mu_cause,main,4mu,"class (1, 1), charge label distinct",ours_gains,0,,0.0,,,
+census,events_4mu_cause,main,4mu,"class (1, 1), charge label duplicate",net,0,,0.0,,,
+census,events_4mu_cause,main,4mu,"class (1, 1), charge label duplicate",ours_loses,1,,1.0,,,
+census,events_4mu_cause,main,4mu,"class (1, 1), charge label duplicate",ours_gains,1,,1.0,,,
+census,events_4mu_cause,main,4mu,ours keeps a duplicate the reference removes,net,1,,1.0,,,
+census,events_4mu_cause,main,4mu,ours keeps a duplicate the reference removes,ours_loses,1,,1.0,,,
+census,events_4mu_cause,main,4mu,ours keeps a duplicate the reference removes,ours_gains,0,,0.0,,,
+census,events_4mu_cause,main,4mu_sr,"class (1, 1), charge label distinct",net,7,,7.0,,,
+census,events_4mu_cause,main,4mu_sr,"class (1, 1), charge label distinct",ours_loses,7,,7.0,,,
+census,events_4mu_cause,main,4mu_sr,"class (1, 1), charge label distinct",ours_gains,0,,0.0,,,
+census,events_4mu_cause,main,4mu_sr,"class (1, 1), charge label duplicate",net,0,,0.0,,,
+census,events_4mu_cause,main,4mu_sr,"class (1, 1), charge label duplicate",ours_loses,1,,1.0,,,
+census,events_4mu_cause,main,4mu_sr,"class (1, 1), charge label duplicate",ours_gains,1,,1.0,,,
+census,events_4mu_cause,main,4mu_sr,ours keeps a duplicate the reference removes,net,1,,1.0,,,
+census,events_4mu_cause,main,4mu_sr,ours keeps a duplicate the reference removes,ours_loses,1,,1.0,,,
+census,events_4mu_cause,main,4mu_sr,ours keeps a duplicate the reference removes,ours_gains,0,,0.0,,,
+census,events_4mu_net_by_group,frozen,4mu,duplicates the reference keeps,net,0,7,0.0,,,0.3481636551311609
+census,events_4mu_net_by_group,frozen,4mu,siblings ours removes,net,0,7,0.0,,,0.3481636551311609
+census,events_4mu_net_by_group,frozen,4mu,duplicates ours keeps (the reference removes them),net,0,7,0.0,,,0.3481636551311609
+census,events_4mu_net_by_group,frozen,4mu,muons the reference wrongly removes (ours keeps them),net,0,7,0.0,,,0.3481636551311609
+census,events_4mu_net_by_group,frozen,4mu,"class (1, 1), labelled distinct",net,8,7,8.0,,,
+census,events_4mu_net_by_group,frozen,4mu,"class (1, 1), labelled duplicate",net,-1,7,-1.0,,,
+census,events_4mu_net_by_group,frozen,4mu,"class (1, 1), labelled unmatched",net,0,7,0.0,,,0.3481636551311609
+census,events_4mu_net_by_group,frozen,4mu,undetermined,net,0,7,0.0,,,0.3481636551311609
+census,events_4mu_net_by_group,frozen,4mu,anything else,net,0,7,0.0,,,0.3481636551311609
+census,events_4mu_net_by_group,frozen,4mu_sr,duplicates the reference keeps,net,0,7,0.0,,,0.3481636551311609
+census,events_4mu_net_by_group,frozen,4mu_sr,siblings ours removes,net,0,7,0.0,,,0.3481636551311609
+census,events_4mu_net_by_group,frozen,4mu_sr,duplicates ours keeps (the reference removes them),net,0,7,0.0,,,0.3481636551311609
+census,events_4mu_net_by_group,frozen,4mu_sr,muons the reference wrongly removes (ours keeps them),net,0,7,0.0,,,0.3481636551311609
+census,events_4mu_net_by_group,frozen,4mu_sr,"class (1, 1), labelled distinct",net,8,7,8.0,,,
+census,events_4mu_net_by_group,frozen,4mu_sr,"class (1, 1), labelled duplicate",net,-1,7,-1.0,,,
+census,events_4mu_net_by_group,frozen,4mu_sr,"class (1, 1), labelled unmatched",net,0,7,0.0,,,0.3481636551311609
+census,events_4mu_net_by_group,frozen,4mu_sr,undetermined,net,0,7,0.0,,,0.3481636551311609
+census,events_4mu_net_by_group,frozen,4mu_sr,anything else,net,0,7,0.0,,,0.3481636551311609
+census,events_4mu_net_by_group,main,4mu,duplicates the reference keeps,net,0,9,0.0,,,0.2831288355631135
+census,events_4mu_net_by_group,main,4mu,siblings ours removes,net,0,9,0.0,,,0.2831288355631135
+census,events_4mu_net_by_group,main,4mu,duplicates ours keeps (the reference removes them),net,1,9,1.0,,,
+census,events_4mu_net_by_group,main,4mu,muons the reference wrongly removes (ours keeps them),net,0,9,0.0,,,0.2831288355631135
+census,events_4mu_net_by_group,main,4mu,"class (1, 1), labelled distinct",net,8,9,8.0,,,
+census,events_4mu_net_by_group,main,4mu,"class (1, 1), labelled duplicate",net,0,9,0.0,,,0.2831288355631135
+census,events_4mu_net_by_group,main,4mu,"class (1, 1), labelled unmatched",net,0,9,0.0,,,0.2831288355631135
+census,events_4mu_net_by_group,main,4mu,undetermined,net,0,9,0.0,,,0.2831288355631135
+census,events_4mu_net_by_group,main,4mu,anything else,net,0,9,0.0,,,0.2831288355631135
+census,events_4mu_net_by_group,main,4mu_sr,duplicates the reference keeps,net,0,8,0.0,,,0.31234397806636793
+census,events_4mu_net_by_group,main,4mu_sr,siblings ours removes,net,0,8,0.0,,,0.31234397806636793
+census,events_4mu_net_by_group,main,4mu_sr,duplicates ours keeps (the reference removes them),net,1,8,1.0,,,
+census,events_4mu_net_by_group,main,4mu_sr,muons the reference wrongly removes (ours keeps them),net,0,8,0.0,,,0.31234397806636793
+census,events_4mu_net_by_group,main,4mu_sr,"class (1, 1), labelled distinct",net,7,8,7.0,,,
+census,events_4mu_net_by_group,main,4mu_sr,"class (1, 1), labelled duplicate",net,0,8,0.0,,,0.31234397806636793
+census,events_4mu_net_by_group,main,4mu_sr,"class (1, 1), labelled unmatched",net,0,8,0.0,,,0.31234397806636793
+census,events_4mu_net_by_group,main,4mu_sr,undetermined,net,0,8,0.0,,,0.31234397806636793
+census,events_4mu_net_by_group,main,4mu_sr,anything else,net,0,8,0.0,,,0.31234397806636793

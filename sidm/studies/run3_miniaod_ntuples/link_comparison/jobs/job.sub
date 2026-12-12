@@ -1,0 +1,21 @@
+# condor_submit job.sub jobs=<file with lines: name, cpus, memory, input to transfer> cfgdir=<dir of <name>_cfg.py> outdir=<dir>
+# Environment (required): STUDY_DIR (this study's directory), LINKCMP_WORK (work directory holding condor/cmssw_area.tgz,
+# a tarball of the built release area, and condor/logs/).
+universe = vanilla
+executable = $ENV(STUDY_DIR)/link_comparison/jobs/run_job.sh
+arguments = $(name)
+transfer_input_files = $ENV(LINKCMP_WORK)/condor/cmssw_area.tgz, $(cfgdir)/$(name)_cfg.py, $(extra)
+transfer_output_files = $(name).root, $(name)_fjr.xml, $(name).log.gz, $(name).time
+initialdir = $(outdir)
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+output = $ENV(LINKCMP_WORK)/condor/logs/$(name).$(Cluster).out
+error  = $ENV(LINKCMP_WORK)/condor/logs/$(name).$(Cluster).err
+log    = $ENV(LINKCMP_WORK)/condor/logs/$(name).$(Cluster).log
+request_cpus = $(cpus)
+request_memory = $(mem)
+request_disk = 8GB
++ApptainerImage = "/cvmfs/singularity.opensciencegrid.org/cmssw/cms:rhel9"
+priority = 15
+x509userproxy = $ENV(X509_USER_PROXY)
+queue name, cpus, mem, extra from $(jobs)
