@@ -1,0 +1,16 @@
+A /uscmst1b_scratch/lpc1/3DayLifetime/murtazas/audit_1211_lifetime/zto2q_exonano.root
+B /uscmst1b_scratch/lpc1/3DayLifetime/murtazas/audit_1211_lifetime/llpnano2018_4mu_part49.root
+listed for A: 104; of these, present in B: 70; listed for B too: 63; present in B and not listed there: 7
+  LHE_Vpt                                       constant: 20000 0
+  Muon_trkNumPixelHits                          constant: 10724 -1
+  Muon_trkNumTrkLayers                          constant: 10724 -1
+  PatDSAMuonVertexRefittedTracks_isDSAMuon      constant: 15092 0
+  Tau_genPartFlav                               nearly constant: 8033 0 99.80%
+  TrigObj_l1charge                              nearly constant: 514360 0 99.66%
+  boostedTau_genPartFlav                        nearly constant: 6526 0 99.80%
+
+constant in both with different values (2): branch, value in A, value in B
+  DSAMuonVertexRefittedTracks_isDSAMuon                    0           1
+  LHE_NpLO                                               255         157
+
+listed for A and absent from B (34): BeamSpot_sigmaZ, BeamSpot_sigmaZError, BeamSpot_type, BeamSpot_z, BeamSpot_zError, ElectronVertexRefittedTracks_chi2, ElectronVertexRefittedTracks_ndof, ElectronVertexRefittedTracks_normChi2, ElectronVertex_dcaStatus, ElectronVertex_isValid, ElectronVertex_ndof, ElectronVertex_t, ElectronVertex_tErr, FatJet_hfEmEF, GenProton_isPU, HTXS_Mjj, HTXS_V_pt, HTXS_dPhijj, HTXS_ptHjj, Jet_hfEmEF, LowPtElectron_photonIdx, MC_Run3_PFScoutingPixelTracking, TauSpinner_weight_cp_0, TauSpinner_weight_cp_0_alt, TauSpinner_weight_cp_0p25, TauSpinner_weight_cp_0p25_alt, TauSpinner_weight_cp_0p375, TauSpinner_weight_cp_0p375_alt, TauSpinner_weight_cp_0p5, TauSpinner_weight_cp_0p5_alt, TauSpinner_weight_cp_minus0p25, TauSpinner_weight_cp_minus0p25_alt, bunchCrossing, orbitNumber

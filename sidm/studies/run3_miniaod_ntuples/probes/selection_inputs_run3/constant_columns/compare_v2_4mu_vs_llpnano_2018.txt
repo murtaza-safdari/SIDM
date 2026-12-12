@@ -1,0 +1,14 @@
+A /uscmst1b_scratch/lpc1/3DayLifetime/murtazas/audit_1211_lifetime/SIDM_BsTo2DpTo4Mu_MBs-500_MDp-1p2_ctau-1p9_2024_j000.root
+B /uscmst1b_scratch/lpc1/3DayLifetime/murtazas/audit_1211_lifetime/llpnano2018_4mu_part49.root
+listed for A: 120; of these, present in B: 85; listed for B too: 79; present in B and not listed there: 6
+  DSAMuon_muonDTMatch3                          one value besides a default: 2164 -1 (357) 0 (1807)
+  LHEWeight_originalXWGTUP                      constant: 500 3.3799e-25
+  Muon_trkNumPixelHits                          constant: 1701 -1
+  Muon_trkNumTrkLayers                          constant: 1701 -1
+  PatDSAMuonVertexRefittedTracks_isDSAMuon      constant: 9940 0
+  luminosityBlock                               constant: 500 1
+
+constant in both with different values (1): branch, value in A, value in B
+  DSAMuonVertexRefittedTracks_isDSAMuon                    0           1
+
+listed for A and absent from B (35): BeamSpot_sigmaZ, BeamSpot_sigmaZError, BeamSpot_type, BeamSpot_z, BeamSpot_zError, Dataset_ScoutingPFRun3, FatJet_hfEmEF, FatJet_hfHEF, GenJetAK8_nBHadrons, GenJet_nBHadrons, GenProton_isPU, HTXS_Mjj, HTXS_V_pt, HTXS_dPhijj, HTXS_ptHjj, JetCHS_hfadjacentEtaStripsSize, Jet_hfEmEF, LHEPart_firstMotherIdx, LHEPart_lastMotherIdx, LowPtElectron_photonIdx, MC_PFScouting, TauSpinner_weight_cp_0, TauSpinner_weight_cp_0_alt, TauSpinner_weight_cp_0p25, TauSpinner_weight_cp_0p25_alt, TauSpinner_weight_cp_0p375, TauSpinner_weight_cp_0p375_alt, TauSpinner_weight_cp_0p5, TauSpinner_weight_cp_0p5_alt, TauSpinner_weight_cp_minus0p25, TauSpinner_weight_cp_minus0p25_alt, bunchCrossing, cscMDSClusterRechits_E, dtMDSCluster_bx, orbitNumber

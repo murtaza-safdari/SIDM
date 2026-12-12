@@ -1,0 +1,130 @@
+file /uscmst1b_scratch/lpc1/3DayLifetime/murtazas/audit_1211_lifetime/SIDM_BsTo2DpTo4Mu_MBs-500_MDp-1p2_ctau-1p9_2024_j000.root
+events read 500; numeric branches examined 1364 of 1364
+
+constant (107): branch, entries, value
+  run                                                 500  1
+  luminosityBlock                                     500  1
+  bunchCrossing                                       500  4.29497e+09
+  orbitNumber                                         500  4.29497e+09
+  DSAMuonVertex_isValid                              1816  1
+  DSAMuonVertex_ndof                                 1816  1
+  DSAMuonVertex_t                                    1816  0
+  DSAMuonVertex_tErr                                 1816  0
+  DSAMuonVertex_isDSAMuon1                           1816  1
+  DSAMuonVertex_isDSAMuon2                           1816  1
+  DSAMuonVertex_hitsInFrontOfVert1                   1816  -1
+  DSAMuonVertex_hitsInFrontOfVert2                   1816  -1
+  DSAMuonVertex_missHitsAfterVert1                   1816  -1
+  DSAMuonVertex_missHitsAfterVert2                   1816  -1
+  DSAMuonVertexRefittedTracks_isDSAMuon              3632  0
+  DSAMuonVertexRefittedTracks_normChi2               3632  nan/inf
+  DSAMuonVertexRefittedTracks_ndof                   3632  0
+  DSAMuonVertexRefittedTracks_chi2                   3632  0
+  PatDSAMuonVertex_isValid                           4970  1
+  PatDSAMuonVertex_ndof                              4970  1
+  PatDSAMuonVertex_t                                 4970  0
+  PatDSAMuonVertex_tErr                              4970  0
+  PatDSAMuonVertex_isDSAMuon1                        4970  0
+  PatDSAMuonVertex_isDSAMuon2                        4970  1
+  PatDSAMuonVertex_dcaStatus                         4970  1
+  PatDSAMuonVertex_hitsInFrontOfVert2                4970  -1
+  PatDSAMuonVertex_missHitsAfterVert2                4970  -1
+  PatDSAMuonVertexRefittedTracks_isDSAMuon           9940  0
+  PatDSAMuonVertexRefittedTracks_normChi2            9940  nan/inf
+  PatDSAMuonVertexRefittedTracks_ndof                9940  0
+  PatDSAMuonVertexRefittedTracks_chi2                9940  0
+  PatMuonVertex_isValid                              2291  1
+  PatMuonVertex_ndof                                 2291  1
+  PatMuonVertex_t                                    2291  0
+  PatMuonVertex_tErr                                 2291  0
+  PatMuonVertex_isDSAMuon1                           2291  0
+  PatMuonVertex_isDSAMuon2                           2291  0
+  PatMuonVertex_dcaStatus                            2291  1
+  PatMuonVertexRefittedTracks_isDSAMuon              4582  0
+  PatMuonVertexRefittedTracks_normChi2               4582  nan/inf
+  PatMuonVertexRefittedTracks_ndof                   4582  0
+  PatMuonVertexRefittedTracks_chi2                   4582  0
+  HTXS_njets25                                        500  0
+  HTXS_njets30                                        500  0
+  HTXS_stage1_1_cat_pTjet25GeV                        500  0
+  HTXS_stage1_1_cat_pTjet30GeV                        500  0
+  HTXS_stage1_1_fine_cat_pTjet25GeV                   500  0
+  HTXS_stage1_1_fine_cat_pTjet30GeV                   500  0
+  HTXS_stage1_2_cat_pTjet25GeV                        500  0
+  HTXS_stage1_2_cat_pTjet30GeV                        500  0
+  HTXS_stage1_2_fine_cat_pTjet25GeV                   500  0
+  HTXS_stage1_2_fine_cat_pTjet30GeV                   500  0
+  HTXS_stage_0                                        500  0
+  HTXS_stage_1_pTjet25                                500  0
+  HTXS_stage_1_pTjet30                                500  0
+  HTXS_Higgs_pt                                       500  0
+  HTXS_Higgs_y                                        500  nan/inf
+  HTXS_Mjj                                            500  0
+  HTXS_V_pt                                           500  0
+  HTXS_dPhijj                                         500  0
+  HTXS_ptHjj                                          500  0
+  BeamSpot_type                                       500  -1
+  BeamSpot_sigmaZ                                     500  3.6005
+  BeamSpot_sigmaZError                                500  0.00825697
+  BeamSpot_z                                          500  0.423598
+  BeamSpot_zError                                     500  0.0116771
+  cscMDSClusterRechits_E                            25175  -998
+  Electron_cutBased_HEEP                               76  0
+  Electron_seedGain                                    76  12
+  FatJet_hfEmEF                                       518  0
+  FatJet_hfHEF                                        518  0
+  Generator_binvar                                    500  -1
+  Generator_weight                                    500  1
+  Generator_xpdf1                                     500  0
+  Generator_xpdf2                                     500  0
+  genWeight                                           500  1
+  LHEWeight_originalXWGTUP                            500  3.3799e-25
+  IsoTrack_isPFcand                                   187  1
+  Jet_electronIdx2                                   2155  -1
+  LHE_Njets                                           500  0
+  LHE_Nb                                              500  0
+  LHE_Nc                                              500  0
+  LHE_Nuds                                            500  0
+  LHE_Nglu                                            500  0
+  LHE_NpNLO                                           500  157
+  LHE_NpLO                                            500  157
+  LHE_HT                                              500  0
+  LHE_HTIncoming                                      500  0
+  LHEPart_firstMotherIdx                             3000  -1
+  LHEPart_lastMotherIdx                              3000  -1
+  LowPtElectron_photonIdx                             184  -1
+  Photon_seedGain                                      96  12
+  GenDressedLepton_hasTauAnc                         1714  0
+  TauSpinner_weight_cp_0                              500  1
+  TauSpinner_weight_cp_0_alt                          500  1
+  TauSpinner_weight_cp_0p25                           500  1
+  TauSpinner_weight_cp_0p25_alt                       500  1
+  TauSpinner_weight_cp_0p5                            500  1
+  TauSpinner_weight_cp_0p5_alt                        500  1
+  TauSpinner_weight_cp_minus0p25                      500  1
+  TauSpinner_weight_cp_minus0p25_alt                  500  1
+  TauSpinner_weight_cp_0p375                          500  1
+  TauSpinner_weight_cp_0p375_alt                      500  1
+  Muon_trkNumPixelHits                               1701  -1
+  Muon_trkNumTrkLayers                               1701  -1
+  MC_PFScouting                                       500  1
+  Dataset_ScoutingPFRun3                              500  1
+
+one value besides a default (4): branch, entries, default (entries), value (entries)
+  dtMDSCluster_bx                                     478      -1 (1)         0 (477)
+  DSAMuon_muonMatch4                                 2164      -1 (830)         0 (1334)
+  DSAMuon_muonMatch5                                 2164      -1 (1795)         0 (369)
+  DSAMuon_muonDTMatch3                               2164      -1 (357)         0 (1807)
+
+nearly constant (9): branch, entries, most frequent value, share
+  DSAMuonVertex_dcaStatus                            1816         1  99.94%
+  GenProton_isPU                                     1462         1  99.79%
+  Jet_hfadjacentEtaStripsSize                        2155         0  99.68%
+  Jet_hfEmEF                                         2155         0  99.91%
+  JetCHS_hfadjacentEtaStripsSize                     3114         0  99.55%
+  TrigObj_l1pt_2                                     4556         0  99.98%
+  GenJetAK8_nBHadrons                                 995         0  99.80%
+  GenJet_nBHadrons                                   1970         0  99.64%
+  SubJet_nBHadrons                                   1037         0  99.90%
+
+not judged, fewer than 50 entries (107 branches): DispJetElectron 2, DispJetElectronVtx 19, ElectronVertex 34, ElectronVertexRefittedTracks 33, FsrPhoton 7, GenIsolatedPhoton 4, GenVisTau 7, LHEReweightingWeight 1

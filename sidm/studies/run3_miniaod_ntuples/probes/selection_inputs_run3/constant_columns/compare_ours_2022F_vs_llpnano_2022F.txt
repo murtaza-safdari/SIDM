@@ -1,0 +1,12 @@
+A /uscms_data/d3/murtazas/miniaod_probe/trigobj_1208/new/jobs/d22_production_ws20.root
+B /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon_2022F__250113_161013_output_13.root
+listed for A: 25; of these, present in B: 12; listed for B too: 7; present in B and not listed there: 5
+  Jet_hfadjacentEtaStripsSize                   nearly constant: 785 0 99.75%
+  Muon_trkNumPixelHits                          constant: 533 -1
+  Muon_trkNumTrkLayers                          constant: 533 -1
+  Tau_svIdx2                                    nearly constant: 208 -1 99.52%
+  luminosityBlock                               constant: 300 3
+
+constant in both with different values (0): branch, value in A, value in B
+
+listed for A and absent from B (13): BeamSpot_sigmaZ, BeamSpot_sigmaZError, BeamSpot_type, BeamSpot_z, BeamSpot_zError, DSAMuon_nPropFailNear, DSAMuon_rpcTimeAtIpOutIn, DSAMuon_rpcTimeAtIpOutInErr, Dataset_ScoutingPFRun3, Jet_hfEmEF, Muon_nDupChamber, Muon_rpcTimeAtIpOutIn, Muon_rpcTimeAtIpOutInErr

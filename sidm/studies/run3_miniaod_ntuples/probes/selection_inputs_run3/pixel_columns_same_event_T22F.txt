@@ -1,0 +1,9 @@
+events: LLPNanoAOD 45201, ours 45201, unique keys 45201 / 45201
+common events 45201, with the same number of muons 45201
+muons compared 83421; relative pT difference: max 0.00e+00, above 1e-3: 0
+ours, stored Muon_trkNumPixelHits: values {-1: 83421}
+equal: 80925 of 83421
+LLPNanoAOD -1: 2496, of which ours 0: 2496; of which global or tracker in ours: 0
+other differences: 0
+cut <= 2  same decision for 83421 of 83421 muons
+cut > 2   same decision for 83421 of 83421 muons

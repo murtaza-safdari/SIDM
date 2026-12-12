@@ -5,11 +5,16 @@ central production does not follow the analysis timeline. This study asks whethe
 read can be made from standard MiniAOD instead. MiniAOD exists for all of 2022 to 2024, data and simulation.
 
 **Where this applies.** The analysis produces its own signal samples (section 6), so the question concerns data and
-background simulation, which come from central production. Two points hold whichever ntuples are used. The central
+background simulation, which come from central production. Three points hold whether or not the ntuples are made from MiniAOD. The central
 `DSAMuonTableProducer`, which writes the `DSAMuon` table of EXONanoAOD, counts the DT segments twice and the CSC
 segments not at all, in every release that has it, so central data and background EXONanoAOD need the one-line
-correction of section 6. Only 2022 and 2023 data have an alternative today, the private LLPNanoAOD of section 5;
-2024 data has none. The analysis note says the Run 3 background samples are being requested in the central
+correction of section 6 (a fix was proposed upstream on 2026-12-08: cms-sw/cmssw#52768 and its backport #52767,
+both open on 2026-12-11). The central `MuonExtendedTableProducer` never fills `Muon_trkNumPixelHits` and
+`Muon_trkNumTrkLayers`: both are -1 for every muon of EXONanoAOD and of the ntuples made here, and the
+displacement cut of the muon-type lepton jets reads the first of them, so on those ntuples it passes every lepton
+jet until it reads `Muon_numberOfValidPixelHits` instead (section 8; the private LLPNanoAOD fills the first column
+and does not have the second, so the column is chosen per ntuple format). Only 2022 and 2023 data have an alternative today, the
+private LLPNanoAOD of section 5; 2024 data has none. The analysis note says the Run 3 background samples are being requested in the central
 EXONanoAOD production; this study does not follow that request.
 
 ## At a glance
@@ -63,7 +68,10 @@ What had to be done:
 3. Three small changes to the processor, which any Run 3 ntuple needs, EXONanoAOD included: placeholder
    luminosities, a guard for the PF-to-DSA match columns (`Muon_dsaMatch*`, absent from EXONanoAOD and from these
    ntuples, read by no cut), and mass 0 for photons (Run 3 NanoAOD has no `Photon_mass`). They are not on the main
-   branch yet.
+   branch yet. They let the processor run on simulation; they do not make its selection right for Run 3. Two cuts
+   read columns whose content changed, in EXONanoAOD and in these ntuples alike: the displacement cut of the
+   muon-type lepton jets and the custom photon identification (first two items of section 8, with their size on
+   signal). Both sets of columns of every comparison in this study were read the same way, so the comparisons stand.
 
 ![Schematic of the cross-cleaning: in the ntuples made from AOD the shared segments are counted hit by hit; in those made from MiniAOD the DSA track is carried to each segment of the PF muon and compared with a window around it](cross_cleaning_cartoon.svg)
 
@@ -80,9 +88,17 @@ What is missing or not yet shown:
   345 in 45,201 events of 2022F (12% more) and 308 against 292 in 29,836 events of 2023D (5.5% more). Such a
   muon can pair with the PF muon into a fake lepton jet. What these muons do to the background yields has not
   been measured.
+- The selection is not right for Run 3 yet, on EXONanoAOD and on the ntuples made here alike (found 2026-12-11,
+  section 8). The displacement cut of the muon-type lepton jets reads `Muon_trkNumPixelHits`, which is -1 for every
+  muon of both, so it passes every lepton jet: with the column that is filled, the signal-region selection keeps 382 instead of 611 events in 4mu and 62
+  instead of 71 in 2mu2e on eight 2024 signal points, and 1 of 840 events (4mu) of a signal with a mean transverse
+  decay length of 0.3 cm. The custom photon identification reads the Run 3 bitmap at
+  the 2018 bit positions. `Jet_jetId`, the jet identification of the two top-pair control regions, is
+  absent, and the beam spot has no x and y (no cut of the current selections reads it).
 - Not shown yet for any Run 3 ntuple, EXONanoAOD included: the search selection on Run 3 data (the processor on main has no
   Run 3 golden JSON or luminosities), a replacement for the electron identification `MVANonIsoWPL` (Run 3 NanoAOD
-  has WP80 and WP90 only), whether the trigger paths of the 2018 analysis suit 2022 to 2024, a Run 3 working point
+  has WP80 and WP90 only), whether the trigger paths of the 2018 analysis suit 2022 to 2024 (their L1 seeds are not
+  those of 2018, section 8), a Run 3 working point
   for the b-jet cut of the two ttbar control regions (0.7100 is the tight DeepJet point of 2018), the Run 3 list of
   MET filters (JME does not require the two HBHE noise filters in Run 3), and a production at scale (section 8). Since
   2026-12-07 the ntuples made from MiniAOD carry the 2018 identification itself under its 2018 name,
@@ -150,10 +166,11 @@ What the group has to decide is listed in section 7, and what is not established
 | [`cmssw/`](cmssw/README.md) | our producer: CMSSW package `SIDMNano/MiniAODDSA` (DSA muon table and PF muon extension from MiniAOD), job script, condor files |
 | `validation/` | development of the definition: comparison scripts and the notes of each development round (`round1.md`, `round2.md`, `round3_diagnostics.md`) |
 | [`frozen_test/`](frozen_test/README.md) | the test of the definition committed in advance: the evaluation code as it was run (with checksums), sample lists, reference jobs, every result file |
-| [`probes/`](probes/README.md) | the measurements besides our producer: MiniAOD content, identity of the DSA columns, cost of the nano flavours, dataset inventory, production cost, the columns of the existing signal ntuples, the 2022-23 LLPNanoAOD, where the AOD is kept, the `nSegments` error of central EXONanoAOD |
+| [`probes/`](probes/README.md) | the measurements besides our producer: MiniAOD content, identity of the DSA columns, cost of the nano flavours, dataset inventory, production cost, the columns of the existing signal ntuples, the 2022-23 LLPNanoAOD, where the AOD is kept, the `nSegments` error of central EXONanoAOD, the columns added for the analysis, the HLT objects, and two inputs of the selection whose content changed in Run 3 (the muon pixel-hit column, the photon bitmap) |
 | [`y2018/`](y2018/README.md) | 2018: same-event sample of UL18 MiniAOD and the 2018 LLPNanoAOD data ntuples (inventory and identity checks), and the rebuilt cross-cleaning columns against the hit-based ones of LLPNanoAOD, on 2018 data and on one 2018 signal point with MiniAOD made from its AOD (`y2018/rebuild_check/`) |
 | [`s4/`](s4/README.md) | condor job that makes 2024 signal with AODSIM, MINIAODSIM and EXONanoAOD kept for the same events |
 | [`selection_on_main/`](selection_on_main/README.md) | the processor comparison of the test, repeated with the selection of the main branch at 727bca88, and the counts of the MET-filter flags |
+| [`link_comparison/`](link_comparison/README.md) | the other ways to tie a DSA muon to a PF muon (CMSSW-style matching, the stored matches of the displaced PAT muon, segment identity with CMSSW's arbitration) against our windows, on signal, background simulation, data, Z -> μμ and J/ψ -> μμ; the window-size scan, the pull calibration and the DSA availability on Z probes |
 
 Terms: *reference* always means the cross-cleaning columns as an AOD-level producer writes them (EXONanoAOD or
 LLPNanoAOD: `DSAMuon_muonMatch1..5`, their indices, `DSAMuon_nSegments`, and `outerEta`, `outerPhi` of both muon
@@ -363,6 +380,13 @@ the pair lie within 0.3, so the class is decided by the reconstructed charge of 
 verification of the test; that output was not kept). The reference itself removes only 91% of the true
 duplicates there.
 
+The scaled-window decisions of the test were computed by the evaluation code in `frozen_test/tools/` from a
+diagnostic table written by our producer. The producer's own implementation of the scaled windows, as used in
+production, was compared with that code afterwards (`frozen_test/maker_closure/`). None of 182,643 DSA muons of six
+development samples and none of 269,422 of the nine test samples (88,120 events) differs in a slot or a segment
+count, and no (DSA muon, slot) pair lies on the other side of 0.1 in dR_outer. As a check of the comparison itself,
+it reports differences on a file made with a scale of 30 and on a file set with half of the events missing.
+
 ## 4. Cost and layout of a production
 
 Our configuration: the standard NANO step of CMSSW_16_0_10 plus the two rebuilt tables, the extended PF muon
@@ -398,15 +422,26 @@ columns and, on simulation, the generator vertex columns. CPU per event on one t
   CPU does not. About 29% of the 2024 muon data (file-level placement) and about 41% of the background
   simulation (dataset-level placement, DAS queries not kept) are not on FNAL disk, so roughly 385 of the 997 TB
   would be read from other sites. CRAB was not tried.
-- A trigger filter on simulation is valid only with the generator weights summed on a path of their own, and
+- A trigger filter on simulation is valid only with the generator weights summed before the filter, and
   only for uses that apply the trigger anyway. It removes the denominator of a trigger efficiency measured in
-  simulation. Two pieces are missing for it. The filter is not an option of the job script: the cost jobs used a
-  configuration fragment (`make_g5_cfgs.py`). And the processor sums `genWeight` over the events it reads
-  (`scaled_sum_weights` in `sidm/tools/sidm_processor.py`), so with a filter in the job it has to take the
-  generator-weight sum from the Runs tree instead.
+  simulation. Three pieces are missing for it. The filter is not an option of the job script: the cost jobs used a
+  configuration fragment (`make_g5_cfgs.py`). The job wrapper `cmssw/run_job.sh` fails a job whose output holds
+  fewer events than its input, as every filtered job does. And the normalisation needs a number per sample. The
+  processor normalises by the `genWeight` sum of the events it reads divided by the sample's `skim_factor`
+  (`scaled_sum_weights` in `sidm/tools/sidm_processor.py`; the 2018 skims carry one per sample in
+  `sidm/configs/ntuples/`). A filtered sample therefore needs `skim_factor` set to the fraction of the
+  generator-weight sum that passes the filter, which the job has to record and which nothing computes yet. With the
+  default of 1.0 the sample is normalised to the filtered sum without a warning: 3.4 times too high for DYto2Mu at
+  the 29.7% measured above, 11.6 times for TTto2L2Nu at 8.6%.
+- A trigger filter on data of the four analysis paths alone removes the events that the efficiency measurements
+  use: the Z tag-and-probe sample of the 2018 measurement is selected with `HLT_Mu37_TkMu27` on unskimmed 2018C
+  DoubleMuon data (campaign `condor/campaign_configs/dsa_prompt_data_v1.yaml` of the group's open pull request for
+  that measurement, 2026-12-11; `HLT_IsoMu24` enters there as an alternative trigger), not with the analysis paths. A data filter would have to be the OR of the analysis paths and those reference paths;
+  its pass rate was not measured.
 - One output file per input file does not fit the group area: `/eos/uscms/store/user/lpcmetx` had about 71,000
   of its 1.5 million files free on 2026-11-24 (quota printout, not kept), and the 2024 data and background are
-  320,000 input files.
+  320,000 input files. The job script takes several input files per job (`--inputs`), which lowers the count; a
+  stage-out, merge and bookkeeping step does not exist yet.
 
 ### Columns added after the test (2026-12-07)
 
@@ -438,7 +473,8 @@ bytes per data event ([`probes/trigger_objects/`](probes/trigger_objects/README.
 Our configuration runs on the 22Sep2023 MiniAOD data of 2022 and 2023 in CMSSW_16_0_10, and the test above
 includes one data sample of each year. For the central simulation of those years the cost was measured on one
 Summer23 TTto2L2Nu file, and one DYto2Mu file of each of the four campaigns went through the job script (next
-paragraph). No cross-cleaning decision of central 2022-23 simulation has been compared with a reference.
+paragraph). The cross-cleaning decisions of central simulation were compared with a hit-based reference later, on
+18 file pairs of Summer22 and Summer23 (section 8); Summer22EE and Summer23BPix were not.
 
 The job script `make_nano_job.py` has two sets of simulation settings (`--kind` values) for these years. The
 `*_sidmchain` settings carry the era and the global tags of our private signal production and are for its
@@ -461,7 +497,8 @@ areas and masses of jets (up to 5% of the jets; the largest change of a score is
 files, a generator photon mass and two generator-level collections whose multiplicities differ (`GenProton`,
 `TrackGenJetAK4`); the releases differ (CMSSW_16_0_10 here). The differences per branch, in absolute value,
 are in `frozen_test/maker_closure/own_checks/` (a second comparison of the same files). The cross-cleaning
-columns of these outputs have nothing to be compared with.
+columns of these four outputs have nothing to be compared with; the comparison with a reference was made on other
+files (section 8).
 
 For data, the test ran with the release default global tag (`150X_dataRun3_v8`), where central NanoAODv15 used
 `150X_dataRun3_v5`. The two tags differ in two jet-correction records only (`conddb diff`), not in the muon
@@ -515,10 +552,21 @@ Rerun on 3,973 events of a central AOD file (four of its eight lumi sections), t
 `nCSCSegments` and `nSegments` of that table; the correction above gives the fixed `nSegments` for 13,127 of
 13,240 DSA muons and is one or two lower for the other 113 (`probes/exonano_nsegments/`). The same correction
 applies to any EXONanoAOD made with this producer, data included. A search of the cms-sw/cmssw issues and pull
-requests on 2026-12-03 found no report of the error.
+requests on 2026-12-03 found no report of the error. It was reported with the fix on 2026-12-08
+(cms-sw/cmssw#52768 for master, #52767 for 16_0_X; both open on 2026-12-11).
 
 Data made from MiniAOD and signal made from AOD then differ in how these columns are computed. That difference is
-what section 3 measures on signal: 10 of 1,547 muon decisions and no net change of the yields on five files.
+what section 3 measures on signal: 10 of 1,547 muon decisions and equal yield sums on the five test files; on the
+22,400 events read after the test, 83 of 24,813 decisions and a 4mu yield about 1% lower with the rebuilt columns
+(858 against 865, and 677 against 686 with the selection of main), 2mu2e unchanged. Both selections give a lower 4mu yield. A
+paired comparison of the same 22,400 events made in the group with separate code (branch `run3_task3` of the fork
+`sathabbott/SIDM`, at d0bcd803, with its own region definition) finds 659 events in its nominal region A in 4mu with
+the AOD-level columns and 650 with the rebuilt ones, and repeats the comparison on seven further mass points
+generated for it. Which of the two sets of columns is closer to the truth there is not established (section 8): in
+all 9 events lost on the 22,400 events (9 of 10 with the selection of main), the decision differs for one DSA muon
+next to one PF muon of a dark photon, where only a charge-based truth label speaks (`link_comparison/`). With the signal kept
+as EXONanoAOD and the data made from MiniAOD, the difference is a correction to the 4mu signal yield of about 1%,
+with its uncertainty, to be measured per signal point.
 Making the signal again with MINIAODSIM kept would remove the difference at 65,000 to 80,000 core-hours for
 2024, or 320,000 to 400,000 for five eras (0.017 to 0.021 core-hours per event in the two private productions;
 their job records are not kept here). The MINIAODSIM of the present chain job carries the process name `NANO`,
@@ -526,33 +574,96 @@ so our producer has to run on it under another process name.
 
 ## 7. For the group to decide
 
-1. Whether Run 3 data and background ntuples are made from MiniAOD. If so: whether the data are filtered (unfiltered
-   2024 data take 2.9 days at 500 slots), and which trigger filter the simulation gets (a filter needs the job
-   script option and the processor change of section 4).
+1. Whether Run 3 ntuples are made from MiniAOD, and for which samples: the data alone, with the background taken
+   from the central EXONanoAOD production if it delivers the samples in time, or data and background. If so: whether
+   the data are filtered (unfiltered 2024 data take 2.9 days at 500 slots; a filter has to keep the reference paths
+   of the efficiency measurements), and which trigger filter the simulation gets (a filter needs the job script
+   option, the wrapper change and the normalisation factor per sample of section 4).
 2. 2022 and 2023: ntuples made from MiniAOD as well (one ntuple flavour, four to five times the CPU per event, cross-cleaning of
-   central simulation without a reference) or the private LLPNanoAOD for data (available now, two flavours in
+   central simulation checked against a reference for Summer22 and Summer23 only) or the private LLPNanoAOD for data (available now, two flavours in
    one analysis, files of another analysis with no known second copy, simulation made from MiniAOD
    anyway).
-3. Signal: keep v2 with the corrected `nSegments`, or make it again with MINIAODSIM kept.
+3. Signal: keep v2 with the corrected `nSegments` and a correction per signal point for the different
+   cross-cleaning inputs (section 6), or make it again with MINIAODSIM kept, so that signal, data and background
+   share one definition. This is tied to item 6: v2 has no `Electron_mvaFall17V2noIso_WPL`, so keeping the 2018
+   electron identification means making the signal again.
 4. Whether the effect of the surviving duplicates on the background is measured before a production or in
-   parallel with it (third item of section 8).
-5. Who reports the `nSegments` error of the central producer upstream.
+   parallel with it (section 8).
+5. The `nSegments` error of the central producer was reported upstream with a fix on 2026-12-08
+   (cms-sw/cmssw#52768, backport #52767; both open on 2026-12-11). Still to report: the unfilled
+   `Muon_trkNumPixelHits` and `Muon_trkNumTrkLayers` of `MuonExtendedTableProducer` (section 8).
 6. The electron identification of the lepton-jet sources: the cut `MVANonIsoWPL` reads
    `Electron_mvaFall17V2noIso_WPL`, which Run 3 NanoAOD does not write (it has the Winter22 WP80 and WP90 only),
    EXONanoAOD included. Since 2026-12-07 the ntuples made from MiniAOD write it (section 4): the Run 3 NANO step
    computes this Fall17V2 identification but does not write it. It is a Run 2 training, and EGM gives no Run 3
    support or scale factor for it (the analysis had no scale factor for it in 2018 either). The choice is between
-   keeping it in Run 3 and moving to a Winter22 working point. The other changes the processor needs before it runs
-   on Run 3 ntuples are in the first item of section 8; of those, only `bs` and `met` depend on how the ntuples are
-   made.
+   keeping it in Run 3 and moving to a Winter22 working point.
+7. The pixel-hit column of the displacement cut (first item of section 8): the processor reads
+   `Muon_numberOfValidPixelHits` on EXONanoAOD-format ntuples, or the ntuples made from MiniAOD also fill
+   `Muon_trkNumPixelHits` as LLPNanoAOD does, or both. Only the first covers the existing signal.
+8. The Run 3 form of the custom photon identification: which cuts of the Run 3 bitmap stand in for the two that the
+   2018 selection leaves out (second item of section 8).
+9. The eta-phi veto of the object selections (`eta-phi_veto`: -0.1 < eta < 1.4, 0.4 < phi < 0.8, on electrons,
+   photons, PF and DSA muons). It was introduced for 2018 and is applied in every year: dropped, or defined again
+   per era.
+
+The other changes the processor needs before it runs on Run 3 ntuples are in section 8.
 
 ## 8. Not established
 
+- The displacement cut of the muon-type lepton jets in Run 3 (found 2026-12-11). The cut `displaced` asks for at
+  most 2 pixel hits on every muon of the lepton jet and reads `Muon_trkNumPixelHits`; `inverse displaced`,
+  `reverse_displaced`, `pf_pixelhits <= 2` and the PF-muon cut `trkNumPixelHits <= 2` read the same column, and
+  so do 35 histograms (25 named for pixel hits, the 8 2mu2e mass histograms split by pixel hits, and 2 of the PF
+  muons of lepton jets); `Muon_trkNumTrkLayers`, the other unfilled column, is read by 7 of them and by 28 other
+  histograms. The central
+  `MuonExtendedTableProducer` (CMSSW_16_0_10 and 16_0_11) declares that column and `Muon_trkNumTrkLayers` with -1
+  and never assigns them, and our producer follows it. Both are -1 for every muon of the v2 signal, of a central
+  2022 EXONanoAOD sample made with CMSSW_16_0_11 (10,724 of 10,724 muons) and of the ntuples made here; the 2018
+  LLPNanoAOD and the private 2022-23 LLPNanoAOD fill them (the second checked on a 2022F file, which has no
+  `Muon_numberOfValidPixelHits`). With -1 the cut passes every muon-type lepton jet and
+  `inverse displaced` none. The column that is filled in EXONanoAOD and in our ntuples is
+  `Muon_numberOfValidPixelHits`, the valid pixel hits of the inner track. On the 2022F data pair of section 3 it
+  equals the `Muon_trkNumPixelHits` of the LLPNanoAOD of the same events for all 83,421 muons, except that a muon
+  without an inner track has 0 where LLPNanoAOD has -1 (2,496 muons), which none of these cuts tells apart. Read in
+  its place on the 22,400 events of eight 2024 signal points (reference columns, selection of main at 727bca88, raw
+  events), the signal-region channels select 382 events instead of 611 (`4mu_sr`) and 62 instead of 71
+  (`2mu2e_sr`); the channels `4mu` and `2mu2e`, which do not have the cut and which every yield of this study
+  comes from, are unchanged at 686 and 182
+  ([`probes/selection_inputs_run3/`](probes/selection_inputs_run3/README.md)). Seven of the eight points have a
+  mean transverse decay length in the lab of 3 m (proper decay length times the `labframe_factor` of
+  `sidm/configs/signal_grid.yaml`) and one has 30 cm; that one carries 178 of the 229 events lost in `4mu_sr`. The
+  size follows the decay length, as the cut intends. On three mass points of the v2 signal at the five lifetimes of
+  the grid (36,000 events, same probe), the signal region with the filled column keeps 1 of 840 and 0 of 894 events
+  (4mu) and 3 of 72 (2mu2e) at 0.3 cm, 4 to 23% at 3 cm, 58 to 75% at 30 cm and 81 to 94% at 150 and 300 cm. In
+  the same files the two PF muons of a dark photon both have at most 2 hits in the filled column for 3% of the
+  decays within 2.5 cm of the beam line, 20% between the first and the second barrel layer, 81% between the second
+  and the third and more than 95% beyond; the stored column is -1 for all 56,339 PF muons matched to a
+  dark-photon muon in these files. A Run 3
+  signal-region yield computed with the stored column has the cut passing everything. In 4mu a ranking of signal
+  points made with it puts the shortest lifetimes first; in 2mu2e, where the electron-type lepton jet has its own
+  displacement cut, it raises the yield at 0.3 cm 24-fold (72 events against 3) and the 30 cm point stays first. Not done: background, data, and the regions that invert
+  the cut. A scan of every column of eight Run 3 files (v2 signal, central EXONanoAOD, our job) for columns that
+  hold one value finds no other unfilled column among those the selection reads. Against the 2018 LLPNanoAOD the
+  only other column of that kind is the `isDSAMuon` flag of the refitted-track tables of EXONanoAOD (0 for every
+  track, DSA legs included), in tables the processor does not read and our job does not make (same probe, last
+  section).
+- The custom photon identification in Run 3 (found 2026-12-11). `'Custom Cutbased'` reads
+  `Photon_vidNestedWPBitmap` through `select_numbersPhoton` (`sidm/tools/utilities.py`), which has the bit
+  positions of the 2018 bitmap written in (Fall17V2: H/E at bits 4-5, sigma_ietaieta at 6-7, then the charged,
+  neutral and photon isolations) and leaves out sigma_ietaieta and the photon isolation. The Run 3 bitmap
+  (RunIIIWinter22V1) has sigma_ietaieta at bits 4-5 and H/E at 6-7, then the charged, ECAL-cluster and HCAL-cluster
+  isolations. Read with the 2018 positions, the cut requires sigma_ietaieta and the ECAL-cluster isolation and
+  leaves out H/E and the HCAL-cluster isolation. Of the 1,911 photons with pT > 20 GeV, |eta| < 2.5 and no pixel
+  seed in the 13 files of the two 2mu2e points, 1,402 pass as coded and 1,380 with the Run 3 positions (leaving out
+  sigma_ietaieta and the ECAL-cluster isolation); the decision differs for 130 of them (6.8%). At event level the
+  change is a few events in either direction (`2mu2e` 182 to 187, `2mu2e_sr` 62 to 61; same probe). The processor
+  needs a bit map per era, and the group a choice of the Run 3 cuts (section 7, item 8).
 - The yield of the search selection on Run 3 ntuples of either kind. The processor ran here with three changes
   (`frozen_test/build/pkg_provenance.txt`: placeholder luminosities, a guard for the absent `Muon_dsaMatch*`, a
   zero mass for photons, which have no `Photon_mass`). The package was that of commit 27598a2d, whose selection
   is that of main at de6c7aec. The runs were repeated afterwards with the package of main at 727bca88
-  ([`selection_on_main/`](selection_on_main/README.md)): it needs the same three changes and no other. Its
+  ([`selection_on_main/`](selection_on_main/README.md)): it needs the same three changes to run, and no other. Its
   selection has, among other changes, the MET filters in the base selection. With it the processor selects 686
   (reference columns), 679 (fixed windows) and 677 (scaled windows) of the 22,400 events read after the test in 4mu and
   182 with every set of columns in 2mu2e, against 865, 860, 858 and 149 before. The MET filters remove 873 of the
@@ -563,20 +674,42 @@ so our producer has to run on it under another process name.
   (table in `selection_on_main/README.md`). How much of the change in the yields each change of the selection
   accounts for was not traced. In every run, with either package, it skipped the electron identification
   `MVANonIsoWPL` (Run 3 NanoAOD has no `Electron_mvaFall17V2noIso_WPL`) and did not build `bs`, `met` and
-  `rho_PFIso` (`BS`, `MET` and `fixedGridRhoFastjetAll` are absent or named otherwise). Both sets of columns were
+  `rho_PFIso` (`BS`, `MET` and `fixedGridRhoFastjetAll` are absent or named otherwise). The processor skips, with a
+  warning, an object it cannot build and every cut that needs it. In the channels run here the only cut skipped is
+  `MVANonIsoWPL` (the same four warnings in all 32 runs of `probes/selection_inputs_run3/`). `bs` is needed by the
+  cut `|rho| < 0.02 cm` on the primary vertex, which no channel of `sidm/configs/selections.yaml` uses on main, and
+  by the `dxy` the processor computes for objects that have a vertex and no stored `dxy` (generator-level
+  particles). The runs also had the corrections switched off (`corrections=None`; `sidm/configs/corrections.yaml` has a 2018 block
+  only). Both sets of columns were
   treated alike, so the comparison of section 3 stands. The processor was not run on Run 3 data. There it would
   stop first where it loads the golden JSON (`sidm/tools/sidm_processor.py`): `sidm/configs/run_periods.yaml`
   names one for 2018 only and `sidm/data/` holds only that file. On ntuples without `MET` it would stop next
   where it takes the event weights from `met`. The processor logs are not kept here. The electron
-  identification, `rho_PFIso`, the photon mass and the golden JSON concern every Run 3 ntuple. `bs` and `met` do
-  not: the NanoAODv15-based ntuples (ours and EXONanoAOD) name these tables `BeamSpot` and `PFMET`,
-  while the LLPNanoAOD of 2022-23 carries `BS` and `MET`
-  (`probes/llpnano_2022_2023/content/objects_all.json`).
-- The cross-cleaning decisions of central 2022-23 simulation against a reference. The four `*_central` settings of
-  the job script each ran on one DYto2Mu file, where the standard NanoAOD content was compared with
-  central NanoAODv15 (section 5).
-- The effect of the surviving duplicates on background yields. It needs background simulation made both from AOD
-  and from MiniAOD. On 2022F they are 41 muons in 45,201 events.
+  identification, `rho_PFIso`, the photon mass, the golden JSON and the corrections concern every Run 3 ntuple.
+  `met` is a matter of names: the NanoAODv15-based ntuples (ours and EXONanoAOD) call the table `PFMET`, the
+  LLPNanoAOD of 2022-23 `MET`. The beam spot is not. NanoAODv15 writes `BeamSpot` with z and its width only
+  (`BeamSpot_z`, `_zError`, `_sigmaZ`, `_sigmaZError`, `_type`), where LLPNanoAOD has `BS_x`, `BS_y` and `BS_z`; a
+  rename gives the processor no x and y. The ntuples made from MiniAOD could carry them from `offlineBeamSpot`,
+  which MiniAOD keeps; EXONanoAOD as produced cannot. `Jet_jetId`, which the cut `tightID` of the jets and b-jets
+  reads in the two top-pair control-region channels (`ttjets_2j2btag`, `ttjets_4j2btag`), is not written by
+  NanoAODv15 either (the LLPNanoAOD of 2022-23 has it); the energy fractions
+  and multiplicities it is computed from are.
+- The cross-cleaning decisions of central Summer22EE and Summer23BPix simulation against a reference. Summer22 and
+  Summer23 were compared after the test, on 18 file pairs of central MiniAODv4 and the private LLPNanoAOD of the
+  same events (DYJetsToLL M-50 of both campaigns, TTto2L2Nu and QCD MuEnriched 50-80 of Summer22;
+  [`link_comparison/`](link_comparison/README.md)). Of the 62,786 selected DSA muons that duplicate a PF muon by
+  generator matching, the rebuilt cut removes 62,247 and the hit-based reference 62,266; of the 624 that do not, it
+  keeps 555 and the reference 554. The four `*_central` settings of the job script each ran on one DYto2Mu file,
+  where only the standard NanoAOD content was compared, with central NanoAODv15 (section 5).
+- The effect of the surviving duplicates on background yields. At object level it is measured. On the 18
+  background file pairs 539 duplicates survive the rebuilt cut and 520 the reference; 406 of the 539 belong to PF
+  muons without any segment match, which neither the hit-based reference nor our windows remove (segment identity
+  removes 29 of them, 128 with a position cut, and loses most of the distinct muons doing so; `link_comparison/`).
+  On 2022F data the rebuilt cut keeps 386 muons next to a PF muon where the reference keeps 345, in 45,201 events.
+  On Z -> μμ probes of 2022F the DSA muon of the probe survives for 0.45% of the probes in data and 0.36% in
+  simulation (ratio 1.24 [1.15, 1.34]). Through the full selection on the 18 pairs the rebuilt and the reference
+  columns select the same events up to 2 of 146,382 (`link_comparison/`); since both keep these muons, that
+  comparison does not measure what they add to the background yields.
 - Why 2022F and 2023D differ (1.119 against 1.055). The 2023D LLPNanoAOD is the only one of the four made
   directly from the central AOD; the other three were made from a private LLPminiAOD
   (`probes/llpnano_2022_2023/same_event/samples.json`). On 2023D the DSA outer direction of the reference in the
@@ -584,19 +717,61 @@ so our producer has to run on it under another process name.
   three other pairs. Whether that production or the 2023D conditions make the difference was not tested.
 - Why the collimated test files show more disagreements than the development signal files: 11 of 1,547 against
   10 of 4,230 for the fixed windows (p = 0.012), and 10 of 1,547 for the scaled windows. No cause was found.
-- The scaled-window decisions of the test were computed by the evaluation code in `frozen_test/tools/` from a
-  diagnostic table written by our producer. The producer's own implementation of the scaled windows, as used in
-  production, was compared with that code afterwards (`frozen_test/maker_closure/`).
-  None of 182,643 DSA muons of six development samples and none of 269,422 of the nine test samples (88,120
-  events) differs in a slot or a segment count, and no (DSA muon, slot) pair lies on the other side of 0.1 in
-  dR_outer. As a check of the comparison itself, it reports differences on a file made with a scale of 30 and on a
-  file set with half of the events missing.
+- Which set of columns is right where the two disagree on signal (section 6: 83 of 24,813 decisions, and a 4mu
+  yield about 1% lower with the rebuilt columns in both comparisons made). The truth labels on the collimated files rest on
+  the reconstructed charge of the DSA muon (section 3) and cannot decide it. A count per generated dark photon of
+  the PF and DSA muons reconstructed for it, and of the DSA muons each cut keeps, needs no label per muon; it was
+  not made.
+- Signal with short decay lengths. The signal files of the development and of the test have a mean transverse
+  decay length in the lab of 30 cm (proper decay lengths of 0.2 to 4.8 mm; 0.2 and 0.96 mm in the test), and those
+  read after it 30 cm (one point) and 3 m (seven). The grid also has 0.3 and 3 cm, where most dark photons decay
+  inside the pixel detector, the muons are PF muons and a DSA muon is usually a duplicate. The only paired
+  comparison there is the one made in the group with separate code (section 6), on seven mass points with proper
+  decay lengths of 0.0025 to 0.4 mm.
 - The ratio of kept muons next to a PF muon on 2024 data. It has no test result: the test sample holds 62 such
   muons in the reference (65 rebuilt), below the 100 the requirement asks for. Together with the 2024D sample on
-  which the windows were chosen the two give 166 against 158.
+  which the windows were chosen the two give 166 against 158. A test that needs no reference, the removal of the
+  DSA muon of Z -> μμ probes in data against simulation, was made on 2022F only (`link_comparison/`).
 - Sustained read rates, CRAB, and a production at scale.
-- Whether the four trigger paths of the 2018 analysis are unprescaled and suitable in 2022 to 2024. The bits
-  exist. This is the same for any Run 3 ntuple.
+- The trigger efficiency in Run 3. The four trigger paths of the 2018 analysis ran unprescaled: per lumisection of
+  the golden JSONs they were live at a total prescale of 1 for 99.97% of the 2022, 99.91% of the 2023 and more than
+  99.99% of the 2024 luminosity (the luminosity database, and for three 2024 runs that have no trigger table in
+  it the trigger bits in data; `probes/trigger_prescales_run3/`, added 2026-12-11). Their L1 seeds are not those of
+  2018 (read from the HLT menus kept in CMSSW). In 2018 the seed is `L1_DoubleMu_12_5`, `L1_DoubleMu_15_5_SQ`, `L1_DoubleMu_15_7` or
+  `L1_TripleMu_5_3_3`. From 2022 (menu v1.2 on) and in 2023 it is `L1_DoubleMu_15_5_SQ`, `L1_DoubleMu_15_7`,
+  `L1_TripleMu_5_3_3`, the low-mass seeds `L1_DoubleMu0er1p5_SQ_OS_dR_Max1p4` and `L1_DoubleMu4p5_SQ_OS_dR_Max1p2`,
+  and two seeds on the muon pT measured without the vertex constraint, `L1_DoubleMu0_Upt15_Upt7` and
+  `L1_DoubleMu0_Upt6_IP_Min1_Upt4`; `L1_DoubleMu_12_5` is gone. The 2024 menus add `L1_DoubleMu0er1p4_SQ_OS_dR_Max1p4`,
+  `L1_DoubleMu{6_Upt6,7_Upt7,8_Upt8}_SQ_er2p0` and `L1_DoubleMu0_{Upt6,Upt7,Upt8}_SQ_er2p0`. Which of these
+  seeds were enabled changed during 2023 and during 2024 (same probe): the two `Upt` seeds of the 2022 list were
+  off for 14.4% of the 2023 luminosity, the three `L1_DoubleMu0_{Upt6,Upt7,Upt8}_SQ_er2p0` seeds came on after the
+  first 7.9% of 2024, `L1_DoubleMu0er1p5_SQ_OS_dR_Max1p4` was on for 35% of 2024, and
+  `L1_DoubleMu{6_Upt6,7_Upt7,8_Upt8}_SQ_er2p0` were never enabled. In simulated 2024 signal the seeds that changed
+  carry at most 1.1% of the events passing the paths, and the three seeds shared with 2018 alone accept more than
+  98%, so the seed list by itself is a percent-level effect. The L2 filters
+  of the four paths have the same settings in the 2022, 2023 and 2024 menus (the frozen menus
+  `HLTrigger/Configuration/python/HLT_20XXvNN_cff.py` kept in CMSSW, read on 2026-12-11; not kept as an output here): two L2 muons with at least two
+  chambers, above 23 GeV within |eta| < 2.0 for the two `Mu23` paths and above 25 GeV within |eta| < 2.4 for the two
+  `Mu25_Eta2p4` paths. Within 2024 the
+  paths change version twice (menus `HLT_2024v10`, `HLT_2024v12` and `HLT_2024v14` of CMSSW_14_0_4, 14_0_7 and
+  14_0_15 compared): from v8 to v9 only the L1 object map differs, from v9 to v10 the inputs of the local
+  muon reconstruction at HLT (the RPC digis come from a merger of three readouts; the CSC rechit builder has a
+  narrower wire time window and other noise, crosstalk and uncertainty constants; the CSC segment builder loses one
+  option). What is not measured is the efficiency itself, in data against simulation and per period: the
+  response of the Run 3 L1 and L2 muon reconstruction to close and to displaced muon pairs, which is what the
+  signal has. The trigger efficiency of 2018 cannot be assumed to carry over. This is the same for any Run 3
+  ntuple.
+- The 2024 data inputs. `Muon0` and `Muon1` are one stream split event by event (the HLT menu sends alternate
+  events to each, with the same path list), so both are needed, or half the luminosity is read. The 2024B MiniAOD
+  exists as PromptReco only (CMSSW_14_0_4), on which the job was not run.
+- The jet energy corrections. The ntuples carry the corrections of the global tag of the NANO step, as central
+  NanoAODv15 does: for 2024 simulation the Winter24 corrections and a placeholder resolution (the Summer19UL18
+  payload); in 2022 before EE and in 2023 before BPix the tags of our signal production give Winter22 and Winter23
+  corrections where the central tags give Summer22 and Summer23, and in 2022EE and 2023BPix the two agree; the
+  placeholder resolution is also in our 2022, 2023 and 2023BPix signal tags and in the central 2023BPix tag
+  (`conddb list` on the global tags, AK4PFPuppi). The recommended
+  corrections would be applied in the processor from the raw jet momentum, for every sample alike; the processor
+  does not do it.
 - The b-jet cut of the two ttbar control regions (`ttjets_2j2btag`, `ttjets_4j2btag`) in Run 3. It reads
   `Jet_btagDeepFlavB`, which Run 3 NanoAOD still writes for its PUPPI jets in both kinds of ntuple, next to PNet and
   UParT scores; its threshold, 0.7100, is the tight working point of 2018. This is the same for any Run 3 ntuple.

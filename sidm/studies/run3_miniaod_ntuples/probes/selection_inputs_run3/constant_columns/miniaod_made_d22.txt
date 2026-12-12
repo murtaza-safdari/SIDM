@@ -1,0 +1,35 @@
+file /uscms_data/d3/murtazas/miniaod_probe/trigobj_1208/new/jobs/d22_production_ws20.root
+events read 300; numeric branches examined 784 of 784
+
+constant (19): branch, entries, value
+  run                                                 300  360391
+  luminosityBlock                                     300  3
+  BeamSpot_type                                       300  -1
+  BeamSpot_sigmaZ                                     300  3.56486
+  BeamSpot_sigmaZError                                300  0.0265732
+  BeamSpot_z                                          300  0.255726
+  BeamSpot_zError                                     300  0.037589
+  Electron_cutBased_HEEP                               79  0
+  Electron_seedGain                                    79  12
+  IsoTrack_isPFcand                                   130  1
+  Jet_hfEmEF                                          785  0
+  LowPtElectron_photonIdx                             133  -1
+  Muon_rpcTimeAtIpOutIn                               533  0
+  Muon_rpcTimeAtIpOutInErr                            533  0
+  Photon_seedGain                                      67  12
+  Muon_nDupChamber                                    533  0
+  Muon_trkNumPixelHits                                533  -1
+  Muon_trkNumTrkLayers                                533  -1
+  Dataset_ScoutingPFRun3                              300  1
+
+one value besides a default (2): branch, entries, default (entries), value (entries)
+  DSAMuon_rpcTimeAtIpOutIn                            873    -999 (356)         0 (517)
+  DSAMuon_rpcTimeAtIpOutInErr                         873    -999 (356)         0 (517)
+
+nearly constant (4): branch, entries, most frequent value, share
+  Jet_electronIdx2                                    785        -1  99.62%
+  Jet_hfadjacentEtaStripsSize                         785         0  99.75%
+  Tau_svIdx2                                          208        -1  99.52%
+  DSAMuon_nPropFailNear                               873         0  99.66%
+
+not judged, fewer than 50 entries (101 branches): FatJet 76, FsrPhoton 7, PPSLocalTrack 8, Proton 10

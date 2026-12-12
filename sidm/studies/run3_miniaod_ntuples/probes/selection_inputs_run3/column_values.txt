@@ -1,0 +1,24 @@
+# python3 column_values.py root://cmsxrootd.fnal.gov//store/mc/Run3Summer22EENanoAODv12/Zto2Q-2Jets_PTQQ-200_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/NANOAODSIM/EXONanoV12_130X_mcRun3_2022_realistic_postEE_v6-v1/2540000/c806867b-413d-485c-8470-fa66dcfe0b6d.root 20000
+events in the file 234615 ; read 20000
+Muon_trkNumPixelHits muons 10724 ; counts for -1, 0, 1, ..., 7: [10724, 0, 0, 0, 0, 0, 0, 0, 0]
+Muon_trkNumTrkLayers muons 10724 ; counts for -1, 0, 1, ..., 7: [10724, 0, 0, 0, 0, 0, 0, 0, 0]
+Muon_numberOfValidPixelHits muons 10724 ; counts for -1, 0, 1, ..., 7: [0, 700, 294, 285, 1773, 4304, 1731, 961, 478]
+
+# python3 column_values.py root://cmsxrootd.fnal.gov//store/user/lrygaard/ttalps/Muon/LLPnanoAODv1_Run2022F-PromptReco-v1/250113_161013/0000/output_13.root 20000
+events in the file 45201 ; read 20000
+Muon_trkNumPixelHits muons 36959 ; counts for -1, 0, 1, ..., 7: [1091, 1171, 1736, 883, 6456, 16464, 5383, 2317, 1065]
+Muon_trkNumTrkLayers muons 36959 ; counts for -1, 0, 1, ..., 7: [1091, 0, 0, 4, 69, 214, 1316, 1024, 516]
+Muon_numberOfValidPixelHits absent
+
+# python3 column_values.py /uscms_data/d3/murtazas/miniaod_probe/verify/g4/in/s4c/SIDM_BsTo2DpTo2Mu2E_MBs-1000_MDp-0p25_ctau-2p0_2024_s000.root 20000
+events in the file 500 ; read 500
+Muon_trkNumPixelHits muons 515 ; counts for -1, 0, 1, ..., 7: [515, 0, 0, 0, 0, 0, 0, 0, 0]
+Muon_trkNumTrkLayers muons 515 ; counts for -1, 0, 1, ..., 7: [515, 0, 0, 0, 0, 0, 0, 0, 0]
+Muon_numberOfValidPixelHits muons 515 ; counts for -1, 0, 1, ..., 7: [0, 339, 32, 10, 33, 61, 23, 8, 7]
+
+# python3 column_values.py /uscms_data/d3/murtazas/miniaod_probe/verify/g5/out/T22F_diag.root 20000
+events in the file 45201 ; read 20000
+Muon_trkNumPixelHits muons 36794 ; counts for -1, 0, 1, ..., 7: [36794, 0, 0, 0, 0, 0, 0, 0, 0]
+Muon_trkNumTrkLayers muons 36794 ; counts for -1, 0, 1, ..., 7: [36794, 0, 0, 0, 0, 0, 0, 0, 0]
+Muon_numberOfValidPixelHits muons 36794 ; counts for -1, 0, 1, ..., 7: [0, 2251, 1768, 906, 6462, 16432, 5302, 2258, 1007]
+

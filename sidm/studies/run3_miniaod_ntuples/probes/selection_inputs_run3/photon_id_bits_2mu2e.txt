@@ -1,0 +1,5 @@
+bitmap: RunIIIWinter22V1 VID compressed bitmap (MinPtCut,PhoSCEtaMultiRangeCut,PhoFull5x5SigmaIEtaIEtaCut,PhoGenericQuadraticRhoPtScaledCut,PhoGenericQuadraticRhoPtScaledCut,PhoGenericQuadraticRhoPtScaledCut,PhoGenericQuadraticRhoPtScaledCut), 2 bits per cut
+files             photons   pass, 2018 positions  pass, Run 3 positions   decision differs
+all                  1911           1402 ( 73.4%)           1380 ( 72.2%)        130 ( 6.8%)
+m(Zd) 0.25 GeV       1108            808 ( 72.9%)            776 ( 70.0%)         58 ( 5.2%)
+m(Zd) 1.2 GeV         803            594 ( 74.0%)            604 ( 75.2%)         72 ( 9.0%)

@@ -1,0 +1,39 @@
+file /uscms_data/d3/murtazas/miniaod_probe/trigobj_1208/new/jobs/d24_production_ws20.root
+events read 300; numeric branches examined 784 of 784
+
+constant (21): branch, entries, value
+  run                                                 300  382580
+  luminosityBlock                                     300  125
+  BeamSpot_type                                       300  -1
+  BeamSpot_sigmaZ                                     300  3.57033
+  BeamSpot_sigmaZError                                300  0.0173546
+  BeamSpot_z                                          300  -0.714844
+  BeamSpot_zError                                     300  0.0245467
+  Electron_seedGain                                    73  12
+  Electron_fsrPhotonIdx                                73  -1
+  FatJet_hfEmEF                                        50  0
+  IsoTrack_isPFcand                                   150  1
+  Jet_hfEmEF                                         1202  0
+  Muon_rpcTimeAtIpOutIn                               536  0
+  Muon_rpcTimeAtIpOutInErr                            536  0
+  Photon_seedGain                                      88  12
+  Tau_svIdx2                                          231  -1
+  TrigObj_l1pt_2                                     1503  0
+  Muon_nDupChamber                                    536  0
+  Muon_trkNumPixelHits                                536  -1
+  Muon_trkNumTrkLayers                                536  -1
+  Dataset_ScoutingPFRun3                              300  1
+
+one value besides a default (3): branch, entries, default (entries), value (entries)
+  DSAMuon_muonMatch4                                  923      -1 (865)         0 (58)
+  DSAMuon_rpcTimeAtIpOutIn                            923    -999 (393)         0 (530)
+  DSAMuon_rpcTimeAtIpOutInErr                         923    -999 (393)         0 (530)
+
+nearly constant (5): branch, entries, most frequent value, share
+  Jet_electronIdx2                                   1202        -1  99.83%
+  PPSLocalTrack_rpType                               1884         4  99.58%
+  PPSLocalTrack_time                                 1884         0  99.58%
+  PPSLocalTrack_timeUnc                              1884         0  99.58%
+  DSAMuon_nPropFailNear                               923         0  99.89%
+
+not judged, fewer than 50 entries (14 branches): FsrPhoton 7, Proton 7

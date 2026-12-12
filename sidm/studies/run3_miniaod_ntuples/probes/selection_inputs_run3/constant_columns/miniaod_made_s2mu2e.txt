@@ -1,0 +1,95 @@
+file /uscms_data/d3/murtazas/miniaod_probe/trigobj_1208/new/jobs/s2mu2e_production_ws20.root
+events read 200; numeric branches examined 935 of 935
+
+constant (79): branch, entries, value
+  run                                                 200  1
+  luminosityBlock                                     200  1
+  bunchCrossing                                       200  4.29497e+09
+  orbitNumber                                         200  4.29497e+09
+  HTXS_njets25                                        200  0
+  HTXS_njets30                                        200  0
+  HTXS_stage1_1_cat_pTjet25GeV                        200  0
+  HTXS_stage1_1_cat_pTjet30GeV                        200  0
+  HTXS_stage1_1_fine_cat_pTjet25GeV                   200  0
+  HTXS_stage1_1_fine_cat_pTjet30GeV                   200  0
+  HTXS_stage1_2_cat_pTjet25GeV                        200  0
+  HTXS_stage1_2_cat_pTjet30GeV                        200  0
+  HTXS_stage1_2_fine_cat_pTjet25GeV                   200  0
+  HTXS_stage1_2_fine_cat_pTjet30GeV                   200  0
+  HTXS_stage_0                                        200  0
+  HTXS_stage_1_pTjet25                                200  0
+  HTXS_stage_1_pTjet30                                200  0
+  HTXS_Higgs_pt                                       200  0
+  HTXS_Higgs_y                                        200  nan/inf
+  HTXS_Mjj                                            200  0
+  HTXS_V_pt                                           200  0
+  HTXS_dPhijj                                         200  0
+  HTXS_ptHjj                                          200  0
+  BeamSpot_type                                       200  -1
+  BeamSpot_sigmaZ                                     200  3.6005
+  BeamSpot_sigmaZError                                200  0.00825697
+  BeamSpot_z                                          200  0.423598
+  BeamSpot_zError                                     200  0.0116771
+  Electron_convVeto                                    55  1
+  Electron_fsrPhotonIdx                                55  -1
+  FatJet_hfEmEF                                       153  0
+  GenProton_isPU                                      611  1
+  Generator_binvar                                    200  -1
+  Generator_weight                                    200  1
+  Generator_xpdf1                                     200  0
+  Generator_xpdf2                                     200  0
+  genWeight                                           200  1
+  LHEWeight_originalXWGTUP                            200  8.72704e-24
+  IsoTrack_isPFcand                                    77  1
+  Jet_electronIdx2                                    813  -1
+  Jet_hfEmEF                                          813  0
+  LHE_Njets                                           200  0
+  LHE_Nb                                              200  0
+  LHE_Nc                                              200  0
+  LHE_Nuds                                            200  0
+  LHE_Nglu                                            200  0
+  LHE_NpNLO                                           200  157
+  LHE_NpLO                                            200  157
+  LHE_HT                                              200  0
+  LHE_HTIncoming                                      200  0
+  LHEPart_firstMotherIdx                             1200  -1
+  LHEPart_lastMotherIdx                              1200  -1
+  LowPtElectron_photonIdx                              83  -1
+  Muon_rpcTimeAtIpInOutErr                            212  0
+  Muon_rpcTimeAtIpOutIn                               212  0
+  Muon_rpcTimeAtIpOutInErr                            212  0
+  GenDressedLepton_hasTauAnc                          733  0
+  TauSpinner_weight_cp_0                              200  1
+  TauSpinner_weight_cp_0_alt                          200  1
+  TauSpinner_weight_cp_0p25                           200  1
+  TauSpinner_weight_cp_0p25_alt                       200  1
+  TauSpinner_weight_cp_0p5                            200  1
+  TauSpinner_weight_cp_0p5_alt                        200  1
+  TauSpinner_weight_cp_minus0p25                      200  1
+  TauSpinner_weight_cp_minus0p25_alt                  200  1
+  TauSpinner_weight_cp_0p375                          200  1
+  TauSpinner_weight_cp_0p375_alt                      200  1
+  Tau_svIdx2                                           86  -1
+  GenJetAK8_nBHadrons                                 422  0
+  GenJet_nBHadrons                                    794  0
+  DSAMuon_nPropFailNear                               415  0
+  DSAMuon_muonMatch5                                  415  -1
+  DSAMuon_muonMatch5idx                               415  -1
+  Muon_nDupChamber                                    212  0
+  Muon_trkNumPixelHits                                212  -1
+  Muon_trkNumTrkLayers                                212  -1
+  SubJet_nBHadrons                                    201  0
+  MC_PFScouting                                       200  1
+  Dataset_ScoutingPFRun3                              200  1
+
+one value besides a default (3): branch, entries, default (entries), value (entries)
+  DSAMuon_rpcTimeAtIpInOutErr                         415    -999 (187)         0 (228)
+  DSAMuon_rpcTimeAtIpOutIn                            415    -999 (187)         0 (228)
+  DSAMuon_rpcTimeAtIpOutInErr                         415    -999 (187)         0 (228)
+
+nearly constant (3): branch, entries, most frequent value, share
+  Jet_hfadjacentEtaStripsSize                         813         0  99.63%
+  TrigObj_l1pt_2                                     3688         0  99.78%
+  Muon_outerStatus                                    212         0  99.53%
+
+not judged, fewer than 50 entries (48 branches): FsrPhoton 7, GenIsolatedPhoton 4, GenVisTau 7, LHEReweightingWeight 1, boostedTau 29

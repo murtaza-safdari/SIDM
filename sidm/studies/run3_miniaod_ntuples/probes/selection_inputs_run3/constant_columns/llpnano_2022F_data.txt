@@ -1,0 +1,63 @@
+file /uscms_data/d3/murtazas/miniaod_probe/R/C/nano/Muon_2022F__250113_161013_output_13.root
+events read 20000; numeric branches examined 870 of 870
+
+constant (46): branch, entries, value
+  run                                               20000  360391
+  BS_ntracks                                        20000  0
+  BS_x                                              20000  0.174612
+  BS_y                                              20000  -0.1834
+  BS_z                                              20000  0.255726
+  BS_ndof                                           20000  0
+  BS_chi2                                           20000  0
+  FatJet_btagHbb                                     2779  -1000
+  IsoTrack_isPFcand                                  8441  1
+  DSAMuonVertex_isValid                             16854  1
+  DSAMuonVertex_ndof                                16854  1
+  DSAMuonVertex_t                                   16854  0
+  DSAMuonVertex_tErr                                16854  0
+  DSAMuonVertex_isDSAMuon1                          16854  1
+  DSAMuonVertex_isDSAMuon2                          16854  1
+  DSAMuonVertex_dcaStatus                           16854  1
+  DSAMuonVertex_hitsInFrontOfVert1                  16854  -1
+  DSAMuonVertex_hitsInFrontOfVert2                  16854  -1
+  DSAMuonVertex_missHitsAfterVert1                  16854  -1
+  DSAMuonVertex_missHitsAfterVert2                  16854  -1
+  DSAMuonVertexRefittedTracks_isDSAMuon             33708  1
+  DSAMuonVertexRefittedTracks_normChi2              33708  nan/inf
+  DSAMuonVertexRefittedTracks_ndof                  33708  0
+  DSAMuonVertexRefittedTracks_chi2                  33708  0
+  PatDSAMuonVertex_isValid                          49967  1
+  PatDSAMuonVertex_ndof                             49967  1
+  PatDSAMuonVertex_t                                49967  0
+  PatDSAMuonVertex_tErr                             49967  0
+  PatDSAMuonVertex_isDSAMuon1                       49967  0
+  PatDSAMuonVertex_isDSAMuon2                       49967  1
+  PatDSAMuonVertex_hitsInFrontOfVert2               49967  -1
+  PatDSAMuonVertex_missHitsAfterVert2               49967  -1
+  PatDSAMuonVertexRefittedTracks_normChi2           99934  nan/inf
+  PatDSAMuonVertexRefittedTracks_ndof               99934  0
+  PatDSAMuonVertexRefittedTracks_chi2               99934  0
+  PatMuonVertex_isValid                             24680  1
+  PatMuonVertex_ndof                                24680  1
+  PatMuonVertex_t                                   24680  0
+  PatMuonVertex_tErr                                24680  0
+  PatMuonVertex_isDSAMuon1                          24680  0
+  PatMuonVertex_isDSAMuon2                          24680  0
+  PatMuonVertex_dcaStatus                           24680  1
+  PatMuonVertexRefittedTracks_isDSAMuon             49360  0
+  PatMuonVertexRefittedTracks_normChi2              49360  nan/inf
+  PatMuonVertexRefittedTracks_ndof                  49360  0
+  PatMuonVertexRefittedTracks_chi2                  49360  0
+
+one value besides a default (1): branch, entries, default (entries), value (entries)
+  Electron_fsrPhotonIdx                              4921      -1 (4831)         0 (90)
+
+nearly constant (6): branch, entries, most frequent value, share
+  Electron_cutBased_HEEP                             4921         0  99.61%
+  Electron_seedGain                                  4921        12  99.96%
+  Jet_electronIdx2                                  55708        -1  99.81%
+  LowPtElectron_photonIdx                            8904        -1  99.74%
+  PatDSAMuonVertex_dcaStatus                        49967         1  100.00%
+  Photon_seedGain                                    5068        12  99.92%
+
+not judged, fewer than 50 entries (18 branches): PPSLocalTrack 8, Proton 10

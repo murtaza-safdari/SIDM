@@ -1,0 +1,109 @@
+file /uscmst1b_scratch/lpc1/3DayLifetime/murtazas/audit_1211_lifetime/llpnano2018_2mu2e.root
+events read 4677; numeric branches examined 969 of 969
+
+constant (89): branch, entries, value
+  run                                                4677  1
+  HTXS_Higgs_pt                                      4677  0
+  HTXS_Higgs_y                                       4677  nan/inf
+  HTXS_stage1_1_cat_pTjet25GeV                       4677  0
+  HTXS_stage1_1_cat_pTjet30GeV                       4677  0
+  HTXS_stage1_1_fine_cat_pTjet25GeV                  4677  0
+  HTXS_stage1_1_fine_cat_pTjet30GeV                  4677  0
+  HTXS_stage1_2_cat_pTjet25GeV                       4677  0
+  HTXS_stage1_2_cat_pTjet30GeV                       4677  0
+  HTXS_stage1_2_fine_cat_pTjet25GeV                  4677  0
+  HTXS_stage1_2_fine_cat_pTjet30GeV                  4677  0
+  HTXS_stage_0                                       4677  0
+  HTXS_stage_1_pTjet25                               4677  0
+  HTXS_stage_1_pTjet30                               4677  0
+  HTXS_njets25                                       4677  0
+  HTXS_njets30                                       4677  0
+  BS_x                                               4677  0.0107796
+  BS_y                                               4677  0.041893
+  BS_z                                               4677  0.0248755
+  BS_ndof                                            4677  0
+  BS_chi2                                            4677  0
+  BS_ntracks                                         4677  0
+  boostedTau_jetIdx                                  8195  -1
+  Electron_dEscaleDown                               5266  0
+  Electron_dEscaleUp                                 5266  0
+  Generator_binvar                                   4677  -1
+  Generator_weight                                   4677  1
+  Generator_xpdf1                                    4677  0
+  Generator_xpdf2                                    4677  0
+  genWeight                                          4677  1
+  IsoTrack_isPFcand                                  5358  1
+  L1PreFiringWeight_ECAL_Dn                          4677  1
+  L1PreFiringWeight_ECAL_Nom                         4677  1
+  L1PreFiringWeight_ECAL_Up                          4677  1
+  LHE_HT                                             4677  0
+  LHE_HTIncoming                                     4677  0
+  LHE_Njets                                          4677  0
+  LHE_Nb                                             4677  0
+  LHE_Nc                                             4677  0
+  LHE_Nuds                                           4677  0
+  LHE_Nglu                                           4677  0
+  LHE_NpNLO                                          4677  157
+  LHE_NpLO                                           4677  157
+  Muon_mvaLowPtId                                   10016  2
+  DSAMuonVertex_isValid                              5203  1
+  DSAMuonVertex_ndof                                 5203  1
+  DSAMuonVertex_t                                    5203  0
+  DSAMuonVertex_tErr                                 5203  0
+  DSAMuonVertex_isDSAMuon1                           5203  1
+  DSAMuonVertex_isDSAMuon2                           5203  1
+  DSAMuonVertex_hitsInFrontOfVert1                   5203  -1
+  DSAMuonVertex_hitsInFrontOfVert2                   5203  -1
+  DSAMuonVertex_missHitsAfterVert1                   5203  -1
+  DSAMuonVertex_missHitsAfterVert2                   5203  -1
+  DSAMuonVertexRefittedTracks_isDSAMuon             10406  1
+  DSAMuonVertexRefittedTracks_normChi2              10406  nan/inf
+  DSAMuonVertexRefittedTracks_ndof                  10406  0
+  DSAMuonVertexRefittedTracks_chi2                  10406  0
+  PatDSAMuonVertex_isValid                          15749  1
+  PatDSAMuonVertex_ndof                             15749  1
+  PatDSAMuonVertex_t                                15749  0
+  PatDSAMuonVertex_tErr                             15749  0
+  PatDSAMuonVertex_isDSAMuon1                       15749  0
+  PatDSAMuonVertex_isDSAMuon2                       15749  1
+  PatDSAMuonVertex_dcaStatus                        15749  1
+  PatDSAMuonVertex_hitsInFrontOfVert2               15749  -1
+  PatDSAMuonVertex_missHitsAfterVert2               15749  -1
+  PatDSAMuonVertexRefittedTracks_normChi2           31498  nan/inf
+  PatDSAMuonVertexRefittedTracks_ndof               31498  0
+  PatDSAMuonVertexRefittedTracks_chi2               31498  0
+  PatMuonVertex_isValid                              5610  1
+  PatMuonVertex_ndof                                 5610  1
+  PatMuonVertex_t                                    5610  0
+  PatMuonVertex_tErr                                 5610  0
+  PatMuonVertex_isDSAMuon1                           5610  0
+  PatMuonVertex_isDSAMuon2                           5610  0
+  PatMuonVertex_dcaStatus                            5610  1
+  PatMuonVertexRefittedTracks_isDSAMuon             11220  0
+  PatMuonVertexRefittedTracks_normChi2              11220  nan/inf
+  PatMuonVertexRefittedTracks_ndof                  11220  0
+  PatMuonVertexRefittedTracks_chi2                  11220  0
+  Photon_dEscaleDown                                 5444  0
+  Photon_dEscaleUp                                   5444  0
+  Photon_charge                                      5444  0
+  Photon_pdgId                                       5444  22
+  GenDressedLepton_hasTauAnc                        17944  0
+  Electron_cleanmask                                 5266  1
+  Photon_cleanmask                                   5444  1
+  Tau_cleanmask                                      9272  1
+
+one value besides a default (4): branch, entries, default (entries), value (entries)
+  DSAMuon_muonMatch4                                14036      -1 (13634)         0 (402)
+  DSAMuon_muonMatch5                                14036      -1 (13960)         0 (76)
+  DSAMuon_muonDTMatch3                              14036      -1 (11290)         0 (2746)
+  Muon_fsrPhotonIdx                                 10016      -1 (9952)         0 (64)
+
+nearly constant (6): branch, entries, most frequent value, share
+  Jet_electronIdx2                                  23519        -1  99.87%
+  Jet_hfadjacentEtaStripsSize                       23519         0  99.79%
+  DSAMuonVertex_dcaStatus                            5203         1  99.98%
+  TrigObj_l1pt_2                                    39573         0  99.55%
+  FatJet_nBHadrons                                   7983         0  99.85%
+  SubJet_nBHadrons                                  11138         0  99.89%
+
+not judged, fewer than 50 entries (8 branches): GenVisTau 7, LHEReweightingWeight 1

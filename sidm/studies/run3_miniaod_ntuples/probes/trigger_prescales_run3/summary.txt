@@ -1,0 +1,108 @@
+== 2022: golden JSON, 362 runs, 123070 lumisections
+  with normtag_PHYSICS.json as returned: 34.761 /fb; lumisections with a negative luminosity: 0
+  without them: 34.761 /fb (the total of every share below)
+  online (no normtag): 34.310 /fb; for the lumisections kept 34.310 /fb; for the negative ones 0.000 /fb
+  with normtag_BRIL.json as returned: 34.761 /fb; lumisections with a negative luminosity: 0
+  paths: DoubleL2Mu23NoVtx_2Cha, DoubleL2Mu23NoVtx_2Cha_CosmicSeed
+    live, total prescale 1: 34.750 /fb = 99.969%
+    off, HLT prescale 0: 0.007 /fb = 0.019%; 7 runs
+    off, every L1 seed at 0: 0.004 /fb = 0.012%; 9 runs
+    before the first row of the table: 0.000 /fb = 0.000%; 5 runs
+    runs with a row for the path: 362, 34.761 /fb
+    cross-check, negative lumisections included: this table 34.750 /fb, brilcalc lumi --hltpath 34.750 /fb
+    L1 seeds, share of the 34.750 /fb live: at prescale 1 | at another value | at 0 | not in the list
+      L1_DoubleMu_15_5_SQ                     100.000% |   0.000% |   0.000% |   0.000%
+      L1_DoubleMu_15_7                        100.000% |   0.000% |   0.000% |   0.000%
+      L1_DoubleMu0_Upt6_IP_Min1_Upt4          100.000% |   0.000% |   0.000% |   0.000%
+      L1_DoubleMu0_Upt15_Upt7                 100.000% |   0.000% |   0.000% |   0.000%
+      L1_DoubleMu0er1p5_SQ_OS_dR_Max1p4       100.000% |   0.000% |   0.000% |   0.000%
+      L1_DoubleMu4p5_SQ_OS_dR_Max1p2          100.000% |   0.000% |   0.000% |   0.000%
+      L1_TripleMu_5_3_3                       100.000% |   0.000% |   0.000% |   0.000%
+    seed configurations while live: 1; the largest:
+      100.000%  runs 355443-362760 (352): 7 seeds, 7 at 1
+  paths: DoubleL2Mu25NoVtx_2Cha_Eta2p4, DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4
+    live, total prescale 1: 34.750 /fb = 99.969%
+    off, HLT prescale 0: 0.007 /fb = 0.019%; 7 runs
+    off, every L1 seed at 0: 0.004 /fb = 0.012%; 9 runs
+    before the first row of the table: 0.000 /fb = 0.000%; 5 runs
+    runs with a row for the path: 362, 34.761 /fb
+    cross-check, negative lumisections included: this table 34.750 /fb, brilcalc lumi --hltpath 34.750 /fb
+    L1 seeds, share of the 34.750 /fb live: at prescale 1 | at another value | at 0 | not in the list
+      L1_DoubleMu_12_5                          0.000% |   0.000% |   0.256% |  99.744%
+      L1_DoubleMu_15_5_SQ                     100.000% |   0.000% |   0.000% |   0.000%
+      L1_DoubleMu_15_7                        100.000% |   0.000% |   0.000% |   0.000%
+      L1_TripleMu_5_3_3                       100.000% |   0.000% |   0.000% |   0.000%
+      L1_DoubleMu0_Upt6_IP_Min1_Upt4           99.744% |   0.000% |   0.000% |   0.256%
+      L1_DoubleMu0_Upt15_Upt7                  99.744% |   0.000% |   0.000% |   0.256%
+      L1_DoubleMu0er1p5_SQ_OS_dR_Max1p4        99.744% |   0.000% |   0.000% |   0.256%
+      L1_DoubleMu4p5_SQ_OS_dR_Max1p2           99.744% |   0.000% |   0.000% |   0.256%
+    seed configurations while live: 2; the largest:
+       99.744%  runs 355862-362760 (343): 7 seeds, 7 at 1
+        0.256%  runs 355443-355769 (9): 4 seeds, 3 at 1; at 0: L1_DoubleMu_12_5
+== 2023: golden JSON, 189 runs, 90364 lumisections
+  with normtag_PHYSICS.json as returned: 28.281 /fb; lumisections with a negative luminosity: 12 in 2 runs, -0.000 /fb, source ['AVG']
+  without them: 28.281 /fb (the total of every share below)
+  online (no normtag): 28.029 /fb; for the lumisections kept 28.029 /fb; for the negative ones 0.000 /fb
+  with normtag_BRIL.json as returned: 28.301 /fb; lumisections with a negative luminosity: 9 in 2 runs, -0.000 /fb, source ['DT']; without them 28.301 /fb
+  paths: DoubleL2Mu23NoVtx_2Cha, DoubleL2Mu23NoVtx_2Cha_CosmicSeed, DoubleL2Mu25NoVtx_2Cha_Eta2p4, DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4
+    live, total prescale 1: 28.255 /fb = 99.907%
+    off, HLT prescale 0: 0.015 /fb = 0.052%; 8 runs
+    total prescale 5: 0.004 /fb = 0.015%; 2 runs
+    total prescale 20: 0.002 /fb = 0.008%; 2 runs
+    off, every L1 seed at 0: 0.001 /fb = 0.005%; 6 runs
+    total prescale 16: 0.001 /fb = 0.005%; 1 runs
+    total prescale 8: 0.001 /fb = 0.004%; 1 runs
+    total prescale 4: 0.001 /fb = 0.003%; 1 runs
+    total prescale 10: 0.001 /fb = 0.002%; 1 runs
+    before the first row of the table: 0.000 /fb = 0.000%; 1 runs
+    runs with a row for the path: 189, 28.281 /fb
+    cross-check, negative lumisections included: this table 28.256 /fb, brilcalc lumi --hltpath 28.256 /fb
+    L1 seeds, share of the 28.255 /fb live: at prescale 1 | at another value | at 0 | not in the list
+      L1_DoubleMu_15_5_SQ                     100.000% |   0.000% |   0.000% |   0.000%
+      L1_DoubleMu_15_7                        100.000% |   0.000% |   0.000% |   0.000%
+      L1_DoubleMu0_Upt6_IP_Min1_Upt4           85.551% |   0.000% |  14.449% |   0.000%
+      L1_DoubleMu0_Upt15_Upt7                  85.551% |   0.000% |  14.449% |   0.000%
+      L1_DoubleMu0er1p5_SQ_OS_dR_Max1p4       100.000% |   0.000% |   0.000% |   0.000%
+      L1_DoubleMu4p5_SQ_OS_dR_Max1p2          100.000% |   0.000% |   0.000% |   0.000%
+      L1_TripleMu_5_3_3                       100.000% |   0.000% |   0.000% |   0.000%
+    seed configurations while live: 2; the largest:
+       85.551%  runs 366727-370790 (132): 7 seeds, 7 at 1
+       14.449%  runs 366801-367416 (57): 7 seeds, 5 at 1; at 0: L1_DoubleMu0_Upt6_IP_Min1_Upt4, L1_DoubleMu0_Upt15_Upt7
+== 2024: golden JSON, 475 runs, 287524 lumisections
+  with normtag_PHYSICS.json as returned: 109.947 /fb; lumisections with a negative luminosity: 3 in 1 runs, -0.000 /fb, source ['AVG']
+  without them: 109.947 /fb (the total of every share below)
+  online (no normtag): 109.914 /fb; for the lumisections kept 109.914 /fb; for the negative ones 0.000 /fb
+  with normtag_BRIL.json as returned: 104.635 /fb; lumisections with a negative luminosity: 111 in 43 runs, -4.258 /fb, source ['PLTZERO']; without them 108.893 /fb
+  paths: DoubleL2Mu23NoVtx_2Cha, DoubleL2Mu23NoVtx_2Cha_CosmicSeed, DoubleL2Mu25NoVtx_2Cha_Eta2p4, DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4
+    live, total prescale 1: 109.289 /fb = 99.401%
+    no row for the path in the run: 0.654 /fb = 0.595%; runs [380126, 380127, 380128]
+    before the first row of the table: 0.004 /fb = 0.004%; 15 runs
+    off, HLT prescale 0: 0.000 /fb = 0.000%; 1 runs
+    runs with a row for the path: 472, 109.294 /fb
+    cross-check, negative lumisections included: this table 109.289 /fb, brilcalc lumi --hltpath 109.289 /fb
+    L1 seeds, share of the 109.289 /fb live: at prescale 1 | at another value | at 0 | not in the list
+      L1_DoubleMu_15_5_SQ                     100.000% |   0.000% |   0.000% |   0.000%
+      L1_DoubleMu_15_7                        100.000% |   0.000% |   0.000% |   0.000%
+      L1_DoubleMu0_Upt6_SQ_er2p0               92.144% |   0.000% |   7.856% |   0.000%
+      L1_DoubleMu0_Upt7_SQ_er2p0               92.144% |   0.000% |   7.856% |   0.000%
+      L1_DoubleMu0_Upt8_SQ_er2p0               92.144% |   0.000% |   7.856% |   0.000%
+      L1_DoubleMu6_Upt6_SQ_er2p0                0.000% |   0.000% | 100.000% |   0.000%
+      L1_DoubleMu7_Upt7_SQ_er2p0                0.000% |   0.000% | 100.000% |   0.000%
+      L1_DoubleMu8_Upt8_SQ_er2p0                0.000% |   0.000% | 100.000% |   0.000%
+      L1_DoubleMu0_Upt6_IP_Min1_Upt4          100.000% |   0.000% |   0.000% |   0.000%
+      L1_DoubleMu0_Upt15_Upt7                 100.000% |   0.000% |   0.000% |   0.000%
+      L1_DoubleMu0er1p5_SQ_OS_dR_Max1p4        34.715% |   0.000% |  65.285% |   0.000%
+      L1_DoubleMu0er1p4_SQ_OS_dR_Max1p4       100.000% |   0.000% |   0.000% |   0.000%
+      L1_DoubleMu4p5_SQ_OS_dR_Max1p2          100.000% |   0.000% |   0.000% |   0.000%
+      L1_TripleMu_5_3_3                       100.000% |   0.000% |   0.000% |   0.000%
+    seed configurations while live: 4; the largest:
+       63.147%  runs 380377-386951 (346): 14 seeds, 10 at 1; at 0: L1_DoubleMu6_Upt6_SQ_er2p0, L1_DoubleMu7_Upt7_SQ_er2p0, L1_DoubleMu8_Upt8_SQ_er2p0, L1_DoubleMu0er1p5_SQ_OS_dR_Max1p4
+       28.997%  runs 380377-386925 (179): 14 seeds, 11 at 1; at 0: L1_DoubleMu6_Upt6_SQ_er2p0, L1_DoubleMu7_Upt7_SQ_er2p0, L1_DoubleMu8_Upt8_SQ_er2p0
+        5.719%  runs 379660-380360 (34): 14 seeds, 8 at 1; at 0: L1_DoubleMu0_Upt6_SQ_er2p0, L1_DoubleMu0_Upt7_SQ_er2p0, L1_DoubleMu0_Upt8_SQ_er2p0, L1_DoubleMu6_Upt6_SQ_er2p0, L1_DoubleMu7_Upt7_SQ_er2p0, L1_DoubleMu8_Upt8_SQ_er2p0
+        2.137%  runs 378985-380348 (39): 14 seeds, 7 at 1; at 0: L1_DoubleMu0_Upt6_SQ_er2p0, L1_DoubleMu0_Upt7_SQ_er2p0, L1_DoubleMu0_Upt8_SQ_er2p0, L1_DoubleMu6_Upt6_SQ_er2p0, L1_DoubleMu7_Upt7_SQ_er2p0, L1_DoubleMu8_Upt8_SQ_er2p0, L1_DoubleMu0er1p5_SQ_OS_dR_Max1p4
+== recorded luminosity of the runs given (golden lumisections, normtag_PHYSICS.json)
+  380115 (2024): 1792 lumisections, 611.71 /pb
+  380126 (2024): 952 lumisections, 382.44 /pb
+  380127 (2024): 535 lumisections, 170.66 /pb
+  380128 (2024): 387 lumisections, 100.62 /pb
+  380195 (2024): 7 lumisections, 2.95 /pb

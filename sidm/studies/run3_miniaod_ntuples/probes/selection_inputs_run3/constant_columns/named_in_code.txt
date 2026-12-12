@@ -1,0 +1,125 @@
+collections the code builds objects from: BS, DSAMuon, DSAMuonVertex, Electron, Flag, GenPart, Generator, HLT, Jet, MET, Muon, PV, PatDSAMuonVertex, PatMuonVertex, Photon, Pileup, event, fixedGridRhoFastjetAll, genWeight, luminosityBlock, metadata, run
+branches listed in at least one of 8 files: 161; in those collections: 62
+with the field named in the code: 22
+
+DSAMuonVertex_isDSAMuon1
+    code: tools/lj_vertex_chi2.py
+    v2_signal_4mu: constant: 1
+    v2_signal_2mu2e: constant: 1
+    central_exonano_zto2q: constant: 1
+DSAMuonVertex_isDSAMuon2
+    code: tools/lj_vertex_chi2.py
+    v2_signal_4mu: constant: 1
+    v2_signal_2mu2e: constant: 1
+    central_exonano_zto2q: constant: 1
+DSAMuonVertex_isValid
+    code: tools/lj_vertex_chi2.py
+    v2_signal_4mu: constant: 1
+    v2_signal_2mu2e: constant: 1
+    central_exonano_zto2q: constant: 1
+DSAMuonVertex_ndof
+    code: definitions/cuts.py, definitions/hists.py
+    v2_signal_4mu: constant: 1
+    v2_signal_2mu2e: constant: 1
+    central_exonano_zto2q: constant: 1
+DSAMuonVertex_t
+    code: definitions/hists.py, definitions/objects.py, tools/ffschema.py, tools/histogram.py, tools/sidm_processor.py, tools/utilities.py
+    v2_signal_4mu: constant: 0
+    v2_signal_2mu2e: constant: 0
+    central_exonano_zto2q: constant: 0
+DSAMuon_muonMatch3
+    code: tools/llpnanoaodschema.py
+    v2_signal_2mu2e: default or one value: -1 (1097) 0 (255)
+    miniaod_made_dy24: default or one value: -1 (566) 0 (104)
+    miniaod_made_s4mu: default or one value: -1 (437) 0 (149)
+DSAMuon_muonMatch4
+    code: tools/llpnanoaodschema.py
+    v2_signal_4mu: default or one value: -1 (830) 0 (1334)
+    miniaod_made_d24: default or one value: -1 (865) 0 (58)
+DSAMuon_muonMatch5
+    code: tools/llpnanoaodschema.py
+    v2_signal_4mu: default or one value: -1 (1795) 0 (369)
+    v2_signal_2mu2e: nearly constant: -1 99.63%
+    central_exonano_zto2q: default or one value: -1 (22563) 0 (352)
+    miniaod_made_dy24: constant: -1
+    miniaod_made_s4mu: constant: -1
+    miniaod_made_s2mu2e: constant: -1
+Electron_convVeto
+    code: definitions/cuts.py
+    miniaod_made_s2mu2e: constant: 1
+Generator_weight
+    code: definitions/hists.py, definitions/objects.py, tools/corrections.py, tools/cutflow.py, tools/histogram.py, tools/selection.py, tools/sidm_processor.py, tools/utilities.py
+    v2_signal_4mu: constant: 1
+    v2_signal_2mu2e: constant: 1
+    miniaod_made_s4mu: constant: 1
+    miniaod_made_s2mu2e: constant: 1
+Muon_trkNumPixelHits
+    code: definitions/cuts.py, definitions/hists.py, tools/sidm_processor.py, configs/selections.yaml
+    v2_signal_4mu: constant: -1
+    v2_signal_2mu2e: constant: -1
+    central_exonano_zto2q: constant: -1
+    miniaod_made_d22: constant: -1
+    miniaod_made_d24: constant: -1
+    miniaod_made_dy24: constant: -1
+    miniaod_made_s4mu: constant: -1
+    miniaod_made_s2mu2e: constant: -1
+Muon_trkNumTrkLayers
+    code: definitions/hists.py, tools/sidm_processor.py
+    v2_signal_4mu: constant: -1
+    v2_signal_2mu2e: constant: -1
+    central_exonano_zto2q: constant: -1
+    miniaod_made_d22: constant: -1
+    miniaod_made_d24: constant: -1
+    miniaod_made_dy24: constant: -1
+    miniaod_made_s4mu: constant: -1
+    miniaod_made_s2mu2e: constant: -1
+PatDSAMuonVertex_isDSAMuon1
+    code: tools/lj_vertex_chi2.py
+    v2_signal_4mu: constant: 0
+    v2_signal_2mu2e: constant: 0
+    central_exonano_zto2q: constant: 0
+PatDSAMuonVertex_isDSAMuon2
+    code: tools/lj_vertex_chi2.py
+    v2_signal_4mu: constant: 1
+    v2_signal_2mu2e: constant: 1
+    central_exonano_zto2q: constant: 1
+PatDSAMuonVertex_isValid
+    code: tools/lj_vertex_chi2.py
+    v2_signal_4mu: constant: 1
+    v2_signal_2mu2e: constant: 1
+    central_exonano_zto2q: constant: 1
+PatDSAMuonVertex_ndof
+    code: definitions/cuts.py, definitions/hists.py
+    v2_signal_4mu: constant: 1
+    v2_signal_2mu2e: constant: 1
+    central_exonano_zto2q: constant: 1
+PatDSAMuonVertex_t
+    code: definitions/hists.py, definitions/objects.py, tools/ffschema.py, tools/histogram.py, tools/sidm_processor.py, tools/utilities.py
+    v2_signal_4mu: constant: 0
+    v2_signal_2mu2e: constant: 0
+    central_exonano_zto2q: constant: 0
+PatMuonVertex_isDSAMuon1
+    code: tools/lj_vertex_chi2.py
+    v2_signal_4mu: constant: 0
+    v2_signal_2mu2e: constant: 0
+    central_exonano_zto2q: constant: 0
+PatMuonVertex_isDSAMuon2
+    code: tools/lj_vertex_chi2.py
+    v2_signal_4mu: constant: 0
+    v2_signal_2mu2e: constant: 0
+    central_exonano_zto2q: constant: 0
+PatMuonVertex_isValid
+    code: tools/lj_vertex_chi2.py
+    v2_signal_4mu: constant: 1
+    v2_signal_2mu2e: constant: 1
+    central_exonano_zto2q: constant: 1
+PatMuonVertex_ndof
+    code: definitions/cuts.py, definitions/hists.py
+    v2_signal_4mu: constant: 1
+    v2_signal_2mu2e: constant: 1
+    central_exonano_zto2q: constant: 1
+PatMuonVertex_t
+    code: definitions/hists.py, definitions/objects.py, tools/ffschema.py, tools/histogram.py, tools/sidm_processor.py, tools/utilities.py
+    v2_signal_4mu: constant: 0
+    v2_signal_2mu2e: constant: 0
+    central_exonano_zto2q: constant: 0
