@@ -25,6 +25,10 @@ CMSSW_16_0_10, `el8_amd64_gcc13`, inside the el8 container:
 - `interface/GeometricMatchTools.h`: segment counts from the hit pattern, propagation to chambers, the window, the
   outer direction. `interface/MuonSegmentTools.h`, `interface/DiagnosticsV2Tools.h`: development and diagnostic
   columns.
+- `plugins/ArbitratedLinkTableProducer.cc`, `python/arbitrated_links_cff.py`: links of the DSA tracks to prompt PF
+  muons by segment identity and arbitration, written as the tables `DSAArb` and `DSAArbPair` for the comparison of
+  overlap-removal methods ([`../link_comparison/`](../link_comparison/README.md)). Development only: not in the
+  production content, not read by the analysis.
 - `python/miniaod_dsa_cff.py`: `add_production_tables(process, windowScalePt, definitionTag, diagnostics=False)`, the
   production content, which includes `add_analysis_columns` (the electron, timing and PF-candidate columns of the
   next section); `add_lean_diag_tables`, `add_miniaod_dsa_tables`: development layouts used in the validation.
