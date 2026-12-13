@@ -56,6 +56,41 @@ with `<def-tag>` = `b61f9e2e_ws20` (the SIDMNano commit of the definition and th
 - The pilot configuration of `../` regenerated with the changed `make_nano_job.py` (no `--hlt-paths`, no `--crab`) is
   byte-identical to the one the pilot jobs ran.
 
+## CRAB test (2026-12-13)
+
+Two tasks made with `make_crab_tasks.py --test --total-units 4 --files-per-job 2` (filter l2novtx_mu37, the
+production pset otherwise, `maxMemoryMB` 3000), submitted at 19:46-19:47 UTC:
+`261213_194655:musafdar_crab_crabtest_sidmnano_l2novtx_mu37_Muon1_87872e46` on `/Muon1/Run2024G-MINIv6NANOv15-v2/MINIAOD`
+and `261213_194705:musafdar_crab_crabtest_sidmnano_l2novtx_mu37_DYto2Mu_Bin-MLL-50to130_TuneCP5_13p6TeV_powhegMINNLO-pythia_084236c2`
+on the DYto2Mu MLL 50 to 130 powheg dataset. All jobs finished at the first attempt; the outputs are under
+`/store/group/lpcmetx/SIDM/run3_ntuples/b61f9e2e_ws20/crabtest/l2novtx_mu37/{data,mc}/2024/<primary dataset>/<processed
+dataset>/<task time>/0000/`. The DYto2Mu task made 3 jobs, not 2: CRAB gave one of its four files a job of its own.
+Events read: from DAS per input file (data) and the `Runs` tree (DYto2Mu); CPU: user plus system time of the job;
+RSS: the job's peak (`crab status --json`).
+
+| job | site | files | events read | written | fraction | wall s per file | CPU ms per event | peak RSS MB | output bytes per event read |
+|---|---|---|---|---|---|---|---|---|---|
+| data 1 | T1_US_FNAL | 2 | 113,691 | 6,235 | 5.48% | 639 | 9.8 | 2,358 | 183 |
+| data 2 | T2_ES_CIEMAT | 2 | 150,910 | 8,339 | 5.53% | 908 | 11.4 | 2,479 | 176 |
+| DY 1 | T2_BE_IIHE | 2 | 59,427 | 20,384 | 34.30% | 1,354 | 33.0 | 2,087 | 1,114 |
+| DY 2 | T2_UK_London_IC | 1 | 25,110 | 8,689 | 34.60% | 1,330 | 44.3 | 2,030 | 1,198 |
+| DY 3 | T2_BE_IIHE | 1 | 25,110 | 8,655 | 34.47% | 1,027 | 33.4 | 2,071 | 1,193 |
+
+- The fractions agree with the interactive ones (5.3% and 34.1%, below): 5.51% of 264,601 data events and 34.41% of
+  109,647 DYto2Mu events; every written event fired one of the five paths.
+- The `Runs` tree of each DYto2Mu output counts every event read (`genEventCount` 59,427, 25,110, 25,110, the events
+  of its input files in DAS), and `skim_factor.py` on the three files gives 0.3667 (the generator-weight fraction of
+  this filter in the interactive file: 0.368). Every DYto2Mu event has |genWeight| = 2458.78, so the sums depend
+  only on the numbers of positive and negative weights; jobs 2 and 3 have equal sums (1,912 negative weights each in
+  25,110 events) on disjoint events and lumi sections.
+- The per-event CPU is 1.5 to 1.7 times the interactive estimate for data (6.8 ms) and 2 to 3 times the TTto2L2Nu
+  cost used for simulation (13.6 ms): DYto2Mu passes the filter three to four times as often. At the measured
+  values a data job of 50 files takes about 10 CPU hours, and a simulation job of 100 files 14 to 54 (median 38,
+  with the DYto2Mu cost for every simulation sample); `make_crab_tasks.py` now sets the run-time limit from these
+  values, which reaches CRAB's maximum of 2,750 minutes for 41 of the 50 simulation tasks.
+- Memory: the data jobs peaked at 2,358 and 2,479 MB, at the 2,500 MB that CRAB guarantees at every site; the data
+  tasks ask for 3,000 MB (CRAB warns that fewer sites may run them; both jobs ran), the simulation tasks for 2,500.
+
 ## Pass fractions of the candidate data filters
 
 From the HLT bits of unfiltered ntuples of the study (`results/trigger_fractions.txt`): (a) the OR of the four L2

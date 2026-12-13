@@ -53,13 +53,18 @@ DEFAULT_PATHS = ["HLT_DoubleL2Mu23NoVtx_2Cha_v*", "HLT_DoubleL2Mu23NoVtx_2Cha_Co
                  "HLT_Mu37_TkMu27_v*"]
 FILES_PER_JOB = {"data": 50, "mc": 100}
 # per input event, from probes/production_cost/results/sizing.md (2024; CPU one thread incl. initialisation spread over
-# one file; output TB / input events): {kind: {filter: (CPU s, output bytes)}}. l2novtx_mu37 was not measured: it is
-# the four-path cost plus the extra pass fraction (5.3% against 4.4% in data, 34% against 30% in DYto2Mu, README.md)
-# times the cost of the tables; used for the job run-time limit only.
+# one file; output TB / input events): {kind: {filter: (CPU s, output bytes)}}. l2novtx_mu37: the CRAB test of
+# 2026-12-13 (README.md), the larger value of its jobs: data 9.8 to 11.4 ms of CPU and 176 to 183 bytes of output per
+# event read (Muon1 Run2024G); simulation 33 to 44 ms and 1.1 to 1.2 kB (DYto2Mu, which passes the filter in 34% of
+# its events against 9% for TTto2L2Nu). Used for the job run-time limit only.
+# Memory per job in MB: the CRAB test of 2026-12-13 peaked at 2,414 and 2,479 MB (RSS) in data and 2,078 to 2,137 MB
+# in DYto2Mu; 2,500 is what CRAB guarantees at every site (a larger request may find fewer sites, as CRAB warns), and
+# too tight for data.
+MEMORY = {"data": 3000, "mc": 2500}
 COST = {"data": {"none": (0.0306, 8.06e12 / 3.550e9), "l2novtx": (0.0066, 0.67e12 / 3.550e9),
-                 "l2novtx_mu37": (0.0068, 0.81e12 / 3.550e9)},
+                 "l2novtx_mu37": (0.0114, 183.)},
         "mc": {"none": (0.0538, 35.12e12 / 9.061e9), "l2novtx": (0.0136, 4.13e12 / 9.061e9),
-               "l2novtx_mu37": (0.0156, 4.8e12 / 9.061e9)}}
+               "l2novtx_mu37": (0.044, 1200.)}}
 
 CONFIG = """from CRABClient.UserUtilities import config
 config = config()
@@ -72,7 +77,7 @@ config.JobType.psetName = {pset!r}
 config.JobType.disableAutomaticOutputCollection = True
 config.JobType.outputFiles = [{output!r}]
 config.JobType.numCores = 1
-config.JobType.maxMemoryMB = 3000
+config.JobType.maxMemoryMB = {memory}
 config.JobType.maxJobRuntimeMin = {runtime}
 config.Data.inputDataset = {dataset!r}
 config.Data.inputDBS = 'global'
@@ -193,7 +198,8 @@ def main():
         lumi = f"config.Data.lumiMask = {a.lumi_mask!r}\n" if a.lumi_mask else ""
         total = f"config.Data.totalUnits = {a.total_units}\n" if a.test else ""
         text = CONFIG.format(request=request, work_area=os.path.join(out, "crab_projects"), pset=pset,
-                             output=output, runtime=runtime, dataset=r["dataset"], files_per_job=files_per_job,
+                             output=output, runtime=runtime, memory=MEMORY[a.kind], dataset=r["dataset"],
+                             files_per_job=files_per_job,
                              total=total, lfn=lfn, tag=proc, lumi=lumi)
         open(os.path.join(out, f"crab_{request}.py"), "w").write(text)
         nf = min(r["nfiles"], a.total_units) if a.test else r["nfiles"]
