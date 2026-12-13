@@ -75,22 +75,22 @@ configurations of 2026-12-13 were made with
 
     /cvmfs/cms.cern.ch/common/cmssw-el8 -B /uscms_data -- bash -c 'source /cvmfs/cms.cern.ch/cmsset_default.sh &&
       cd AREA/CMSSW_16_0_10/src && eval $(scramv1 runtime -sh) && cd OUT &&
-      python3 CHECKOUT/sidm/studies/run3_miniaod_ntuples/s5/crab/make_crab_tasks.py --kind data --def-commit 2d6c381e --out-dir tasks/data &&
-      python3 CHECKOUT/sidm/studies/run3_miniaod_ntuples/s5/crab/make_crab_tasks.py --kind mc --def-commit 2d6c381e --out-dir tasks/mc'
+      python3 CHECKOUT/sidm/studies/run3_miniaod_ntuples/s5/crab/make_crab_tasks.py --kind data --def-commit 65e6969a --out-dir tasks/data &&
+      python3 CHECKOUT/sidm/studies/run3_miniaod_ntuples/s5/crab/make_crab_tasks.py --kind mc --def-commit 65e6969a --out-dir tasks/mc'
 
-(AREA, OUT, CHECKOUT: the release area, the output directory, the checkout). 2d6c381e is the commit that introduced
-this version of `make_crab_tasks.py`; any later commit with the same SIDMNano sources, `make_nano_job.py` and
-`make_crab_tasks.py` passes the check as well, and a merge that keeps the commit (not a rebase or squash) keeps the
-tag resolvable. The commands write 22 data tasks (596 jobs) and 50 simulation tasks (2,408 jobs), the psets in
-`tasks/<kind>/pset/` with the definition tag `SIDMNano/MiniAODDSA@2d6c381e`; all 72 configurations load with
-`CRABClient.UserUtilities` (`crab-setup.sh`). With `--def-commit b61f9e2e` or 8076de14 (the tag of the previous,
-smaller splitting) the script stops (`make_nano_job.py` or `make_crab_tasks.py` differs).
+(AREA, OUT, CHECKOUT: the release area, the output directory, the checkout). 65e6969a is the commit that introduced
+this version of `make_crab_tasks.py` and of its inputs `datasets_2024.txt` and `results/pass_fractions_mc2024.txt`;
+any later commit with the same SIDMNano sources, `make_nano_job.py`, `make_crab_tasks.py` and inputs passes the check
+as well, and a merge that keeps the commit (not a rebase or squash) keeps the tag resolvable. The commands write 16
+data tasks (588 jobs) and 50 simulation tasks (2,408 jobs), the psets in `tasks/<kind>/pset/` with the definition tag
+`SIDMNano/MiniAODDSA@65e6969a`; all 66 configurations load with `CRABClient.UserUtilities` (`crab-setup.sh`). With
+an earlier tag (b61f9e2e, 8076de14, 2d6c381e) or a dataset list other than the committed one the script stops.
 
 Output, at T3_US_FNALLPC (the part after the processed dataset is CRAB's):
 
     /store/group/lpcmetx/SIDM/run3_ntuples/<def-tag>/<filter>/<data|mc>/2024/<primary dataset>/<processed dataset>/<YYMMDD_HHMMSS>/000N/<name>_<job>.root
 
-with `<def-tag>` = `2d6c381e_ws20` (the tagging commit and the window scale). The CRAB test below ran before the tag
+with `<def-tag>` = `65e6969a_ws20` (the tagging commit and the window scale). The CRAB test below ran before the tag
 was an argument and wrote under `b61f9e2e_ws20/crabtest/`.
 
 ## Checks of the filter (2026-12-13, CMSSW_16_0_10, one thread, on an interactive node)
@@ -167,20 +167,21 @@ one; 776 to 821,000 events per file), from the HLT bits of the five paths, all p
 (`results/pass_fractions_mc2024.txt`, generator-weighted fraction beside it). The DYto2Mu MLL 50 to 130 file gives
 34.23%, the CRAB test 34.41% on four other files of that dataset.
 
-Totals (`results/sizing_l2novtx_mu37.txt`): data 596 output files, 0.64 TB, 10,400 CPU hours; simulation 2,408 output
-files, 2.29 TB, 31,400 CPU hours; together 3,004 files, 2.9 TB and 41,800 CPU hours. Data tasks: all 22 at 100 files
+Totals (`results/sizing_l2novtx_mu37.txt`): data 588 output files, 0.64 TB, 10,400 CPU hours; simulation 2,408 output
+files, 2.29 TB, 31,400 CPU hours; together 2,996 files, 2.9 TB and 41,800 CPU hours. Data tasks: all 16 at 100 files
 per job, longest expected job 19.7 CPU hours. Simulation tasks: 1 at 400 files per job, 33 at 200, 2 at 100, 13 at 50,
 1 at 25 (DYto2Mu-4Jets MLL-50 v3, 558 jobs); longest expected job 19.2 CPU hours. The run-time limits of the tasks
-are 240 to 2,361 minutes. The group area (`/store/group/lpcmetx` is `/eos/uscms/store/user/lpcmetx`) had 6,443 free
-file entries of 1,500,000 on 2026-12-13 at 16:39 (`eos quota`, files "exceeded"; 6,769 the same morning) and 155.8 TB
-of free logical space: the production leaves about 3,400 entries. The five paths are muon triggers: 12 simulation
+are 1,208 to 2,361 minutes. The group area (`/store/group/lpcmetx` is `/eos/uscms/store/user/lpcmetx`) had 6,435
+free file entries of 1,500,000 on 2026-12-13 at 16:47 (`eos quota`, files "exceeded"; 6,769 the same morning) and
+155.8 TB of free logical space: the production leaves about 3,400 entries. The five paths are muon triggers: 12 simulation
 tasks pass less than 0.1% of their events (DYto2E, DYto2Tau, QCD below 120 GeV and DYto2Mu below 50 GeV); they are
 kept, since the analysis has to show what they contribute.
 
-Each task reads its input where CRAB finds it. In Rucio on 2026-12-13 (`results/disk_replicas_2024.txt`) every block
-of the 72 datasets has a complete disk replica and none is on tape only; 71 datasets are complete at a single disk
-RSE, and DYto2Mu MLL 50 to 130 has 761 of its 765 blocks at T1_US_FNAL_Disk and the other four complete at other
-disk RSEs. 33 datasets are complete on FNAL disk and 12 more in part. Nothing was requested in Rucio.
+Each task reads its input where CRAB finds it. In Rucio on 2026-12-13 (`results/disk_replicas_2024.txt`, which also
+lists the six data datasets left out since) every block of the 66 datasets has a complete disk replica and none is on
+tape only; 65 datasets are complete at a single disk RSE, and DYto2Mu MLL 50 to 130 has 761 of its 765 blocks at
+T1_US_FNAL_Disk and the other four complete at other disk RSEs. 33 datasets are complete on FNAL disk and 12 more in
+part. Nothing was requested in Rucio.
 
 | kind | sample | processing | pass (weighted) | files per job | jobs | CPU h per job | output TB | disk RSEs with all of it | FNAL disk blocks |
 |---|---|---|---|---|---|---|---|---|---|
@@ -200,12 +201,6 @@ disk RSEs. 33 datasets are complete on FNAL disk and 12 more in part. Nothing wa
 | data | Muon1 | Run2024H-MINIv6NANOv15-v2 | 5.5% (CRAB test) | 100 | 15 | 19.7 | 0.017 | 2 | 9/9 |
 | data | Muon1 | Run2024I-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 100 | 18 | 16.7 | 0.018 | 2 | 0/19 |
 | data | Muon1 | Run2024I-MINIv6NANOv15_v2-v1 | 5.5% (CRAB test) | 100 | 18 | 17.5 | 0.019 | 2 | 0/23 |
-| data | Muon0 | Run2024A-PromptReco-v1 | 5.5% (CRAB test) | 100 | 1 | 0.0 | 0.000 | 2 | 0/6 |
-| data | Muon0 | Run2024B-PromptReco-v1 | 5.5% (CRAB test) | 100 | 2 | 8.8 | 0.001 | 2 | 0/31 |
-| data | Muon0 | Run2024J-PromptReco-v1 | 5.5% (CRAB test) | 100 | 1 | 0.0 | 0.000 | 2 | 0/1 |
-| data | Muon1 | Run2024A-PromptReco-v1 | 5.5% (CRAB test) | 100 | 1 | 0.0 | 0.000 | 2 | 0/8 |
-| data | Muon1 | Run2024B-PromptReco-v1 | 5.5% (CRAB test) | 100 | 2 | 9.1 | 0.001 | 2 | 0/28 |
-| data | Muon1 | Run2024J-PromptReco-v1 | 5.5% (CRAB test) | 100 | 1 | 0.0 | 0.000 | 2 | 0/1 |
 | mc | DYto2E-4Jets_Bin-MLL-10to50_madgraphMLM | -v2 | 0.00% (0.00%) | 200 | 54 | 12.1 | 0.000 | 2 | 360/360 |
 | mc | DYto2Mu-4Jets_Bin-MLL-10to50_madgraphMLM | -v2 | 0.17% (0.17%) | 200 | 67 | 11.7 | 0.003 | 1 | 748/748 |
 | mc | DYto2Tau-4Jets_Bin-MLL-10to50_madgraphMLM | -v2 | 0.01% (0.01%) | 200 | 64 | 12.5 | 0.000 | 1 | 0/753 |
