@@ -19,8 +19,9 @@ with their DAS file and event counts in `datasets_2024.txt`.
   (`results/sizing_l2novtx_mu37.txt`, below). It makes the pset itself with `make_nano_job.py --crab`, with the filter
   chosen on 2026-12-13 for data and simulation alike (`--filter l2novtx_mu37`: the four L2 NoVtx paths of the trigger
   selection OR `HLT_Mu37_TkMu27`, the reference trigger of the efficiency measurement; `--hlt-paths` replaces the
-  list). Files per job: 50 for data; per simulation task the largest of 100, 50, 25 and 10 whose job is expected to
-  take at most 20 CPU hours (sizing below); `--files-per-job` sets one value for every task. `--def-commit C` (required)
+  list). Files per job: per task the largest of 100 and 50 (data) or 400, 200, 100, 50 and 25 (simulation) whose job
+  is expected to take at most 20 CPU hours (sizing below): few, large jobs keep the number of output files, and so of
+  entries in the group area's file quota, low. `--files-per-job` sets one value for every task. `--def-commit C` (required)
   tags the outputs: the pset's definition tag is `SIDMNano/MiniAODDSA@C` and the output directory `C_ws20`. The script
   stops unless the SIDMNano sources of the release area CRAB ships (`$CMSSW_BASE/src/SIDMNano`) are those of C file by
   file, and `make_nano_job.py` and `make_crab_tasks.py` are those of C, so that C holds the whole configuration chain.
@@ -42,22 +43,22 @@ configurations of 2026-12-13 were made with
 
     /cvmfs/cms.cern.ch/common/cmssw-el8 -B /uscms_data -- bash -c 'source /cvmfs/cms.cern.ch/cmsset_default.sh &&
       cd AREA/CMSSW_16_0_10/src && eval $(scramv1 runtime -sh) && cd OUT &&
-      python3 CHECKOUT/sidm/studies/run3_miniaod_ntuples/s5/crab/make_crab_tasks.py --kind data --def-commit 8076de14 --out-dir tasks/data &&
-      python3 CHECKOUT/sidm/studies/run3_miniaod_ntuples/s5/crab/make_crab_tasks.py --kind mc --def-commit 8076de14 --out-dir tasks/mc'
+      python3 CHECKOUT/sidm/studies/run3_miniaod_ntuples/s5/crab/make_crab_tasks.py --kind data --def-commit 2d6c381e --out-dir tasks/data &&
+      python3 CHECKOUT/sidm/studies/run3_miniaod_ntuples/s5/crab/make_crab_tasks.py --kind mc --def-commit 2d6c381e --out-dir tasks/mc'
 
-(AREA, OUT, CHECKOUT: the release area, the output directory, the checkout). 8076de14 is the commit that introduced
+(AREA, OUT, CHECKOUT: the release area, the output directory, the checkout). 2d6c381e is the commit that introduced
 this version of `make_crab_tasks.py`; any later commit with the same SIDMNano sources, `make_nano_job.py` and
 `make_crab_tasks.py` passes the check as well, and a merge that keeps the commit (not a rebase or squash) keeps the
-tag resolvable. The commands write 22 data tasks (1,177 jobs) and 50 simulation tasks (3,408 jobs), the psets in
-`tasks/<kind>/pset/` with the definition tag `SIDMNano/MiniAODDSA@8076de14`; all 72 configurations load with
-`CRABClient.UserUtilities` (`crab-setup.sh`). With `--def-commit b61f9e2e` or with the commit before 8076de14 the
-script stops (`make_nano_job.py` or `make_crab_tasks.py` differs).
+tag resolvable. The commands write 22 data tasks (596 jobs) and 50 simulation tasks (2,408 jobs), the psets in
+`tasks/<kind>/pset/` with the definition tag `SIDMNano/MiniAODDSA@2d6c381e`; all 72 configurations load with
+`CRABClient.UserUtilities` (`crab-setup.sh`). With `--def-commit b61f9e2e` or 8076de14 (the tag of the previous,
+smaller splitting) the script stops (`make_nano_job.py` or `make_crab_tasks.py` differs).
 
 Output, at T3_US_FNALLPC (the part after the processed dataset is CRAB's):
 
     /store/group/lpcmetx/SIDM/run3_ntuples/<def-tag>/<filter>/<data|mc>/2024/<primary dataset>/<processed dataset>/<YYMMDD_HHMMSS>/000N/<name>_<job>.root
 
-with `<def-tag>` = `8076de14_ws20` (the tagging commit and the window scale). The CRAB test below ran before the tag
+with `<def-tag>` = `2d6c381e_ws20` (the tagging commit and the window scale). The CRAB test below ran before the tag
 was an argument and wrote under `b61f9e2e_ws20/crabtest/`.
 
 ## Checks of the filter (2026-12-13, CMSSW_16_0_10, one thread, on an interactive node)
@@ -134,14 +135,15 @@ one; 776 to 821,000 events per file), from the HLT bits of the five paths, all p
 (`results/pass_fractions_mc2024.txt`, generator-weighted fraction beside it). The DYto2Mu MLL 50 to 130 file gives
 34.23%, the CRAB test 34.41% on four other files of that dataset.
 
-Totals (`results/sizing_l2novtx_mu37.txt`): data 1,177 output files, 0.64 TB, 10,400 CPU hours; simulation 3,408 output
-files, 2.29 TB, 31,400 CPU hours; together 4,585 files, 2.9 TB and 41,800 CPU hours. Simulation tasks: 36 at 100 files
-per job, 13 at 50, 1 at 25 (DYto2Mu-4Jets MLL-50 v3, 558 jobs); expected jobs 4.4 to 19.2 CPU hours.
-The group area (`/store/group/lpcmetx` is `/eos/uscms/store/user/lpcmetx`) had 6,472 free file entries of 1,500,000
-on 2026-12-13 at 16:05 (`eos quota`, files "exceeded"; 6,769 the same morning) and 155.8 TB of free logical space:
-the production fits with about 1,900 entries to spare. The five paths are muon triggers: 12 simulation tasks pass
-less than 0.1% of their events (DYto2E, DYto2Tau, QCD below 120 GeV and DYto2Mu below 50 GeV), 956 output files and
-5,600 CPU hours for almost no events; 22 tasks pass less than 1% (1,534 files, 8,900 CPU hours).
+Totals (`results/sizing_l2novtx_mu37.txt`): data 596 output files, 0.64 TB, 10,400 CPU hours; simulation 2,408 output
+files, 2.29 TB, 31,400 CPU hours; together 3,004 files, 2.9 TB and 41,800 CPU hours. Data tasks: all 22 at 100 files
+per job, longest expected job 19.7 CPU hours. Simulation tasks: 1 at 400 files per job, 33 at 200, 2 at 100, 13 at 50,
+1 at 25 (DYto2Mu-4Jets MLL-50 v3, 558 jobs); longest expected job 19.2 CPU hours. The run-time limits of the tasks
+are 240 to 2,361 minutes. The group area (`/store/group/lpcmetx` is `/eos/uscms/store/user/lpcmetx`) had 6,443 free
+file entries of 1,500,000 on 2026-12-13 at 16:39 (`eos quota`, files "exceeded"; 6,769 the same morning) and 155.8 TB
+of free logical space: the production leaves about 3,400 entries. The five paths are muon triggers: 12 simulation
+tasks pass less than 0.1% of their events (DYto2E, DYto2Tau, QCD below 120 GeV and DYto2Mu below 50 GeV); they are
+kept, since the analysis has to show what they contribute.
 
 Each task reads its input where CRAB finds it. In Rucio on 2026-12-13 (`results/disk_replicas_2024.txt`) every block
 of the 72 datasets has a complete disk replica and none is on tape only; 71 datasets are complete at a single disk
@@ -150,41 +152,41 @@ disk RSEs. 33 datasets are complete on FNAL disk and 12 more in part. Nothing wa
 
 | kind | sample | processing | pass (weighted) | files per job | jobs | CPU h per job | output TB | disk RSEs with all of it | FNAL disk blocks |
 |---|---|---|---|---|---|---|---|---|---|
-| data | Muon0 | Run2024C-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 33 | 8.8 | 0.018 | 3 | 20/20 |
-| data | Muon0 | Run2024D-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 40 | 9.1 | 0.022 | 2 | 46/46 |
-| data | Muon0 | Run2024E-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 55 | 9.1 | 0.031 | 2 | 0/91 |
-| data | Muon0 | Run2024F-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 150 | 8.7 | 0.080 | 2 | 138/138 |
-| data | Muon0 | Run2024G-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 212 | 8.9 | 0.117 | 3 | 210/210 |
-| data | Muon0 | Run2024H-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 33 | 8.4 | 0.017 | 2 | 0/30 |
-| data | Muon0 | Run2024I-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 36 | 8.1 | 0.018 | 2 | 0/63 |
-| data | Muon0 | Run2024I-MINIv6NANOv15_v2-v1 | 5.5% (CRAB test) | 50 | 37 | 8.4 | 0.019 | 2 | 82/82 |
-| data | Muon1 | Run2024C-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 33 | 8.8 | 0.018 | 2 | 19/19 |
-| data | Muon1 | Run2024D-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 40 | 9.0 | 0.022 | 2 | 38/38 |
-| data | Muon1 | Run2024E-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 55 | 9.2 | 0.031 | 2 | 25/25 |
-| data | Muon1 | Run2024F-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 146 | 9.0 | 0.080 | 2 | 0/64 |
-| data | Muon1 | Run2024G-MINIv6NANOv15-v2 | 5.5% (CRAB test) | 50 | 197 | 9.6 | 0.117 | 2 | 41/41 |
-| data | Muon1 | Run2024H-MINIv6NANOv15-v2 | 5.5% (CRAB test) | 50 | 29 | 9.8 | 0.017 | 2 | 9/9 |
-| data | Muon1 | Run2024I-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 35 | 8.4 | 0.018 | 2 | 0/19 |
-| data | Muon1 | Run2024I-MINIv6NANOv15_v2-v1 | 5.5% (CRAB test) | 50 | 36 | 8.7 | 0.019 | 2 | 0/23 |
-| data | Muon0 | Run2024A-PromptReco-v1 | 5.5% (CRAB test) | 50 | 1 | 0.0 | 0.000 | 2 | 0/6 |
-| data | Muon0 | Run2024B-PromptReco-v1 | 5.5% (CRAB test) | 50 | 3 | 4.4 | 0.001 | 2 | 0/31 |
-| data | Muon0 | Run2024J-PromptReco-v1 | 5.5% (CRAB test) | 50 | 1 | 0.0 | 0.000 | 2 | 0/1 |
-| data | Muon1 | Run2024A-PromptReco-v1 | 5.5% (CRAB test) | 50 | 1 | 0.0 | 0.000 | 2 | 0/8 |
-| data | Muon1 | Run2024B-PromptReco-v1 | 5.5% (CRAB test) | 50 | 3 | 4.5 | 0.001 | 2 | 0/28 |
-| data | Muon1 | Run2024J-PromptReco-v1 | 5.5% (CRAB test) | 50 | 1 | 0.0 | 0.000 | 2 | 0/1 |
-| mc | DYto2E-4Jets_Bin-MLL-10to50_madgraphMLM | -v2 | 0.00% (0.00%) | 100 | 108 | 6.1 | 0.000 | 2 | 360/360 |
-| mc | DYto2Mu-4Jets_Bin-MLL-10to50_madgraphMLM | -v2 | 0.17% (0.17%) | 100 | 133 | 5.8 | 0.003 | 1 | 748/748 |
-| mc | DYto2Tau-4Jets_Bin-MLL-10to50_madgraphMLM | -v2 | 0.01% (0.01%) | 100 | 127 | 6.2 | 0.000 | 1 | 0/753 |
-| mc | DYto2E-4Jets_Bin-MLL-50_madgraphMLM | -v3 | 0.00% (0.00%) | 100 | 127 | 6.3 | 0.000 | 2 | 0/328 |
-| mc | DYto2E-4Jets_Bin-MLL-50_madgraphMLM | ext1-v2 | 0.00% (0.00%) | 100 | 85 | 6.0 | 0.000 | 3 | 6/151 |
-| mc | DYto2E-4Jets_Bin-MLL-50_madgraphMLM | ext2-v2 | 0.00% (0.00%) | 100 | 91 | 5.1 | 0.000 | 1 | 12/344 |
+| data | Muon0 | Run2024C-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 100 | 17 | 17.6 | 0.018 | 3 | 20/20 |
+| data | Muon0 | Run2024D-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 100 | 20 | 18.1 | 0.022 | 2 | 46/46 |
+| data | Muon0 | Run2024E-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 100 | 28 | 18.2 | 0.031 | 2 | 0/91 |
+| data | Muon0 | Run2024F-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 100 | 75 | 17.4 | 0.080 | 2 | 138/138 |
+| data | Muon0 | Run2024G-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 100 | 106 | 17.9 | 0.117 | 3 | 210/210 |
+| data | Muon0 | Run2024H-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 100 | 17 | 16.9 | 0.017 | 2 | 0/30 |
+| data | Muon0 | Run2024I-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 100 | 18 | 16.3 | 0.018 | 2 | 0/63 |
+| data | Muon0 | Run2024I-MINIv6NANOv15_v2-v1 | 5.5% (CRAB test) | 100 | 19 | 16.7 | 0.019 | 2 | 82/82 |
+| data | Muon1 | Run2024C-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 100 | 17 | 17.6 | 0.018 | 2 | 19/19 |
+| data | Muon1 | Run2024D-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 100 | 20 | 18.1 | 0.022 | 2 | 38/38 |
+| data | Muon1 | Run2024E-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 100 | 28 | 18.5 | 0.031 | 2 | 25/25 |
+| data | Muon1 | Run2024F-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 100 | 73 | 17.9 | 0.080 | 2 | 0/64 |
+| data | Muon1 | Run2024G-MINIv6NANOv15-v2 | 5.5% (CRAB test) | 100 | 99 | 19.3 | 0.117 | 2 | 41/41 |
+| data | Muon1 | Run2024H-MINIv6NANOv15-v2 | 5.5% (CRAB test) | 100 | 15 | 19.7 | 0.017 | 2 | 9/9 |
+| data | Muon1 | Run2024I-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 100 | 18 | 16.7 | 0.018 | 2 | 0/19 |
+| data | Muon1 | Run2024I-MINIv6NANOv15_v2-v1 | 5.5% (CRAB test) | 100 | 18 | 17.5 | 0.019 | 2 | 0/23 |
+| data | Muon0 | Run2024A-PromptReco-v1 | 5.5% (CRAB test) | 100 | 1 | 0.0 | 0.000 | 2 | 0/6 |
+| data | Muon0 | Run2024B-PromptReco-v1 | 5.5% (CRAB test) | 100 | 2 | 8.8 | 0.001 | 2 | 0/31 |
+| data | Muon0 | Run2024J-PromptReco-v1 | 5.5% (CRAB test) | 100 | 1 | 0.0 | 0.000 | 2 | 0/1 |
+| data | Muon1 | Run2024A-PromptReco-v1 | 5.5% (CRAB test) | 100 | 1 | 0.0 | 0.000 | 2 | 0/8 |
+| data | Muon1 | Run2024B-PromptReco-v1 | 5.5% (CRAB test) | 100 | 2 | 9.1 | 0.001 | 2 | 0/28 |
+| data | Muon1 | Run2024J-PromptReco-v1 | 5.5% (CRAB test) | 100 | 1 | 0.0 | 0.000 | 2 | 0/1 |
+| mc | DYto2E-4Jets_Bin-MLL-10to50_madgraphMLM | -v2 | 0.00% (0.00%) | 200 | 54 | 12.1 | 0.000 | 2 | 360/360 |
+| mc | DYto2Mu-4Jets_Bin-MLL-10to50_madgraphMLM | -v2 | 0.17% (0.17%) | 200 | 67 | 11.7 | 0.003 | 1 | 748/748 |
+| mc | DYto2Tau-4Jets_Bin-MLL-10to50_madgraphMLM | -v2 | 0.01% (0.01%) | 200 | 64 | 12.5 | 0.000 | 1 | 0/753 |
+| mc | DYto2E-4Jets_Bin-MLL-50_madgraphMLM | -v3 | 0.00% (0.00%) | 200 | 64 | 12.6 | 0.000 | 2 | 0/328 |
+| mc | DYto2E-4Jets_Bin-MLL-50_madgraphMLM | ext1-v2 | 0.00% (0.00%) | 200 | 43 | 12.0 | 0.000 | 3 | 6/151 |
+| mc | DYto2E-4Jets_Bin-MLL-50_madgraphMLM | ext2-v2 | 0.00% (0.00%) | 200 | 46 | 10.1 | 0.000 | 1 | 12/344 |
 | mc | DYto2Mu-4Jets_Bin-MLL-50_madgraphMLM | -v3 | 37.07% (37.07%) | 25 | 558 | 10.1 | 0.650 | 2 | 0/461 |
 | mc | DYto2Mu-4Jets_Bin-MLL-50_madgraphMLM | ext1-v2 | 37.00% (37.00%) | 50 | 132 | 19.2 | 0.292 | 2 | 154/154 |
 | mc | DYto2Mu-4Jets_Bin-MLL-50_madgraphMLM | ext2-v2 | 37.22% (37.22%) | 50 | 207 | 15.5 | 0.372 | 2 | 57/948 |
-| mc | DYto2Tau-4Jets_Bin-MLL-50_madgraphMLM | -v5 | 0.08% (0.08%) | 100 | 144 | 6.1 | 0.001 | 2 | 687/687 |
-| mc | DYto2Tau-4Jets_Bin-MLL-50_madgraphMLM | ext1-v2 | 0.09% (0.09%) | 100 | 67 | 6.7 | 0.001 | 2 | 95/143 |
-| mc | DYto2Tau-4Jets_Bin-MLL-50_madgraphMLM | ext2-v2 | 0.08% (0.08%) | 100 | 84 | 5.3 | 0.001 | 2 | 19/505 |
-| mc | DYto2Mu_Bin-MLL-10to50_powhegMINNLO | -v2 | 0.15% (0.19%) | 100 | 56 | 5.2 | 0.001 | 2 | 0/526 |
+| mc | DYto2Tau-4Jets_Bin-MLL-50_madgraphMLM | -v5 | 0.08% (0.08%) | 200 | 72 | 12.2 | 0.001 | 2 | 687/687 |
+| mc | DYto2Tau-4Jets_Bin-MLL-50_madgraphMLM | ext1-v2 | 0.09% (0.09%) | 200 | 34 | 13.5 | 0.001 | 2 | 95/143 |
+| mc | DYto2Tau-4Jets_Bin-MLL-50_madgraphMLM | ext2-v2 | 0.08% (0.08%) | 200 | 42 | 10.6 | 0.001 | 2 | 19/505 |
+| mc | DYto2Mu_Bin-MLL-10to50_powhegMINNLO | -v2 | 0.15% (0.19%) | 200 | 28 | 10.4 | 0.001 | 2 | 0/526 |
 | mc | DYto2Mu_Bin-MLL-1000to1500_powhegMINNLO | -v2 | 85.05% (85.30%) | 50 | 2 | 12.3 | 0.003 | 2 | 0/54 |
 | mc | DYto2Mu_Bin-MLL-130to200_powhegMINNLO | -v2 | 46.22% (48.52%) | 50 | 14 | 14.2 | 0.023 | 2 | 0/212 |
 | mc | DYto2Mu_Bin-MLL-1500to2000_powhegMINNLO | -v2 | 87.20% (86.31%) | 50 | 2 | 14.2 | 0.003 | 2 | 42/42 |
@@ -196,32 +198,32 @@ disk RSEs. 33 datasets are complete on FNAL disk and 12 more in part. Nothing wa
 | mc | DYto2Mu_Bin-MLL-6000to13600_powhegMINNLO | -v2 | 91.89% (91.91%) | 50 | 2 | 18.4 | 0.003 | 2 | 23/23 |
 | mc | DYto2Mu_Bin-MLL-600to800_powhegMINNLO | -v2 | 74.44% (75.56%) | 50 | 2 | 11.8 | 0.002 | 2 | 45/45 |
 | mc | DYto2Mu_Bin-MLL-800to1000_powhegMINNLO | -v2 | 79.26% (80.10%) | 50 | 2 | 14.3 | 0.003 | 2 | 38/38 |
-| mc | QCD_Bin-PT-1000_Fil-MuEnriched_pythia8 | -v2 | 7.39% (7.39%) | 100 | 39 | 7.8 | 0.021 | 2 | 0/173 |
-| mc | QCD_Bin-PT-120to170_Fil-MuEnriched_pythia8 | -v2 | 0.38% (0.38%) | 100 | 32 | 5.4 | 0.001 | 2 | 134/134 |
-| mc | QCD_Bin-PT-15to20_Fil-MuEnriched_pythia8 | -v2 | 0.00% (0.00%) | 100 | 37 | 5.6 | 0.000 | 2 | 0/191 |
-| mc | QCD_Bin-PT-170to300_Fil-MuEnriched_pythia8 | -v2 | 0.92% (0.92%) | 100 | 34 | 5.1 | 0.003 | 2 | 154/154 |
-| mc | QCD_Bin-PT-20to30_Fil-MuEnriched_pythia8 | -v2 | 0.00% (0.00%) | 100 | 27 | 5.7 | 0.000 | 2 | 136/136 |
-| mc | QCD_Bin-PT-300to470_Fil-MuEnriched_pythia8 | -v2 | 2.22% (2.22%) | 100 | 30 | 5.7 | 0.006 | 2 | 0/128 |
-| mc | QCD_Bin-PT-30to50_Fil-MuEnriched_pythia8 | -v2 | 0.01% (0.01%) | 100 | 28 | 5.5 | 0.000 | 2 | 0/204 |
-| mc | QCD_Bin-PT-470to600_Fil-MuEnriched_pythia8 | -v2 | 3.72% (3.72%) | 100 | 30 | 6.2 | 0.009 | 3 | 132/132 |
-| mc | QCD_Bin-PT-50to80_Fil-MuEnriched_pythia8 | -v2 | 0.04% (0.04%) | 100 | 31 | 5.7 | 0.000 | 3 | 153/153 |
-| mc | QCD_Bin-PT-600to800_Fil-MuEnriched_pythia8 | -v2 | 4.89% (4.89%) | 100 | 38 | 6.4 | 0.014 | 2 | 205/205 |
-| mc | QCD_Bin-PT-800to1000_Fil-MuEnriched_pythia8 | -v2 | 5.97% (5.97%) | 100 | 36 | 7.0 | 0.016 | 2 | 0/133 |
-| mc | QCD_Bin-PT-80to120_Fil-MuEnriched_pythia8 | -v2 | 0.14% (0.14%) | 100 | 30 | 5.3 | 0.000 | 2 | 0/168 |
+| mc | QCD_Bin-PT-1000_Fil-MuEnriched_pythia8 | -v2 | 7.39% (7.39%) | 200 | 20 | 15.6 | 0.021 | 2 | 0/173 |
+| mc | QCD_Bin-PT-120to170_Fil-MuEnriched_pythia8 | -v2 | 0.38% (0.38%) | 200 | 16 | 10.9 | 0.001 | 2 | 134/134 |
+| mc | QCD_Bin-PT-15to20_Fil-MuEnriched_pythia8 | -v2 | 0.00% (0.00%) | 200 | 19 | 11.1 | 0.000 | 2 | 0/191 |
+| mc | QCD_Bin-PT-170to300_Fil-MuEnriched_pythia8 | -v2 | 0.92% (0.92%) | 200 | 17 | 10.3 | 0.003 | 2 | 154/154 |
+| mc | QCD_Bin-PT-20to30_Fil-MuEnriched_pythia8 | -v2 | 0.00% (0.00%) | 200 | 14 | 11.4 | 0.000 | 2 | 136/136 |
+| mc | QCD_Bin-PT-300to470_Fil-MuEnriched_pythia8 | -v2 | 2.22% (2.22%) | 200 | 15 | 11.5 | 0.006 | 2 | 0/128 |
+| mc | QCD_Bin-PT-30to50_Fil-MuEnriched_pythia8 | -v2 | 0.01% (0.01%) | 200 | 14 | 11.1 | 0.000 | 2 | 0/204 |
+| mc | QCD_Bin-PT-470to600_Fil-MuEnriched_pythia8 | -v2 | 3.72% (3.72%) | 200 | 15 | 12.4 | 0.009 | 3 | 132/132 |
+| mc | QCD_Bin-PT-50to80_Fil-MuEnriched_pythia8 | -v2 | 0.04% (0.04%) | 200 | 16 | 11.3 | 0.000 | 3 | 153/153 |
+| mc | QCD_Bin-PT-600to800_Fil-MuEnriched_pythia8 | -v2 | 4.89% (4.89%) | 200 | 19 | 12.8 | 0.014 | 2 | 205/205 |
+| mc | QCD_Bin-PT-800to1000_Fil-MuEnriched_pythia8 | -v2 | 5.97% (5.97%) | 200 | 18 | 13.9 | 0.016 | 2 | 0/133 |
+| mc | QCD_Bin-PT-80to120_Fil-MuEnriched_pythia8 | -v2 | 0.14% (0.14%) | 200 | 15 | 10.5 | 0.000 | 2 | 0/168 |
 | mc | TTto2L2Nu_powheg | -v3 | 9.52% (9.52%) | 100 | 110 | 16.8 | 0.148 | 3 | 0/81 |
 | mc | TTto2L2Nu_powheg | ext1-v2 | 9.53% (9.53%) | 100 | 70 | 11.2 | 0.063 | 2 | 6/151 |
-| mc | TTto4Q_powheg | -v2 | 0.28% (0.28%) | 100 | 109 | 7.4 | 0.004 | 2 | 89/89 |
-| mc | TTto4Q_powheg | ext1-v2 | 0.29% (0.28%) | 100 | 64 | 5.3 | 0.002 | 2 | 5/119 |
-| mc | TTto4Q_powheg | ext2-v2 | 0.27% (0.27%) | 100 | 77 | 4.4 | 0.002 | 2 | 6/225 |
-| mc | TTtoLNu2Q_powheg | -v2 | 2.07% (2.06%) | 100 | 111 | 9.3 | 0.033 | 2 | 0/73 |
-| mc | TTtoLNu2Q_powheg | ext1-v2 | 2.05% (2.04%) | 100 | 63 | 6.8 | 0.013 | 2 | 6/123 |
-| mc | TTtoLNu2Q_powheg | ext2-v2 | 2.10% (2.09%) | 100 | 72 | 5.9 | 0.014 | 2 | 219/219 |
-| mc | WW_pythia8 | -v2 | 0.58% (0.58%) | 100 | 18 | 6.5 | 0.001 | 2 | 186/186 |
-| mc | WW_pythia8 | ext1-v2 | 0.69% (0.69%) | 100 | 25 | 5.9 | 0.002 | 2 | 7/182 |
-| mc | WZ_pythia8 | -v2 | 1.70% (1.70%) | 100 | 10 | 6.6 | 0.002 | 2 | 123/123 |
-| mc | WZ_pythia8 | ext1-v2 | 1.75% (1.75%) | 100 | 7 | 6.1 | 0.001 | 3 | 36/36 |
-| mc | ZZ_pythia8 | -v2 | 3.27% (3.27%) | 100 | 2 | 6.3 | 0.001 | 2 | 0/58 |
-| mc | ZZ_pythia8 | ext1-v2 | 3.61% (3.61%) | 100 | 7 | 7.7 | 0.002 | 2 | 101/101 |
+| mc | TTto4Q_powheg | -v2 | 0.28% (0.28%) | 200 | 55 | 14.8 | 0.004 | 2 | 89/89 |
+| mc | TTto4Q_powheg | ext1-v2 | 0.29% (0.28%) | 200 | 32 | 10.6 | 0.002 | 2 | 5/119 |
+| mc | TTto4Q_powheg | ext2-v2 | 0.27% (0.27%) | 400 | 20 | 17.5 | 0.002 | 2 | 6/225 |
+| mc | TTtoLNu2Q_powheg | -v2 | 2.07% (2.06%) | 200 | 56 | 18.6 | 0.033 | 2 | 0/73 |
+| mc | TTtoLNu2Q_powheg | ext1-v2 | 2.05% (2.04%) | 200 | 32 | 13.5 | 0.013 | 2 | 6/123 |
+| mc | TTtoLNu2Q_powheg | ext2-v2 | 2.10% (2.09%) | 200 | 36 | 11.8 | 0.014 | 2 | 219/219 |
+| mc | WW_pythia8 | -v2 | 0.58% (0.58%) | 200 | 9 | 13.0 | 0.001 | 2 | 186/186 |
+| mc | WW_pythia8 | ext1-v2 | 0.69% (0.69%) | 200 | 13 | 11.8 | 0.002 | 2 | 7/182 |
+| mc | WZ_pythia8 | -v2 | 1.70% (1.70%) | 200 | 5 | 13.2 | 0.002 | 2 | 123/123 |
+| mc | WZ_pythia8 | ext1-v2 | 1.75% (1.75%) | 200 | 4 | 12.2 | 0.001 | 3 | 36/36 |
+| mc | ZZ_pythia8 | -v2 | 3.27% (3.27%) | 200 | 1 | 12.6 | 0.001 | 2 | 0/58 |
+| mc | ZZ_pythia8 | ext1-v2 | 3.61% (3.61%) | 200 | 4 | 15.4 | 0.002 | 2 | 101/101 |
 
 `../../cmssw/run_job.sh` is unchanged: it still fails a job that writes fewer events than it reads, which a filtered
 job does, but CRAB jobs do not use it.
