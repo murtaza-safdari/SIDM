@@ -225,7 +225,8 @@ area of our producer.
 - In the `_w` summaries `events_total` and `events_passed` both equal the events read, because the weights path
   accepts every event; the written events are `n_out` (and `paths.nanoAOD_step.passed`). `sum_genw` sums
   `genWeight` over the written events, while the Runs-tree counters of a `_w` job count every input event.
-- The trigger filter and the weights path are not options of the job script of `../../cmssw/`; the cost jobs
-  took them from `make_g5_cfgs.py` (`prod_config_recommendation.md`, status block).
+- The trigger filter and the weights path were not options of the job script of `../../cmssw/` when this was
+  measured; the cost jobs took them from `make_g5_cfgs.py` (`prod_config_recommendation.md`, status block). Since
+  2026-12-13 they are (`make_nano_job.py --hlt-paths`, the same fragment).
 - `prod_config_recommendation.md` is a proposal, written during the measurement before the cross-cleaning
   definition was fixed.

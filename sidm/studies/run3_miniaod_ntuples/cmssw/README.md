@@ -114,13 +114,19 @@ cmsRun -j jobs/<name>_fjr.xml jobs/<name>_cfg.py
 
 Options: `--layout production|production-diag|development`, `--lumi-mask RUN:LS-RUN:LS[,...]`, `--max-events`,
 `--threads`, `--name`, `--process-name`, `--conditions-override` (another tag, for comparisons only; the job name gets
-`_gt-<GT>`), `--definition-tag`, `--jobs-file`, `--condor` (a local input is transferred by condor). The output is
+`_gt-<GT>`), `--definition-tag`, `--jobs-file`, `--condor` (a local input is transferred by condor), `--hlt-paths`
+(trigger filter, below), `--crab` (the pset of a CRAB task: no inputs, `--name` required, no job line;
+`../s5/crab/README.md`). The output is
 `<name>.root`; `<name>` is `--name` or the first input's base name (`+N` for N more files), then the layout, the scale
 and the `_gt-<GT>` suffix. A job a condor worker can run (remote inputs, or `--condor`) gets a line in
 `jobs/jobs.txt` (or the `--jobs-file`); a name already listed there, or one whose `<name>_cfg.py` exists in
 `--out-dir`, is refused, so that a rerun does not overwrite a configuration a job line runs or queue a job over an
-existing output. The job script writes every event: a trigger filter and a separate path that sums the generator
-weights are not options.
+existing output. Without `--hlt-paths` every event is written. With `--hlt-paths P1,P2,...` (versions as `_v*`) a
+TriggerResultsFilter first on the NANO path writes only the events that fired one of the paths, and on simulation the
+generator-weight table also runs on a path of its own, so that the `Runs` tree counts every event read (`genEventCount`,
+`genEventSumw`, ...); the skim factor of the sample is then the `genWeight` sum of the written events over that
+`genEventSumw` (`../s5/crab/skim_factor.py`). `run_job.sh` fails a job that writes fewer events than it reads, so a
+filtered configuration runs through CRAB (`../s5/crab/`), not through `job.sub`.
 
 Condor: `bash make_tarball.sh <work_area> cmssw_area.tgz` makes the tarball of the built release area (without `tmp/`,
 with the package directories copied), then, from a directory holding `jobs/` and `out/logs/`, with your grid proxy in

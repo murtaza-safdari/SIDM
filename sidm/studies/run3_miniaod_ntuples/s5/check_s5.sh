@@ -8,7 +8,7 @@
 # Exit 0 when every row has a job that completed with exit code 0, the three files hold NEV events each, and the
 # SANITY3 line reports no missing column; 1 otherwise. Runs on an el9 node (sets up CMSSW_16_0_10 from cvmfs for ROOT
 # and xrootd).
-CLUSTERS=${1:-5212255,@CLUSTER2@}; SCHEDD=${2:-lpcschedd4.fnal.gov}; SUBDIR=${3:-.}
+CLUSTERS=${1:-5212255,5212642}; SCHEDD=${2:-lpcschedd4.fnal.gov}; SUBDIR=${3:-.}
 HERE=$(cd "$(dirname "$0")" && pwd)
 EOSP=/store/group/lpcmetx/SIDM/run3_samplegen/miniaod_pilot/2024
 ERA=2024
