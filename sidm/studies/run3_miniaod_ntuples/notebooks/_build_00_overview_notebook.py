@@ -25,7 +25,8 @@ them: two need information that MiniAOD drops, three were left out by choice.
 Since the test, two cuts of the selection were found to read columns whose content changed in Run 3, in EXONanoAOD
 and in these ntuples alike: the displacement cut of the muon-type lepton jets and the custom photon identification
 (section 5). They do not change the answer about MiniAOD. They mean that the selection is not yet right for Run 3 on
-any ntuple, and that the event yields shown here compare sets of columns; they are not Run 3 yields.
+any ntuple. The displacement cut is one of the signal-region cuts, so it does not act on the yields of section 4,
+which come from the 4mu and 2mu2e channels.
 
 This notebook gives one figure per question, with the numbers taken from the study's committed files and checked in
 the last cell. The details are in notebooks 01 to 03 and in the study README; notebook 11 compares the other ways of
@@ -214,8 +215,9 @@ print("test:", YT, "| main selection:", YM)
 md(r"""**What it shows.** On the test files the three sets of columns select the same numbers of events: 118 in 4mu
 and 37 in 2mu2e. On the further signal events with the selection on main, 686 (reference), 679 (fixed windows) and
 677 (pT-scaled windows) in 4mu, and 182 in 2mu2e for all three: 1.3% fewer 4mu events with the proposed definition.
-These runs, like every run of the processor in the study, read the pixel-hit column as stored, so the displacement
-cut of the muon-type lepton jets passed every lepton jet (section 5): the numbers compare the sets of columns.
+These yields come from the 4mu and 2mu2e channels, which do not apply the displacement cut of the muon-type lepton
+jets (it is one of the signal-region cuts): with the filled pixel-hit column the 4mu yield stays 686 (section 5). With
+the Run 3 photon bit positions the 2mu2e yield is 187 instead of 182.
 
 ### On data, do more DSA muons survive next to a PF muon?
 
@@ -381,9 +383,10 @@ for r in LT:
 md(r"""**What it shows.** Where the dark photons decay inside the pixel detector, the cut removes almost every event once
 it reads a filled column: at 0.3 cm the 4mu signal region keeps 1 of 2,000 events of the 200 GeV, m(Zd) = 0.25 GeV
 point instead of 840. At 300 cm it keeps 60 instead of 71. On the eight 2024 signal points behind the yields of
-section 4, the signal region keeps 382 instead of 611 events in 4mu and 62 instead of 71 in 2mu2e. Every run of the
-processor in this study read the column as stored. Both sets of columns of every comparison were read the same way,
-so the comparisons stand, but their yields are not Run 3 yields.
+section 4, the signal region keeps 382 instead of 611 events in 4mu and 62 instead of 71 in 2mu2e, while the 4mu and
+2mu2e channels of section 4, which do not apply the cut, keep 686 and 182 with either column. Every run of the
+processor in this study read the column as stored, and both sets of columns of every comparison were read the same
+way, so the comparisons stand.
 
 ### Other ways to remove a duplicate DSA muon (notebook 11)
 
@@ -489,6 +492,7 @@ assert sorted({r[2] for r in LT}) == [0.3, 3.0, 30.0, 150.0, 300.0]
 assert LT[0][2:] == (0.3, 2000, 840, 1) and LT[4][2:] == (300.0, 2000, 71, 60)
 for s_ in ("| stored (-1) | 2018 | 686 | 611 | 182 | 71 |", "| `Muon_numberOfValidPixelHits` | 2018 | 686 | 382 | 182 | 62 |",
            "| all 13 | 1,911 | 1,402 (73.4%) | 1,380 (72.2%) | 130 (6.8%) |", "in the 13 EXONanoAOD files of the two 2mu2e points",
+           "| stored (-1) | Run 3 | 686 | 611 | 187 | 70 |", "where the lepton-jet cuts of the signal region act",
            "On a Run 3 bitmap the same code leaves out H/E and the HCAL-cluster isolation",
            "The 2018 selection leaves out sigma_ietaieta and the photon isolation",
            "asks for at most 2 pixel hits on every muon of the lepton jet and reads `Muon_trkNumPixelHits`"):
