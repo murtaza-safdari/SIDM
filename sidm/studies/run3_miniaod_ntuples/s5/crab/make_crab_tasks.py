@@ -11,8 +11,9 @@ usage: python3 make_crab_tasks.py --kind data|mc --out-dir DIR --def-commit C [-
   --def-commit     the commit that tags the outputs (required): the pset's definition tag is SIDMNano/MiniAODDSA@<C>
                    and the output directory <def-tag> is <C>_ws20. The script stops unless (1) the SIDMNano sources of
                    the release area CRAB ships ($CMSSW_BASE/src/SIDMNano, symbolic links followed) are those of C, file
-                   by file, and (2) ../../cmssw/make_nano_job.py and this script are those of C, so that C holds the
-                   whole configuration chain
+                   by file, and (2) ../../cmssw/make_nano_job.py, this script and its inputs (--datasets and
+                   results/pass_fractions_mc2024.txt, which sets the files per job) are those of C, so that C holds
+                   the whole configuration chain
   --filter         label of the trigger filter; it names the output directory and the tasks, so that two filters never
                    share one. Default l2novtx_mu37: the OR of the four L2 NoVtx paths of the trigger selection and
                    HLT_Mu37_TkMu27 (the reference trigger of the efficiency measurement), for data and simulation
@@ -135,13 +136,14 @@ def summary(rows):
           f"{sum(t[2] for t in tot.values()):,.0f} CPU hours")
 
 
-def check_commit(commit):
-    """Stop unless the shipped SIDMNano sources and the configuration chain are those of the commit."""
+def check_commit(commit, datasets_file):
+    """Stop unless the shipped SIDMNano sources and the configuration chain, inputs included, are those of the commit."""
     def git(*args):
         return subprocess.run(["git", "-C", CMSSW_DIR, *args], capture_output=True, text=True)
     if git("cat-file", "-e", f"{commit}^{{commit}}").returncode:
         sys.exit(f"{commit} is not a commit of this repository")
-    for f in (os.path.join(CMSSW_DIR, "make_nano_job.py"), os.path.abspath(__file__)):
+    for f in (os.path.join(CMSSW_DIR, "make_nano_job.py"), os.path.abspath(__file__), os.path.abspath(datasets_file),
+              PASS_FILE):
         rel = os.path.relpath(f, CMSSW_DIR)
         old = git("show", f"{commit}:./{rel}")
         if old.returncode or old.stdout != open(f).read():
@@ -221,7 +223,7 @@ def main():
         ap.error(f"not {a.kind} datasets of {a.datasets}: {sorted(missing)}")
     commit = subprocess.run(["git", "-C", CMSSW_DIR, "rev-parse", "--short=8", a.def_commit], capture_output=True,
                             text=True).stdout.strip() or a.def_commit
-    check_commit(commit)
+    check_commit(commit, a.datasets)
     out = os.path.abspath(a.out_dir)
     os.makedirs(out, exist_ok=True)
     if a.pset:

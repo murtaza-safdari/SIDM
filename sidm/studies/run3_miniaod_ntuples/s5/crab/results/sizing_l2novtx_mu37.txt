@@ -15,12 +15,6 @@ data /Muon1/Run2024G-MINIv6NANOv15-v2/MINIAOD 0.0550 100 99 19.3 0.117 1887
 data /Muon1/Run2024H-MINIv6NANOv15-v2/MINIAOD 0.0550 100 15 19.7 0.017 276
 data /Muon1/Run2024I-MINIv6NANOv15-v1/MINIAOD 0.0550 100 18 16.7 0.018 287
 data /Muon1/Run2024I-MINIv6NANOv15_v2-v1/MINIAOD 0.0550 100 18 17.5 0.019 309
-data /Muon0/Run2024A-PromptReco-v1/MINIAOD 0.0550 100 1 0.0 0.000 0
-data /Muon0/Run2024B-PromptReco-v1/MINIAOD 0.0550 100 2 8.8 0.001 13
-data /Muon0/Run2024J-PromptReco-v1/MINIAOD 0.0550 100 1 0.0 0.000 0
-data /Muon1/Run2024A-PromptReco-v1/MINIAOD 0.0550 100 1 0.0 0.000 0
-data /Muon1/Run2024B-PromptReco-v1/MINIAOD 0.0550 100 2 9.1 0.001 13
-data /Muon1/Run2024J-PromptReco-v1/MINIAOD 0.0550 100 1 0.0 0.000 0
 mc /DYto2E-4Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM 0.0000 200 54 12.1 0.000 650
 mc /DYto2Mu-4Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM 0.0017 200 67 11.7 0.003 770
 mc /DYto2Tau-4Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM 0.0001 200 64 12.5 0.000 787
@@ -71,6 +65,6 @@ mc /WZ_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_real
 mc /WZ_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM 0.0175 200 4 12.2 0.001 41
 mc /ZZ_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM 0.0327 200 1 12.6 0.001 12
 mc /ZZ_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM 0.0361 200 4 15.4 0.002 49
-total data: 596 jobs = output files, 0.64 TB, 10,437 CPU hours
+total data: 588 jobs = output files, 0.64 TB, 10,411 CPU hours
 total mc: 2408 jobs = output files, 2.29 TB, 31,356 CPU hours
-total: 3004 output files, 2.93 TB, 41,793 CPU hours
+total: 2996 output files, 2.93 TB, 41,768 CPU hours

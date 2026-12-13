@@ -1,10 +1,42 @@
 # CRAB configuration of the 2024 data and background ntuple production from MiniAOD
 
 Configuration only: nothing here has been submitted to CRAB, `crab submit --dryrun` included. The samples are the 2024
-rows of the cost measurement (`../../probes/production_cost/`, `results/sizing.md`): 22 Muon0/Muon1 MINIAOD datasets
-(Run2024C-I MINIv6NANOv15, Run2024A, B, J PromptReco; 3.55 billion events in 58,189 files) and 50
+rows of the cost measurement (`../../probes/production_cost/`, `results/sizing.md`): 16 Muon0/Muon1 MINIAOD datasets
+(Run2024C-I MINIv6NANOv15; 3.54 billion events in 57,885 files; the A, B and J PromptReco of the measurement are left
+out, "Data list" below) and 50
 RunIII2024Summer24MiniAODv6 MINIAODSIM datasets (DY, QCD, TT, dibosons; 9.06 billion events in 261,931 files), listed
 with their DAS file and event counts in `datasets_2024.txt`.
+
+## Data list
+
+The 16 MINIv6NANOv15 datasets of Muon0 and Muon1, eras C to I: all VALID in DAS on 2026-12-13; Muon1 G and H are
+the `-v2` processings (their `-v1` is INVALID); 2024I has two reprocessings, `MINIv6NANOv15-v1` (runs 386478 to
+386693) and `MINIv6NANOv15_v2-v1` (386694 to 386951), on disjoint runs, so both are in. Left out, on 2026-12-13:
+- Run2024A PromptReco (runs 378919 to 378968; 62 and 51 events): no lumi section in any 2024 certification JSON.
+- Run2024J PromptReco (run 387343; 1 and 2 events): no lumi section in any 2024 certification JSON.
+- Run2024B PromptReco (runs 378981 to 379391; 4.36 million events in each PD): PromptReco only, there is no
+  reprocessing of 2024B; it holds about 2% of the golden lumi sections (5,907 of 287,601), at low instantaneous
+  luminosity (360 events per lumi section in Muon0, against 6,094 in C to I).
+
+JSONs: `/cvmfs/cms-griddata.cern.ch/cat/metadata/DC/Collisions24/2026-08-04/` (the same files as `latest/`),
+`Cert_Collisions2024_378981_386951_Golden.json` (287,601 lumi sections, 475 runs) and `..._Muon.json` (291,793).
+
+## Data luminosity: requirement for whoever computes it
+
+The luminosity of the data ntuples is computed after the production, from what was processed, not from the golden
+JSON as a whole. The lumi mask is the golden JSON intersected with the lumi sections processed in both Muon0 and
+Muon1: the `processedLumis.json` of every Muon0 task, merged, intersected with that of every Muon1 task, merged
+(`crab report` writes it into each task's `results/`). The two PDs split the events of every lumi section between
+them, so a lumi section present in only one of them holds only part of its events; the analysis then applies the
+same mask to the events of both PDs. Known gaps on 2026-12-13 (DAS lumi lists of the 16 datasets against the golden
+JSON):
+- Muon0 run 381164 (era E): 499 of its golden lumi sections are not in `/Muon0/Run2024E-MINIv6NANOv15-v1/MINIAOD`;
+  Muon1 has them (Muon0 E has 445 fewer lumi sections than Muon1 E).
+- Runs 386615 to 386617 (234 golden lumi sections): in no reprocessed dataset of either PD, only in
+  `Run2024I-PromptReco-v1`; not added.
+- A few lumi sections per run in further runs, of either PD. Of the 281,662 golden lumi sections of runs 379415 and
+  later (eras C to I), 1,470 in 226 runs are in none of the 8 Muon0 datasets and 1,117 in 232 runs in none of the 8
+  Muon1 datasets, the two gaps above included.
 
 ## Files
 
