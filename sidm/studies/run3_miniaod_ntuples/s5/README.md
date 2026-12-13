@@ -46,6 +46,13 @@ Output layout, under `root://cmseos.fnal.gov//store/group/lpcmetx/SIDM/run3_samp
 
 A chunk is complete when the ntuple is there; a job finds it at start and then exits without running.
 
+The output base is the 9th argument of the job script (`TEST=3` only; a `/store` path, default
+`/store/group/lpcmetx/SIDM/run3_samplegen/miniaod_pilot`, the pilot's, which `s5.sub` uses). The full 2024 grid is to
+write to `/store/user/murtazas/SIDM/run3_signal_miniaod` (decided 2026-12-13: the group area has too few free file
+entries), i.e. `arguments = ... $(JOBIDX) 3 /store/user/murtazas/SIDM/run3_signal_miniaod`. Gridpacks are read from
+`run3_samplegen/gridpacks/` whatever the output base. The pilot jobs ran the script before this argument existed;
+their output paths are those of the default.
+
 ## Producer release area and configuration
 
 Built from this checkout at b61f9e2e, the commit whose `SIDMNano/` the jobs ran (no file under `SIDMNano/` changed

@@ -1,5 +1,5 @@
 #!/bin/bash
-# chain_job_v2.sh  MBs  MDp  CHAN  CTAU  ERA  NEV  JOBIDX  [TEST]
+# chain_job_v2.sh  MBs  MDp  CHAN  CTAU  ERA  NEV  JOBIDX  [TEST]  [OUTBASE]
 # v2 Run 3 SIDM signal chain on a Condor worker (el8 image, self-contained in scratch):
 #   xrdcp gridpack -> GEN-SIM -> premix -> RECO/AODSIM -> PAT,NANO:@EXO (EXONanoAOD, CMSSW_16_0_10)
 #   -> flatten (central NANO merge: Merge.mergeProcess(mergeNANO=True)) -> xrdcp --posc to EOS outputs_v2/<era>/.
@@ -14,18 +14,21 @@
 # the release area of the tarball cmssw_area.tgz, unpacked in sidmnano_area/ (apart from step 4's release area), with
 # the configuration sidmnano_production_ws20_cfg.py; both files come with the job. The sanity check then also requires
 # equal event counts in GEN-SIM, MINIAODSIM, EXONano and the ntuple, and the production columns in the ntuple.
-# Uploaded to miniaod_pilot/<era>/<NAME>/: MINIAODSIM, EXONano, then the ntuple (<NAME>_<ERA>_<JOBIDX>_SIDMNANO.root).
+# Uploaded to <OUTBASE>/<era>/<NAME>/: MINIAODSIM, EXONano, then the ntuple (<NAME>_<ERA>_<JOBIDX>_SIDMNANO.root).
+# OUTBASE (9th argument, TEST=3 only): a /store path; default /store/group/lpcmetx/SIDM/run3_samplegen/miniaod_pilot.
 # Every cmsRun step runs under /usr/bin/time -v (CPU, wall, peak RSS in its STEPSTAT line); a DISKSTAT line gives the
 # peak size of the scratch directory (sampled every 20 s).
 # Only the EXONano file is kept per job. Writes <JOBNAME>.cksum (adler32 + size of the uploaded nano),
 # the only file condor transfers back. Workers never touch /uscms_data; inputs come via xrdcp from EOS.
 MBs=$1; MDp=$2; CHAN=$3; CTAU=$4; ERA=$5; NEV=$6; JOBIDX=$7; TEST=${8:-0}
+OUTBASE=${9:-/store/group/lpcmetx/SIDM/run3_samplegen/miniaod_pilot}
 MDpT=$(echo $MDp | sed 's/\./p/'); CTAUT=$(echo $CTAU | sed 's/\./p/')
 NAME=SIDM_BsTo2DpTo${CHAN}_MBs-${MBs}_MDp-${MDpT}_ctau-${CTAUT}     # per-point (ctau in name -> output only)
 GPBASE=SIDM_BsTo2DpTo${CHAN}_MBs-${MBs}_MDp-${MDpT}                 # per-cell (ctau-less -> gridpack)
-EOS=root://cmseos.fnal.gov//store/group/lpcmetx/SIDM/run3_samplegen
+EOS=root://cmseos.fnal.gov//store/group/lpcmetx/SIDM/run3_samplegen   # gridpacks; outputs go to ODIR below
 EOSP=/store/group/lpcmetx/SIDM/run3_samplegen
-if [ "$TEST" = 3 ]; then ODIR=miniaod_pilot/$ERA/$NAME; elif [ "$TEST" = 2 ]; then ODIR=miniaod_study/$ERA/$NAME; elif [ "$TEST" = 1 ]; then ODIR=outputs_v2/test/$ERA/$NAME; else ODIR=outputs_v2/$ERA/$NAME; fi
+# ODIR: the output directory (a /store path)
+if [ "$TEST" = 3 ]; then ODIR=$OUTBASE/$ERA/$NAME; elif [ "$TEST" = 2 ]; then ODIR=$EOSP/miniaod_study/$ERA/$NAME; elif [ "$TEST" = 1 ]; then ODIR=$EOSP/outputs_v2/test/$ERA/$NAME; else ODIR=$EOSP/outputs_v2/$ERA/$NAME; fi
 OUTNAME=${NAME}_${ERA}_${JOBIDX}.root
 # TEST=3: the producer's configuration and release-area tarball (transferred by condor), its output, the name on EOS
 SNCFG=sidmnano_production_ws20_cfg.py; SNTGZ=cmssw_area.tgz; SNOUT=sidmnano_production_ws20.root
@@ -39,12 +42,12 @@ echo "host=$(hostname)  os=$(cat /etc/redhat-release 2>/dev/null)  scratch=$WORK
 source /cvmfs/cms.cern.ch/cmsset_default.sh
 
 # upload to EOS (persist-on-successful-close + size verify); used by step 6 and, in TEST=2, after step 4
-up(){ # local remote_dir remote_name
-  xrdfs root://cmseos.fnal.gov mkdir -p $EOSP/$2 2>/dev/null
-  xrdcp -f -N --posc "$1" $EOS/$2/$3 || { echo "FAIL xrdcp $3"; xrdfs root://cmseos.fnal.gov rm $EOSP/$2/$3 2>/dev/null; exit 12; }
-  local L=$(stat -c%s "$1") R=$(statsize $EOSP/$2/$3)
-  [ "$L" = "$R" ] || { echo "FAIL size mismatch $3 local=$L remote=$R"; xrdfs root://cmseos.fnal.gov rm $EOSP/$2/$3 2>/dev/null; exit 13; }
-  echo "### uploaded $EOSP/$2/$3 ($R bytes) ###"
+up(){ # local remote_dir(/store path) remote_name
+  xrdfs root://cmseos.fnal.gov mkdir -p $2 2>/dev/null
+  xrdcp -f -N --posc "$1" root://cmseos.fnal.gov/$2/$3 || { echo "FAIL xrdcp $3"; xrdfs root://cmseos.fnal.gov rm $2/$3 2>/dev/null; exit 12; }
+  local L=$(stat -c%s "$1") R=$(statsize $2/$3)
+  [ "$L" = "$R" ] || { echo "FAIL size mismatch $3 local=$L remote=$R"; xrdfs root://cmseos.fnal.gov rm $2/$3 2>/dev/null; exit 13; }
+  echo "### uploaded $2/$3 ($R bytes) ###"
 }
 statsize(){ xrdfs root://cmseos.fnal.gov stat "$1" 2>/dev/null | grep -oE 'Size:[[:space:]]*[0-9]+' | grep -oE '[0-9]+'; }
 # scratch: condor removes the execute directory at job exit; the big files go earlier, on every exit path
@@ -97,9 +100,9 @@ PYEOF
 }
 
 # ---- idempotency: skip if a good output already exists on EOS ----
-EXIST=$(statsize $EOSP/$ODIR/$LASTNAME)
+EXIST=$(statsize $ODIR/$LASTNAME)
 if [ -n "$EXIST" ] && [ "$EXIST" -gt 100000 ]; then
-  echo "### SKIP: output already exists ($EXIST bytes) -> $EOSP/$ODIR/$LASTNAME ###"
+  echo "### SKIP: output already exists ($EXIST bytes) -> $ODIR/$LASTNAME ###"
   echo "$LASTNAME skip size=$EXIST" > $WORKDIR/$CKSUM; exit 0
 fi
 
@@ -321,4 +324,4 @@ if [ "$TEST" = 3 ]; then   # the ntuple last: a chunk is complete when it is the
 fi
 cat $WORKDIR/$CKSUM
 diskstat DONE
-echo "######## CHAIN-v2 DONE -> $EOSP/$ODIR/$LASTNAME ######## $(date)"
+echo "######## CHAIN-v2 DONE -> $ODIR/$LASTNAME ######## $(date)"

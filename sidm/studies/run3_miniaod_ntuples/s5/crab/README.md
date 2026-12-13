@@ -16,7 +16,13 @@ with their DAS file and event counts in `datasets_2024.txt`.
   parameter; versions are written `_v*`.
 - `make_crab_tasks.py`: one CRAB task configuration per dataset of a kind (FileBased splitting, a number of input
   files per job, one output file per job, no publication, no job logs copied to EOS), or `--summary`, the number of
-  output files and the mean CPU and size per job for several splittings (`results/splitting_summary.txt`).
+  output files and the mean CPU and size per job for several splittings (`results/splitting_summary.txt`). By default
+  it makes the pset itself with `make_nano_job.py --crab`, with the filter chosen on 2026-12-13 for data and
+  simulation alike (`--filter l2novtx_mu37`: the four L2 NoVtx paths of the trigger selection OR `HLT_Mu37_TkMu27`,
+  the reference trigger of the efficiency measurement; `--hlt-paths` replaces the list) and the splitting chosen the
+  same day (50 input files per data job, 100 per simulation job). The definition tag is `SIDMNano/MiniAODDSA@<commit>`
+  with `--def-commit` (default b61f9e2e, the signal pilot's), and the script stops if the checkout's `SIDMNano/`
+  differs from that commit. `--test --total-units N` writes test tasks of N input files under `crabtest/`.
 - `skim_factor.py FILES`: the `skim_factor` of a filtered simulation sample, the `genWeight` sum of the written events
   over the `genEventSumw` of the `Runs` tree. The processor divides the `genWeight` sum of the events it reads by it
   (`scaled_sum_weights` in `sidm/tools/sidm_processor.py`); left at its default of 1.0, a filtered sample is
@@ -25,20 +31,14 @@ with their DAS file and event counts in `datasets_2024.txt`.
   (`results/trigger_fractions.txt`, below).
 
 Making the psets and the tasks, in the environment of a release area built with `../../cmssw/setup.sh` (the area
-CRAB ships), with the four paths of the trigger selection:
+CRAB ships):
 
-    P4=HLT_DoubleL2Mu23NoVtx_2Cha_v*,HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v*,HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v*,HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v*
-    python3 ../../cmssw/make_nano_job.py --kind data2024 --window-scale 20 --crab --name sidmnano_data2024_l2novtx --hlt-paths $P4 --out-dir psets
-    python3 ../../cmssw/make_nano_job.py --kind mc2024 --window-scale 20 --crab --name sidmnano_mc2024_l2novtx --hlt-paths $P4 --out-dir psets
-    python3 make_crab_tasks.py --kind data --filter l2novtx --pset psets/sidmnano_data2024_l2novtx_production_ws20_cfg.py \
-      --output sidmnano_data2024_l2novtx_production_ws20.root --files-per-job 50 --out-dir tasks/l2novtx/data
-    python3 make_crab_tasks.py --kind mc --filter l2novtx --pset psets/sidmnano_mc2024_l2novtx_production_ws20_cfg.py \
-      --output sidmnano_mc2024_l2novtx_production_ws20.root --files-per-job 100 --out-dir tasks/l2novtx/mc
+    python3 make_crab_tasks.py --kind data --out-dir tasks/data
+    python3 make_crab_tasks.py --kind mc --out-dir tasks/mc
 
-These give 22 data tasks (1,177 jobs) and 50 simulation tasks (2,645 jobs); all 72 configurations load with
-`CRABClient.UserUtilities` (CMSSW_16_0_10, `crab-setup.sh`). A data filter that keeps the reference triggers of the
-efficiency measurements is the same with `HLT_Mu37_TkMu27_v*` (and `HLT_IsoMu24_v*`) added to the list and another
-`--filter` label.
+These give 22 data tasks (1,177 jobs) and 50 simulation tasks (2,645 jobs), with their psets in `tasks/<kind>/pset/`;
+all 72 configurations (filter l2novtx_mu37) load with `CRABClient.UserUtilities`
+(CMSSW_16_0_10, `crab-setup.sh`).
 
 Output, at T3_US_FNALLPC (the part after the processed dataset is CRAB's):
 
