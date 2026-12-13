@@ -17,9 +17,10 @@ usage: python3 make_crab_tasks.py --kind data|mc --out-dir DIR --def-commit C [-
                    share one. Default l2novtx_mu37: the OR of the four L2 NoVtx paths of the trigger selection and
                    HLT_Mu37_TkMu27 (the reference trigger of the efficiency measurement), for data and simulation
   --hlt-paths      the path list of the filter (default the five paths above); "" for no filter (give --filter none)
-  --files-per-job  input files per job (FileBased splitting; one output file per job) for every task; default: data 50,
-                   simulation per task the largest of 100, 50, 25, 10 whose expected job takes at most 20 CPU hours
-                   (sizing below; 10 if none does)
+  --files-per-job  input files per job (FileBased splitting; one output file per job) for every task; default per task
+                   the largest standard value whose expected job takes at most 20 CPU hours (sizing below): 100 or 50
+                   for data, 400, 200, 100, 50 or 25 for simulation (the smallest if none does). Few, large jobs keep
+                   the number of output files, and so of entries in the group area's file quota, low
   --pset           a configuration written by ../../cmssw/make_nano_job.py --crab, with --output its output file; its
                    definition tag must name --def-commit. Default: make it here, into DIR/pset/
   --dataset        only these datasets of the list (repeatable)
@@ -56,8 +57,7 @@ DEFAULT_FILTER = "l2novtx_mu37"
 DEFAULT_PATHS = ["HLT_DoubleL2Mu23NoVtx_2Cha_v*", "HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed_v*",
                  "HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4_v*", "HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4_v*",
                  "HLT_Mu37_TkMu27_v*"]
-DATA_FILES_PER_JOB = 50
-MC_FILES_PER_JOB = (100, 50, 25, 10)
+FILES_PER_JOB = {"data": (100, 50), "mc": (400, 200, 100, 50, 25)}
 MAX_CPU_HOURS = 20.0
 DATA_PASS = 0.055
 PASS_FILE = os.path.join(HERE, "results", "pass_fractions_mc2024.txt")
@@ -115,10 +115,8 @@ def sizing(r, files_per_job=None):
     per_file = cpu * r["nevents"] / r["nfiles"] / 3600
     n = files_per_job
     if n is None:
-        if r["kind"] == "data":
-            n = DATA_FILES_PER_JOB
-        else:
-            n = next((m for m in MC_FILES_PER_JOB if per_file * m <= MAX_CPU_HOURS), MC_FILES_PER_JOB[-1])
+        std = FILES_PER_JOB[r["kind"]]
+        n = next((m for m in std if per_file * m <= MAX_CPU_HOURS), std[-1])
     jobs = math.ceil(r["nfiles"] / n)
     return n, jobs, per_file * n, r["nevents"] * r["pass"] * 3300.0, cpu * r["nevents"] / 3600
 
