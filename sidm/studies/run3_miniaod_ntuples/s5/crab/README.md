@@ -14,15 +14,21 @@ with their DAS file and event counts in `datasets_2024.txt`.
   written; on simulation the generator-weight table also runs on a path of its own, so that the `Runs` tree
   (`genEventCount`, `genEventSumw`, the LHE and parton-shower sums) counts every event read. The path list is the
   parameter; versions are written `_v*`.
-- `make_crab_tasks.py`: one CRAB task configuration per dataset of a kind (FileBased splitting, a number of input
-  files per job, one output file per job, no publication, no job logs copied to EOS), or `--summary`, the number of
-  output files and the mean CPU and size per job for several splittings (`results/splitting_summary.txt`). By default
-  it makes the pset itself with `make_nano_job.py --crab`, with the filter chosen on 2026-12-13 for data and
-  simulation alike (`--filter l2novtx_mu37`: the four L2 NoVtx paths of the trigger selection OR `HLT_Mu37_TkMu27`,
-  the reference trigger of the efficiency measurement; `--hlt-paths` replaces the list) and the splitting chosen the
-  same day (50 input files per data job, 100 per simulation job). The definition tag is `SIDMNano/MiniAODDSA@<commit>`
-  with `--def-commit` (default b61f9e2e, the signal pilot's), and the script stops if the checkout's `SIDMNano/`
-  differs from that commit. `--test --total-units N` writes test tasks of N input files under `crabtest/`.
+- `make_crab_tasks.py`: one CRAB task configuration per dataset of a kind (FileBased splitting, one output file per
+  job, no publication, no job logs copied to EOS), or `--summary`, the sizing of every task
+  (`results/sizing_l2novtx_mu37.txt`, below). It makes the pset itself with `make_nano_job.py --crab`, with the filter
+  chosen on 2026-12-13 for data and simulation alike (`--filter l2novtx_mu37`: the four L2 NoVtx paths of the trigger
+  selection OR `HLT_Mu37_TkMu27`, the reference trigger of the efficiency measurement; `--hlt-paths` replaces the
+  list). Files per job: 50 for data; per simulation task the largest of 100, 50, 25 and 10 whose job is expected to
+  take at most 20 CPU hours (sizing below); `--files-per-job` sets one value for every task. `--def-commit C` (required)
+  tags the outputs: the pset's definition tag is `SIDMNano/MiniAODDSA@C` and the output directory `C_ws20`. The script
+  stops unless the SIDMNano sources of the release area CRAB ships (`$CMSSW_BASE/src/SIDMNano`) are those of C file by
+  file, and `make_nano_job.py` and `make_crab_tasks.py` are those of C, so that C holds the whole configuration chain.
+  `--test --total-units N` writes test tasks of N input files under `crabtest/`.
+- `pass_fractions_nano.py`: the pass fraction of the filter in one central NanoAODv15 file per simulation sample
+  (`results/pass_fractions_mc2024.txt`).
+- `disk_replicas.py`: complete disk replicas of the input datasets in Rucio, read-only
+  (`results/disk_replicas_2024.txt`).
 - `skim_factor.py FILES`: the `skim_factor` of a filtered simulation sample, the `genWeight` sum of the written events
   over the `genEventSumw` of the `Runs` tree. The processor divides the `genWeight` sum of the events it reads by it
   (`scaled_sum_weights` in `sidm/tools/sidm_processor.py`); left at its default of 1.0, a filtered sample is
@@ -30,21 +36,29 @@ with their DAS file and event counts in `datasets_2024.txt`.
 - `trigger_fractions.py`: the pass fractions of the candidate filters in an unfiltered ntuple
   (`results/trigger_fractions.txt`, below).
 
-Making the psets and the tasks, in the environment of a release area built with `../../cmssw/setup.sh` (the area
-CRAB ships):
+Making the psets and the tasks: in the environment of a release area built with `../../cmssw/setup.sh` from a
+checkout of this repository (the area CRAB ships; `setup.sh` links `SIDMNano/` of the checkout into it), the
+configurations of 2026-12-13 were made with
 
-    python3 make_crab_tasks.py --kind data --out-dir tasks/data
-    python3 make_crab_tasks.py --kind mc --out-dir tasks/mc
+    /cvmfs/cms.cern.ch/common/cmssw-el8 -B /uscms_data -- bash -c 'source /cvmfs/cms.cern.ch/cmsset_default.sh &&
+      cd AREA/CMSSW_16_0_10/src && eval $(scramv1 runtime -sh) && cd OUT &&
+      python3 CHECKOUT/sidm/studies/run3_miniaod_ntuples/s5/crab/make_crab_tasks.py --kind data --def-commit 8076de14 --out-dir tasks/data &&
+      python3 CHECKOUT/sidm/studies/run3_miniaod_ntuples/s5/crab/make_crab_tasks.py --kind mc --def-commit 8076de14 --out-dir tasks/mc'
 
-These give 22 data tasks (1,177 jobs) and 50 simulation tasks (2,645 jobs), with their psets in `tasks/<kind>/pset/`;
-all 72 configurations (filter l2novtx_mu37) load with `CRABClient.UserUtilities`
-(CMSSW_16_0_10, `crab-setup.sh`).
+(AREA, OUT, CHECKOUT: the release area, the output directory, the checkout). 8076de14 is the commit that introduced
+this version of `make_crab_tasks.py`; any later commit with the same SIDMNano sources, `make_nano_job.py` and
+`make_crab_tasks.py` passes the check as well, and a merge that keeps the commit (not a rebase or squash) keeps the
+tag resolvable. The commands write 22 data tasks (1,177 jobs) and 50 simulation tasks (3,408 jobs), the psets in
+`tasks/<kind>/pset/` with the definition tag `SIDMNano/MiniAODDSA@8076de14`; all 72 configurations load with
+`CRABClient.UserUtilities` (`crab-setup.sh`). With `--def-commit b61f9e2e` or with the commit before 8076de14 the
+script stops (`make_nano_job.py` or `make_crab_tasks.py` differs).
 
 Output, at T3_US_FNALLPC (the part after the processed dataset is CRAB's):
 
     /store/group/lpcmetx/SIDM/run3_ntuples/<def-tag>/<filter>/<data|mc>/2024/<primary dataset>/<processed dataset>/<YYMMDD_HHMMSS>/000N/<name>_<job>.root
 
-with `<def-tag>` = `b61f9e2e_ws20` (the SIDMNano commit of the definition and the window scale).
+with `<def-tag>` = `8076de14_ws20` (the tagging commit and the window scale). The CRAB test below ran before the tag
+was an argument and wrote under `b61f9e2e_ws20/crabtest/`.
 
 ## Checks of the filter (2026-12-13, CMSSW_16_0_10, one thread, on an interactive node)
 
@@ -86,8 +100,7 @@ RSS: the job's peak (`crab status --json`).
 - The per-event CPU is 1.5 to 1.7 times the interactive estimate for data (6.8 ms) and 2 to 3 times the TTto2L2Nu
   cost used for simulation (13.6 ms): DYto2Mu passes the filter three to four times as often. At the measured
   values a data job of 50 files takes about 10 CPU hours, and a simulation job of 100 files 14 to 54 (median 38,
-  with the DYto2Mu cost for every simulation sample); `make_crab_tasks.py` now sets the run-time limit from these
-  values, which reaches CRAB's maximum of 2,750 minutes for 41 of the 50 simulation tasks.
+  with the DYto2Mu cost for every simulation sample). This led to the per-task sizing below.
 - Memory: the data jobs peaked at 2,358 and 2,479 MB, at the 2,500 MB that CRAB guarantees at every site; the data
   tasks ask for 3,000 MB (CRAB warns that fewer sites may run them; both jobs ran), the simulation tasks for 2,500.
 
@@ -110,25 +123,105 @@ against the measured 0.0066), 2024 data take about 6,700 CPU-hours and 0.8 TB wi
 4 TB with (c), against 6,460 and 0.67 TB measured with (a) and 30,200 and 8.1 TB unfiltered. These two are estimates,
 not measurements.
 
-## Splitting and the file quota
+## Sizing of the production and the file quota
 
-The group area (`/store/group/lpcmetx` is `/eos/uscms/store/user/lpcmetx`) had 6,769 free file entries of 1,500,000
-on 2026-12-13 (`eos quota`, files "exceeded") and 155.8 TB of free logical space. One output file per job
-(`results/splitting_summary.txt`, CPU per job from the measured cost per event, filtered with the four paths):
+Cost per event read with the filter: CPU = 5.8 ms + 87 ms x f, output 3.3 kB per written event, f the pass fraction.
+The line goes through the CRAB test (data 10.6 ms at 5.5%, DYto2Mu 35.7 ms at 34.4%, means of its jobs) and the
+TTto2L2Nu cost measurement (13.6 ms at about 9%); the output per written event is 3.3 kB in both test tasks. f: 5.5%
+for data (the test); for each simulation sample the unweighted fraction in the first file (by name) of its central
+RunIII2024Summer24NanoAODv15 dataset (the child dataset in DAS with the same processing version; all 50 samples have
+one; 776 to 821,000 events per file), from the HLT bits of the five paths, all present in every file
+(`results/pass_fractions_mc2024.txt`, generator-weighted fraction beside it). The DYto2Mu MLL 50 to 130 file gives
+34.23%, the CRAB test 34.41% on four other files of that dataset.
 
-| input files per job | data jobs | simulation jobs | output files | CPU hours per job, filtered | MB per file, filtered |
-|---|---|---|---|---|---|
-| 10 | 5,830 | 26,214 | 32,044 | 1.1 to 1.3 | 115 to 158 |
-| 20 | 2,923 | 13,121 | 16,044 | 2.2 to 2.6 | 229 to 315 |
-| 50 | 1,177 | 5,263 | 6,440 | 5.5 to 6.5 | 569 to 785 |
-| 100 | 596 | 2,645 | 3,241 | 10.9 to 12.9 | 1,124 to 1,561 |
-| 50 data, 100 simulation | 1,177 | 2,645 | 3,822 | 5.5, 12.9 | 569, 1,561 |
+Totals (`results/sizing_l2novtx_mu37.txt`): data 1,177 output files, 0.64 TB, 10,400 CPU hours; simulation 3,408 output
+files, 2.29 TB, 31,400 CPU hours; together 4,585 files, 2.9 TB and 41,800 CPU hours. Simulation tasks: 36 at 100 files
+per job, 13 at 50, 1 at 25 (DYto2Mu-4Jets MLL-50 v3, 558 jobs); expected jobs 4.4 to 19.2 CPU hours.
+The group area (`/store/group/lpcmetx` is `/eos/uscms/store/user/lpcmetx`) had 6,472 free file entries of 1,500,000
+on 2026-12-13 at 16:05 (`eos quota`, files "exceeded"; 6,769 the same morning) and 155.8 TB of free logical space:
+the production fits with about 1,900 entries to spare. The five paths are muon triggers: 12 simulation tasks pass
+less than 0.1% of their events (DYto2E, DYto2Tau, QCD below 120 GeV and DYto2Mu below 50 GeV), 956 output files and
+5,600 CPU hours for almost no events; 22 tasks pass less than 1% (1,534 files, 8,900 CPU hours).
 
-The last row is what the commands above write. It fits the free entries with about 2,900 to spare, at jobs of 6 to 13
-CPU hours that each read 50 to 100 files (about 175 and 300 GB) through xrootd; a failed job reruns all of them. Without a
-filter no splitting fits both the quota and a sane job length (200 files per job: 1,640 files of about 26 GB, jobs of
-about 100 CPU hours). Smaller jobs need more file entries: a quota increase for the group area or a merge step after
-the jobs (none exists).
+Each task reads its input where CRAB finds it. In Rucio on 2026-12-13 (`results/disk_replicas_2024.txt`) every block
+of the 72 datasets has a complete disk replica and none is on tape only; 71 datasets are complete at a single disk
+RSE, and DYto2Mu MLL 50 to 130 has 761 of its 765 blocks at T1_US_FNAL_Disk and the other four complete at other
+disk RSEs. 33 datasets are complete on FNAL disk and 12 more in part. Nothing was requested in Rucio.
+
+| kind | sample | processing | pass (weighted) | files per job | jobs | CPU h per job | output TB | disk RSEs with all of it | FNAL disk blocks |
+|---|---|---|---|---|---|---|---|---|---|
+| data | Muon0 | Run2024C-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 33 | 8.8 | 0.018 | 3 | 20/20 |
+| data | Muon0 | Run2024D-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 40 | 9.1 | 0.022 | 2 | 46/46 |
+| data | Muon0 | Run2024E-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 55 | 9.1 | 0.031 | 2 | 0/91 |
+| data | Muon0 | Run2024F-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 150 | 8.7 | 0.080 | 2 | 138/138 |
+| data | Muon0 | Run2024G-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 212 | 8.9 | 0.117 | 3 | 210/210 |
+| data | Muon0 | Run2024H-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 33 | 8.4 | 0.017 | 2 | 0/30 |
+| data | Muon0 | Run2024I-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 36 | 8.1 | 0.018 | 2 | 0/63 |
+| data | Muon0 | Run2024I-MINIv6NANOv15_v2-v1 | 5.5% (CRAB test) | 50 | 37 | 8.4 | 0.019 | 2 | 82/82 |
+| data | Muon1 | Run2024C-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 33 | 8.8 | 0.018 | 2 | 19/19 |
+| data | Muon1 | Run2024D-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 40 | 9.0 | 0.022 | 2 | 38/38 |
+| data | Muon1 | Run2024E-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 55 | 9.2 | 0.031 | 2 | 25/25 |
+| data | Muon1 | Run2024F-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 146 | 9.0 | 0.080 | 2 | 0/64 |
+| data | Muon1 | Run2024G-MINIv6NANOv15-v2 | 5.5% (CRAB test) | 50 | 197 | 9.6 | 0.117 | 2 | 41/41 |
+| data | Muon1 | Run2024H-MINIv6NANOv15-v2 | 5.5% (CRAB test) | 50 | 29 | 9.8 | 0.017 | 2 | 9/9 |
+| data | Muon1 | Run2024I-MINIv6NANOv15-v1 | 5.5% (CRAB test) | 50 | 35 | 8.4 | 0.018 | 2 | 0/19 |
+| data | Muon1 | Run2024I-MINIv6NANOv15_v2-v1 | 5.5% (CRAB test) | 50 | 36 | 8.7 | 0.019 | 2 | 0/23 |
+| data | Muon0 | Run2024A-PromptReco-v1 | 5.5% (CRAB test) | 50 | 1 | 0.0 | 0.000 | 2 | 0/6 |
+| data | Muon0 | Run2024B-PromptReco-v1 | 5.5% (CRAB test) | 50 | 3 | 4.4 | 0.001 | 2 | 0/31 |
+| data | Muon0 | Run2024J-PromptReco-v1 | 5.5% (CRAB test) | 50 | 1 | 0.0 | 0.000 | 2 | 0/1 |
+| data | Muon1 | Run2024A-PromptReco-v1 | 5.5% (CRAB test) | 50 | 1 | 0.0 | 0.000 | 2 | 0/8 |
+| data | Muon1 | Run2024B-PromptReco-v1 | 5.5% (CRAB test) | 50 | 3 | 4.5 | 0.001 | 2 | 0/28 |
+| data | Muon1 | Run2024J-PromptReco-v1 | 5.5% (CRAB test) | 50 | 1 | 0.0 | 0.000 | 2 | 0/1 |
+| mc | DYto2E-4Jets_Bin-MLL-10to50_madgraphMLM | -v2 | 0.00% (0.00%) | 100 | 108 | 6.1 | 0.000 | 2 | 360/360 |
+| mc | DYto2Mu-4Jets_Bin-MLL-10to50_madgraphMLM | -v2 | 0.17% (0.17%) | 100 | 133 | 5.8 | 0.003 | 1 | 748/748 |
+| mc | DYto2Tau-4Jets_Bin-MLL-10to50_madgraphMLM | -v2 | 0.01% (0.01%) | 100 | 127 | 6.2 | 0.000 | 1 | 0/753 |
+| mc | DYto2E-4Jets_Bin-MLL-50_madgraphMLM | -v3 | 0.00% (0.00%) | 100 | 127 | 6.3 | 0.000 | 2 | 0/328 |
+| mc | DYto2E-4Jets_Bin-MLL-50_madgraphMLM | ext1-v2 | 0.00% (0.00%) | 100 | 85 | 6.0 | 0.000 | 3 | 6/151 |
+| mc | DYto2E-4Jets_Bin-MLL-50_madgraphMLM | ext2-v2 | 0.00% (0.00%) | 100 | 91 | 5.1 | 0.000 | 1 | 12/344 |
+| mc | DYto2Mu-4Jets_Bin-MLL-50_madgraphMLM | -v3 | 37.07% (37.07%) | 25 | 558 | 10.1 | 0.650 | 2 | 0/461 |
+| mc | DYto2Mu-4Jets_Bin-MLL-50_madgraphMLM | ext1-v2 | 37.00% (37.00%) | 50 | 132 | 19.2 | 0.292 | 2 | 154/154 |
+| mc | DYto2Mu-4Jets_Bin-MLL-50_madgraphMLM | ext2-v2 | 37.22% (37.22%) | 50 | 207 | 15.5 | 0.372 | 2 | 57/948 |
+| mc | DYto2Tau-4Jets_Bin-MLL-50_madgraphMLM | -v5 | 0.08% (0.08%) | 100 | 144 | 6.1 | 0.001 | 2 | 687/687 |
+| mc | DYto2Tau-4Jets_Bin-MLL-50_madgraphMLM | ext1-v2 | 0.09% (0.09%) | 100 | 67 | 6.7 | 0.001 | 2 | 95/143 |
+| mc | DYto2Tau-4Jets_Bin-MLL-50_madgraphMLM | ext2-v2 | 0.08% (0.08%) | 100 | 84 | 5.3 | 0.001 | 2 | 19/505 |
+| mc | DYto2Mu_Bin-MLL-10to50_powhegMINNLO | -v2 | 0.15% (0.19%) | 100 | 56 | 5.2 | 0.001 | 2 | 0/526 |
+| mc | DYto2Mu_Bin-MLL-1000to1500_powhegMINNLO | -v2 | 85.05% (85.30%) | 50 | 2 | 12.3 | 0.003 | 2 | 0/54 |
+| mc | DYto2Mu_Bin-MLL-130to200_powhegMINNLO | -v2 | 46.22% (48.52%) | 50 | 14 | 14.2 | 0.023 | 2 | 0/212 |
+| mc | DYto2Mu_Bin-MLL-1500to2000_powhegMINNLO | -v2 | 87.20% (86.31%) | 50 | 2 | 14.2 | 0.003 | 2 | 42/42 |
+| mc | DYto2Mu_Bin-MLL-2000to4000_powhegMINNLO | -v2 | 89.68% (90.20%) | 50 | 2 | 13.5 | 0.003 | 2 | 48/48 |
+| mc | DYto2Mu_Bin-MLL-200to400_powhegMINNLO | -v2 | 54.66% (56.70%) | 50 | 4 | 11.8 | 0.005 | 2 | 90/90 |
+| mc | DYto2Mu_Bin-MLL-4000to6000_powhegMINNLO | -v2 | 91.63% (92.75%) | 50 | 2 | 17.2 | 0.003 | 2 | 24/24 |
+| mc | DYto2Mu_Bin-MLL-400to600_powhegMINNLO | -v2 | 66.52% (66.91%) | 50 | 2 | 14.0 | 0.002 | 2 | 2/33 |
+| mc | DYto2Mu_Bin-MLL-50to130_powhegMINNLO | -v2 | 34.23% (36.40%) | 50 | 318 | 15.4 | 0.560 | none (every block on some disk RSE) | 761/765 |
+| mc | DYto2Mu_Bin-MLL-6000to13600_powhegMINNLO | -v2 | 91.89% (91.91%) | 50 | 2 | 18.4 | 0.003 | 2 | 23/23 |
+| mc | DYto2Mu_Bin-MLL-600to800_powhegMINNLO | -v2 | 74.44% (75.56%) | 50 | 2 | 11.8 | 0.002 | 2 | 45/45 |
+| mc | DYto2Mu_Bin-MLL-800to1000_powhegMINNLO | -v2 | 79.26% (80.10%) | 50 | 2 | 14.3 | 0.003 | 2 | 38/38 |
+| mc | QCD_Bin-PT-1000_Fil-MuEnriched_pythia8 | -v2 | 7.39% (7.39%) | 100 | 39 | 7.8 | 0.021 | 2 | 0/173 |
+| mc | QCD_Bin-PT-120to170_Fil-MuEnriched_pythia8 | -v2 | 0.38% (0.38%) | 100 | 32 | 5.4 | 0.001 | 2 | 134/134 |
+| mc | QCD_Bin-PT-15to20_Fil-MuEnriched_pythia8 | -v2 | 0.00% (0.00%) | 100 | 37 | 5.6 | 0.000 | 2 | 0/191 |
+| mc | QCD_Bin-PT-170to300_Fil-MuEnriched_pythia8 | -v2 | 0.92% (0.92%) | 100 | 34 | 5.1 | 0.003 | 2 | 154/154 |
+| mc | QCD_Bin-PT-20to30_Fil-MuEnriched_pythia8 | -v2 | 0.00% (0.00%) | 100 | 27 | 5.7 | 0.000 | 2 | 136/136 |
+| mc | QCD_Bin-PT-300to470_Fil-MuEnriched_pythia8 | -v2 | 2.22% (2.22%) | 100 | 30 | 5.7 | 0.006 | 2 | 0/128 |
+| mc | QCD_Bin-PT-30to50_Fil-MuEnriched_pythia8 | -v2 | 0.01% (0.01%) | 100 | 28 | 5.5 | 0.000 | 2 | 0/204 |
+| mc | QCD_Bin-PT-470to600_Fil-MuEnriched_pythia8 | -v2 | 3.72% (3.72%) | 100 | 30 | 6.2 | 0.009 | 3 | 132/132 |
+| mc | QCD_Bin-PT-50to80_Fil-MuEnriched_pythia8 | -v2 | 0.04% (0.04%) | 100 | 31 | 5.7 | 0.000 | 3 | 153/153 |
+| mc | QCD_Bin-PT-600to800_Fil-MuEnriched_pythia8 | -v2 | 4.89% (4.89%) | 100 | 38 | 6.4 | 0.014 | 2 | 205/205 |
+| mc | QCD_Bin-PT-800to1000_Fil-MuEnriched_pythia8 | -v2 | 5.97% (5.97%) | 100 | 36 | 7.0 | 0.016 | 2 | 0/133 |
+| mc | QCD_Bin-PT-80to120_Fil-MuEnriched_pythia8 | -v2 | 0.14% (0.14%) | 100 | 30 | 5.3 | 0.000 | 2 | 0/168 |
+| mc | TTto2L2Nu_powheg | -v3 | 9.52% (9.52%) | 100 | 110 | 16.8 | 0.148 | 3 | 0/81 |
+| mc | TTto2L2Nu_powheg | ext1-v2 | 9.53% (9.53%) | 100 | 70 | 11.2 | 0.063 | 2 | 6/151 |
+| mc | TTto4Q_powheg | -v2 | 0.28% (0.28%) | 100 | 109 | 7.4 | 0.004 | 2 | 89/89 |
+| mc | TTto4Q_powheg | ext1-v2 | 0.29% (0.28%) | 100 | 64 | 5.3 | 0.002 | 2 | 5/119 |
+| mc | TTto4Q_powheg | ext2-v2 | 0.27% (0.27%) | 100 | 77 | 4.4 | 0.002 | 2 | 6/225 |
+| mc | TTtoLNu2Q_powheg | -v2 | 2.07% (2.06%) | 100 | 111 | 9.3 | 0.033 | 2 | 0/73 |
+| mc | TTtoLNu2Q_powheg | ext1-v2 | 2.05% (2.04%) | 100 | 63 | 6.8 | 0.013 | 2 | 6/123 |
+| mc | TTtoLNu2Q_powheg | ext2-v2 | 2.10% (2.09%) | 100 | 72 | 5.9 | 0.014 | 2 | 219/219 |
+| mc | WW_pythia8 | -v2 | 0.58% (0.58%) | 100 | 18 | 6.5 | 0.001 | 2 | 186/186 |
+| mc | WW_pythia8 | ext1-v2 | 0.69% (0.69%) | 100 | 25 | 5.9 | 0.002 | 2 | 7/182 |
+| mc | WZ_pythia8 | -v2 | 1.70% (1.70%) | 100 | 10 | 6.6 | 0.002 | 2 | 123/123 |
+| mc | WZ_pythia8 | ext1-v2 | 1.75% (1.75%) | 100 | 7 | 6.1 | 0.001 | 3 | 36/36 |
+| mc | ZZ_pythia8 | -v2 | 3.27% (3.27%) | 100 | 2 | 6.3 | 0.001 | 2 | 0/58 |
+| mc | ZZ_pythia8 | ext1-v2 | 3.61% (3.61%) | 100 | 7 | 7.7 | 0.002 | 2 | 101/101 |
 
 `../../cmssw/run_job.sh` is unchanged: it still fails a job that writes fewer events than it reads, which a filtered
 job does, but CRAB jobs do not use it.
