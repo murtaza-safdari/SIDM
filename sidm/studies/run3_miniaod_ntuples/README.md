@@ -432,7 +432,10 @@ columns and, on simulation, the generator vertex columns. CPU per event on one t
   `sidm/configs/ntuples/`). A filtered sample therefore needs `skim_factor` set to the fraction of the
   generator-weight sum that passes the filter, which the job has to record and which nothing computes yet. With the
   default of 1.0 the sample is normalised to the filtered sum without a warning: 3.4 times too high for DYto2Mu at
-  the 29.7% measured above, 11.6 times for TTto2L2Nu at 8.6%.
+  the 29.7% measured above, 11.6 times for TTto2L2Nu at 8.6%. Since 2026-12-13 the job script has the filter and,
+  on simulation, the weights path (`make_nano_job.py --hlt-paths`), and `s5/crab/skim_factor.py` computes the
+  `skim_factor` of a filtered sample from its files; a filtered job runs through CRAB (`s5/crab/`), as `run_job.sh`
+  still fails it.
 - A trigger filter on data of the four analysis paths alone removes the events that the efficiency measurements
   use: the Z tag-and-probe sample of the 2018 measurement is selected with `HLT_Mu37_TkMu27` on unskimmed 2018C
   DoubleMuon data (campaign `condor/campaign_configs/dsa_prompt_data_v1.yaml` of the group's open pull request for

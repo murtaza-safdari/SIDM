@@ -9,8 +9,9 @@ citations, which now name the result files of this directory. What changed after
   replaced in maker commit ad962585.
 - The production layout writes no development columns (maker commit 6c1ed9d5), so the stripping asked for in
   section 1 is done.
-- The trigger filter and the weights path of section 3 are not options of the job maker. The cost jobs took them
-  from `make_g5_cfgs.py` in this directory.
+- The trigger filter and the weights path of section 3 were not options of the job maker; the cost jobs took them
+  from `make_g5_cfgs.py` in this directory. Since 2026-12-13 they are: `make_nano_job.py --hlt-paths` inserts the
+  same fragment (the weights path on simulation only).
 - The processor change that section 4 asks for (generator-weight sum from the Runs tree) does not exist yet.
 - Two corrections were found when the sizing was checked (`check/`): DYto2Mu passes the trigger filter more than
   three times as often as TTto2L2Nu, and the group area has too few free file entries for one output file per

@@ -4,7 +4,7 @@
 usage: python3 make_nano_job.py --kind KIND --window-scale S --out-dir DIR --inputs FILE [FILE ...]
                                 [--layout production|production-diag|development] [--lumi-mask RUN:LS-RUN:LS,...]
                                 [--max-events N] [--threads N] [--name NAME] [--condor] [--process-name NAME]
-                                [--conditions-override GT]
+                                [--conditions-override GT] [--hlt-paths P1,P2,...] [--crab]
 
   --kind          sample kind (no default); era and global tag come from KINDS below, the tag can be replaced with
                   --conditions-override for comparisons
@@ -21,13 +21,20 @@ usage: python3 make_nano_job.py --kind KIND --window-scale S --out-dir DIR --inp
                   process NANO, so it needs another name (e.g. SIDMNANO)
   --conditions-override  run with another global tag than the kind's, for comparisons only; the job name gets
                   "_gt-<GT>" appended
+  --hlt-paths     trigger filter: only events that fired one of these HLT paths (comma-separated, versions as
+                  "_v*") are written (TriggerResultsFilter first on the NANO path). On simulation the generator-weight
+                  table also runs on a path of its own, so that the Runs tree (genEventCount, genEventSumw, ...) counts
+                  every event read; the skim factor of the sample is then the genWeight sum of the written events
+                  over that genEventSumw. Without the option every event is written.
+  --crab          configuration for a CRAB task (the pset): no inputs (CRAB sets them), --name required, no job line
 
 Writes DIR/<name>_cfg.py (expanded with edmConfigDump, needs no python of the package at run time). If the job can run
 on a condor worker (remote inputs, or --condor), it appends "<name>, <threads>, <memory>, <file to transfer>" to
 DIR/<jobs-file> (default jobs.txt) for job.sub; it refuses a name already listed there, and any name whose
 <name>_cfg.py exists in DIR (whatever the jobs file). The output file is <name>.root, <name> being --name or the first
 input's base name, then the layout, the scale and "_gt-<GT>" with --conditions-override; run_job.sh runs
-cmsRun -j <name>_fjr.xml and fails the job unless the events read equal the events written.
+cmsRun -j <name>_fjr.xml and fails the job unless the events read equal the events written (so a job made with
+--hlt-paths runs through CRAB, not run_job.sh).
 """
 import argparse
 import os
@@ -84,7 +91,7 @@ def main():
     ap.add_argument("--kind", required=True, choices=sorted(KINDS))
     ap.add_argument("--window-scale", required=True, type=float)
     ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--inputs", required=True, nargs="+")
+    ap.add_argument("--inputs", nargs="+", default=[])
     ap.add_argument("--layout", default="production", choices=["production", "production-diag", "development"])
     ap.add_argument("--lumi-mask", default="")
     ap.add_argument("--max-events", type=int, default=-1)
@@ -95,7 +102,13 @@ def main():
     ap.add_argument("--conditions-override", default="")
     ap.add_argument("--definition-tag", default="", help="written into the doc strings; default SIDMNano/MiniAODDSA@<git HEAD>")
     ap.add_argument("--jobs-file", default="jobs.txt", help="job list in --out-dir for job.sub (default jobs.txt)")
+    ap.add_argument("--hlt-paths", default="", help="trigger filter: comma-separated HLT paths (see above)")
+    ap.add_argument("--crab", action="store_true", help="pset of a CRAB task: no inputs, --name required")
     a = ap.parse_args()
+    if a.crab and (a.inputs or not a.name or a.condor or a.lumi_mask):
+        sys.exit("--crab takes no --inputs, --condor or --lumi-mask (CRAB sets them) and needs --name")
+    if not a.crab and not a.inputs:
+        sys.exit("--inputs is required (or --crab)")
     a.out_dir = os.path.abspath(a.out_dir)
     if a.window_scale < 0:
         sys.exit("--window-scale must be >= 0")
@@ -110,10 +123,10 @@ def main():
             sys.exit("git cannot give the commit of the package: give --definition-tag")
         tag = "SIDMNano/MiniAODDSA@" + commit
     os.makedirs(a.out_dir, exist_ok=True)
-    first = os.path.splitext(os.path.basename(a.inputs[0]))[0]
+    first = os.path.splitext(os.path.basename(a.inputs[0]))[0] if a.inputs else ""
     name = a.name or (first + (f"+{len(a.inputs) - 1}" if len(a.inputs) > 1 else ""))
     name = f"{name}_{a.layout}_ws{a.window_scale:g}" + (f"_gt-{gt}" if a.conditions_override else "")
-    urls, transfer = zip(*(input_url(p, a.condor) for p in a.inputs))
+    urls, transfer = zip(*(input_url(p, a.condor) for p in a.inputs)) if a.inputs else ((), ())
     transfer = [t for t in transfer if t]
     if len(transfer) > 1:
         sys.exit("--condor with more than one local input: copy them to EOS or list them in job.sub")
@@ -137,6 +150,18 @@ def main():
         ins = ("from SIDMNano.MiniAODDSA.miniaod_dsa_cff import add_production_tables\n"
                f"process = add_production_tables(process, windowScalePt={a.window_scale!r}, definitionTag={tag!r}, "
                f"diagnostics={a.layout == 'production-diag'})\n")
+    paths = [x.strip() for x in a.hlt_paths.split(",") if x.strip()]
+    if paths:
+        ins += ("from HLTrigger.HLTfilters.triggerResultsFilter_cfi import triggerResultsFilter as _trf\n"
+                "process.sidmHLTFilter = _trf.clone(hltResults = cms.InputTag('TriggerResults', '', 'HLT'),\n"
+                "    l1tResults = cms.InputTag(''), throw = cms.bool(False),\n"
+                f"    triggerConditions = cms.vstring({paths!r}))\n"
+                "process.nanoAOD_step.insert(0, process.sidmHLTFilter)\n"
+                "for _o in process.outputModules_().values():\n"
+                "    _o.SelectEvents = cms.untracked.PSet(SelectEvents = cms.vstring('nanoAOD_step'))\n")
+        if dm == "mc":
+            ins += ("process.sidmWeightsPath = cms.Path(process.genWeightsTable)\n"
+                    "process.schedule.insert(0, process.sidmWeightsPath)\n")
     anchor = "# Add early deletion"
     assert text.count(anchor) == 1
     text = text.replace(anchor, ins + anchor)
@@ -156,7 +181,9 @@ def main():
     open(os.path.join(a.out_dir, f"{name}_cfg.py"), "w").write(dump)
     os.remove(tmp)
     local = [u for u in urls if u.startswith("file:/")]
-    if local:
+    if a.crab:
+        print(f"{name}: CRAB pset, output {name}.root")
+    elif local:
         print(f"{name}: local input without --condor, no line in {a.jobs_file}; run it with cmsRun -j {name}_fjr.xml {name}_cfg.py")
     else:
         with open(jobs_file, "a") as f:
@@ -164,7 +191,7 @@ def main():
             extra = transfer[0] if transfer else os.path.join(a.out_dir, f"{name}_cfg.py")
             f.write(f"{name}, {a.threads}, {MEMORY}, {extra}\n")
     print(f"{name}: kind {a.kind} era {era} GT {gt} process {a.process_name} windowScalePt {a.window_scale:g} layout {a.layout} tag {tag} "
-          f"inputs {len(urls)} lumis {a.lumi_mask or 'all'} max {a.max_events}")
+          f"inputs {len(urls)} lumis {a.lumi_mask or 'all'} max {a.max_events} hlt filter {paths or 'none'}")
 
 
 if __name__ == "__main__":
