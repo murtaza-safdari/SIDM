@@ -170,6 +170,7 @@ What the group has to decide is listed in section 7, and what is not established
 | [`y2018/`](y2018/README.md) | 2018: same-event sample of UL18 MiniAOD and the 2018 LLPNanoAOD data ntuples (inventory and identity checks), and the rebuilt cross-cleaning columns against the hit-based ones of LLPNanoAOD, on 2018 data and on one 2018 signal point with MiniAOD made from its AOD (`y2018/rebuild_check/`) |
 | [`s4/`](s4/README.md) | condor job that makes 2024 signal with AODSIM, MINIAODSIM and EXONanoAOD kept for the same events |
 | [`selection_on_main/`](selection_on_main/README.md) | the processor comparison of the test, repeated with the selection of the main branch at 727bca88, and the counts of the MET-filter flags |
+| [`short_lxy/`](short_lxy/README.md) | the rebuilt cross-cleaning columns against the reference on the 2024 signal with mean transverse decay lengths of 0.3 and 3 cm |
 | [`link_comparison/`](link_comparison/README.md) | the other ways to tie a DSA muon to a PF muon (CMSSW-style matching, the stored matches of the displaced PAT muon, segment identity with CMSSW's arbitration) against our windows, on signal, background simulation, data, Z -> μμ and J/ψ -> μμ; the window-size scan, the pull calibration and the DSA availability on Z probes |
 
 Terms: *reference* always means the cross-cleaning columns as an AOD-level producer writes them (EXONanoAOD or
@@ -728,9 +729,11 @@ The other changes the processor needs before it runs on Run 3 ntuples are in sec
 - Signal with short decay lengths. The signal files of the development and of the test have a mean transverse
   decay length in the lab of 30 cm (proper decay lengths of 0.2 to 4.8 mm; 0.2 and 0.96 mm in the test), and those
   read after it 30 cm (one point) and 3 m (seven). The grid also has 0.3 and 3 cm, where most dark photons decay
-  inside the pixel detector, the muons are PF muons and a DSA muon is usually a duplicate. The only paired
-  comparison there is the one made in the group with separate code (section 6), on seven mass points with proper
-  decay lengths of 0.0025 to 0.4 mm.
+  inside the pixel detector, the muons are PF muons and a DSA muon is usually a duplicate. They were compared
+  afterwards on the 2024 grid, 48 points and 96,000 events ([`short_lxy/`](short_lxy/README.md)), with the requirements
+  of the test: the cut takes the same decision as the reference for 99.74 to 99.82% of the selected DSA muons, and all
+  requirements are met. The rebuilt columns keep 0.68 +- 0.08 point fewer of the muons that are not duplicates, and the
+  4mu yield is 0.2 to 0.3% lower. Why was not studied, and the signal of 2022 and 2023 was not compared.
 - The ratio of kept muons next to a PF muon on 2024 data. It has no test result: the test sample holds 62 such
   muons in the reference (65 rebuilt), below the 100 the requirement asks for. Together with the 2024D sample on
   which the windows were chosen the two give 166 against 158. A test that needs no reference, the removal of the
