@@ -5,7 +5,8 @@ all masses of a group summed), the controls, the bookkeeping, and the points lis
 Inputs: the job list of pair_check.py (NAME LABEL JOB ...) and a directory holding the NAME/ directories that
 run_point.sh wrote. Requirements, fixed before any file was read (README of this directory):
   A  cut 'all' takes the same decision as the reference for >= 99% of the selected DSA muons of a group, and >= 98%
-     in every generated-Lxy bin holding more than 500 muons (bins and matching of frozen_test/tools/truth_g3d.py)
+     in every generated-Lxy bin holding more than 500 muons (bins and matching of frozen_test/tools/truth_g3d.py;
+     Lxy from the generated primary vertex, truth_g3d_genvtx.py)
   B  >= 99% of the muons the reference removes are also removed
   C  P(removed | duplicate) and P(kept | distinct) not more than 1.0 point below the reference, per group and per
      Lxy bin where the class holds more than 500 muons

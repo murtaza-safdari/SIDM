@@ -2,7 +2,7 @@
 # Make the code tarball and submit one condor job per point of jobs_<ERA>.txt (pair_check.py).
 # usage: [MEM=1500MB] submit_points.sh ERA JOBLIST OUTDIR [N]   (N: submit only the first N points, for the test job;
 #   MEM: request_memory, at most 4GB; one point peaks at 0.58 GB)
-# The code tarball holds the frozen test's tools (g_vs_ref.py, truth_g3d.py, unchanged), the scripts of this directory,
+# The code tarball holds the frozen test's comparison (g_vs_ref.py, unchanged), the scripts of this directory,
 # and the sidm package the frozen test ran the processor with (PKG, default its copy on cmslpc).
 set -eu
 ERA=$1; LIST=$(readlink -f "$2"); OUT=$3; N=${4:-100000}
@@ -12,12 +12,12 @@ REPO=$(git -C "$HERE" rev-parse --show-toplevel)
 mkdir -p "$OUT/logs" "$OUT/results" && cd "$OUT"
 STAGE=$(mktemp -d "$PWD/stage.XXXX")
 mkdir -p "$STAGE/code/tools" "$STAGE/code/short_lxy" "$STAGE/code/pkg"
-cp "$HERE/../frozen_test/tools/g_vs_ref.py" "$HERE/../frozen_test/tools/truth_g3d.py" "$STAGE/code/tools/"
+cp "$HERE/../frozen_test/tools/g_vs_ref.py" "$STAGE/code/tools/"
 cp "$HERE"/*.py "$HERE"/run_point.sh "$STAGE/code/short_lxy/"
 tar -C "$PKG" --exclude=sidm/studies --exclude=sidm/test_notebooks --exclude=__pycache__ -cf - sidm | tar -C "$STAGE/code/pkg" -xf -
 tar -C "$STAGE" -czf short_lxy_code.tar.gz code
 cp "$REPO/condor/requirements.txt" "$REPO/condor/constraints.txt" "$HERE/condor_job.sh" .
-(cd "$HERE/../frozen_test/tools" && sha256sum g_vs_ref.py truth_g3d.py) > tools_sha256.txt
+(cd "$HERE/../frozen_test/tools" && sha256sum g_vs_ref.py) > tools_sha256.txt
 head -n "$N" "$LIST" | awk -v e="$ERA" '{printf "%s", e; for (i = 1; i <= NF; i++) if (i != 2) printf " %s", $i; print ""}' > args.txt
 cat > submit.sub <<SUB
 universe = vanilla

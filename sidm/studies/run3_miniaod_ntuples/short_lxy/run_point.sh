@@ -11,7 +11,8 @@
 #   g_vs_ref_<tag>_uncorr.json     reference with its stored nSegments vs ours   (negative control)
 #   g_vs_ref_<tag>_self.json       reference corrected vs itself                 (control, must agree 100%)
 #   g_vs_ref_<tag>_selftest.json   the same with --selftest (every 50th selected muon flipped; exit 1 if miscounted)
-#   truth_g3d_<tag>_corr.json      generator truth, reference corrected vs ours  (requirement C; Lxy bins of A)
+#   truth_g3d_<tag>_corr.json      generator truth, reference corrected vs ours  (requirement C; Lxy bins of A);
+#                                  Lxy from the generated primary vertex (truth_g3d_genvtx.py)
 # and per point, all jobs together (the processor does not join events):
 #   proc_{ref,ours}{.coffea,_cutflow.txt,_columns.json,.log}                     (requirement D)
 #   exit.txt                       exit code of every step
@@ -30,7 +31,7 @@ for J in "$@"; do
   step gvr_uncorr_$J   python "$TOOLS/g_vs_ref.py" "${T}_uncorr" --ref "$R" --g "$O"
   step gvr_self_$J     python "$HERE/vs_ref_self.py" "$TOOLS" "${T}_self" --ref "$R" --ref-nseg-ceil6 --g "$R"
   step gvr_selftest_$J python "$HERE/vs_ref_self.py" "$TOOLS" "${T}_selftest" --ref "$R" --ref-nseg-ceil6 --g "$R" --selftest
-  step truth_corr_$J   python "$TOOLS/truth_g3d.py" "${T}_corr" --ref "$R" --ref-nseg-ceil6 --g "$O"
+  step truth_corr_$J   python "$HERE/truth_g3d_genvtx.py" "${T}_corr" --ref "$R" --ref-nseg-ceil6 --g "$O"
 done
 step proc_ref  env PYTHONPATH="$PKG:${PYTHONPATH:-}" python "$HERE/run_proc.py" --side ref  --sample "$SAMPLE" --year "$ERA" --out proc_ref  "${REFS[@]}"
 step proc_ours env PYTHONPATH="$PKG:${PYTHONPATH:-}" python "$HERE/run_proc.py" --side ours --sample "$SAMPLE" --year "$ERA" --out proc_ours "${OURS[@]}"
