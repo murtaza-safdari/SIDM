@@ -1,0 +1,2 @@
+# Input files left out of the 2024 production on purpose: DAS dataset, LFN, events. Their events are not in the Runs sums.
+/TTto4Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/MINIAODSIM /store/mc/RunIII2024Summer24MiniAODv6/TTto4Q_TuneCP5_13p6TeV_powheg-pythia8/MINIAODSIM/150X_mcRun3_2024_realistic_v2_ext2-v2/2520000/44bf91fb-dde9-475e-9b6e-11ca0154bb87.root 18000

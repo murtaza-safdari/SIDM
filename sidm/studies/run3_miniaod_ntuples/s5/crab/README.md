@@ -1,7 +1,8 @@
 # CRAB configuration of the 2024 data and background ntuple production from MiniAOD
 
-Configuration only: nothing here has been submitted to CRAB, `crab submit --dryrun` included. The samples are the 2024
-rows of the cost measurement (`../../probes/production_cost/`, `results/sizing.md`): 16 Muon0/Muon1 MINIAOD datasets
+The production ran from 2026-12-13 to 2026-12-19; its outcome and the file lists for the analysis are in "Production
+result and file lists" below. The samples are the 2024 rows of the cost measurement (`../../probes/production_cost/`,
+`results/sizing.md`): 16 Muon0/Muon1 MINIAOD datasets
 (Run2024C-I MINIv6NANOv15; 3.54 billion events in 57,885 files; the A, B and J PromptReco of the measurement are left
 out, "Data list" below) and 50
 RunIII2024Summer24MiniAODv6 MINIAODSIM datasets (DY, QCD, TT, dibosons; 9.06 billion events in 261,931 files), listed
@@ -21,22 +22,34 @@ the `-v2` processings (their `-v1` is INVALID); 2024I has two reprocessings, `MI
 JSONs: `/cvmfs/cms-griddata.cern.ch/cat/metadata/DC/Collisions24/2026-08-04/` (the same files as `latest/`),
 `Cert_Collisions2024_378981_386951_Golden.json` (287,601 lumi sections, 475 runs) and `..._Muon.json` (291,793).
 
-## Data luminosity: requirement for whoever computes it
+## Data luminosity
 
-The luminosity of the data ntuples is computed after the production, from what was processed, not from the golden
-JSON as a whole. The lumi mask is the golden JSON intersected with the lumi sections processed in both Muon0 and
+The lumi mask of the data ntuples is the golden JSON intersected with the lumi sections processed in both Muon0 and
 Muon1: the `processedLumis.json` of every Muon0 task, merged, intersected with that of every Muon1 task, merged
 (`crab report` writes it into each task's `results/`). The two PDs split the events of every lumi section between
-them, so a lumi section present in only one of them holds only part of its events; the analysis then applies the
-same mask to the events of both PDs. Known gaps on 2026-12-13 (DAS lumi lists of the 16 datasets against the golden
-JSON):
-- Muon0 run 381164 (era E): 499 of its golden lumi sections are not in `/Muon0/Run2024E-MINIv6NANOv15-v1/MINIAOD`;
-  Muon1 has them (Muon0 E has 445 fewer lumi sections than Muon1 E).
-- Runs 386615 to 386617 (234 golden lumi sections): in no reprocessed dataset of either PD, only in
-  `Run2024I-PromptReco-v1`; not added.
-- A few lumi sections per run in further runs, of either PD. Of the 281,662 golden lumi sections of runs 379415 and
-  later (eras C to I), 1,470 in 226 runs are in none of the 8 Muon0 datasets and 1,117 in 232 runs in none of the 8
-  Muon1 datasets, the two gaps above included.
+them, so a lumi section present in only one of them holds only part of its events; the same mask goes on the events
+of both PDs. It is `sidm/data/Cert_Collisions2024_378981_386951_Golden_processed_Muon0_Muon1.json` (279,913 lumi
+sections in 456 runs), which `sidm/configs/run_periods.yaml` gives for 2024 with its luminosity.
+
+Recorded luminosity from brilcalc with `normtag_PHYSICS.json` (`/cvmfs/cms-bril.cern.ch/cms-lumi-pog/Normtags/`, the
+calibration approved for physics), run on lxplus from the brilws container in `/cvmfs/unpacked.cern.ch`:
+
+| lumi sections | /fb |
+|---|---|
+| golden JSON | 109.947 |
+| golden, processed in Muon0 | 109.454 |
+| golden, processed in Muon1 | 109.612 |
+| golden, processed in both (the mask) | 109.380 |
+
+brilcalc returns a luminosity for 279,838 of the mask's lumi sections. The golden luminosity not processed is 0.493
+/fb in Muon0 and 0.335 /fb in Muon1, almost all of it in lumi sections that no MINIv6NANOv15 dataset holds:
+- era B (0.132 /fb in each PD): PromptReco only, left out ("Data list");
+- Muon0 run 381164 (era E, 0.219 /fb): 499 of its golden lumi sections are not in
+  `/Muon0/Run2024E-MINIv6NANOv15-v1/MINIAOD`; Muon1 has them;
+- runs 386615 to 386617 (era I, about 0.1 /fb in each PD): only in `Run2024I-PromptReco-v1`;
+- a few lumi sections per run elsewhere, below 0.03 /fb per era;
+- Muon1 run 380470 (era D): 9 golden lumi sections (274 to 277, 315 to 319) are in one input file that DAS marks
+  invalid, so they were not processed.
 
 ## Files
 
@@ -68,6 +81,12 @@ JSON):
   normalised too high by the inverse of the pass fraction.
 - `trigger_fractions.py`: the pass fractions of the candidate filters in an unfiltered ntuple
   (`results/trigger_fractions.txt`, below).
+- `scan_outputs.py task_output_dirs.txt OUT.tsv [WORKERS]`: one row per output file of the production (events,
+  branches; on simulation the `genWeight` sum of the written events and the `Runs` sums), read over xrootd.
+  `task_output_dirs.txt`: the output directory of each CRAB task.
+- `make_locations.py OUT.tsv datasets_2024.txt excluded_inputs.txt DIR`: the two location YAMLs of the production,
+  with the `skim_factor` of each simulation sample, and `results/locations_summary_2024.txt`; it stops if a check
+  fails (listed in its docstring). `excluded_inputs.txt`: the input file left out of the production (below).
 
 Making the psets and the tasks: in the environment of a release area built with `../../cmssw/setup.sh` from a
 checkout of this repository (the area CRAB ships; `setup.sh` links `SIDMNano/` of the checkout into it), the
@@ -92,6 +111,48 @@ Output, at T3_US_FNALLPC (the part after the processed dataset is CRAB's):
 
 with `<def-tag>` = `65e6969a_ws20` (the tagging commit and the window scale). The CRAB test below ran before the tag
 was an argument and wrote under `b61f9e2e_ws20/crabtest/`.
+
+## Production result and file lists
+
+The 66 tasks and the reruns of their failed jobs (further tasks over the same datasets) make 159 tasks with output,
+9,712 files in all: those of 142 tasks under the group area (path above), those of 17 later reruns under
+`/store/user/musafdar/SIDM/run3_ntuples/` with the same layout. Checked for every dataset after its last task: the
+input files of its tasks together are its DAS file list and none was read twice; every finished job has its output on
+EOS and there is no other output; on data, every golden lumi section of the dataset was processed except the 9 of
+Muon1 run 380470 (above). One input file is left out: `/store/mc/RunIII2024Summer24MiniAODv6/TTto4Q_TuneCP5_13p6TeV_
+powheg-pythia8/MINIAODSIM/150X_mcRun3_2024_realistic_v2_ext2-v2/2520000/44bf91fb-dde9-475e-9b6e-11ca0154bb87.root`
+(18,000 events), where every read stops at the same record with a ROOT basket error; its replicas carry the checksum
+DAS records, so the file was written that way.
+
+File lists, version `sidmnano_65e6969a_ws20_l2novtx_mu37`, for `utilities.make_fileset`:
+`sidm/configs/ntuples/data_run3_2024.yaml` (14 samples, one per PD and era, 978 files; the two 2024I datasets of a PD
+cover disjoint runs and make one sample) and `sidm/configs/ntuples/backgrounds_run3_2024.yaml` (36 samples, one per
+primary dataset with its extensions, 8,546 files). 188 simulation outputs without written events are not listed; their
+`Runs` sums are in the skim factors. Samples with files in both areas have an empty `path` and file names from
+`/store/` down. Per dataset and per sample: `results/locations_summary_2024.txt`. Made on cmslpc with the `sidm_venv`
+python:
+
+    python scan_outputs.py task_output_dirs.txt files_2024.tsv 20
+    python make_locations.py files_2024.tsv datasets_2024.txt excluded_inputs.txt OUT
+
+Checks in `make_locations.py`: on simulation, the `Runs` `genEventCount` of a dataset's outputs equals its DAS event
+count (minus the excluded file's 18,000 events for TTto4Q ext2) for all 50 datasets; every file name rebuilt from the
+YAMLs as `make_fileset` builds it is one of the scanned files. Read through `make_fileset` on cmslpc, the YAMLs give
+the 50 samples with their files and metadata, files of both areas open, and in 17 data files (one per sample, one
+per area where a sample has two) the lumi mask keeps 14,000 of 14,220 lumi sections, as a direct lookup in the JSON
+does.
+
+The skim factor rests on one assumption the outputs show to hold except once: the mean generator weight of the events
+a dataset's jobs read (`Runs`) is 0.94 to 1.01 times that of the events they wrote, in 49 of the 50 datasets. In
+`DYto2Mu_Bin-MLL-10to50_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos` it is 3.7e9 times: in every file a few input
+events with enormous `genWeight`, none of which pass the filter, carry `genEventSumw`, so the sample cannot be
+normalised from these ntuples (its YAML entry says so). `DYto2Mu-4Jets_Bin-MLL-10to50` (madgraph) covers the same mass
+range. One WZ output has three `Runs` entries for run 1 (its job wrote the run in fragments); `scan_outputs.py` takes
+the last entry of each run.
+
+Not yet in the processor for 2024: cross sections for these sample names (`sidm/configs/cross_sections.yaml`), the
+corrections (`sidm/configs/corrections.yaml` has none for 2024), and the MET of these ntuples is `PFMET` (Run 3
+NanoAOD has no `MET` collection; `sidm/definitions/objects.py` reads `MET`).
 
 ## Checks of the filter (2026-12-13, CMSSW_16_0_10, one thread, on an interactive node)
 

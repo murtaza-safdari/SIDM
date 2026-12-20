@@ -1,0 +1,126 @@
+# per dataset: files (listed + without events), events written; simulation: Runs genEventCount, DAS events, excluded input events, dataset skim factor
+dataset                                                                                                                             files empty     written        read         DAS   excl       skim
+/DYto2E-4Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM    213    55         404   403551955   403551955      0   0.000001
+/DYto2E-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v3/MINIAODSIM    150     2        2873   494819801   494819801      0   0.000006
+/DYto2E-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM    137     8        1718   313967370   313967370      0   0.000005
+/DYto2E-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/MINIAODSIM    451    66        1621   285779194   285779194      0   0.000006
+/DYto2Mu-4Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM    552     0      867842   465905028   465905028      0   0.001863
+/DYto2Mu-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v3/MINIAODSIM    652     0   197568976   531105642   531105642      0   0.371996
+/DYto2Mu-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM    213     0    89028279   239498256   239498256      0   0.371728
+/DYto2Mu-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/MINIAODSIM    265     0   112449760   302523408   302523408      0   0.371706
+/DYto2Mu_Bin-MLL-1000to1500_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM     13     0      830226      991464      991464      0   0.843549
+/DYto2Mu_Bin-MLL-10to50_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM     78     0      305418   175416189   175416189      0   0.000000
+/DYto2Mu_Bin-MLL-130to200_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM     53     0     6910323    14944770    14944770      0   0.485725
+/DYto2Mu_Bin-MLL-1500to2000_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM     14     0      877943      998438      998438      0   0.884502
+/DYto2Mu_Bin-MLL-2000to4000_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM     11     0      901374      999225      999225      0   0.907961
+/DYto2Mu_Bin-MLL-200to400_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM     16     0     1638229     2985870     2985870      0   0.568436
+/DYto2Mu_Bin-MLL-4000to6000_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM      6     0      913175      996927      996927      0   0.927641
+/DYto2Mu_Bin-MLL-400to600_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM     22     0      668662      998426      998426      0   0.683257
+/DYto2Mu_Bin-MLL-50to130_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM    372     0   170409129   495647356   495647356      0   0.365811
+/DYto2Mu_Bin-MLL-6000to13600_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM      9     0      893894      972131      972131      0   0.919699
+/DYto2Mu_Bin-MLL-600to800_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM     12     0      744421      999228      999228      0   0.755099
+/DYto2Mu_Bin-MLL-800to1000_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM     17     0      778748      979772      979772      0   0.802512
+/DYto2Tau-4Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM    392    54        2609   487541879   487541879      0   0.000005
+/DYto2Tau-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v5/MINIAODSIM    554     0      465090   534444176   534444176      0   0.000870
+/DYto2Tau-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM    176     0      239828   273540717   273540717      0   0.000877
+/DYto2Tau-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/MINIAODSIM    353     3      237169   270801423   270801423      0   0.000876
+/Muon0/Run2024C-MINIv6NANOv15-v1/MINIAOD                                                                                               17     0     6360414
+/Muon0/Run2024D-MINIv6NANOv15-v1/MINIAOD                                                                                               28     0     6977960
+/Muon0/Run2024E-MINIv6NANOv15-v1/MINIAOD                                                                                               44     0     9890451
+/Muon0/Run2024F-MINIv6NANOv15-v1/MINIAOD                                                                                               86     0    25348523
+/Muon0/Run2024G-MINIv6NANOv15-v1/MINIAOD                                                                                              181     0    34856971
+/Muon0/Run2024H-MINIv6NANOv15-v1/MINIAOD                                                                                               46     0     5053904
+/Muon0/Run2024I-MINIv6NANOv15-v1/MINIAOD                                                                                               18     0     5264900
+/Muon0/Run2024I-MINIv6NANOv15_v2-v1/MINIAOD                                                                                            27     0     5284989
+/Muon1/Run2024C-MINIv6NANOv15-v1/MINIAOD                                                                                               36     0     6360410
+/Muon1/Run2024D-MINIv6NANOv15-v1/MINIAOD                                                                                               20     0     6956152
+/Muon1/Run2024E-MINIv6NANOv15-v1/MINIAOD                                                                                               28     0    10076465
+/Muon1/Run2024F-MINIv6NANOv15-v1/MINIAOD                                                                                              129     0    25347761
+/Muon1/Run2024G-MINIv6NANOv15-v2/MINIAOD                                                                                              182     0    34848320
+/Muon1/Run2024H-MINIv6NANOv15-v2/MINIAOD                                                                                               45     0     5052586
+/Muon1/Run2024I-MINIv6NANOv15-v1/MINIAOD                                                                                               73     0     5263010
+/Muon1/Run2024I-MINIv6NANOv15_v2-v1/MINIAOD                                                                                            18     0     5281777
+/QCD_Bin-PT-1000_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM       490     0     6491467    87293168    87293168      0   0.074364
+/QCD_Bin-PT-120to170_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM    213     0      376399    99824346    99824346      0   0.003771
+/QCD_Bin-PT-15to20_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM      57     0        2346   125036760   125036760      0   0.000019
+/QCD_Bin-PT-170to300_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM     56     0      883580    94338762    94338762      0   0.009366
+/QCD_Bin-PT-20to30_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM      75     0        2941    93304586    93304586      0   0.000032
+/QCD_Bin-PT-300to470_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM    123     0     1840487    79815908    79815908      0   0.023059
+/QCD_Bin-PT-30to50_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM     110     0        8718    95305920    95305920      0   0.000091
+/QCD_Bin-PT-470to600_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM     54     0     2696889    71786916    71786916      0   0.037568
+/QCD_Bin-PT-50to80_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM      36     0       41736   107449521   107449521      0   0.000388
+/QCD_Bin-PT-600to800_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM    120     0     4140943    85842835    85842835      0   0.048239
+/QCD_Bin-PT-800to1000_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM    284     0     4937255    81930100    81930100      0   0.060262
+/QCD_Bin-PT-80to120_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM     60     0      129843    94128199    94128199      0   0.001379
+/TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v3/MINIAODSIM                     382     0    44860999   470080053   470080053      0   0.095445
+/TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM                245     0    18981433   198944999   198944999      0   0.095421
+/TTto4Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM                        429     0     1351942   475006856   475006856      0   0.002824
+/TTto4Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM                   164     0      566122   199069000   199069000      0   0.002821
+/TTto4Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/MINIAODSIM                   362     0      565181   198959000   198977000  18000   0.002818
+/TTtoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM                     249     0     9958342   484298177   484298177      0   0.020510
+/TTtoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM                192     0     4102173   199497000   199497000      0   0.020511
+/TTtoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/MINIAODSIM                141     0     4104304   199644000   199644000      0   0.020505
+/WW_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM                                    10     0      382007    63994208    63994208      0   0.005969
+/WW_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM                               66     0      474721    79979000    79979000      0   0.005936
+/WZ_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM                                    11     0      541140    30547100    30547100      0   0.017715
+/WZ_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM                               31     0      355522    20000000    20000000      0   0.017776
+/ZZ_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM                                    13     0      158146     4800000     4800000      0   0.032947
+/ZZ_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM                               30     0      653668    19852000    19852000      0   0.032927
+
+# simulation outputs whose job wrote a run in fragments (last Runs entry of each run used): 1
+/store/group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/WZ_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/261213_225952/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_3.root (3 Runs entries)
+
+# simulation datasets whose normalization rests on events outside the written ones: 1
+/DYto2Mu_Bin-MLL-10to50_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM: mean genWeight of the events read is 3.7e+09 times that of the events written
+
+# per sample: datasets, listed files, files without events, skim_factor
+data Muon0_2024C                                    1    17    0 -
+data Muon0_2024D                                    1    28    0 -
+data Muon0_2024E                                    1    44    0 -
+data Muon0_2024F                                    1    86    0 -
+data Muon0_2024G                                    1   181    0 -
+data Muon0_2024H                                    1    46    0 -
+data Muon0_2024I                                    2    45    0 -
+data Muon1_2024C                                    1    36    0 -
+data Muon1_2024D                                    1    20    0 -
+data Muon1_2024E                                    1    28    0 -
+data Muon1_2024F                                    1   129    0 -
+data Muon1_2024G                                    1   182    0 -
+data Muon1_2024H                                    1    45    0 -
+data Muon1_2024I                                    2    91    0 -
+mc   DYto2E-4Jets_Bin-MLL-10to50                    1   158   55 1.0014534075863286e-06
+mc   DYto2E-4Jets_Bin-MLL-50                        3   662   76 5.675399987023101e-06
+mc   DYto2Mu-4Jets_Bin-MLL-10to50                   1   552    0 0.001862718883296078
+mc   DYto2Mu-4Jets_Bin-MLL-50                       3  1130    0 0.37185431378835254
+mc   DYto2Mu_Bin-MLL-1000to1500                     1    13    0 0.8435486815206896
+mc   DYto2Mu_Bin-MLL-10to50                         1    78    0 4.724782666009586e-13
+mc   DYto2Mu_Bin-MLL-130to200                       1    53    0 0.48572466278691245
+mc   DYto2Mu_Bin-MLL-1500to2000                     1    14    0 0.8845022119300996
+mc   DYto2Mu_Bin-MLL-2000to4000                     1    11    0 0.9079607052816981
+mc   DYto2Mu_Bin-MLL-200to400                       1    16    0 0.5684356830911763
+mc   DYto2Mu_Bin-MLL-4000to6000                     1     6    0 0.927641312255334
+mc   DYto2Mu_Bin-MLL-400to600                       1    22    0 0.6832573089241166
+mc   DYto2Mu_Bin-MLL-50to130                        1   372    0 0.3658109418278306
+mc   DYto2Mu_Bin-MLL-6000to13600                    1     9    0 0.919698645417598
+mc   DYto2Mu_Bin-MLL-600to800                       1    12    0 0.7550990285686641
+mc   DYto2Mu_Bin-MLL-800to1000                      1    17    0 0.8025118280382428
+mc   DYto2Tau-4Jets_Bin-MLL-10to50                  1   338   54 5.351622445802723e-06
+mc   DYto2Tau-4Jets_Bin-MLL-50                      3  1080    3 0.0008732884736698198
+mc   QCD_Bin-PT-1000_Fil-MuEnriched                 1   490    0 0.074363975425889
+mc   QCD_Bin-PT-120to170_Fil-MuEnriched             1   213    0 0.0037708766517747377
+mc   QCD_Bin-PT-15to20_Fil-MuEnriched               1    57    0 1.8762852872819146e-05
+mc   QCD_Bin-PT-170to300_Fil-MuEnriched             1    56    0 0.009366033444449907
+mc   QCD_Bin-PT-20to30_Fil-MuEnriched               1    75    0 3.1520038785144424e-05
+mc   QCD_Bin-PT-300to470_Fil-MuEnriched             1   123    0 0.0230591494457585
+mc   QCD_Bin-PT-30to50_Fil-MuEnriched               1   110    0 9.14738559787262e-05
+mc   QCD_Bin-PT-470to600_Fil-MuEnriched             1    54    0 0.03756797445423824
+mc   QCD_Bin-PT-50to80_Fil-MuEnriched               1    36    0 0.000388424253654886
+mc   QCD_Bin-PT-600to800_Fil-MuEnriched             1   120    0 0.04823865614410335
+mc   QCD_Bin-PT-800to1000_Fil-MuEnriched            1   284    0 0.060261796336145076
+mc   QCD_Bin-PT-80to120_Fil-MuEnriched              1    60    0 0.001379376865120941
+mc   TTto2L2Nu                                      2   627    0 0.09543767380534075
+mc   TTto4Q                                         3   955    0 0.002821829019730398
+mc   TTtoLNu2Q                                      3   582    0 0.02050884252909874
+mc   WW                                             2    76    0 0.005950567997332244
+mc   WZ                                             2    42    0 0.017739138348194062
+mc   ZZ                                             2    43    0 0.03293095894856401
