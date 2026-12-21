@@ -34,9 +34,9 @@ def load_readback(path):
 
 
 def parse_url(url):
-    """.../outputs_v2/<era>/<sample>/<sample>_<era>_<chunk>.root"""
+    """.../<era>/<sample>/<sample>_<era>_<chunk>.root, or ..._<chunk>_SIDMNANO.root (MiniAOD-route ntuples)"""
     era, sample, fname = url.split("/")[-3:]
-    chunk = fname[:-len(".root")].rsplit("_", 1)[1]
+    chunk = re.sub(r"(_SIDMNANO)?\.root$", "", fname).rsplit("_", 1)[1]
     return era, sample, chunk
 
 
@@ -64,7 +64,8 @@ def vtx_from_sim(rb, path):
     return {}
 
 
-def census(url, rb, tmp, branches):
+def census(url, rb, tmp, branches, extra=None):
+    """extra: optional function of the open Events tree returning further columns of the row."""
     t0 = time.time()
     era, sample, chunk = parse_url(url)
     row = dict(era=era, sample=sample, chunk=chunk, url=url, open_ok=False, full_read_ok=False, error="")
@@ -122,6 +123,9 @@ def census(url, rb, tmp, branches):
             for i in range(b.num_baskets):
                 ub += b.basket(i).data.nbytes; nb += 1
         row.update(events_baskets=nb, events_uncompressed_bytes=ub, full_read_ok=True)
+        if extra:
+            step = "extra columns"
+            row.update(extra(ev))
     except Exception as e:
         row["error"] = f"{step}: {type(e).__name__}: {str(e)[:300]}".replace("\n", " ")
     finally:
@@ -131,7 +135,7 @@ def census(url, rb, tmp, branches):
     return row
 
 
-def main():
+def main(extra=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--filelist", required=True)
     ap.add_argument("--out", required=True)
@@ -146,7 +150,7 @@ def main():
         w = csv.DictWriter(fo, fieldnames=COLS, restval="")
         w.writeheader()
         for i, u in enumerate(urls):
-            row = census(u, rb, a.tmp, branches)
+            row = census(u, rb, a.tmp, branches, extra)
             w.writerow(row); fo.flush()
             print(f"[{i + 1}/{len(urls)}] {row['seconds']:6.1f}s {os.path.basename(u)} events={row.get('events', '')} "
                   f"{'OK' if not row['error'] else row['error']}", flush=True)

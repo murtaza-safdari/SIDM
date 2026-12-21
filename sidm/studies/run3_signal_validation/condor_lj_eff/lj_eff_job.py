@@ -2,7 +2,7 @@
 """One condor job of the LJ-efficiency scan: run3_lj_eff.lj_counts on a subset of grid points of one
 era, for Run 3 (first R3_N chunks) and the 2018 v10 reference (first V10_N files), in the same
 record format as run3_lj_eff.py writes.
-usage: lj_eff_job.py MODE(real|geom) ERA NAME[,NAME...] R3_N V10_N OUT.json COMMIT [PRODUCTION(v1|v2)]"""
+usage: lj_eff_job.py MODE(real|geom) ERA NAME[,NAME...] R3_N V10_N OUT.json COMMIT [PRODUCTION(v1|v2|miniaod)]"""
 import json, os, re, sys
 
 mode, era, names, r3n, v10n, out, commit = sys.argv[1:8]

@@ -35,11 +35,16 @@ MU_PT, EG_PT, ETA, EL_ETA, DR_MATCH = 3.0, 1.0, 2.4, 2.5, 0.4
 # Default (not LOOSE) = the full SIDM LJ-source object selection + DSA segment-match cross-cleaning.
 LOOSE = "loose" in sys.argv
 ERA = os.environ.get("RUN3_ERA", "2022")   # era of the Run 3 samples to scan
-# Run 3 production: v1 (LLPNanoAOD, outputs/<era>/, files listed on EOS) or v2 (EXONanoAOD, outputs_v2/<era>/,
-# files from the census-checked location YAML signal_run3_v2_<era>.yaml)
+# Run 3 production: v1 (LLPNanoAOD, outputs/<era>/, files listed on EOS), v2 (EXONanoAOD, outputs_v2/<era>/,
+# files from the census-checked location YAML signal_run3_v2_<era>.yaml) or miniaod (the SIDM ntuples made
+# from MINIAODSIM, files from signal_run3_miniaod_<era>.yaml, written by miniaod_census/report_miniaod.py)
 PRODUCTION = os.environ.get("RUN3_PRODUCTION", "v1")
+# location YAML key and file name of the productions listed in YAMLs (as run3_signal_validation.run3_location)
+YAML_LOCATION = {"v2": ("exoNanoAOD_v2", "signal_run3_v2_{era}.yaml"),
+                 "miniaod": ("sidmNano_miniaod", "signal_run3_miniaod_{era}.yaml")}
 # v2 stores DSAMuon_nSegments as twice nDTSegments (producer bug in CMSSW_16_0_10, nCSCSegments counts DT
-# segments too); the real mode's segment-match fraction then uses this substitute for the segment count
+# segments too); the real mode's segment-match fraction then uses this substitute for the segment count.
+# The miniaod ntuples store it correctly (nDTSegments + nCSCSegments) and are read as stored.
 DSA_NSEG_V2 = "DSAMuon_nDTSegments + ceil(DSAMuon_trkNumCSCHits / 6)"
 JETDEF = fastjet.JetDefinition(fastjet.antikt_algorithm, 0.4)
 MU_M, EL_M = 0.10566, 0.000511
@@ -204,12 +209,17 @@ def lj_counts(files, is2e, egm_variant=None):
                          mu_leg_pass=eff(nmu >= 1, acc), egm_leg_pass=eff((negm >= 1) & match, acc))
     return d
 
+def yaml_block():
+    """The era's block of the production's location YAML (v2, miniaod)."""
+    import yaml
+    top, fn = YAML_LOCATION[PRODUCTION]
+    cfg = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "configs",
+                       "ntuples", fn.format(era=ERA))
+    return yaml.safe_load(open(cfg))[top]
+
 def run3_files(name, nchunks):
-    if PRODUCTION == "v2":
-        import yaml
-        cfg = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "configs",
-                           "ntuples", f"signal_run3_v2_{ERA}.yaml")
-        blk = yaml.safe_load(open(cfg))["exoNanoAOD_v2"]; entry = blk["samples"][r3_to_key(name)[0]]
+    if PRODUCTION in YAML_LOCATION:
+        blk = yaml_block(); entry = blk["samples"][r3_to_key(name)[0]]
         urls = [(blk["path"] + entry["path"] + f).replace("root://xcache//", "root://cmseos.fnal.gov//")
                 for f in entry["files"]]
         return urls[:nchunks] if nchunks else urls
@@ -243,15 +253,20 @@ if __name__ == "__main__":
                   f"excl_acc={d['excl_acc']['p']*100:.1f}% (k={d['excl_acc']['k']}/{d['excl_acc']['n']}) "
                   f"negm_hist={d['negm_hist']} gmatch_in_excl={'yes'}")
         sys.exit(0)
-    BASE = "/store/group/lpcmetx/SIDM/run3_samplegen/%s/" % ("outputs_v2" if PRODUCTION == "v2" else "outputs") + ERA
-    subdirs = subprocess.run(["xrdfs","root://cmseos.fnal.gov","ls",BASE],capture_output=True,text=True).stdout.split()
     ready = []
-    for d in subdirs:
-        if "/SIDM_" not in d:
-            continue
-        nc = len([x for x in subprocess.run(["xrdfs","root://cmseos.fnal.gov","ls",d],capture_output=True,text=True).stdout.split() if x.endswith(".root")])
-        if nc >= 120:
-            ready.append(d.split("/")[-1])
+    if PRODUCTION in YAML_LOCATION:     # the column samples (120 chunks) of the YAML
+        for e in yaml_block()["samples"].values():
+            if len(e["files"]) >= 120:
+                ready.append(e["path"].rstrip("/"))
+    else:
+        BASE = "/store/group/lpcmetx/SIDM/run3_samplegen/outputs/" + ERA
+        subdirs = subprocess.run(["xrdfs","root://cmseos.fnal.gov","ls",BASE],capture_output=True,text=True).stdout.split()
+        for d in subdirs:
+            if "/SIDM_" not in d:
+                continue
+            nc = len([x for x in subprocess.run(["xrdfs","root://cmseos.fnal.gov","ls",d],capture_output=True,text=True).stdout.split() if x.endswith(".root")])
+            if nc >= 120:
+                ready.append(d.split("/")[-1])
     out = []
     for name in sorted(ready):
         key, chan = r3_to_key(name); is2e = chan == "2Mu2E"; cl = chan.lower()

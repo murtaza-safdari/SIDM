@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Summary of the committed LJ-efficiency scans (lj_eff_{real,geom}_<era>.json): per mode, era,
-channel and efficiency, the per-point (Run 3 - 2018) differences over the 18 grid points as mean,
+channel and efficiency, the per-point (Run 3 - 2018) differences over the grid points (18; 12 in miniaod) as mean,
 statistical error of the mean (per-point binomial errors propagated), RMS, [min, max], number
-negative, and the chi2 of the 18 differences about their mean (17 dof). A chi2 far above 17 means
+negative, and the chi2 of the differences about their mean (n_points - 1 dof). A chi2 far above the dof means
 the points do not share a common shift, so the mean +- stat is not the uncertainty of one. Also the
 in-acceptance fractions. Writes lj_eff_summary<tag>.json (--production v1: no tag, the files of the
-first production; v2, the default: _v2, from lj_eff_{real,geom}_v2_<era>.json, five eras). No EOS access."""
+first production; v2, the default: _v2, from lj_eff_{real,geom}_v2_<era>.json, five eras; miniaod: _miniaod).
+No EOS access."""
 import argparse, json, os, sys
 import numpy as np
 
@@ -20,6 +21,11 @@ def main():
     eras, tag = V.ERAS_BY_PRODUCTION[args.production], V.output_tag(args.production)
     out = dict(code_commit=V.code_commit(), production=args.production,
                definition=__doc__.split("\n\n")[0].replace("\n", " "))
+    missing = [e for e in eras if not all(os.path.exists(os.path.join(_DIR, f"lj_eff_{m}{tag}_{e}.json"))
+                                          for m in ("geom", "real"))]
+    if missing:      # an era still in production: summarised once its scan exists
+        print(f"no lj_eff_*{tag}_<era>.json for {', '.join(missing)}: left out")
+        eras = [e for e in eras if e not in missing]
     for mode in ("geom", "real"):
         out[mode] = {}
         for era in eras:
@@ -54,7 +60,7 @@ def main():
             for k, v in out[mode][era].items():
                 if isinstance(v, dict) and "mean_pct" in v:
                     print(f"{mode} {era:8s} {k:14s} mean {v['mean_pct']:+.3f} +- {v['stat_of_mean_pct']:.3f}  rms {v['rms_pct']:.3f}"
-                          f"  [{v['min_pct']:+.2f}, {v['max_pct']:+.2f}]  neg {v['n_negative']}/18  chi2 {v['chi2_about_mean']}/17")
+                          f"  [{v['min_pct']:+.2f}, {v['max_pct']:+.2f}]  neg {v['n_negative']}/{v['n_points']}  chi2 {v['chi2_about_mean']}/{v['ndof']}")
 
 
 if __name__ == "__main__":

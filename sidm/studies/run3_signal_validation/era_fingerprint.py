@@ -553,7 +553,12 @@ def geometry_table():
 def fig_kinematics():
     """run3_study_plots.fig_kinematics_eras: gen kinematics of one point overlaid across the eras."""
     import run3_study_plots as P
-    fig = P.fig_kinematics_eras(eras=ERAS, tag=V.output_tag(PRODUCTION))
+    tag = V.output_tag(PRODUCTION)
+    eras = [e for e in ERAS if os.path.exists(os.path.join(_DIR, f"kin_hi{tag}_{e}.npz"))]   # run3_kin_hi.py outputs
+    if not eras:
+        print(f"fig_kinematics: no kin_hi{tag}_<era>.npz yet (run3_kin_hi.py), skipped")
+        return None
+    fig = P.fig_kinematics_eras(eras=eras, tag=tag)
     leg = fig.axes[0].get_legend()
     leg.set_title(r"4$\mu$, $m_{\chi\bar{\chi}}$ = 200 GeV")
     _restyle(fig, 8 / (7.5 / fig.get_figwidth()))
@@ -606,6 +611,15 @@ def _has(H, kind, a, b, sfx):
     return kind == "eedp" or (f"ee_num{sfx}_{a}" if kind == "ee" else f"bp_lay{sfx}_{a}") in H
 
 
+def _lay_std(H, e, m):
+    """Per-muon spread of the number of tracker layers over the bins m (exclusive matching: the second
+    moment bp_lay2 is stored for it only), for the statistical error of a region mean; None without it."""
+    if f"bp_lay2_{e}" not in H:
+        return None
+    n = float(H[f"bp_ntrk_{e}"][m].sum()); mean = float(H[f"bp_lay_{e}"][m].sum()) / n
+    return round(float(np.sqrt(max(float(H[f"bp_lay2_{e}"][m].sum()) / n - mean ** 2, 0.0))), 4)
+
+
 def _region(H, kind, a, b, sfx, mlab):
     """The record of one region: bins where era b falls below era a (flagged), their bounding
     rectangle, and every average quoted; with EXTRA_ERA's averages over the same bins when its maps
@@ -639,13 +653,15 @@ def _region(H, kind, a, b, sfx, mlab):
              rectangle_avg={a: av(na, da, rect), b: av(nb, db, rect)},
              outside_rectangle_avg={a: av(na, da, ~rect), b: av(nb, db, ~rect)},
              denominators_flagged={a: int(da[sel].sum()), b: int(db[sel].sum())},
-             denominators_rectangle={a: int(da[rect].sum()), b: int(db[rect].sum())})
+             denominators_rectangle={a: int(da[rect].sum()), b: int(db[rect].sum())},
+             denominators_outside_rectangle={a: int(da[~rect].sum()), b: int(db[~rect].sum())})
     x = EXTRA_ERA if EXTRA_ERA not in (a, b) and _has(H, kind, a, EXTRA_ERA, sfx) else None
     if x:
         _, _, nx, dx, _ = _maps(H, kind, a, x, sfx)
         for k, m in (("flagged_avg", sel), ("rectangle_avg", rect), ("outside_rectangle_avg", ~rect)):
             r[k][x] = av(nx, dx, m)
         r["denominators_flagged"][x] = int(dx[sel].sum()); r["denominators_rectangle"][x] = int(dx[rect].sum())
+        r["denominators_outside_rectangle"][x] = int(dx[~rect].sum())
     if kind in ("ee", "eedp"):
         r["note"] = "the lower eta edge 1.5 is the edge of the map (|eta| > 1.5), not of the hole"
     else:
@@ -656,6 +672,11 @@ def _region(H, kind, a, b, sfx, mlab):
         for lab, m in (("flagged", sel), ("rectangle", rect), ("phi_band_all_eta", band),
                        ("outside_phi_band", ~band)):
             r[f"pf_eff_{lab}"] = {e: av(H[f"bp_pf{sfx}_{e}"], H[f"bp_den_{e}"], m) for e in (a, b, x) if e}
+            r[f"pf_denominators_{lab}"] = {e: int(H[f"bp_den_{e}"][m].sum()) for e in (a, b, x) if e}
+        r["layers_std_definition"] = ("per-muon spread of the number of tracker layers, exclusive matching (the "
+                                      "second moment is stored for it only), for the errors of the averages")
+        for lab, m in (("flagged", sel), ("rectangle", rect), ("outside_rectangle", ~rect)):
+            r[f"layers_std_{lab}"] = {e: _lay_std(H, e, m) for e in (a, b, x) if e}
         ext = {}
         for t in (0.5, 0.75, 1.0):
             f2 = flagged(H, kind, a, b, t, sfx)
@@ -766,6 +787,8 @@ def regions_in_bins(H, Href, ref_label):
                         r.setdefault(f"pf_eff_{lab}", {})[e] = round(float(H[f"bp_pf{sfx}_{e}"][m].sum()
                                                                             / H[f"bp_den_{e}"][m].sum()), 4)
                         r.setdefault(f"pf_denominators_{lab}", {})[e] = int(H[f"bp_den_{e}"][m].sum())
+                    for lab, m in (("flagged", sel), ("rectangle", rect), ("outside_rectangle", ~rect)):
+                        r.setdefault(f"layers_std_{lab}", {})[e] = _lay_std(H, e, m)
             R[f"{kind}_{mlab}_in_{ref_label}_bins"] = r
     return R
 
@@ -774,8 +797,9 @@ def main():
     global PRODUCTION, ERAS
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--production", choices=V.PRODUCTIONS, default="v2",
-                    help="Run 3 production: v1 (LLPNanoAOD, four eras) or v2 (EXONanoAOD, five eras); "
-                         "selects the samples, the output names (v2: *_v2.*) and the figure directory")
+                    help="Run 3 production: v1 (LLPNanoAOD, four eras), v2 (EXONanoAOD, five eras) or miniaod "
+                         "(the SIDM ntuples made from MINIAODSIM, five eras); selects the samples, the output "
+                         "names (*_v2.*, *_miniaod.*) and the figure directory")
     ap.add_argument("--eras", default=None,
                     help="Run 3 eras and/or 2018 (the v10 4Mu reference, 13 TeV); default all of the production")
     ap.add_argument("--channels", default=",".join(CHANS))
@@ -787,8 +811,9 @@ def main():
     ap.add_argument("--npz", default=None, help="default era_fingerprint<tag>.npz in this directory")
     ap.add_argument("--regions", default=None, help="default era_fingerprint_regions<tag>.json in this directory")
     ap.add_argument("--ref-npz", default=None,
-                    help="v2: maps of v1 whose flagged regions are also read in the v2 maps (default: the "
-                         "committed era_fingerprint.npz; 'none' to skip)")
+                    help="maps of the reference production whose flagged regions are also read in this "
+                         "production's maps (default: v2 reads era_fingerprint.npz of v1, miniaod reads "
+                         "era_fingerprint_v2.npz; 'none' to skip)")
     ap.add_argument("--no-maps", action="store_true", help="skip the detector maps")
     ap.add_argument("--no-figures", action="store_true")
     ap.add_argument("--replot", action="store_true", help="redraw figures from --npz, no EOS access")
@@ -934,10 +959,11 @@ def main():
     R = regions(H)
     if "bp_lay_2024" in H:
         R.update(tracker_regions(H))
-    ref_npz = args.ref_npz or (os.path.join(_DIR, "era_fingerprint.npz") if PRODUCTION != "v1" else "none")
+    ref = V.REFERENCE_PRODUCTION.get(PRODUCTION)
+    ref_npz = args.ref_npz or (os.path.join(_DIR, f"era_fingerprint{V.output_tag(ref)}.npz") if ref else "none")
     if ref_npz != "none":
         Href = dict(np.load(ref_npz, allow_pickle=True))
-        R.update(regions_in_bins(H, Href, "v1"))
+        R.update(regions_in_bins(H, Href, ref))
         R["ref_npz"] = dict(path=os.path.relpath(ref_npz, _DIR), code_commit=str(Href.get("code_commit", "")))
     R["code_commit"] = str(H.get("code_commit", COMMIT))
     R["production"] = PRODUCTION

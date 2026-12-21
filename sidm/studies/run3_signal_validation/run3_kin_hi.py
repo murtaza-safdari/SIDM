@@ -13,7 +13,7 @@ import run3_signal_validation as V
 plt.style.use(hep.style.CMS)
 RO = os.environ.get("RUN3_EFF_OUT", os.getcwd())   # output directory
 ERA = os.environ.get("RUN3_ERA", "2022")   # era of the Run 3 samples
-PRODUCTION = os.environ.get("RUN3_PRODUCTION", "v1")   # v1 (LLPNanoAOD) or v2 (EXONanoAOD); v2 files carry _v2
+PRODUCTION = os.environ.get("RUN3_PRODUCTION", "v1")   # v1 (LLPNanoAOD), v2 (EXONanoAOD) or miniaod (SIDM ntuples); files carry _v2 / _miniaod
 TAG = V.output_tag(PRODUCTION)
 NF = 12
 

@@ -35,10 +35,15 @@ def nominal_mm(sample):
 
 
 # Run 3 productions: v1 = LLPNanoAOD, four eras (outputs/<era>/, one location YAML per channel, keyed
-# by era); v2 = EXONanoAOD, five eras (outputs_v2/<era>/, one location YAML per era, key exoNanoAOD_v2)
-PRODUCTIONS = ("v1", "v2")
+# by era); v2 = EXONanoAOD, five eras (outputs_v2/<era>/, one location YAML per era, key exoNanoAOD_v2);
+# miniaod = the SIDM ntuples made from MINIAODSIM in the same jobs, five eras (run3_signal_miniaod/<era>/,
+# one location YAML per era, key sidmNano_miniaod, written by miniaod_census/report_miniaod.py)
+PRODUCTIONS = ("v1", "v2", "miniaod")
 ERAS_BY_PRODUCTION = {"v1": ["2022", "2022EE", "2023", "2023BPix"],
-                      "v2": ["2022", "2022EE", "2023", "2023BPix", "2024"]}
+                      "v2": ["2022", "2022EE", "2023", "2023BPix", "2024"],
+                      "miniaod": ["2022", "2022EE", "2023", "2023BPix", "2024"]}
+# the production each one is compared with (its era quantities, regions and per-point numbers)
+REFERENCE_PRODUCTION = {"v2": "v1", "miniaod": "v2"}
 
 
 def run3_location(chan, era, production):
@@ -47,11 +52,14 @@ def run3_location(chan, era, production):
         return era, f"signal_{chan.lower()}_run3.yaml"
     if production == "v2":
         return "exoNanoAOD_v2", f"signal_run3_v2_{era}.yaml"
+    if production == "miniaod":
+        return "sidmNano_miniaod", f"signal_run3_miniaod_{era}.yaml"
     raise ValueError(f"unknown production {production!r}")
 
 
 def output_tag(production):
-    """Infix of a production's result files: '' for v1 (the files committed before v2), '_v2' for v2."""
+    """Infix of a production's result files: '' for v1 (the files committed before v2), '_<production>'
+    for the others ('_v2', '_miniaod')."""
     return "" if production == "v1" else f"_{production}"
 
 

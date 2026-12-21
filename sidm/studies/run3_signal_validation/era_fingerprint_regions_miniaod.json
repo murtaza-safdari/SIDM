@@ -1,0 +1,1088 @@
+{
+ "eedp_per-dark-photon": {
+  "quantity": "e/gamma reconstruction efficiency per dark photon to e+e- (the note's quantity): >= 1 electron or photon (all objects) within the cone of either electron; both electrons pT > 5 GeV, 1.5 < |eta| < 3.0, production vertex rho < 110 cm and |z| < 290 cm (before the ECAL face); map at the dark photon's eta, phi",
+  "matching": "per-dark-photon",
+  "threshold": 0.3,
+  "cone_dR": 0.1,
+  "eta": [
+   1.5,
+   2.0
+  ],
+  "phi": [
+   1.7453,
+   2.4435
+  ],
+  "n_flagged_bins": 15,
+  "n_rectangle_bins": 20,
+  "n_rectangle_unflagged_bins": 5,
+  "flagged_avg": {
+   "2022": 0.9718,
+   "2022EE": 0.1714,
+   "2024": 0.9699
+  },
+  "rectangle_avg": {
+   "2022": 0.9745,
+   "2022EE": 0.2889,
+   "2024": 0.968
+  },
+  "outside_rectangle_avg": {
+   "2022": 0.9526,
+   "2022EE": 0.9527,
+   "2024": 0.9518
+  },
+  "denominators_flagged": {
+   "2022": 426,
+   "2022EE": 426,
+   "2024": 465
+  },
+  "denominators_rectangle": {
+   "2022": 548,
+   "2022EE": 540,
+   "2024": 594
+  },
+  "denominators_outside_rectangle": {
+   "2022": 18589,
+   "2022EE": 18770,
+   "2024": 18722
+  },
+  "note": "the lower eta edge 1.5 is the edge of the map (|eta| > 1.5), not of the hole"
+ },
+ "ee_exclusive": {
+  "quantity": "e/gamma reconstruction efficiency per gen electron (pT > 10 GeV), each object matched once (collimated pairs mostly resolve into a single object, hence a plateau near 0.6); production vertex rho < 110 cm, |z| < 290 cm; kept for reference",
+  "matching": "exclusive",
+  "threshold": 0.3,
+  "cone_dR": 0.1,
+  "eta": [
+   1.5,
+   2.0
+  ],
+  "phi": [
+   1.7453,
+   2.4435
+  ],
+  "n_flagged_bins": 14,
+  "n_rectangle_bins": 20,
+  "n_rectangle_unflagged_bins": 6,
+  "flagged_avg": {
+   "2022": 0.6334,
+   "2022EE": 0.0598,
+   "2024": 0.6028
+  },
+  "rectangle_avg": {
+   "2022": 0.6324,
+   "2022EE": 0.1769,
+   "2024": 0.6108
+  },
+  "outside_rectangle_avg": {
+   "2022": 0.5904,
+   "2022EE": 0.5906,
+   "2024": 0.5886
+  },
+  "denominators_flagged": {
+   "2022": 832,
+   "2022EE": 820,
+   "2024": 866
+  },
+  "denominators_rectangle": {
+   "2022": 1137,
+   "2022EE": 1142,
+   "2024": 1236
+  },
+  "denominators_outside_rectangle": {
+   "2022": 38940,
+   "2022EE": 39071,
+   "2024": 39001
+  },
+  "note": "the lower eta edge 1.5 is the edge of the map (|eta| > 1.5), not of the hole"
+ },
+ "ee_non-exclusive": {
+  "quantity": "e/gamma reconstruction efficiency per gen electron (pT > 10 GeV), closest electron or photon within the cone, one object may serve both electrons of a pair; production vertex rho < 110 cm, |z| < 290 cm; kept for reference",
+  "matching": "non-exclusive",
+  "threshold": 0.3,
+  "cone_dR": 0.1,
+  "eta": [
+   1.5,
+   2.1
+  ],
+  "phi": [
+   1.7453,
+   2.4435
+  ],
+  "n_flagged_bins": 17,
+  "n_rectangle_bins": 24,
+  "n_rectangle_unflagged_bins": 7,
+  "flagged_avg": {
+   "2022": 0.9495,
+   "2022EE": 0.1759,
+   "2024": 0.9398
+  },
+  "rectangle_avg": {
+   "2022": 0.9605,
+   "2022EE": 0.3532,
+   "2024": 0.9502
+  },
+  "outside_rectangle_avg": {
+   "2022": 0.9429,
+   "2022EE": 0.9436,
+   "2024": 0.9429
+  },
+  "denominators_flagged": {
+   "2022": 971,
+   "2022EE": 989,
+   "2024": 1063
+  },
+  "denominators_rectangle": {
+   "2022": 1291,
+   "2022EE": 1308,
+   "2024": 1406
+  },
+  "denominators_outside_rectangle": {
+   "2022": 38786,
+   "2022EE": 38905,
+   "2024": 38831
+  },
+  "note": "the lower eta edge 1.5 is the edge of the map (|eta| > 1.5), not of the hole"
+ },
+ "bp_exclusive": {
+  "quantity": "mean number of tracker layers with hits of matched muons",
+  "matching": "exclusive",
+  "threshold": 1.0,
+  "cone_dR": 0.05,
+  "eta": [
+   -1.4,
+   -0.1
+  ],
+  "phi": [
+   -1.2217,
+   -0.8727
+  ],
+  "n_flagged_bins": 25,
+  "n_rectangle_bins": 26,
+  "n_rectangle_unflagged_bins": 1,
+  "flagged_avg": {
+   "2023": 11.2789,
+   "2023BPix": 9.7163,
+   "2024": 9.7461
+  },
+  "rectangle_avg": {
+   "2023": 11.2833,
+   "2023BPix": 9.747,
+   "2024": 9.7786
+  },
+  "outside_rectangle_avg": {
+   "2023": 12.2821,
+   "2023BPix": 12.272,
+   "2024": 12.247
+  },
+  "denominators_flagged": {
+   "2023": 2090,
+   "2023BPix": 2002,
+   "2024": 2103
+  },
+  "denominators_rectangle": {
+   "2023": 2164,
+   "2023BPix": 2095,
+   "2024": 2182
+  },
+  "denominators_outside_rectangle": {
+   "2023": 123266,
+   "2023BPix": 124435,
+   "2024": 123907
+  },
+  "pf_definition": "fraction of gen muons from a dark photon (pT > 5 GeV, |eta| < 2.4, production radius < 10 cm) whose matched reco Muon (Delta R < 0.05, exclusive) is a PF candidate",
+  "pf_eff_flagged": {
+   "2023": 0.9422,
+   "2023BPix": 0.8851,
+   "2024": 0.8864
+  },
+  "pf_denominators_flagged": {
+   "2023": 2216,
+   "2023BPix": 2254,
+   "2024": 2359
+  },
+  "pf_eff_rectangle": {
+   "2023": 0.9403,
+   "2023BPix": 0.8862,
+   "2024": 0.8861
+  },
+  "pf_denominators_rectangle": {
+   "2023": 2296,
+   "2023BPix": 2355,
+   "2024": 2449
+  },
+  "pf_eff_phi_band_all_eta": {
+   "2023": 0.9448,
+   "2023BPix": 0.9265,
+   "2024": 0.9265
+  },
+  "pf_denominators_phi_band_all_eta": {
+   "2023": 7197,
+   "2023BPix": 7467,
+   "2024": 7496
+  },
+  "pf_eff_outside_phi_band": {
+   "2023": 0.9562,
+   "2023BPix": 0.9549,
+   "2024": 0.9567
+  },
+  "pf_denominators_outside_phi_band": {
+   "2023": 123803,
+   "2023BPix": 124949,
+   "2024": 124142
+  },
+  "layers_std_definition": "per-muon spread of the number of tracker layers, exclusive matching (the second moment is stored for it only), for the errors of the averages",
+  "layers_std_flagged": {
+   "2023": 1.4794,
+   "2023BPix": 1.3808,
+   "2024": 1.4227
+  },
+  "layers_std_rectangle": {
+   "2023": 1.4721,
+   "2023BPix": 1.3835,
+   "2024": 1.4339
+  },
+  "layers_std_outside_rectangle": {
+   "2023": 1.8583,
+   "2023BPix": 1.856,
+   "2024": 1.8429
+  },
+  "extent_by_threshold": {
+   "0.5": {
+    "eta": [
+     -1.5,
+     0.0
+    ],
+    "phi": [
+     -1.3963,
+     -0.6981
+    ],
+    "n_bins": 38
+   },
+   "0.75": {
+    "eta": [
+     -1.5,
+     0.0
+    ],
+    "phi": [
+     -1.2217,
+     -0.6981
+    ],
+    "n_bins": 30
+   },
+   "1.0": {
+    "eta": [
+     -1.4,
+     -0.1
+    ],
+    "phi": [
+     -1.2217,
+     -0.8727
+    ],
+    "n_bins": 25
+   }
+  }
+ },
+ "bp_non-exclusive": {
+  "quantity": "mean number of tracker layers with hits of matched muons",
+  "matching": "non-exclusive",
+  "threshold": 1.0,
+  "cone_dR": 0.05,
+  "eta": [
+   -1.4,
+   -0.1
+  ],
+  "phi": [
+   -1.2217,
+   -0.8727
+  ],
+  "n_flagged_bins": 25,
+  "n_rectangle_bins": 26,
+  "n_rectangle_unflagged_bins": 1,
+  "flagged_avg": {
+   "2023": 11.2678,
+   "2023BPix": 9.6928,
+   "2024": 9.7396
+  },
+  "rectangle_avg": {
+   "2023": 11.2715,
+   "2023BPix": 9.7232,
+   "2024": 9.7713
+  },
+  "outside_rectangle_avg": {
+   "2023": 12.2652,
+   "2023BPix": 12.2537,
+   "2024": 12.2279
+  },
+  "denominators_flagged": {
+   "2023": 2147,
+   "2023BPix": 2106,
+   "2024": 2208
+  },
+  "denominators_rectangle": {
+   "2023": 2225,
+   "2023BPix": 2204,
+   "2024": 2291
+  },
+  "denominators_outside_rectangle": {
+   "2023": 125673,
+   "2023BPix": 126963,
+   "2024": 126222
+  },
+  "pf_definition": "fraction of gen muons from a dark photon (pT > 5 GeV, |eta| < 2.4, production radius < 10 cm) whose matched reco Muon (Delta R < 0.05, non-exclusive) is a PF candidate",
+  "pf_eff_flagged": {
+   "2023": 0.968,
+   "2023BPix": 0.9321,
+   "2024": 0.933
+  },
+  "pf_denominators_flagged": {
+   "2023": 2216,
+   "2023BPix": 2254,
+   "2024": 2359
+  },
+  "pf_eff_rectangle": {
+   "2023": 0.9669,
+   "2023BPix": 0.9333,
+   "2024": 0.9326
+  },
+  "pf_denominators_rectangle": {
+   "2023": 2296,
+   "2023BPix": 2355,
+   "2024": 2449
+  },
+  "pf_eff_phi_band_all_eta": {
+   "2023": 0.9682,
+   "2023BPix": 0.9573,
+   "2024": 0.957
+  },
+  "pf_denominators_phi_band_all_eta": {
+   "2023": 7197,
+   "2023BPix": 7467,
+   "2024": 7496
+  },
+  "pf_eff_outside_phi_band": {
+   "2023": 0.9744,
+   "2023BPix": 0.9739,
+   "2024": 0.9741
+  },
+  "pf_denominators_outside_phi_band": {
+   "2023": 123803,
+   "2023BPix": 124949,
+   "2024": 124142
+  },
+  "layers_std_definition": "per-muon spread of the number of tracker layers, exclusive matching (the second moment is stored for it only), for the errors of the averages",
+  "layers_std_flagged": {
+   "2023": 1.4794,
+   "2023BPix": 1.3808,
+   "2024": 1.4227
+  },
+  "layers_std_rectangle": {
+   "2023": 1.4721,
+   "2023BPix": 1.3835,
+   "2024": 1.4339
+  },
+  "layers_std_outside_rectangle": {
+   "2023": 1.8583,
+   "2023BPix": 1.856,
+   "2024": 1.8429
+  },
+  "extent_by_threshold": {
+   "0.5": {
+    "eta": [
+     -1.5,
+     0.0
+    ],
+    "phi": [
+     -1.3963,
+     -0.6981
+    ],
+    "n_bins": 38
+   },
+   "0.75": {
+    "eta": [
+     -1.5,
+     0.0
+    ],
+    "phi": [
+     -1.2217,
+     -0.6981
+    ],
+    "n_bins": 30
+   },
+   "1.0": {
+    "eta": [
+     -1.4,
+     -0.1
+    ],
+    "phi": [
+     -1.2217,
+     -0.8727
+    ],
+    "n_bins": 25
+   }
+  }
+ },
+ "eedp_per-dark-photon_2024_vs_2022": {
+  "quantity": "e/gamma reconstruction efficiency per dark photon to e+e- (the note's quantity): >= 1 electron or photon (all objects) within the cone of either electron; both electrons pT > 5 GeV, 1.5 < |eta| < 3.0, production vertex rho < 110 cm and |z| < 290 cm (before the ECAL face); map at the dark photon's eta, phi",
+  "matching": "per-dark-photon",
+  "threshold": 0.3,
+  "cone_dR": 0.1,
+  "eta": [
+   1.5,
+   1.6
+  ],
+  "phi": [
+   -1.3963,
+   -1.2217
+  ],
+  "n_flagged_bins": 1,
+  "n_rectangle_bins": 1,
+  "n_rectangle_unflagged_bins": 0,
+  "flagged_avg": {
+   "2022": 0.8519,
+   "2024": 0.5185
+  },
+  "rectangle_avg": {
+   "2022": 0.8519,
+   "2024": 0.5185
+  },
+  "outside_rectangle_avg": {
+   "2022": 0.9534,
+   "2024": 0.9529
+  },
+  "denominators_flagged": {
+   "2022": 27,
+   "2024": 27
+  },
+  "denominators_rectangle": {
+   "2022": 27,
+   "2024": 27
+  },
+  "denominators_outside_rectangle": {
+   "2022": 19110,
+   "2024": 19289
+  },
+  "note": "the lower eta edge 1.5 is the edge of the map (|eta| > 1.5), not of the hole"
+ },
+ "eedp_per-dark-photon_2024_vs_2022EE": "NO REGION FOUND",
+ "bp_exclusive_2024_vs_2023": {
+  "quantity": "mean number of tracker layers with hits of matched muons",
+  "matching": "exclusive",
+  "threshold": 1.0,
+  "cone_dR": 0.05,
+  "eta": [
+   -1.5,
+   -0.1
+  ],
+  "phi": [
+   -1.2217,
+   -0.8727
+  ],
+  "n_flagged_bins": 26,
+  "n_rectangle_bins": 28,
+  "n_rectangle_unflagged_bins": 2,
+  "flagged_avg": {
+   "2023": 11.3157,
+   "2024": 9.7957
+  },
+  "rectangle_avg": {
+   "2023": 11.3123,
+   "2024": 9.8396
+  },
+  "outside_rectangle_avg": {
+   "2023": 12.2825,
+   "2024": 12.2483
+  },
+  "denominators_flagged": {
+   "2023": 2160,
+   "2024": 2168
+  },
+  "denominators_rectangle": {
+   "2023": 2280,
+   "2024": 2300
+  },
+  "denominators_outside_rectangle": {
+   "2023": 123150,
+   "2024": 123789
+  },
+  "pf_definition": "fraction of gen muons from a dark photon (pT > 5 GeV, |eta| < 2.4, production radius < 10 cm) whose matched reco Muon (Delta R < 0.05, exclusive) is a PF candidate",
+  "pf_eff_flagged": {
+   "2023": 0.9432,
+   "2024": 0.8862
+  },
+  "pf_denominators_flagged": {
+   "2023": 2288,
+   "2024": 2434
+  },
+  "pf_eff_rectangle": {
+   "2023": 0.9417,
+   "2024": 0.8873
+  },
+  "pf_denominators_rectangle": {
+   "2023": 2417,
+   "2024": 2581
+  },
+  "pf_eff_phi_band_all_eta": {
+   "2023": 0.9448,
+   "2024": 0.9265
+  },
+  "pf_denominators_phi_band_all_eta": {
+   "2023": 7197,
+   "2024": 7496
+  },
+  "pf_eff_outside_phi_band": {
+   "2023": 0.9562,
+   "2024": 0.9567
+  },
+  "pf_denominators_outside_phi_band": {
+   "2023": 123803,
+   "2024": 124142
+  },
+  "layers_std_definition": "per-muon spread of the number of tracker layers, exclusive matching (the second moment is stored for it only), for the errors of the averages",
+  "layers_std_flagged": {
+   "2023": 1.5026,
+   "2024": 1.4637
+  },
+  "layers_std_rectangle": {
+   "2023": 1.5072,
+   "2024": 1.4753
+  },
+  "layers_std_outside_rectangle": {
+   "2023": 1.8581,
+   "2024": 1.8426
+  },
+  "extent_by_threshold": {
+   "0.5": {
+    "eta": [
+     -2.4,
+     -1.3
+    ],
+    "phi": [
+     2.2689,
+     3.1416
+    ],
+    "n_bins": 39
+   },
+   "0.75": {
+    "eta": [
+     -1.5,
+     -0.1
+    ],
+    "phi": [
+     -1.2217,
+     -0.6981
+    ],
+    "n_bins": 29
+   },
+   "1.0": {
+    "eta": [
+     -1.5,
+     -0.1
+    ],
+    "phi": [
+     -1.2217,
+     -0.8727
+    ],
+    "n_bins": 26
+   }
+  }
+ },
+ "bp_exclusive_2024_vs_2023BPix": {
+  "quantity": "mean number of tracker layers with hits of matched muons",
+  "matching": "exclusive",
+  "threshold": 1.0,
+  "cone_dR": 0.05,
+  "eta": [
+   -1.9,
+   -1.5
+  ],
+  "phi": [
+   2.2689,
+   2.9671
+  ],
+  "n_flagged_bins": 8,
+  "n_rectangle_bins": 16,
+  "n_rectangle_unflagged_bins": 8,
+  "flagged_avg": {
+   "2023BPix": 14.4371,
+   "2024": 13.2472
+  },
+  "rectangle_avg": {
+   "2023BPix": 14.4088,
+   "2024": 13.4584
+  },
+  "outside_rectangle_avg": {
+   "2023BPix": 12.2152,
+   "2024": 12.1954
+  },
+  "denominators_flagged": {
+   "2023BPix": 421,
+   "2024": 453
+  },
+  "denominators_rectangle": {
+   "2023BPix": 861,
+   "2024": 890
+  },
+  "denominators_outside_rectangle": {
+   "2023BPix": 125669,
+   "2024": 125199
+  },
+  "pf_definition": "fraction of gen muons from a dark photon (pT > 5 GeV, |eta| < 2.4, production radius < 10 cm) whose matched reco Muon (Delta R < 0.05, exclusive) is a PF candidate",
+  "pf_eff_flagged": {
+   "2023BPix": 0.9657,
+   "2024": 0.9115
+  },
+  "pf_denominators_flagged": {
+   "2023BPix": 437,
+   "2024": 497
+  },
+  "pf_eff_rectangle": {
+   "2023BPix": 0.9567,
+   "2024": 0.9069
+  },
+  "pf_denominators_rectangle": {
+   "2023BPix": 900,
+   "2024": 977
+  },
+  "pf_eff_phi_band_all_eta": {
+   "2023BPix": 0.962,
+   "2024": 0.9554
+  },
+  "pf_denominators_phi_band_all_eta": {
+   "2023BPix": 14745,
+   "2024": 15057
+  },
+  "pf_eff_outside_phi_band": {
+   "2023BPix": 0.9523,
+   "2024": 0.9549
+  },
+  "pf_denominators_outside_phi_band": {
+   "2023BPix": 117671,
+   "2024": 116581
+  },
+  "layers_std_definition": "per-muon spread of the number of tracker layers, exclusive matching (the second moment is stored for it only), for the errors of the averages",
+  "layers_std_flagged": {
+   "2023BPix": 1.1753,
+   "2024": 1.3877
+  },
+  "layers_std_rectangle": {
+   "2023BPix": 1.2373,
+   "2024": 1.4429
+  },
+  "layers_std_outside_rectangle": {
+   "2023BPix": 1.8719,
+   "2024": 1.8642
+  },
+  "extent_by_threshold": {
+   "0.5": {
+    "eta": [
+     -2.4,
+     -1.4
+    ],
+    "phi": [
+     2.0944,
+     3.1416
+    ],
+    "n_bins": 37
+   },
+   "0.75": {
+    "eta": [
+     -2.4,
+     -1.4
+    ],
+    "phi": [
+     2.2689,
+     3.1416
+    ],
+    "n_bins": 26
+   },
+   "1.0": {
+    "eta": [
+     -1.9,
+     -1.5
+    ],
+    "phi": [
+     2.2689,
+     2.9671
+    ],
+    "n_bins": 8
+   }
+  }
+ },
+ "bp_fixed_2024_A": {
+  "eta": [
+   -2.4,
+   -1.4
+  ],
+  "phi_deg": [
+   [
+    120,
+    180
+   ]
+  ],
+  "n_bins": 60,
+  "quantity": "exclusive matching; mean layers of matched tracker muons, PF-muon efficiency of gen muons (definitions as bp_exclusive)",
+  "2023": {
+   "mean_layers": 13.5852,
+   "n_muons": 3127,
+   "mean_layers_stat": 0.0315,
+   "layers_std": 1.761,
+   "pf_eff": 0.9547,
+   "pf_eff_stat": 0.0036,
+   "pf_denominator": 3248
+  },
+  "2023BPix": {
+   "mean_layers": 13.4743,
+   "n_muons": 3108,
+   "mean_layers_stat": 0.0313,
+   "layers_std": 1.7438,
+   "pf_eff": 0.9529,
+   "pf_eff_stat": 0.0037,
+   "pf_denominator": 3247
+  },
+  "2024": {
+   "mean_layers": 12.949,
+   "n_muons": 3118,
+   "mean_layers_stat": 0.0309,
+   "layers_std": 1.7249,
+   "pf_eff": 0.9139,
+   "pf_eff_stat": 0.0048,
+   "pf_denominator": 3380
+  }
+ },
+ "bp_fixed_2024_B": {
+  "eta": [
+   1.4,
+   1.8
+  ],
+  "phi_deg": [
+   [
+    160,
+    180
+   ],
+   [
+    -180,
+    -140
+   ]
+  ],
+  "n_bins": 24,
+  "quantity": "exclusive matching; mean layers of matched tracker muons, PF-muon efficiency of gen muons (definitions as bp_exclusive)",
+  "2023": {
+   "mean_layers": 13.8191,
+   "n_muons": 1537,
+   "mean_layers_stat": 0.0538,
+   "layers_std": 2.1086,
+   "pf_eff": 0.9412,
+   "pf_eff_stat": 0.0058,
+   "pf_denominator": 1633
+  },
+  "2023BPix": {
+   "mean_layers": 13.9185,
+   "n_muons": 1570,
+   "mean_layers_stat": 0.0501,
+   "layers_std": 1.9852,
+   "pf_eff": 0.9532,
+   "pf_eff_stat": 0.0052,
+   "pf_denominator": 1646
+  },
+  "2024": {
+   "mean_layers": 13.3376,
+   "n_muons": 1419,
+   "mean_layers_stat": 0.0536,
+   "layers_std": 2.0174,
+   "pf_eff": 0.9523,
+   "pf_eff_stat": 0.0055,
+   "pf_denominator": 1489
+  }
+ },
+ "eedp_per-dark-photon_in_v2_bins": {
+  "region_from": "v2",
+  "eta": [
+   1.5,
+   1.9
+  ],
+  "phi": [
+   1.7453,
+   2.618
+  ],
+  "n_flagged_bins": 13,
+  "n_rectangle_bins": 20,
+  "flagged_avg": {
+   "2022": 0.9669,
+   "2022EE": 0.172,
+   "2024": 0.9571
+  },
+  "denominators_flagged": {
+   "2022": 362,
+   "2022EE": 372,
+   "2024": 396
+  },
+  "rectangle_avg": {
+   "2022": 0.9625,
+   "2022EE": 0.3358,
+   "2024": 0.9561
+  },
+  "denominators_rectangle": {
+   "2022": 560,
+   "2022EE": 548,
+   "2024": 615
+  },
+  "outside_rectangle_avg": {
+   "2022": 0.953,
+   "2022EE": 0.9517,
+   "2024": 0.9521
+  },
+  "denominators_outside_rectangle": {
+   "2022": 18577,
+   "2022EE": 18762,
+   "2024": 18701
+  }
+ },
+ "ee_exclusive_in_v2_bins": {
+  "region_from": "v2",
+  "eta": [
+   1.5,
+   2.0
+  ],
+  "phi": [
+   1.7453,
+   2.4435
+  ],
+  "n_flagged_bins": 13,
+  "n_rectangle_bins": 20,
+  "flagged_avg": {
+   "2022": 0.6325,
+   "2022EE": 0.0469,
+   "2024": 0.6069
+  },
+  "denominators_flagged": {
+   "2022": 781,
+   "2022EE": 768,
+   "2024": 809
+  },
+  "rectangle_avg": {
+   "2022": 0.6324,
+   "2022EE": 0.1769,
+   "2024": 0.6108
+  },
+  "denominators_rectangle": {
+   "2022": 1137,
+   "2022EE": 1142,
+   "2024": 1236
+  },
+  "outside_rectangle_avg": {
+   "2022": 0.5904,
+   "2022EE": 0.5906,
+   "2024": 0.5886
+  },
+  "denominators_outside_rectangle": {
+   "2022": 38940,
+   "2022EE": 39071,
+   "2024": 39001
+  }
+ },
+ "ee_non-exclusive_in_v2_bins": {
+  "region_from": "v2",
+  "eta": [
+   1.5,
+   2.1
+  ],
+  "phi": [
+   1.7453,
+   2.618
+  ],
+  "n_flagged_bins": 18,
+  "n_rectangle_bins": 30,
+  "flagged_avg": {
+   "2022": 0.9485,
+   "2022EE": 0.2185,
+   "2024": 0.9385
+  },
+  "denominators_flagged": {
+   "2022": 1048,
+   "2022EE": 1057,
+   "2024": 1122
+  },
+  "rectangle_avg": {
+   "2022": 0.9586,
+   "2022EE": 0.4504,
+   "2024": 0.9465
+  },
+  "denominators_rectangle": {
+   "2022": 1667,
+   "2022EE": 1632,
+   "2024": 1739
+  },
+  "outside_rectangle_avg": {
+   "2022": 0.9428,
+   "2022EE": 0.9444,
+   "2024": 0.943
+  },
+  "denominators_outside_rectangle": {
+   "2022": 38410,
+   "2022EE": 38581,
+   "2024": 38498
+  }
+ },
+ "bp_exclusive_in_v2_bins": {
+  "region_from": "v2",
+  "eta": [
+   -1.6,
+   0.0
+  ],
+  "phi": [
+   -1.2217,
+   -0.8727
+  ],
+  "n_flagged_bins": 30,
+  "n_rectangle_bins": 32,
+  "flagged_avg": {
+   "2023": 11.353,
+   "2023BPix": 9.9328,
+   "2024": 9.9956
+  },
+  "denominators_flagged": {
+   "2023": 2470,
+   "2023BPix": 2381,
+   "2024": 2483
+  },
+  "rectangle_avg": {
+   "2023": 11.4238,
+   "2023BPix": 10.0341,
+   "2024": 10.0951
+  },
+  "denominators_rectangle": {
+   "2023": 2593,
+   "2023BPix": 2491,
+   "2024": 2608
+  },
+  "outside_rectangle_avg": {
+   "2023": 12.2826,
+   "2023BPix": 12.2743,
+   "2024": 12.2489
+  },
+  "denominators_outside_rectangle": {
+   "2023": 122837,
+   "2023BPix": 124039,
+   "2024": 123481
+  },
+  "pf_eff_flagged": {
+   "2023": 0.9416,
+   "2023BPix": 0.8896,
+   "2024": 0.8901
+  },
+  "pf_denominators_flagged": {
+   "2023": 2620,
+   "2023BPix": 2672,
+   "2024": 2775
+  },
+  "pf_eff_rectangle": {
+   "2023": 0.9425,
+   "2023BPix": 0.8911,
+   "2024": 0.8913
+  },
+  "pf_denominators_rectangle": {
+   "2023": 2748,
+   "2023BPix": 2792,
+   "2024": 2915
+  },
+  "layers_std_flagged": {
+   "2023": 1.4903,
+   "2023BPix": 1.5173,
+   "2024": 1.5925
+  },
+  "layers_std_rectangle": {
+   "2023": 1.5279,
+   "2023BPix": 1.5994,
+   "2024": 1.6646
+  },
+  "layers_std_outside_rectangle": {
+   "2023": 1.8591,
+   "2023BPix": 1.8557,
+   "2024": 1.8427
+  }
+ },
+ "bp_non-exclusive_in_v2_bins": {
+  "region_from": "v2",
+  "eta": [
+   -1.6,
+   0.0
+  ],
+  "phi": [
+   -1.2217,
+   -0.8727
+  ],
+  "n_flagged_bins": 30,
+  "n_rectangle_bins": 32,
+  "flagged_avg": {
+   "2023": 11.339,
+   "2023BPix": 9.9035,
+   "2024": 9.9835
+  },
+  "denominators_flagged": {
+   "2023": 2534,
+   "2023BPix": 2498,
+   "2024": 2603
+  },
+  "rectangle_avg": {
+   "2023": 11.4118,
+   "2023BPix": 10.0027,
+   "2024": 10.0845
+  },
+  "denominators_rectangle": {
+   "2023": 2659,
+   "2023BPix": 2611,
+   "2024": 2733
+  },
+  "outside_rectangle_avg": {
+   "2023": 12.2656,
+   "2023BPix": 12.2561,
+   "2024": 12.2297
+  },
+  "denominators_outside_rectangle": {
+   "2023": 125239,
+   "2023BPix": 126556,
+   "2024": 125780
+  },
+  "pf_eff_flagged": {
+   "2023": 0.966,
+   "2023BPix": 0.9345,
+   "2024": 0.9351
+  },
+  "pf_denominators_flagged": {
+   "2023": 2620,
+   "2023BPix": 2672,
+   "2024": 2775
+  },
+  "pf_eff_rectangle": {
+   "2023": 0.9665,
+   "2023BPix": 0.9352,
+   "2024": 0.9355
+  },
+  "pf_denominators_rectangle": {
+   "2023": 2748,
+   "2023BPix": 2792,
+   "2024": 2915
+  },
+  "layers_std_flagged": {
+   "2023": 1.4903,
+   "2023BPix": 1.5173,
+   "2024": 1.5925
+  },
+  "layers_std_rectangle": {
+   "2023": 1.5279,
+   "2023BPix": 1.5994,
+   "2024": 1.6646
+  },
+  "layers_std_outside_rectangle": {
+   "2023": 1.8591,
+   "2023BPix": 1.8557,
+   "2024": 1.8427
+  }
+ },
+ "ref_npz": {
+  "path": "era_fingerprint_v2.npz",
+  "code_commit": "be5af4ad"
+ },
+ "code_commit": "17c55d28",
+ "production": "miniaod"
+}

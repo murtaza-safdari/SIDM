@@ -1,0 +1,199 @@
+{
+ "point": "4Mu_200GeV_1p2GeV_4p8mm",
+ "production": "miniaod",
+ "files": {
+  "run3_2022_chunks": 24,
+  "v10_2018_files": 10
+ },
+ "filter": "geq4 prompt final-state e/mu, |eta| < 2.4, p_{T} > 4 GeV",
+ "data_commit": "e8e70c62",
+ "code_commit": "e8e70c62",
+ "pass_fraction": {
+  "2022": {
+   "num": 7010,
+   "den": 12000,
+   "frac": 0.58417
+  },
+  "2018": {
+   "num": 29057,
+   "den": 29073,
+   "frac": 0.99945
+  }
+ },
+ "quantities": {
+  "lep_pt": {
+   "2018_raw": {
+    "mean": 43.90772,
+    "stat": 0.08225,
+    "median": 40.625,
+    "n": 116292
+   },
+   "2018_filter": {
+    "mean": 43.9119,
+    "stat": 0.08226,
+    "median": 40.625,
+    "n": 116228
+   },
+   "2022_raw": {
+    "mean": 40.48477,
+    "stat": 0.13531,
+    "median": 35.5,
+    "n": 48000
+   },
+   "2022_filter": {
+    "mean": 44.05778,
+    "stat": 0.16851,
+    "median": 40.375,
+    "n": 28040
+   },
+   "reldiff_raw": -0.07796,
+   "reldiff_filter": 0.00332,
+   "reldiff_filter_err": 0.00426
+  },
+  "lep_abseta": {
+   "2018_raw": {
+    "mean": 0.95439,
+    "stat": 0.00185,
+    "median": 0.86914,
+    "n": 116292
+   },
+   "2018_filter": {
+    "mean": 0.95427,
+    "stat": 0.00185,
+    "median": 0.86914,
+    "n": 116228
+   },
+   "2022_raw": {
+    "mean": 1.26288,
+    "stat": 0.00438,
+    "median": 1.07031,
+    "n": 48000
+   },
+   "2022_filter": {
+    "mean": 0.95115,
+    "stat": 0.00377,
+    "median": 0.87109,
+    "n": 28040
+   },
+   "reldiff_raw": 0.32323,
+   "reldiff_filter": -0.00327,
+   "reldiff_filter_err": 0.00441
+  },
+  "dp_dR": {
+   "2018_raw": {
+    "mean": 0.03695,
+    "stat": 6e-05,
+    "median": 0.0332,
+    "n": 58146
+   },
+   "2018_filter": {
+    "mean": 0.03694,
+    "stat": 6e-05,
+    "median": 0.0332,
+    "n": 58114
+   },
+   "2022_raw": {
+    "mean": 0.05183,
+    "stat": 0.00036,
+    "median": 0.03847,
+    "n": 24000
+   },
+   "2022_filter": {
+    "mean": 0.03676,
+    "stat": 0.00011,
+    "median": 0.03325,
+    "n": 14020
+   },
+   "reldiff_raw": 0.40271,
+   "reldiff_filter": -0.00487,
+   "reldiff_filter_err": 0.0034
+  },
+  "dp_pt": {
+   "2018_raw": {
+    "mean": 87.81181,
+    "stat": 0.08942,
+    "median": 90.5,
+    "n": 58146
+   },
+   "2018_filter": {
+    "mean": 87.82017,
+    "stat": 0.08941,
+    "median": 90.5,
+    "n": 58114
+   },
+   "2022_raw": {
+    "mean": 80.96475,
+    "stat": 0.17149,
+    "median": 86.0,
+    "n": 24000
+   },
+   "2022_filter": {
+    "mean": 88.11129,
+    "stat": 0.18228,
+    "median": 90.5,
+    "n": 14020
+   },
+   "reldiff_raw": -0.07797,
+   "reldiff_filter": 0.00331,
+   "reldiff_filter_err": 0.00231
+  },
+  "dp_mass": {
+   "2018_raw": {
+    "mean": 1.20076,
+    "stat": 9e-05,
+    "median": 1.19922,
+    "n": 58146
+   },
+   "2018_filter": {
+    "mean": 1.20076,
+    "stat": 9e-05,
+    "median": 1.19922,
+    "n": 58114
+   },
+   "2022_raw": {
+    "mean": 1.20078,
+    "stat": 0.00014,
+    "median": 1.19922,
+    "n": 24000
+   },
+   "2022_filter": {
+    "mean": 1.2007,
+    "stat": 0.00018,
+    "median": 1.19922,
+    "n": 14020
+   },
+   "reldiff_raw": 2e-05,
+   "reldiff_filter": -5e-05,
+   "reldiff_filter_err": 0.00017
+  },
+  "dp_proper_mm": {
+   "2018_raw": {
+    "mean": 4.80207,
+    "stat": 0.0198,
+    "median": 3.33475,
+    "n": 58146
+   },
+   "2018_filter": {
+    "mean": 4.80229,
+    "stat": 0.01981,
+    "median": 3.33341,
+    "n": 58114
+   },
+   "2022_raw": {
+    "mean": 4.75461,
+    "stat": 0.03061,
+    "median": 3.30391,
+    "n": 24000
+   },
+   "2022_filter": {
+    "mean": 4.78694,
+    "stat": 0.04027,
+    "median": 3.34693,
+    "n": 14020
+   },
+   "reldiff_raw": -0.00988,
+   "reldiff_filter": -0.0032,
+   "reldiff_filter_err": 0.00937
+  }
+ }
+}

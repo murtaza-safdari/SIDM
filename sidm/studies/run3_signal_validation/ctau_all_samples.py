@@ -10,7 +10,9 @@ figures/run3_ctau_all.pdf; --replot redraws from the CSV.
 census table v2_census/results/ctau_v2.csv (every chunk of every sample, so 100k events for the 36 column
 samples and 2000 for the others). With such unequal statistics the figure shows the per-sample pull,
 (mean - nominal) / (std / sqrt(n)), per era against a unit Gaussian; the per-era and overall pull and
-ratio statistics are printed and written with --summary.
+ratio statistics are printed and written with --summary. --production miniaod does the same from
+miniaod_census/results/ctau_miniaod.csv (120 samples per era, the 24 column samples with 100k events) into
+figures_miniaod/.
 Run from the worktree root with the notebook venv.
 """
 import argparse, csv, json, os, sys
@@ -94,14 +96,15 @@ def figure(rows):
     return an_style.save(fig, "run3_ctau_all")
 
 
-CSV_V2 = os.path.join(_DIR, "v2_census", "results", "ctau_v2.csv")
+CENSUS_CSV = {"v2": os.path.join(_DIR, "v2_census", "results", "ctau_v2.csv"),
+              "miniaod": os.path.join(_DIR, "miniaod_census", "results", "ctau_miniaod.csv")}
 ERAS_V2 = V.ERAS_BY_PRODUCTION["v2"]
 ECOL_V2 = {**ECOL, "2024": "#ff7f0e"}
 
 
 def pull_stats(rows):
     """Pull mean with its error, pull rms (about zero) and std, measured/nominal mean and std, the
-    largest |pull| and |ratio - 1| (with their samples) of a set of ctau_v2.csv rows."""
+    largest |pull| and |ratio - 1| (with their samples) of a set of ctau_v2.csv (or ctau_miniaod.csv) rows."""
     p = np.array([float(x["pull"]) for x in rows]); r = np.array([float(x["ratio"]) for x in rows])
     ip, ir = int(np.argmax(abs(p))), int(np.argmax(abs(r - 1)))
     return dict(n_samples=len(rows), pull_mean=round(p.mean(), 4), pull_mean_err=round(p.std(ddof=1) / np.sqrt(len(p)), 4),
@@ -116,29 +119,31 @@ def pull_stats(rows):
 def figure_pulls(rows):
     fig, ax = plt.subplots(figsize=(10, 7.5), layout="constrained")
     edges = np.linspace(-5, 5, 21)
-    for era in ERAS_V2:
+    eras = [e for e in ERAS_V2 if any(x["era"] == e for x in rows)]
+    for era in eras:
         sel = [x for x in rows if x["era"] == era]
         st = pull_stats(sel)
         ax.hist([float(x["pull"]) for x in sel], bins=edges, histtype="step", lw=2.2, color=ECOL_V2[era],
                 label=rf"{era}: mean {st['pull_mean']:+.2f} $\pm$ {st['pull_mean_err']:.2f}, rms {st['pull_rms']:.2f}")
-    per_era = len(rows) / len(ERAS_V2)
+    per_era = len(rows) / len(eras)
     xx = np.linspace(edges[0], edges[-1], 300)
     ax.plot(xx, per_era * np.diff(edges)[0] * np.exp(-0.5 * xx ** 2) / np.sqrt(2 * np.pi), "k--", lw=1.8,
             label=f"unit Gaussian ({per_era:.0f} samples)")
     ax.set_xlabel(r"pull of the proper $c\tau$: (measured $-$ nominal) / stat. error")
     ax.set_ylabel("samples / 0.5")
     ax.set_xlim(edges[0], edges[-1]); ax.set_ylim(0, ax.get_ylim()[1] * 1.75)
-    ax.legend(loc="upper left", fontsize=14, title=f"{len(rows)} produced samples, 180 per era",
+    ax.legend(loc="upper left", fontsize=14, title=f"{len(rows)} produced samples, {per_era:.0f} per era",
               title_fontsize=14, frameon=True, facecolor="white", edgecolor="none", framealpha=0.92)
     an_style.cms_sim_labels([ax], com=13.6)
     return an_style.save(fig, "run3_ctau_all")
 
 
-def main_v2(summary_path):
-    rows = list(csv.DictReader(open(CSV_V2)))
-    out = {era: pull_stats([x for x in rows if x["era"] == era]) for era in ERAS_V2}
+def main_census(production, summary_path):
+    path = CENSUS_CSV[production]
+    rows = list(csv.DictReader(open(path)))
+    out = {era: pull_stats([x for x in rows if x["era"] == era]) for era in ERAS_V2 if any(x["era"] == era for x in rows)}
     out["all"] = pull_stats(rows)
-    out["input"] = os.path.relpath(CSV_V2, _DIR)
+    out["input"] = os.path.relpath(path, _DIR)
     out["code_commit"] = V.code_commit()
     for k, v in out.items():
         if isinstance(v, dict):
@@ -146,7 +151,7 @@ def main_v2(summary_path):
     if summary_path:
         json.dump(out, open(summary_path, "w"), indent=1)
         print(f"wrote {summary_path}")
-    an_style.FIG_DIR = os.path.join(_DIR, "figures_v2")
+    an_style.FIG_DIR = os.path.join(_DIR, f"figures_{production}")
     print(f"wrote {figure_pulls(rows)}")
 
 
@@ -156,11 +161,11 @@ def main():
     ap.add_argument("--nfiles", type=int, default=4)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--replot", action="store_true")
-    ap.add_argument("--summary", default=None, help="v2: write the pull and ratio statistics to this JSON")
+    ap.add_argument("--summary", default=None, help="v2, miniaod: write the pull and ratio statistics to this JSON")
     args = ap.parse_args()
     an_style.set_style()
-    if args.production == "v2":
-        return main_v2(args.summary)
+    if args.production in CENSUS_CSV:
+        return main_census(args.production, args.summary)
     rows = list(csv.DictReader(open(CSV))) if args.replot else run(args.nfiles, args.workers)
     for era in ERAS:
         r = np.array([float(x["ratio"]) for x in rows if x["era"] == era])

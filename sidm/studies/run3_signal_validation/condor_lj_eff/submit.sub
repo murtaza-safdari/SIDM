@@ -1,6 +1,6 @@
 # submit from a work directory:
 #   condor_submit CODEDIR=<this dir> ARGS=<job_args file> R3N=<chunks, 0 = all> V10N=<files> COMMIT=<hash> \
-#                 PRODUCTION=<v1|v2, empty = v1> submit.sub
+#                 PRODUCTION=<v1|v2|miniaod, empty = v1> submit.sub
 # (make_tarball.sh <work dir> first; logs/ and the output jsons land in the work directory)
 universe = vanilla
 executable = $(CODEDIR)/run_lj_eff.sh

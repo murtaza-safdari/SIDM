@@ -11,9 +11,11 @@ run3_study_plots has no functions for these and no saved arrays exist, so the in
 (V.analyze over EOS, V.load_grid_scan) and cached in notebook_figures.npz; --replot redraws from it.
 The 180-point scan is a standalone LHE+GEN job (500 events per point) with 2022 conditions, not a
 read of the produced samples (SampleFactory sidm_run3_production/gen_validate_job.sh).
---production v1|v2 (default v2) selects the Run 3 samples read (the 2022 era of that production), the
-cache and summary names (v2: notebook_figures_v2.npz, gen_comparison_summary_v2.json) and the figure
-directory (v2: figures_v2/). run3_ctau_grid does not read the produced samples and is drawn for v1 only.
+--production v1|v2|miniaod (default v2) selects the Run 3 samples read (the 2022 era of that production),
+the cache and summary names (v2: notebook_figures_v2.npz, gen_comparison_summary_v2.json; miniaod: _miniaod)
+and the figure directory (figures_v2/, figures_miniaod/). run3_ctau_grid does not read the produced samples
+and is drawn for v1 only. miniaod has no MBs 100 and 150 GeV samples: in run3_ctau_representative its two
+such points are replaced by the MBs 200 GeV, MDp 0.25 GeV point of the same channel.
 Run from the worktree root with the notebook venv.
 """
 import argparse, json, os, sys
@@ -40,13 +42,17 @@ def _here(*parts):
     return os.path.relpath(path) if os.path.samefile(os.getcwd(), _DIR) else path
 
 
-POINTS = ["4Mu_100GeV_0p25GeV_2p0mm", "4Mu_200GeV_1p2GeV_4p8mm", "4Mu_1000GeV_5p0GeV_4p0mm",   # notebook section 2
-          "2Mu2E_150GeV_0p25GeV_1p3mm", "2Mu2E_500GeV_5p0GeV_8p0mm", "2Mu2E_1000GeV_1p2GeV_0p96mm"]
+POINTS_NOTEBOOK = ["4Mu_100GeV_0p25GeV_2p0mm", "4Mu_200GeV_1p2GeV_4p8mm", "4Mu_1000GeV_5p0GeV_4p0mm",   # section 2
+                   "2Mu2E_150GeV_0p25GeV_1p3mm", "2Mu2E_500GeV_5p0GeV_8p0mm", "2Mu2E_1000GeV_1p2GeV_0p96mm"]
+POINTS_MBS200 = {"4Mu_100GeV_0p25GeV_2p0mm": "4Mu_200GeV_0p25GeV_1p0mm",            # miniaod: MBs >= 200 GeV
+                 "2Mu2E_150GeV_0p25GeV_1p3mm": "2Mu2E_200GeV_0p25GeV_1p0mm"}
+POINTS = POINTS_NOTEBOOK
 
 
 def _set_production(production):
-    global PRODUCTION, NPZ, GEN_JSON
+    global PRODUCTION, NPZ, GEN_JSON, POINTS
     PRODUCTION, tag = production, V.output_tag(production)
+    POINTS = [POINTS_MBS200.get(s, s) for s in POINTS_NOTEBOOK] if production == "miniaod" else POINTS_NOTEBOOK
     an_style.FIG_DIR = _here("figures" if production == "v1" else f"figures_{production}")
     NPZ = _here(f"notebook_figures{tag}.npz")
     GEN_JSON = _here(f"gen_comparison_summary{tag}.json")

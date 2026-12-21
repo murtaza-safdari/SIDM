@@ -52,3 +52,112 @@ python condor_lj_eff/merge.py $W . 9 v2
 python lj_eff_summary.py --production v2
 python v1_vs_v2.py
 ```
+
+## Third production: Run 3 signal through MiniAOD (`--production miniaod`)
+
+**The production.** One condor job per chunk runs gridpack, GEN-SIM, premix, RECO, MINIAODSIM, the flat EXONanoAOD and the SIDM ntuple (`*_SIDMNANO.root`, process `SIDMNANO`, our producer on the job's MINIAODSIM), for 120 points per era (both channels, MBs 200, 500, 800 and 1000 GeV; the 180-point grid of v1 and v2 without MBs 100 and 150) and 3,264 jobs per era: the 24 column points (12 per channel, MDp 0.25, 1.2 and 5.0 GeV) have 120 chunks and 100,000 events (40 of 500 events, 80 of 1,000), the 96 grid points four chunks of 500 (2,000 events). Outputs: `/store/user/murtazas/SIDM/run3_signal_miniaod/<era>/<NAME>/` for 2022, 2022EE, 2023 and 2024, `/store/group/lpcmetx/SIDM/run3_signal_miniaod/2023BPix/<NAME>/` for 2023BPix. The job script (`chain_job_miniaod_pilot.sh` of `sidm/studies/run3_miniaod_ntuples/s5/` on branch `run3-miniaod-ntuples`, md5 4bb133b28dda6f6ad55d28693eec0303, the same in the five submission folders) has era settings (release, global tag, beam spot, HLT menu, premix library, nano global tag) byte-identical to those of `v2_census/production/chain_job_v2.sh`. Each era therefore runs under the conditions of v2, and v2 is the reference: v2 and this production are independent samples (every job draws its own seed), so a difference beyond statistics is a finding. This study reads the SIDM ntuples, the files the analysis reads. They hold every branch the scripts of this directory use. Two differences from the EXONanoAOD of v2 matter here: `DSAMuon_nSegments` is stored correctly (= `nDTSegments + nCSCSegments`; the real LJ mode reads it as stored), and the ntuple has none of the EXO vertex and cluster collections, which no script here reads.
+
+**Pass criteria (fixed on 2026-12-20, before any result of this production was read).**
+
+A. Sample identity, every ntuple of every job in the production's job list (`rows.txt`: MBs MDp CHAN CTAU NEV JOBIDX NAME), with `v2_census/identity_files.py` unchanged and the checks of `v2_census/report.py`:
+1. every job has its ntuple, readable, with NEV events;
+2. every event holds one bound state (the first pdgId 35), two dark photons from it (pdgId 32) and the channel's daughters (4Mu: four muons; 2Mu2E: two muons and two electrons), nothing else;
+3. per file, the median bound-state mass equals MBs within one storage step (8 mantissa bits: 0.5 GeV at 200 GeV, 1 GeV at 500, 2 GeV at 800 and 1000), and the median dark-photon mass equals MDp within the larger of one storage step and 3%;
+4. per file, two proper decay lengths per event, and their mean within 5 standard errors of the name's ctau (error = ctau / sqrt(n));
+5. per sample (all its chunks), pull = (mean proper decay length - ctau) / (s / sqrt(n)). Per era (120 samples), the mean pull lies within ±0.27 (= 3 / sqrt(120)) and the pull standard deviation within 0.81-1.19 (= 1 ± 3 / sqrt(240)); over all eras, no |pull| ≥ 4;
+6. per sample, the mean proper decay length against v2's (`v2_census/results/ctau_v2.csv`), pull = difference / combined error: the same three conditions as 5.
+
+B. Era conditions, from `era_fingerprint.py` at 200 GeV / 1.2 GeV / 4.8 mm, both channels, every chunk (100,000 events per channel and era):
+1. provenance: the release and global tag of every process equal the job script's settings for the era, in the first and last file of both channels; generator comEnergy 13,600 GeV; HLT menu and VtxSmeared parameters equal v2's for the era;
+2. the LHE sqrt(s) median and the m/sqrt(x1 x2) median equal v2's to the storage step;
+3. VtxSmeared against the stored generated vertex: `vtx_match` true in 2022-2023BPix (2024: not applicable, beam spot from the conditions database);
+4. the number of HLT branches equals v2's for the era;
+5. every quantity with a statistical error, compared with v2 by `compare_productions.py` (pileup, generated and reconstructed vertex, trigger and 2018-filter pass fractions, the sqrt(s) tail fractions, the region averages read over v2's bins, the generator comparison with 2018 of `notebook_figures.py`, the LJ-efficiency era means of both modes), n σ = (this production - v2) / combined error: no |n σ| ≥ 4, and the number beyond 2σ, k of N, has a binomial probability P(K ≥ k; N, 0.0455) ≥ 0.01. Region averages over the bins that v2 flagged in the era that defined them (2022EE for the ECAL endcap, 2023BPix for the pixel sector) are listed but not counted: v2's value carries the selection of the flagged bins on v2's own fluctuations. The per-point LJ efficiencies (12 points per era and channel) give one χ² per mode, summed over eras and channels: p ≥ 0.01;
+6. the known detector effects, read over v2's regions in this production's maps (independent events, so no selection bias): the e/gamma efficiency per dark photon in v2's ECAL-endcap rectangle is lower in 2022EE than in 2022 by more than 5σ, and 2024 agrees with 2022 within 3σ; the mean number of tracker layers of matched muons in v2's pixel-sector rectangle is lower in 2023BPix and in 2024 than in 2023 by more than 5σ, and 2024 agrees with 2023BPix within 3σ; in each of the two 2024 tracker regions (`bp_fixed_2024_A`, `_B`) the 2024 mean number of layers is lower than in both 2023 eras by more than 3σ, and the two 2023 eras agree within 3σ. (The 2024 regions were chosen on v2's 2024 maps, so v2's own deficits there lean large; this production gives them their first unbiased test.)
+7. (added on 2026-12-21, after A and B1-B6 were read and before any row of this census was: B1-B4 read four files per era) every ntuple of every job, by `miniaod_census/census_miniaod.py`:
+   - per file: it opens, every basket of its Events tree decompresses, its adler32 equals the EOS server's, and genEventCount and genEventSumw of its Runs tree equal NEV; release and global tag of SIM, HLT, RECO and NANO, HLT menu, comEnergy and VtxSmeared parameters equal the era's settings (`v2_census/results/expected_config.json`), and SIDMNANO has the release and global tag of NANO; the median m/sqrt(x1 x2) is within one storage step (34 GeV) of 13,600 GeV; every displaced standalone muon has nSegments = nDTSegments + nCSCSegments;
+   - per era: one branch list; the mean number of true interactions and the mean generated vertex z over all events within 4 combined errors of v2's values (`era_fingerprint_v2.csv`); and the pulls of the 120 samples against that era mean, for both quantities, with a standard deviation within 0.81-1.19 and no |pull| ≥ 4.
+
+Era 2023BPix enters every check once its grid is complete; until then its rows are marked pending.
+
+**Amendments (2026-12-20, after the four-era results were read, from a review of the code and of this text).** None changes a verdict.
+- B5 names trigger pass fractions, but `era_fingerprint.py` computes none: its CSV records only whether the two displaced-muon paths exist, which is compared exactly (provenance table). That item of B5 is untested.
+- `compare_productions.py` now counts every row the B5 text covers. The first version dropped 21 rows without saying so (the outside-rectangle averages and the PF-muon efficiencies over v2's bins, whose v2 denominators the regions JSON did not hold; `era_fingerprint.py --replot` now writes them, and the regenerated JSON files differ from the old ones only by the added keys). The pixel-sector averages take the per-muon spread of the number of layers measured over the same bins instead of fixed values. Rows exactly 0 in both productions and the 2024 vertex pulls are listed, not counted, and a counted row without an error stops the script.
+- The LJ χ² is one per mode and efficiency: the inclusive and exclusive efficiencies share events, so their sum is not a χ² with the summed degrees of freedom; each p ≥ 0.01.
+- An era is pending until both productions have it complete (every chunk in `era_fingerprint`, both LJ files with every chunk read); B1 also requires every process of v2 in this production.
+
+**Amendments (2026-12-21, after the five-era results were read, from a second review).** None changes a verdict; B7 was added at the same time.
+- Correlated rows of the B5 count. Many counted rows repeat each other: matching variants and nested bins of one region, inclusive and exclusive efficiency, the 2022 generator means with and without the 2018 filter. An earlier version of this text said that this cannot weaken a PASS; that was wrong. Copies raise N, and with it the number beyond 2σ that passes, so a shift seen in few rows can hide. The pulls of the generated vertex z, exact copies of its mean and width, are no longer counted, and the same test is also required of a reduced set with one row per measurement (`reduced()` in `compare_productions.py`; chosen after the results were read).
+- Rows not counted because v2's value carries the selection of the bins: besides the flagged bins named in B5, the rectangle drawn around them (tracker layers, PF-muon and e/gamma efficiency) in the same two eras, and the 2024 rows of the two 2024 tracker regions (four rows, one beyond 2σ: region A's mean number of layers, -2.2σ). Counting these four would give 10 of 146, P = 0.13.
+- The per-muon spread of the number of layers measured over the bins is 1.5-1.7 in the pixel-sector rectangle (fixed value before: 1.4) and 1.8-1.9 outside it (1.9): slightly larger errors inside, slightly smaller outside.
+- Errors of the tracker-layer averages count every muon as independent, while the two muons of a dark photon cross mostly the same modules; if fully correlated, the errors are √2 larger. Every layer comparison of B6 passes with either error (the weakest deficit, region B 2024 - 2023, is -4.5σ instead of -6.3σ).
+- Checks made strict: A1-A4 need every file of the job list read and A5, A6 all 120 samples; an LJ scan needs its 12 common points per channel and all 120 chunks; missing regions and 2018 numbers that differ between the productions stop `compare_productions.py`; the presence of the two displaced-muon paths enters B4; the LJ χ² uses the pooled efficiency's variance, and a point at 0 or 1 in both productions is no degree of freedom.
+
+**Results (2026-12-21, five eras).** Every criterion passes in every era (the trigger item of B5 is untested, see the amendments). Tables: `miniaod_census/results/miniaod_validation.md` (A, B7) and `v2_vs_miniaod.md` (B1-B6).
+
+| era | A1 | A2 | A3 | A4 | A5 | A6 | B1 | B2 | B3 | B4 | B7 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2022 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 2022EE | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 2023 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 2023BPix | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 2024 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | n.a. | PASS | PASS |
+
+- A: 16,320 ntuples, all readable, 2,592,000 events per era as listed; no file fails a check, so the location files `sidm/configs/ntuples/signal_run3_miniaod_<era>.yaml` comment none out. Proper-decay-length pulls per sample (120 samples per era): against the names, means -0.03 to +0.13 and standard deviations 0.89-1.05 per era, largest |pull| 3.52; against v2, means -0.12 to +0.14 and standard deviations 0.96-1.03, largest |pull| 2.97.
+- B1-B4: the release and global tag of every process, the HLT menu, the beam-spot settings and the HLT branch count equal v2's in each era; the ntuple step (`SIDMNANO`) runs in CMSSW_16_0_10 on the era's NanoAOD global tag.
+- B5 (PASS): 142 counted quantities, 9 beyond 2σ (6.5 expected, P(K ≥ 9) = 0.20), largest |n σ| 3.4; the reduced set has 8 of 90 (4.1 expected, P = 0.05). Lepton-jet (LJ) efficiencies per point, χ² of the differences between the productions: geometry mode 106.0 / 120 (p = 0.81); real mode 132.7 / 120 (p = 0.20) for the inclusive and 125.8 / 120 (p = 0.34) for the exclusive efficiency. Inclusive: 4Mu at least two muon LJs, 2Mu2E at least one muon LJ and one e/gamma LJ; exclusive: exactly those.
+- B6 (PASS, all 11 comparisons):
+
+| comparison (v2's regions, this production's maps) | z | required |
+|---|---|---|
+| ECAL endcap rectangle, e/gamma efficiency: 2022EE - 2022 | -28.9 | < -5 |
+| same: 2024 - 2022 | -0.6 | \|z\| < 3 |
+| pixel-sector rectangle, tracker layers: 2023BPix - 2023 | -31.7 | < -5 |
+| same: 2024 - 2023 | -30.0 | < -5 |
+| same: 2024 - 2023BPix | +1.3 | \|z\| < 3 |
+| 2024 tracker region A, tracker layers: 2024 - 2023, 2024 - 2023BPix | -14.4, -11.9 | < -3 |
+| same: 2023BPix - 2023 | -2.5 | \|z\| < 3 |
+| 2024 tracker region B, tracker layers: 2024 - 2023, 2024 - 2023BPix | -6.3, -7.9 | < -3 |
+| same: 2023BPix - 2023 | +1.4 | \|z\| < 3 |
+- B7 (PASS): all 16,320 ntuples open, decompress to the last basket and match the EOS server's checksum; the event count and sum of weights equal NEV; release, global tag, HLT menu, comEnergy and beam-spot parameters are those of the era in every file (one configuration and one branch list per era); the median √s per file is 13,595.6-13,600.1 GeV; none of the 43.5 million displaced standalone muons has nSegments ≠ nDT + nCSC. Era means against v2: true interactions within 1.6σ, generated vertex z within 2.0σ. Per sample against its era's mean: pull standard deviations 0.88-1.10, largest |pull| 3.2. Listed there without a criterion: the mean generated vertex x and y equal v2's within 0.1 µm in every era, 2024 included (whose beam spot comes from the conditions database), with every sample within 0.6 µm; the width of the pileup profile, largest deviation of a sample 3.4 in units of width / √(2n).
+
+Findings:
+1. The 2024 tracker regions hold on events independent of the maps that chose them. Region A's 2024 deficit is -0.525 ± 0.044 layers against 2023BPix (v2: -0.507 ± 0.044) and -0.636 ± 0.044 against 2023 (v2: -0.434 ± 0.045). The averages themselves move against v2 by +2.3σ (2023), -1.8σ (2023BPix) and -2.2σ (2024): χ² = 13.5 for 3 (p = 0.004) with every muon independent, 6.7 (p = 0.08) if the two muons of a dark photon are fully correlated, so the per-muon errors are too small here; the 3.2σ change of the deficit against 2023 is then 2.3σ. The PF-muon efficiency in the region agrees with v2 within 0.1σ in all three eras (0.955, 0.953 and 0.914 in 2023, 2023BPix and 2024). Region B agrees against both eras (-0.482 ± 0.076 and -0.581 ± 0.073 layers; v2: -0.466 ± 0.072 and -0.622 ± 0.073). v2's deficits, read on the maps that chose the regions, are not larger than these independent ones beyond statistics.
+2. The DSA segment count. v2 stores `DSAMuon_nSegments` as twice the DT count, and its real-mode LJ scan used the substitute nDT + ceil(trkNumCSCHits / 6); the SIDM ntuple stores nDT + nCSC (checked in B7), which this production reads as stored. The real-mode LJ efficiencies show no common shift between the productions (4Mu inclusive era means -2.0σ to +1.7σ, precision 0.06 percentage points per era), and the point-by-point 4Mu scatter within the eras (χ² 78.0 / 60, p = 0.06, inclusive; 68.6 / 60, p = 0.21, exclusive) does not repeat from era to era (differences averaged over the five eras: 11.1 / 12, p = 0.52, and 15.1 / 12, p = 0.24). This holds at the column points, all with a nominal decay length MBs / (2 MDp) · ctau of 40 cm, where PF muons dominate; it does not test the substitute at the long lifetimes where displaced standalone muons do.
+3. The Run 3 - 2018 difference of the 2Mu2E real-mode LJ efficiency, +4.4 to +5.5 percentage points averaged over the 12 points of each era (inclusive and exclusive; +22.6 at the largest point, 2Mu2E 200 GeV / 5.0 GeV / 20 mm), equals v2's over the same points within 0.1 point. It is the photon-ID difference diagnosed above (real-mode 2Mu2E diagnosis), common to both Run 3 productions. v2's means over its 18 points, which include MBs 100 and 150 GeV, are +6.6 to +7.9.
+4. Uncertainty of the generator means of `gen_comparison_summary` (used in `v1_vs_v2.py` and here unchanged): the error counts every lepton, or every dark photon, as independent, while an event holds four leptons and two dark photons. With events as the unit, the error of the mean lepton |η| is 1.5 times larger (with and without the 2018 filter), that of the mean lepton pT 0.77 (without the filter) and 0.6 (with it) times as large, and those of the dark-photon pT and ΔR means 1.1-1.2 times larger. The largest deviation of B5, the 2022 mean lepton |η| without the generator filter (-3.4σ), is -2.2σ with events as the unit.
+
+**Not tested here.**
+- Trigger pass fractions (named in B5, never computed).
+- The premix library itself: its file names are not in the stored provenance. The mean and the width of the number of true interactions per sample (B7) test the pileup profile it carries.
+- Generator kinematics (dark-photon and lepton pT, η, ΔR; √s tails; the 2018 filter) beyond 200 GeV / 1.2 GeV / 4.8 mm and, against v2, beyond the 4Mu 2022 points of `gen_comparison_summary`. The other points are tested through masses, channel, decay lengths, the median √s (B7) and, for the column points, the LJ efficiencies.
+- LJ efficiencies at the 96 grid points, and at nominal decay lengths other than 40 cm.
+- Branches of the SIDM ntuple that no script here reads: they decompress (B7), their values are not checked.
+
+**Command lines** (this directory, S, with the notebook venv; W1, W2 work directories):
+
+```bash
+python miniaod_census/make_joblists.py --out $W1        # all five eras (--eras for a subset): expected.csv, joblists/, jobs.txt
+# identity pass: set up $W1/condor_id as in v2_census/README.md (mkdir out logs; copy setup_env.sh, run_identity.sh,
+# identity.sub, identity_files.py, ctau_all_samples.py, requirements.txt and jobs.txt), then condor_submit identity.sub there
+# census (B7): set up $W1/condor_census likewise (mkdir out logs; copy v2_census/condor/{setup_env.sh,run_census.sh},
+# v2_census/census_files.py, miniaod_census/census_miniaod.py, era_fingerprint.py, requirements.txt, jobs.txt and
+# miniaod_census/condor/census.sub), then condor_submit census.sub there (70 jobs, ~3.5 s per file)
+python miniaod_census/report_miniaod.py join --work $W1 [$W2 ...]   # one work directory per pass
+python miniaod_census/report_miniaod.py render                      # tables, ctau_miniaod.csv, location YAMLs: commit them
+python ctau_all_samples.py --production miniaod
+RUN3_PRODUCTION=miniaod RUN3_ERA=<era> RUN3_EFF_OUT=. python run3_kin_hi.py   # per era; era_fingerprint draws from them
+python era_fingerprint.py --production miniaod [--eras ...]         # a subset of eras merges into the files
+python notebook_figures.py --production miniaod
+# LJ-efficiency scans: from a work directory WL, after the render commit (the tarball packs the location YAMLs)
+$S/condor_lj_eff/make_tarball.sh $WL                                # prints the commit for COMMIT
+condor_submit CODEDIR=$S/condor_lj_eff ARGS=$S/condor_lj_eff/job_args_miniaod.txt R3N=0 V10N=25 COMMIT=<hash> PRODUCTION=miniaod $S/condor_lj_eff/submit.sub
+python condor_lj_eff/merge.py $WL . 6 miniaod [ERAS]
+python lj_eff_summary.py --production miniaod
+python era_fingerprint.py --production miniaod --replot             # figures and regions JSON, no EOS access
+python compare_productions.py --old v2 --new miniaod                # numpy and scipy only, no EOS access
+```
+
+The `code_commit` fields of the result files name two working commits, e8e70c62 and 17c55d28 (2023BPix), that are not in this history. The scripts that read the ntuples are the same there as here; only the region averages were extended afterwards and recomputed from the committed npz files.
+
+The figures (`figures_miniaod/`) are not committed, as for v2; `era_fingerprint.py --replot` redraws its figures from the committed npz and JSON files without EOS access.
