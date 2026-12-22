@@ -1,11 +1,16 @@
 # Made by sidm/studies/run3_miniaod_ntuples/s5/crab/make_locations.py from the files written by the 2024 CRAB
 # production (ntuple definition 65e6969a, window scale 20, trigger filter l2novtx_mu37); see that folder's README.
-# Only events that fired one of the four L2 NoVtx paths or HLT_Mu37_TkMu27 are written, so every other trigger bit is
-# biased. Files sit under two base directories (lpcmetx and the producer's user area).
+# Only events that fired one of the four L2 NoVtx paths (HLT_DoubleL2Mu23NoVtx_2Cha,
+# HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed, HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4,
+# HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4) or HLT_Mu37_TkMu27 are written, so every other trigger bit is biased.
+# Files sit under two base directories (lpcmetx and the producer's user area).
 # Muon0 and Muon1, eras C to I (2024B, PromptReco only, was not produced). Each event is in one of the two primary
 # datasets, and the golden lumi sections processed in both are the 2024 golden_json of sidm/configs/run_periods.yaml,
 # sidm/data/Cert_Collisions2024_378981_386951_Golden_processed_Muon0_Muon1.json: 109.380 /fb (brilcalc,
-# normtag_PHYSICS; 75 of its lumi sections, about 0.03 /fb, have no brilcalc luminosity and are not in that number).
+# normtag_PHYSICS; for 75 of its lumi sections, about 0.016 /fb by their written events, brilcalc returns no
+# luminosity, with the normtag or without, and they are not in that number, and at least 0.012 /fb of the number is
+# luminosity without events, most of it recorded after a beam dump). The luminosity is that of the two primary
+# datasets read together.
 # Consume via make_fileset(samples, 'sidmnano_65e6969a_ws20_l2novtx_mu37', location_cfg='data_run3_2024.yaml').
 sidmnano_65e6969a_ws20_l2novtx_mu37:
   path: root://cmseos.fnal.gov//store/

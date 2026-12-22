@@ -5,26 +5,31 @@ usage: python3 make_locations.py FILES.tsv DATASETS.txt EXCLUDED_INPUTS.txt OUT_
 
 FILES.tsv: scan_outputs.py output. DATASETS.txt: the dataset list of the production (kind, DAS name, files, events,
 bytes). EXCLUDED_INPUTS.txt: input files left out of the production on purpose (DAS name, LFN, events), whose events
-are therefore missing from the Runs sums. Writes OUT_DIR/data_run3_2024.yaml, OUT_DIR/backgrounds_run3_2024.yaml and
-OUT_DIR/locations_summary_2024.txt once every check has passed, and stops with an error (nothing written) if one
-fails:
+are therefore missing from the Runs sums. Writes OUT_DIR/data_run3_2024.yaml, OUT_DIR/backgrounds_run3_2024.yaml,
+OUT_DIR/samples_left_out_2024.yaml and OUT_DIR/locations_summary_2024.txt once every check has passed, and stops with
+an error (nothing written) if one fails:
 - every row of the table and every line of the two lists is whole, every file was read (no ERROR row), has an
   Events tree and is in the table once, by the path EOS resolves it to (a file reached under two names of an area is
   one file);
+- no dataset is in DATASETS.txt twice and no input file in EXCLUDED_INPUTS.txt twice (its events would be taken off
+  the DAS count twice); every path of the table starts at /store/;
 - every dataset of DATASETS.txt is a 2024 one and has files; every file belongs to a dataset of it, sits under that
   dataset's directories and has its kind (data or mc);
 - simulation: the Runs genEventCount summed over a dataset's files equals the DAS event count minus the events of its
   excluded inputs (each job counts every event it read, so a file counted twice or a job lost would show here);
 - simulation: the datasets of a sample are one primary dataset in one processing, each extension once;
 - data: the datasets of a sample have no run in common (two processings of the same runs would count them twice).
-  A data output lost after its job finished is not seen here; that needs the CRAB task records (README, "Production
-  result and file lists");
-- every sample has a file with written events, and the generator weights of the written events of a simulation
-  sample do not sum to zero (skim_factor would be zero, and the processor divides by it);
+  A data output lost after its job finished is not seen here; that needs the CRAB task records or
+  check_data_lumis.py (README, "Production result and file lists");
+- every sample has a file with written events (a data dataset without any, in a sample of several, is named in the
+  summary); the generator-weight sums of a simulation dataset are finite numbers, and those of the written events of
+  a sample do not sum to zero (skim_factor would be zero, and the processor divides by it);
 - every file name, rebuilt from a written YAML as the analysis code does, is one of the scanned files, and none is
-  missing; year, is_data and skim_factor read back from the YAML as they were computed.
-Samples whose files sit in two EOS areas (outputs of later reruns) get an empty path and files named from /store/
-down.
+  missing; year, is_data and skim_factor read back from the YAML as they were computed;
+- no comment line of a YAML is a list item with a file name ("# - x.root"): sidm/tools/file_census.py reads such a
+  line as a file retired from the sample above it.
+Samples whose files sit in two EOS areas (outputs of later reruns) get an empty path and file names that start below
+/store/.
 
 Samples: a data sample is one primary dataset in one era (its two 2024I datasets cover disjoint runs);
 a simulation sample is one primary dataset with its extensions. Its name is the primary dataset without tune and
@@ -40,21 +45,27 @@ stay in the skim factor: their input events were read and failed the trigger fil
 filter keeps. What a normalisation from it needs is a genEventSumw that a handful of events do not carry. The measure
 is the relative statistical uncertainty of the sum over the n events read, sqrt(genEventSumw2 / genEventSumw^2 - 1/n):
 zero for equal weights, 1/sqrt(k) when k events carry the sum (genEventSumw^2 / genEventSumw2 is the effective number
-of events). For a selection that keeps a small part of the sample it is the uncertainty of the normalisation that the
-statistical errors of the histograms do not hold. A simulation sample gets a WARNING comment in its YAML entry and a
-line in the summary if the measure is above 1%, one that says to leave the sample out if it is above 10% (the sum is
-then a few events' and its uncertainty is not known either) or if the sum is negative (the weight the sample is
-normalised with, luminosity x cross section / genEventSumw, would be negative). If the generator weights of the
-written events sum to a negative number while genEventSumw is positive, skim_factor and the yield of the sample after
-the filter are negative: that gives a WARNING of its own, in addition to any of those above, which says to leave
-the sample out. The summary also gives, per dataset, the mean generator weight of the events read over that of the
-events written and the effective number of events read, and per sample the measure and the effective number of
-written events.
+of events). A yield is a ratio to genEventSumw: read from the whole list, it carries this uncertainty on top of the
+statistical error of its histogram in full when the events that carry the sum of squares fail the selection, none of
+it when the selected events are typical of the sample (the error of the histogram alone then already overstates that
+of the yield), and more than all of it where the weights of the selected events sum to a negative number (README,
+"Production result and file lists"). A simulation sample gets a WARNING comment above its
+YAML entry and a line in the summary if the measure is above 1%. It is left out of the location YAML (the summary says
+"left out"; a comment in its place says why), and its entry goes to samples_left_out_2024.yaml, a file of the same
+format that is kept with the results of this folder and not with the location YAMLs, if the measure is above 10% (the
+sum is then a few events' and its uncertainty is not known either), if the sum is negative (the weight the sample is
+normalised with, luminosity x cross section / genEventSumw, is then negative, and every event counts with the opposite
+sign), or if the generator weights of the written events sum to a negative number while genEventSumw is positive
+(skim_factor and the yield of the sample after the filter are negative; a WARNING of its own, in addition to any of
+those above). The summary also gives, per dataset, the mean generator weight of the events read over that of the
+events written and the effective number of events read, and per sample the measure and the effective number of written
+events.
 """
 import collections
 import csv
 import hashlib
 import itertools
+import math
 import os
 import re
 import sys
@@ -69,6 +80,9 @@ GENERATORS = ("_madgraphMLM-pythia8", "_powhegMINNLO-pythia8-photos", "_powheg-p
 TUNE_ENERGY = "_TuneCP5_13p6TeV"
 MAX_SUM_UNCERTAINTY = 0.01
 UNUSABLE_SUM_UNCERTAINTY = 0.1
+LEFT_OUT_YAML = "samples_left_out_2024.yaml"
+COMMENTED_FILE = re.compile(r"\s*#\s*-\s*\S+\.root\b")  # what sidm/tools/file_census.py takes for a retired file
+LEFT_OUT = f"Left out of the location YAML: its entry is in results/{LEFT_OUT_YAML} next to make_locations.py."
 NEEDED = ("key", "kind", "path", "eos_path", "events", "sumw_written", "sumw2_written", "runs_sumw", "runs_sumw2",
           "runs_count", "runs_entries", "data_runs")
 
@@ -126,12 +140,18 @@ def list_lines(path, fields):
 
 
 def read_lists(datasets_txt, excluded_txt):
-    """The datasets of the production, das -> (kind, DAS events), and the excluded input events per dataset."""
+    """The datasets of the production, das -> (kind, DAS events), and the excluded input events per dataset. A dataset
+    or an excluded file listed twice is an error."""
     datasets = {}
     for kind, das, _, nev, _ in list_lines(datasets_txt, ("kind", "DAS name", "files", "events", "bytes")):
+        if das in datasets:
+            fail(f"{datasets_txt}: {das} is listed twice")
         datasets[das] = (kind, int(nev))
-    excluded = collections.Counter()
-    for das, _, nev in list_lines(excluded_txt, ("DAS name", "LFN", "events")):
+    excluded, lfns = collections.Counter(), set()
+    for das, lfn, nev in list_lines(excluded_txt, ("DAS name", "LFN", "events")):
+        if lfn in lfns:
+            fail(f"{excluded_txt}: {lfn} is listed twice")
+        lfns.add(lfn)
         excluded[das] += int(nev)
     return datasets, excluded
 
@@ -163,6 +183,8 @@ def read_table(tsv, datasets, datasets_txt):
     by_hash = {hashlib.sha1(d.encode()).hexdigest()[:8]: d for d in datasets}
     per = collections.defaultdict(list)
     for r in rows:
+        if not r["path"].startswith("/store/"):
+            fail(f"{r['path']}: not a path from /store/ down")
         das = by_hash.get(r["key"][-8:])
         if das is None:
             fail(f"{r['path']}: key {r['key']} does not end in the sha1 (first 8 hex digits) of a dataset of "
@@ -179,6 +201,11 @@ def read_table(tsv, datasets, datasets_txt):
     return per
 
 
+def yaml_top(entries):
+    """The lines above the entries of a YAML. One without entries gets an empty mapping: a bare key reads as null."""
+    return [f"{VERSION}:", f"  path: {PREFIX}", "  samples:" + ("" if entries else " {}")]
+
+
 def main():
     """Check the table, group its datasets into samples, write the YAMLs and the summary."""
     if len(sys.argv) != 5:
@@ -192,7 +219,7 @@ def main():
 
     samples = collections.defaultdict(lambda: {"datasets": [], "files": [], "zero": 0, "sw": 0.0, "sw2": 0.0,
                                                "rsw": 0.0, "rsw2": 0.0, "read": 0, "written": 0, "spread": 0.0,
-                                               "warn": []})
+                                               "warn": [], "out": False})
     runs = {}  # data dataset -> runs of its written events
     split = []  # simulation outputs whose job wrote a run in fragments (the scan takes the last entry of each run)
     lines = ["# per dataset: files (listed + without events), events written; simulation: Runs genEventCount, DAS "
@@ -217,6 +244,8 @@ def main():
             read = sum(int(r["runs_count"]) for r in rs)
             if read != das_events - excluded[das]:
                 fail(f"{das}: Runs genEventCount {read} != DAS {das_events} - excluded {excluded[das]}")
+            if not all(math.isfinite(x) for x in (sw, sw2, rsw, rsw2)):
+                fail(f"{das}: a generator-weight sum of its files is not a finite number")
             if not rsw or not rsw2:
                 fail(f"{das}: the Runs genEventSumw or genEventSumw2 of its files sum to zero")
             s["sw"] += sw
@@ -247,24 +276,34 @@ def main():
                 fail(f"{name}: the Runs genEventSumw of its datasets sum to zero")
             if not s["sw"]:
                 fail(f"{name}: the generator weights of its written events sum to zero")
-            s["spread"] = spread = max(0.0, s["rsw2"] / s["rsw"] ** 2 - 1.0 / s["read"]) ** 0.5
-            power = (f"the {s['read']} events read have an effective number of {s['rsw'] ** 2 / s['rsw2']:.3g} "
+            if not math.isfinite(s["sw"] / s["rsw"]) or not s["sw"] / s["rsw"]:
+                fail(f"{name}: skim_factor {s['sw'] / s['rsw']}")
+            square = s["rsw"] * s["rsw"]
+            s["spread"] = spread = (max(0.0, s["rsw2"] * s["read"] - square) / (square * s["read"])) ** 0.5
+            power = (f"the {s['read']} events read have an effective number of {square / s['rsw2']:.3g} "
                      "(genEventSumw^2 / genEventSumw2)")
             if s["rsw"] < 0:
+                s["out"] = True
                 s["warn"].append(f"the generator weights of the events read sum to a negative number, {s['rsw']:.4g} "
                                  f"(known to {100 * spread:.3g}%). The weight the sample is normalised with, "
-                                 "luminosity x cross section / genEventSumw, is then negative: leave it out.")
+                                 "luminosity x cross section / genEventSumw, is then negative: every event counts "
+                                 "with the opposite sign, and a yield still comes out positive wherever the selected "
+                                 f"weights sum to a negative number too. {LEFT_OUT}")
             elif spread > UNUSABLE_SUM_UNCERTAINTY:
+                s["out"] = True
                 s["warn"].append(f"genEventSumw is carried by a few events: {power}. The sample cannot be "
-                                 "normalised with this skim_factor: leave it out.")
+                                 f"normalised with this skim_factor. {LEFT_OUT}")
             elif spread > MAX_SUM_UNCERTAINTY:
-                s["warn"].append(f"genEventSumw is known to {100 * spread:.3g}% only: {power}. The normalisation "
-                                 "with this skim_factor carries that uncertainty on top of the statistical errors of "
-                                 "the histograms.")
+                s["warn"].append(f"genEventSumw is known to {100 * spread:.3g}% only: {power}. A yield from the "
+                                 "whole list, normalised with this skim_factor, carries up to that uncertainty on "
+                                 "top of the statistical error of its histogram if the weights of the selected "
+                                 "events sum to a positive number, and more if they sum to a negative number "
+                                 "(README, \"Production result and file lists\").")
             if s["sw"] < 0 < s["rsw"]:
+                s["out"] = True
                 s["warn"].append("the generator weights of the written events sum to a negative number, "
                                  f"{s['sw']:.4g}: skim_factor is negative, and so is the yield of the sample after "
-                                 "the filter. Leave it out.")
+                                 f"the filter. {LEFT_OUT}")
             continue
         for a, b in itertools.combinations(s["datasets"], 2):
             shared = sorted(runs[a] & runs[b])
@@ -278,25 +317,29 @@ def main():
     lines += ["", f"# simulation outputs whose job wrote a run in fragments (last Runs entry of each run used): "
               f"{len(split)}"] + split
     warns = [f"{name}: {w}" for (_, name), s in sorted(samples.items()) for w in s["warn"]]
-    lines += ["", "# WARNINGs of the simulation samples (genEventSumw negative: leave the sample out; its relative "
-              "uncertainty, sqrt(genEventSumw2 / genEventSumw^2 - 1 / events read), above "
-              f"{100 * MAX_SUM_UNCERTAINTY:g}%: leave the sample out above {100 * UNUSABLE_SUM_UNCERTAINTY:g}%; "
-              f"skim_factor negative with genEventSumw positive: leave the sample out): {len(warns)}"
+    lines += ["", "# WARNINGs of the simulation samples (the relative uncertainty of genEventSumw, "
+              "sqrt(genEventSumw2 / genEventSumw^2 - 1 / events read), is above "
+              f"{100 * MAX_SUM_UNCERTAINTY:g}%; a sample is left out of the location YAML, its entry written to "
+              f"{LEFT_OUT_YAML}, if that is above {100 * UNUSABLE_SUM_UNCERTAINTY:g}%, if genEventSumw is negative, "
+              f"or if skim_factor is negative with genEventSumw positive): {len(warns)}"
               ] + warns
     lines += ["", f"# data samples made of several datasets, which have no run in common: {len(merged)}"] + merged
     lines += ["", "# per sample: datasets, listed files, files without events, skim_factor, events written, effective "
               "number of events written (their genWeight sum squared over the sum of the squares), relative "
-              "uncertainty of genEventSumw"]
+              f"uncertainty of genEventSumw; 'left out': the entry is in {LEFT_OUT_YAML}, not in the location YAML"]
     for (kind, name), s in sorted(samples.items()):
         tail = "-"
         if kind == "mc":
-            tail = (f"{yaml_float(s['sw'] / s['rsw'])} {s['written']} {s['sw'] ** 2 / s['sw2']:.6g} "
-                    f"{s['spread']:.3g}")
+            tail = (f"{yaml_float(s['sw'] / s['rsw'])} {s['written']} {s['sw'] * s['sw'] / s['sw2']:.6g} "
+                    f"{s['spread']:.3g}" + (" left out" if s["out"] else ""))
         lines.append(f"{kind:4s} {name:45s} {len(s['datasets']):2d} {len(s['files']):5d} {s['zero']:4d} {tail}")
 
     texts = {"locations_summary_2024.txt": "\n".join(lines) + "\n"}
+    # the entries of the samples left out of the location YAML
+    left = [LEFT_HEADER.rstrip("\n")] + yaml_top(any(s["out"] for s in samples.values()))
     for kind, fname in (("data", "data_run3_2024.yaml"), ("mc", "backgrounds_run3_2024.yaml")):
-        out = [HEADER[kind].rstrip("\n"), f"{VERSION}:", f"  path: {PREFIX}", "  samples:"]
+        live = any(k == kind and not s["out"] for (k, _), s in samples.items())
+        out = [HEADER[kind].rstrip("\n")] + yaml_top(live)
         for (k, name), s in sorted(samples.items()):
             if k != kind:
                 continue
@@ -305,24 +348,36 @@ def main():
             # their full path below /store/
             base = os.path.commonpath([os.path.dirname(f) for f in rel])
             base = base + "/" if base else ""
-            out.append(f"    # {', '.join(s['datasets'])}")
-            for w in s["warn"]:
-                out += ["    # " + line for line in textwrap.wrap("WARNING " + w, 110)]
+            head = [f"    # {', '.join(s['datasets'])}"]
+            warn = [line for w in s["warn"] for line in textwrap.wrap("WARNING " + w, 110)]
+            head += ["    # " + line for line in warn]
             if s["zero"]:
-                out.append(f"    # {s['zero']} output file(s) without written events left out"
-                           + (" (their Runs sums are in skim_factor)" if kind == "mc" else ""))
-            out += [f"    {name}:", f"      path: '{base}'", f"      year: '{YEAR}'"]
-            out.append("      is_data: true" if kind == "data"
-                       else f"      skim_factor: {yaml_float(s['sw'] / s['rsw'])}")
-            out.append("      files:")
-            out += [f"      - {f[len(base):]}" for f in rel]
-        texts[fname] = text = "\n".join(out) + "\n"
-        # read the YAML back as the analysis code does: file names (path + sample path + file) and metadata
+                head.append(f"    # {s['zero']} output file(s) without written events left out"
+                            + (" (their Runs sums are in skim_factor)" if kind == "mc" else ""))
+            entry = [f"    {name}:", f"      path: '{base}'", f"      year: '{YEAR}'"]
+            entry.append("      is_data: true" if kind == "data"
+                         else f"      skim_factor: {yaml_float(s['sw'] / s['rsw'])}")
+            entry.append("      files:")
+            entry += [f"      - {f[len(base):]}" for f in rel]
+            if s["out"]:
+                left += head + entry
+                out += [f"    # {name} is not in this file."] + ["    # " + line for line in warn]
+            else:
+                out += head + entry
+        texts[fname] = "\n".join(out) + "\n"
+    texts[LEFT_OUT_YAML] = "\n".join(left) + "\n"
+    # read the YAMLs back as the analysis code does: file names (path + sample path + file) and metadata
+    seen = set()
+    for fname, text in texts.items():
+        if not fname.endswith(".yaml"):
+            continue
+        if any(COMMENTED_FILE.match(line) for line in text.splitlines()):
+            fail(f"{fname}: a comment line is a list item with a file name")
         parsed = yaml.safe_load(text)[VERSION]
-        parsed["samples"] = parsed["samples"] or {}
-        names = sorted(name for (k, name) in samples if k == kind)
-        if sorted(parsed["samples"]) != names:
-            fail(f"{fname}: samples read back {sorted(parsed['samples'])}, written {names}")
+        kind = "data" if fname.startswith("data") else "mc"
+        names = sorted(name for (k, name), s in samples.items() if k == kind and s["out"] == (fname == LEFT_OUT_YAML))
+        if sorted(parsed["samples"] or {}) != names:
+            fail(f"{fname}: samples read back {sorted(parsed['samples'] or {})}, written {names}")
         for name in names:
             s, v = samples[(kind, name)], parsed["samples"][name]
             got = sorted(parsed["path"] + v["path"] + f for f in v["files"])
@@ -333,6 +388,9 @@ def main():
             meta = {key: value for key, value in v.items() if key not in ("path", "files")}
             if meta != want or not isinstance(meta.get("skim_factor", 0.0), float):
                 fail(f"{fname}: {name} reads back {meta}, computed {want}")
+            seen.add((kind, name))
+    if seen != set(samples):
+        fail(f"samples in no YAML: {sorted(set(samples) - seen)}")
     os.makedirs(out_dir, exist_ok=True)
     for fname, text in texts.items():
         with open(os.path.join(out_dir, fname), "w", encoding="utf-8") as f:
@@ -344,33 +402,47 @@ def main():
 COMMON = """\
 # Made by sidm/studies/run3_miniaod_ntuples/s5/crab/make_locations.py from the files written by the 2024 CRAB
 # production (ntuple definition 65e6969a, window scale 20, trigger filter l2novtx_mu37); see that folder's README.
-# Only events that fired one of the four L2 NoVtx paths or HLT_Mu37_TkMu27 are written, so every other trigger bit is
-# biased. Files sit under two base directories (lpcmetx and the producer's user area).
+# Only events that fired one of the four L2 NoVtx paths (HLT_DoubleL2Mu23NoVtx_2Cha,
+# HLT_DoubleL2Mu23NoVtx_2Cha_CosmicSeed, HLT_DoubleL2Mu25NoVtx_2Cha_Eta2p4,
+# HLT_DoubleL2Mu25NoVtx_2Cha_CosmicSeed_Eta2p4) or HLT_Mu37_TkMu27 are written, so every other trigger bit is biased.
+# Files sit under two base directories (lpcmetx and the producer's user area).
 """
 HEADER = {
     "data": COMMON + """\
 # Muon0 and Muon1, eras C to I (2024B, PromptReco only, was not produced). Each event is in one of the two primary
 # datasets, and the golden lumi sections processed in both are the 2024 golden_json of sidm/configs/run_periods.yaml,
 # sidm/data/Cert_Collisions2024_378981_386951_Golden_processed_Muon0_Muon1.json: 109.380 /fb (brilcalc,
-# normtag_PHYSICS; 75 of its lumi sections, about 0.03 /fb, have no brilcalc luminosity and are not in that number).
+# normtag_PHYSICS; for 75 of its lumi sections, about 0.016 /fb by their written events, brilcalc returns no
+# luminosity, with the normtag or without, and they are not in that number, and at least 0.012 /fb of the number is
+# luminosity without events, most of it recorded after a beam dump). The luminosity is that of the two primary
+# datasets read together.
 # Consume via make_fileset(samples, 'sidmnano_65e6969a_ws20_l2novtx_mu37', location_cfg='data_run3_2024.yaml').
 """,
     "mc": COMMON + """\
 # Summer24 (RunIII2024Summer24MiniAODv6), each sample one primary dataset with its extensions, named by the primary
-# dataset without tune and generator and with the collision energy kept: sidm/configs/cross_sections.yaml is keyed by
-# sample name alone, and its WW, WZ and ZZ are 13 TeV values. skim_factor is the genWeight sum of the written events
-# over the Runs genEventSumw, which counts every event read, summed over every output file of the sample (files
-# without written events included). It is exact for the whole list; a part of the list has it only as closely as
-# that part passes the filter at the rate of the whole (the datasets of a sample do to 0.4% or better where they have
-# more than 100,000 written events). A genEventSumw taken from the Runs trees of the listed files would miss the
-# outputs without written events. A WARNING comment above a sample says so where its genEventSumw is negative or
-# known to 1% or worse, or where its genEventSumw is positive and its skim_factor negative. One input file of TTto4Q
-# ext2 is corrupt in every replica and was not processed (18,000 of the 199 million events of that dataset).
+# dataset without tune and generator and with the collision energy kept: sidm/configs/cross_sections.yaml is keyed
+# by sample name alone, and its WW, WZ and ZZ are 13 TeV values. skim_factor is the genWeight sum of the written
+# events over the Runs genEventSumw, which counts every event read, summed over every output file of the sample
+# (files without written events included). It is exact for the whole list and holds for any part of it that is a
+# fair sample of the whole (README, "Production result and file lists"). A genEventSumw taken from the Runs trees of
+# the listed files would miss the outputs without written events. A WARNING comment above a sample says so where its
+# genEventSumw is negative or known to 1% or worse, or where its genEventSumw is positive and its skim_factor
+# negative; a sample that cannot be normalised (genEventSumw negative or known to worse than 10%, or skim_factor
+# negative) is not in this file: a comment in its place says why, and its entry is in
+# results/samples_left_out_2024.yaml of that folder. One input file of TTto4Q ext2 is corrupt in every replica and
+# was not processed (18,000 of the 199 million events of that dataset).
 # DYto2Mu-4Jets_Bin-MLL-* (madgraph) and DYto2Mu_Bin-MLL-* (powheg) cover the same dimuon masses: do not use two
 # samples for the same mass range.
 # Consume via make_fileset(samples, 'sidmnano_65e6969a_ws20_l2novtx_mu37', location_cfg='backgrounds_run3_2024.yaml').
 """,
 }
+LEFT_HEADER = """\
+# Made by sidm/studies/run3_miniaod_ntuples/s5/crab/make_locations.py: the simulation samples of the 2024 CRAB
+# production that are left out of sidm/configs/ntuples/backgrounds_run3_2024.yaml because they cannot be normalised
+# (the WARNING above each entry says why; README of that folder, "Production result and file lists"). The format is
+# that of a location YAML, for a study of the samples themselves: skim_factor is what its definition (the genWeight
+# sum of the written events over genEventSumw) gives for them, and no yield normalised with it is meaningful.
+"""
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,115 @@
+# Made by sidm/studies/run3_miniaod_ntuples/s5/crab/make_locations.py: the simulation samples of the 2024 CRAB
+# production that are left out of sidm/configs/ntuples/backgrounds_run3_2024.yaml because they cannot be normalised
+# (the WARNING above each entry says why; README of that folder, "Production result and file lists"). The format is
+# that of a location YAML, for a study of the samples themselves: skim_factor is what its definition (the genWeight
+# sum of the written events over genEventSumw) gives for them, and no yield normalised with it is meaningful.
+sidmnano_65e6969a_ws20_l2novtx_mu37:
+  path: root://cmseos.fnal.gov//store/
+  samples:
+    # /DYto2Mu_Bin-MLL-10to50_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
+    # WARNING genEventSumw is carried by a few events: the 175416189 events read have an effective number of 7.15
+    # (genEventSumw^2 / genEventSumw2). The sample cannot be normalised with this skim_factor. Left out of the
+    # location YAML: its entry is in results/samples_left_out_2024.yaml next to make_locations.py.
+    DYto2Mu_Bin-MLL-10to50_13p6TeV:
+      path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu_Bin-MLL-10to50_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
+      year: '2024'
+      skim_factor: 4.724782666009586e-13
+      files:
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_1.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_10.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_11.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_12.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_13.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_15.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_16.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_17.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_18.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_19.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_2.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_21.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_22.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_23.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_24.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_25.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_26.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_27.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_28.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_29.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_3.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_30.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_31.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_32.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_33.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_34.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_35.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_36.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_37.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_38.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_39.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_4.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_40.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_5.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_6.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_7.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
+      - 261213_225454/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_1.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_10.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_11.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_12.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_13.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_14.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_15.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_16.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_17.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_18.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_19.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_2.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_20.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_21.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_22.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_23.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_24.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_25.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_26.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_27.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_28.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_29.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_3.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_30.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_31.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_32.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_33.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_34.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_35.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_36.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_37.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_38.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_39.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_4.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_40.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_5.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_6.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_7.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
+      - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
+    # /DYto2Mu_Bin-MLL-6000to13600_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
+    # WARNING the generator weights of the events read sum to a negative number, -0.04882 (known to 1.62%). The
+    # weight the sample is normalised with, luminosity x cross section / genEventSumw, is then negative: every event
+    # counts with the opposite sign, and a yield still comes out positive wherever the selected weights sum to a
+    # negative number too. Left out of the location YAML: its entry is in results/samples_left_out_2024.yaml next to
+    # make_locations.py.
+    DYto2Mu_Bin-MLL-6000to13600_13p6TeV:
+      path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu_Bin-MLL-6000to13600_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/261213_225559/0000/'
+      year: '2024'
+      skim_factor: 0.919698645417598
+      files:
+      - sidmnano_mc2024_l2novtx_mu37_production_ws20_1.root
+      - sidmnano_mc2024_l2novtx_mu37_production_ws20_2.root
+      - sidmnano_mc2024_l2novtx_mu37_production_ws20_3.root
+      - sidmnano_mc2024_l2novtx_mu37_production_ws20_4.root
+      - sidmnano_mc2024_l2novtx_mu37_production_ws20_5.root
+      - sidmnano_mc2024_l2novtx_mu37_production_ws20_6.root
+      - sidmnano_mc2024_l2novtx_mu37_production_ws20_7.root
+      - sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
+      - sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root

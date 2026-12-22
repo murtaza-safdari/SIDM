@@ -70,16 +70,16 @@ dataset                                                                         
 # simulation outputs whose job wrote a run in fragments (last Runs entry of each run used): 1
 /store/group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/WZ_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/261213_225952/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_3.root (3 Runs entries)
 
-# WARNINGs of the simulation samples (genEventSumw negative: leave the sample out; its relative uncertainty, sqrt(genEventSumw2 / genEventSumw^2 - 1 / events read), above 1%: leave the sample out above 10%; skim_factor negative with genEventSumw positive: leave the sample out): 3
-DYto2Mu_Bin-MLL-10to50_13p6TeV: genEventSumw is carried by a few events: the 175416189 events read have an effective number of 7.15 (genEventSumw^2 / genEventSumw2). The sample cannot be normalised with this skim_factor: leave it out.
-DYto2Mu_Bin-MLL-4000to6000_13p6TeV: genEventSumw is known to 1.81% only: the 996927 events read have an effective number of 3.04e+03 (genEventSumw^2 / genEventSumw2). The normalisation with this skim_factor carries that uncertainty on top of the statistical errors of the histograms.
-DYto2Mu_Bin-MLL-6000to13600_13p6TeV: the generator weights of the events read sum to a negative number, -0.04882 (known to 1.62%). The weight the sample is normalised with, luminosity x cross section / genEventSumw, is then negative: leave it out.
+# WARNINGs of the simulation samples (the relative uncertainty of genEventSumw, sqrt(genEventSumw2 / genEventSumw^2 - 1 / events read), is above 1%; a sample is left out of the location YAML, its entry written to samples_left_out_2024.yaml, if that is above 10%, if genEventSumw is negative, or if skim_factor is negative with genEventSumw positive): 3
+DYto2Mu_Bin-MLL-10to50_13p6TeV: genEventSumw is carried by a few events: the 175416189 events read have an effective number of 7.15 (genEventSumw^2 / genEventSumw2). The sample cannot be normalised with this skim_factor. Left out of the location YAML: its entry is in results/samples_left_out_2024.yaml next to make_locations.py.
+DYto2Mu_Bin-MLL-4000to6000_13p6TeV: genEventSumw is known to 1.81% only: the 996927 events read have an effective number of 3.04e+03 (genEventSumw^2 / genEventSumw2). A yield from the whole list, normalised with this skim_factor, carries up to that uncertainty on top of the statistical error of its histogram if the weights of the selected events sum to a positive number, and more if they sum to a negative number (README, "Production result and file lists").
+DYto2Mu_Bin-MLL-6000to13600_13p6TeV: the generator weights of the events read sum to a negative number, -0.04882 (known to 1.62%). The weight the sample is normalised with, luminosity x cross section / genEventSumw, is then negative: every event counts with the opposite sign, and a yield still comes out positive wherever the selected weights sum to a negative number too. Left out of the location YAML: its entry is in results/samples_left_out_2024.yaml next to make_locations.py.
 
 # data samples made of several datasets, which have no run in common: 2
 Muon0_2024I: /Muon0/Run2024I-MINIv6NANOv15-v1/MINIAOD runs 386478 to 386693 (22); /Muon0/Run2024I-MINIv6NANOv15_v2-v1/MINIAOD runs 386694 to 386951 (36)
 Muon1_2024I: /Muon1/Run2024I-MINIv6NANOv15-v1/MINIAOD runs 386478 to 386693 (22); /Muon1/Run2024I-MINIv6NANOv15_v2-v1/MINIAOD runs 386694 to 386951 (34)
 
-# per sample: datasets, listed files, files without events, skim_factor, events written, effective number of events written (their genWeight sum squared over the sum of the squares), relative uncertainty of genEventSumw
+# per sample: datasets, listed files, files without events, skim_factor, events written, effective number of events written (their genWeight sum squared over the sum of the squares), relative uncertainty of genEventSumw; 'left out': the entry is in samples_left_out_2024.yaml, not in the location YAML
 data Muon0_2024C                                    1    17    0 -
 data Muon0_2024D                                    1    28    0 -
 data Muon0_2024E                                    1    44    0 -
@@ -99,7 +99,7 @@ mc   DYto2E-4Jets_Bin-MLL-50_13p6TeV                3   662   76 5.6753999870231
 mc   DYto2Mu-4Jets_Bin-MLL-10to50_13p6TeV           1   552    0 0.001862718883296078 867842 867830 1.7e-07
 mc   DYto2Mu-4Jets_Bin-MLL-50_13p6TeV               3  1130    0 0.37185431378835254 399047015 3.99043e+08 9.83e-08
 mc   DYto2Mu_Bin-MLL-1000to1500_13p6TeV             1    13    0 0.8435486815206896 830226 634223 0.000598
-mc   DYto2Mu_Bin-MLL-10to50_13p6TeV                 1    78    0 4.724782666009586e-13 305418 279137 0.374
+mc   DYto2Mu_Bin-MLL-10to50_13p6TeV                 1    78    0 4.724782666009586e-13 305418 279137 0.374 left out
 mc   DYto2Mu_Bin-MLL-130to200_13p6TeV               1    53    0 0.48572466278691245 6910323 5.67124e+06 0.00016
 mc   DYto2Mu_Bin-MLL-1500to2000_13p6TeV             1    14    0 0.8845022119300996 877943 337023 0.00122
 mc   DYto2Mu_Bin-MLL-2000to4000_13p6TeV             1    11    0 0.9079607052816981 901374 125061 0.0024
@@ -107,7 +107,7 @@ mc   DYto2Mu_Bin-MLL-200to400_13p6TeV               1    16    0 0.5684356830911
 mc   DYto2Mu_Bin-MLL-4000to6000_13p6TeV             1     6    0 0.927641312255334 913175 3708.75 0.0181
 mc   DYto2Mu_Bin-MLL-400to600_13p6TeV               1    22    0 0.6832573089241166 668662 548728 0.000525
 mc   DYto2Mu_Bin-MLL-50to130_13p6TeV                1   372    0 0.3658109418278306 170409129 1.38914e+08 2.8e-05
-mc   DYto2Mu_Bin-MLL-6000to13600_13p6TeV            1     9    0 0.919698645417598 893894 3202.12 0.0162
+mc   DYto2Mu_Bin-MLL-6000to13600_13p6TeV            1     9    0 0.919698645417598 893894 3202.12 0.0162 left out
 mc   DYto2Mu_Bin-MLL-600to800_13p6TeV               1    12    0 0.7550990285686641 744421 605865 0.000518
 mc   DYto2Mu_Bin-MLL-800to1000_13p6TeV              1    17    0 0.8025118280382428 778748 603949 0.000574
 mc   DYto2Tau-4Jets_Bin-MLL-10to50_13p6TeV          1   338   54 5.351622445802723e-06 2609 2608.98 1.39e-07
@@ -120,7 +120,7 @@ mc   QCD_Bin-PT-20to30_Fil-MuEnriched_13p6TeV       1    75    0 3.1520038785144
 mc   QCD_Bin-PT-300to470_Fil-MuEnriched_13p6TeV     1   123    0 0.0230591494457585 1840487 1.84049e+06 3.05e-09
 mc   QCD_Bin-PT-30to50_Fil-MuEnriched_13p6TeV       1   110    0 9.14738559787262e-05 8718 8718 0
 mc   QCD_Bin-PT-470to600_Fil-MuEnriched_13p6TeV     1    54    0 0.03756797445423824 2696889 2.69689e+06 1.44e-09
-mc   QCD_Bin-PT-50to80_Fil-MuEnriched_13p6TeV       1    36    0 0.000388424253654886 41736 41736 1.29e-12
+mc   QCD_Bin-PT-50to80_Fil-MuEnriched_13p6TeV       1    36    0 0.000388424253654886 41736 41736 0
 mc   QCD_Bin-PT-600to800_Fil-MuEnriched_13p6TeV     1   120    0 0.04823865614410335 4140943 4.14094e+06 0
 mc   QCD_Bin-PT-800to1000_Fil-MuEnriched_13p6TeV    1   284    0 0.060261796336145076 4937255 4.93726e+06 0
 mc   QCD_Bin-PT-80to120_Fil-MuEnriched_13p6TeV      1    60    0 0.001379376865120941 129843 129842 2.6e-07

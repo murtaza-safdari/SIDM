@@ -1,0 +1,64 @@
+# data_lumi_sections_2024_per_lumi_section.tsv: 279913 lumi sections of the mask, 194285990 written events; byls_mask.csv: 279838 luminosity rows
+# lumi sections without a luminosity row: 75 in 12 runs, written events 27862
+# lumi sections with a row of zero recorded luminosity: 42 in 10 runs, written events 776, delivered 0.288 /pb
+# lumi sections with a recorded luminosity: 279796, 109379.548 /pb, written events 194257352, 1776.0 per /pb; of them flagged as CMS not running (0 as the CMS lumi section number of the luminosity row) 12, 3.933 /pb
+
+# written events against the prediction of the recorded luminosity, where it is 20 or more: 279211 lumi sections, 109377.027 /pb (the other 585: 2.521 /pb, written events 7063, predicted 4478)
+# written / predicted at the 0.1%, 1%, 16%, 50%, 84%, 99%, 99.9% points of the lumi sections: 0.755 0.854 0.947 0.999 1.045 1.112 1.250
+
+# fewer than half of the predicted events: 66 lumi sections in 41 runs, recorded 12.902 /pb, written events 1428, predicted 23378
+# run, lumi sections, recorded /pb, written events, predicted events, lumi sections of them flagged as CMS not running
+  384614 1276-1289 6.757 114 12311 0
+  384579 559-560,562-563,565-567,569-570 3.167 91 5770 0
+  385012 322 0.460 88 821 0
+  380377 451 0.265 57 472 0
+  384264 33 0.117 81 212 0
+  385764 17,23 0.115 22 203 0
+  383028 48 0.113 83 198 0
+  380066 35,45 0.106 73 188 0
+  383687 35 0.103 92 188 0
+  384950 28 0.102 41 184 0
+  385511 40 0.101 13 175 0
+  385408 15,21 0.099 14 178 0
+  383907 34-35 0.097 23 179 0
+  383830 32 0.093 73 166 0
+  385697 1 0.084 9 135 0
+  386308 40 0.078 63 139 0
+  384565 34 0.078 25 140 0
+  384981 2131 0.077 18 137 0
+  384591 69 0.075 55 130 0
+  385260 37 0.072 39 130 0
+  383811 36 0.070 29 120 0
+  384638 39 0.069 40 125 0
+  385390 32 0.066 14 118 0
+  385094 33 0.054 17 98 0
+  384331 27 0.054 26 97 0
+  383712 26 0.041 7 74 0
+  379420 38 0.040 29 73 0
+  385799 23 0.040 15 68 0
+  383153 37 0.040 28 71 0
+  379530 30 0.036 15 65 0
+  383854 41 0.030 24 54 0
+  385567 93 0.028 17 48 0
+  384069 29 0.025 4 45 0
+  383485 33 0.021 18 37 0
+  386025 45 0.021 15 37 0
+  379866 26 0.020 17 35 0
+  386668 33 0.020 3 36 0
+  386693 37 0.018 9 32 0
+  385882 32 0.018 13 32 0
+  380623 30 0.018 14 31 0
+  383467 32 0.013 0 24 0
+
+# more than twice the predicted events: 2 lumi sections in 1 runs, recorded 0.204 /pb, written events 1537, predicted 364
+# run, lumi sections, recorded /pb, written events, predicted events, lumi sections of them flagged as CMS not running
+  381113 142,178 0.204 1537 364 2
+
+# written events per /pb of the runs, over their lumi sections with a recorded luminosity above zero (recorded /pb per lumi section of a run: their luminosity over their number): 456 runs have such lumi sections, 399 of them with 20 /pb or more (108863.666 /pb), which have between 1567.8 (run 380056) and 1922.3 (run 382229); correlation with the recorded /pb per lumi section of the run 0.662
+# recorded /pb per lumi section of the run, runs, recorded /pb, written events per /pb of these runs together, lowest run and its rate, highest run and its rate
+  below 0.20: 7 530.341 1764.0 379661 1592.3 382229 1922.3
+  0.20 to 0.25: 9 1241.762 1729.9 380056 1567.8 382250 1866.8
+  0.25 to 0.30: 29 4639.804 1658.8 380128 1575.5 379984 1765.4
+  0.30 to 0.35: 52 11649.769 1690.8 380127 1626.5 379530 1830.9
+  0.35 to 0.40: 66 15614.993 1751.4 385444 1673.7 382792 1853.5
+  0.40 or more: 236 75186.997 1802.4 380403 1745.1 380346 1888.1
