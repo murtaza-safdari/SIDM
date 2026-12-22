@@ -70,12 +70,15 @@ EGM_VARIANTS = {   # diagnostic variants of the e/gamma LJ sources (real mode); 
     "V4": "photons removed from the e/gamma leg"}
 
 
-def lj_counts(files, is2e, egm_variant=None):
+def lj_counts(files, is2e, egm_variant=None, nseg=None, masks=None):
     """egm_variant (one of EGM_VARIANTS, real mode only) changes the e/gamma LJ sources and adds a
     'diag' block (e/gamma-leg composition and per-leg pass fractions in acceptance); None is the
-    committed selection and output."""
+    committed selection and output. nseg: the DSA segment count of the segment-match fraction, "stored" or "v2"
+    (DSA_NSEG_V2); None takes DSA_NSEG_V2 for the files of the v2 production and the stored count otherwise.
+    masks: a dict that receives the per-event decisions incl, excl and acc, and incl_gen: incl with only the muon
+    lepton jets within DR_MATCH of a generated muon from a dark photon counted."""
     var = egm_variant or "V0"
-    NMU = []; NEGM = []; ACC = []; MATCH = []; egm_e = []; egm_g = []; COMP = []; NSEL = []
+    NMU = []; NEGM = []; ACC = []; MATCH = []; egm_e = []; egm_g = []; COMP = []; NSEL = []; NMU_GEN = []
     n = 0; n_read = 0                       # n_read: files actually opened (unreadable ones are skipped)
     n_v2 = 0                                # files of the v2 production read (the DSA segment-count substitute)
     for f in files:
@@ -86,7 +89,7 @@ def lj_counts(files, is2e, egm_variant=None):
             continue
         n_read += 1
         keys = set(ev.keys())
-        v2file = PRODUCTION == "v2" and "/outputs_v2/" in f     # the 2018 v10 files keep their stored count
+        v2file = (PRODUCTION == "v2" and "/outputs_v2/" in f) if nseg is None else nseg == "v2"   # 2018: stored count
         n_v2 += v2file
         br = ["Muon_pt","Muon_eta","Muon_phi","Muon_looseId","DSAMuon_pt","DSAMuon_eta","DSAMuon_phi",
               "DSAMuon_displacedID","DSAMuon_muonMatch1","DSAMuon_nSegments","DSAMuon_nDTSegments",
@@ -137,6 +140,15 @@ def lj_counts(files, is2e, egm_variant=None):
         NMU.append(ak.to_numpy(ak.sum(is_mu, axis=-1)))
         NEGM.append(ak.to_numpy(ak.sum(is_egm, axis=-1)))
         ACC.append(gen_acc_mask(a))
+        if masks is not None:                # muon LJs matched to a generated muon from a dark photon
+            jeta, jphi = jet_etaphi(jets)
+            pid, mom = a["GenPart_pdgId"], a["GenPart_genPartIdxMother"]
+            gm = (abs(pid) == 13) & (mom >= 0) & (abs(pid[ak.where(mom >= 0, mom, 0)]) == 32)
+            pn = ak.cartesian({"j": ak.zip({"eta": jeta[is_mu], "phi": jphi[is_mu]}),
+                               "g": ak.zip({"eta": a["GenPart_eta"][gm], "phi": a["GenPart_phi"][gm]})}, axis=1, nested=True)
+            dpn = (pn.j.phi - pn.g.phi + np.pi) % (2 * np.pi) - np.pi
+            jm = ak.fill_none(ak.any(np.sqrt((pn.j.eta - pn.g.eta) ** 2 + dpn ** 2) < DR_MATCH, axis=-1), False)
+            NMU_GEN.append(ak.to_numpy(ak.sum(jm, axis=-1)))
         egm_e.append(ak.to_numpy(ak.flatten(ele_n[is_egm]))); egm_g.append(ak.to_numpy(ak.flatten(pho_n[is_egm])))
         # gen-match the egm leg (2Mu2E): any egm_lj within dR<0.4 of a gen electron from a dark photon
         if is2e:
@@ -172,10 +184,14 @@ def lj_counts(files, is2e, egm_variant=None):
     # INCLUSIVE (clustering-geometry, robust to extra fake LJs): 4Mu >=2 muLJ; 2Mu2E >=1 muLJ &
     # >=1 gen-matched egmLJ (egm gen-matched to the gen ee dark photon -> rejects soft/PU photons).
     incl = (nmu >= 2) if not is2e else ((nmu >= 1) & (negm >= 1) & match)
-    # EXACT-COUNT (the literal SR; NOT a faithful proxy here -- dominated by un-cleaned DSA muLJs the
-    # real SR removes via DSA ID + segment-match veto + PF overlap removal, none reproduced). Kept
+    # EXACT-COUNT (the literal SR; NOT a faithful proxy here: the DSA ID and the segment-match veto are applied
+    # in real mode, the electron ID, the SR's photon ID and its cuts on the lepton jets are not). Kept
     # only so the extra-LJ multiplicity migration is quantified, not as a validated number.
     excl = ((nmu == 2) & (negm == 0)) if not is2e else ((nmu == 1) & (negm == 1) & match)
+    if masks is not None:
+        nmu_gen = np.concatenate(NMU_GEN)
+        masks.update(incl=incl, excl=excl, acc=acc,
+                     incl_gen=(nmu_gen >= 2) if not is2e else ((nmu_gen >= 1) & (negm >= 1) & match))
     def eff(mask, denom):
         k = int((mask & denom).sum()); nn = int(denom.sum())
         return dict(k=k, n=nn, p=(k / nn if nn else 0.0))

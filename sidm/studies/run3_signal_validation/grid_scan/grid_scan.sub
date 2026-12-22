@@ -1,0 +1,17 @@
+# submit from a work directory holding grid_scan_code.tar.gz (make_tarball.sh), job_args.txt (make_args.py) and logs/:
+#   condor_submit CODEDIR=<this dir> ARGS=job_args.txt COMMIT=<hash printed by make_tarball.sh> <this dir>/grid_scan.sub
+universe = vanilla
+executable = $(CODEDIR)/run_grid_scan.sh
+arguments = $(production) $(era) $(names) grid_$(production)_$(era)_$(part).json $(COMMIT)
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files = grid_scan_code.tar.gz, $(CODEDIR)/../../../../condor/requirements.txt
+transfer_output_files = grid_$(production)_$(era)_$(part).json
+output = logs/$(production)_$(era)_$(part)_$(Cluster).out
+error  = logs/$(production)_$(era)_$(part)_$(Cluster).err
+log    = logs/grid_scan_$(Cluster).log
+request_cpus = 1
+request_memory = 2000MB
+request_disk = 4GB
+x509userproxy = $ENV(X509_USER_PROXY)
+queue production, era, part, names from $(ARGS)
