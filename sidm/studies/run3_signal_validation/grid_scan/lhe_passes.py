@@ -398,9 +398,9 @@ def report():
       "share of events of a first job, and those events were like the events of the one-pass chunks, the difference (chunks of 500 events - "
       f"chunks of several passes) would be shifted by {-100 * lever * k1[0]:+.3f} percentage points in kin after the shower, where "
       f"{100 * k0[0]:+.3f} ± {100 * k0[1]:.3f} is seen, and by {-lever * y1[0]:+.4f} in \\|y\\| of the 2Mu2E channel, where {y0[0]:+.4f} ± {y0[1]:.4f} "
-      "is seen. What differs between the two classes otherwise is the "
-      "grid that the points were drawn with: the one stored in the gridpack for a run of one pass, and the one adapted over two more passes "
-      "for the last pass of a longer run. The grid sets the weights of the points and not the distribution of the unweighted events. "
+      "is seen. The points of both classes are drawn with the same grid: a gridpack run keeps the grid stored in the gridpack fixed "
+      "(`gen_ximprove.py` starts each MadEvent job without grid adjustment, and each of the 32 channel logs of the 12 runs made by hand says "
+      "that the grid is kept fixed), and the last pass of a longer run has 16,000 points where pass 1 has 4,000. "
       "The rows of the tables above, per era: n σ of the difference (chunks of 500 events - chunks of several passes) within the mass points.\n")
     w("| channel | quantity | " + " | ".join(ERAS) + " | five eras |")
     w("|---|---|" + "---|" * (len(ERAS) + 1))
