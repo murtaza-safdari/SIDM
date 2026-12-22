@@ -1,18 +1,26 @@
 # Made by sidm/studies/run3_miniaod_ntuples/s5/crab/make_locations.py from the files written by the 2024 CRAB
-# production (ntuple definition 65e6969a, window scale 20, trigger filter l2novtx_mu37); see that folder's README. Only events that fired one of the four L2 NoVtx paths or HLT_Mu37_TkMu27 are written, so every other
-# trigger bit is biased. Files sit under two base directories (lpcmetx and the producer's user area).
-# Summer24 (RunIII2024Summer24MiniAODv6), each sample one primary dataset with its extensions. skim_factor is the
-# genWeight sum of the written events over the Runs genEventSumw, which counts every event read, summed over every
-# output file of the sample (files without written events included): read exactly these files, or the
-# normalization is wrong. One input file of TTto4Q ext2 is corrupt in every replica and was not processed (18,000
-# of 199 million events of that sample).
+# production (ntuple definition 65e6969a, window scale 20, trigger filter l2novtx_mu37); see that folder's README.
+# Only events that fired one of the four L2 NoVtx paths or HLT_Mu37_TkMu27 are written, so every other trigger bit is
+# biased. Files sit under two base directories (lpcmetx and the producer's user area).
+# Summer24 (RunIII2024Summer24MiniAODv6), each sample one primary dataset with its extensions, named by the primary
+# dataset without tune and generator and with the collision energy kept: sidm/configs/cross_sections.yaml is keyed by
+# sample name alone, and its WW, WZ and ZZ are 13 TeV values. skim_factor is the genWeight sum of the written events
+# over the Runs genEventSumw, which counts every event read, summed over every output file of the sample (files
+# without written events included). It is exact for the whole list; a part of the list has it only as closely as
+# that part passes the filter at the rate of the whole (the datasets of a sample do to 0.4% or better where they have
+# more than 100,000 written events). A genEventSumw taken from the Runs trees of the listed files would miss the
+# outputs without written events. A WARNING comment above a sample says so where its genEventSumw is negative or
+# known to 1% or worse, or where its genEventSumw is positive and its skim_factor negative. One input file of TTto4Q
+# ext2 is corrupt in every replica and was not processed (18,000 of the 199 million events of that dataset).
+# DYto2Mu-4Jets_Bin-MLL-* (madgraph) and DYto2Mu_Bin-MLL-* (powheg) cover the same dimuon masses: do not use two
+# samples for the same mass range.
 # Consume via make_fileset(samples, 'sidmnano_65e6969a_ws20_l2novtx_mu37', location_cfg='backgrounds_run3_2024.yaml').
 sidmnano_65e6969a_ws20_l2novtx_mu37:
   path: root://cmseos.fnal.gov//store/
   samples:
     # /DYto2E-4Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
     # 55 output file(s) without written events left out (their Runs sums are in skim_factor)
-    DYto2E-4Jets_Bin-MLL-10to50:
+    DYto2E-4Jets_Bin-MLL-10to50_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2E-4Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 1.0014534075863286e-06
@@ -177,7 +185,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261216_092313/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /DYto2E-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v3/MINIAODSIM, /DYto2E-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM, /DYto2E-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/MINIAODSIM
     # 76 output file(s) without written events left out (their Runs sums are in skim_factor)
-    DYto2E-4Jets_Bin-MLL-50:
+    DYto2E-4Jets_Bin-MLL-50_13p6TeV:
       path: ''
       year: '2024'
       skim_factor: 5.675399987023101e-06
@@ -845,7 +853,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - user/musafdar/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2E-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/261217_142842/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_6.root
       - user/musafdar/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2E-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/261217_142842/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
     # /DYto2Mu-4Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    DYto2Mu-4Jets_Bin-MLL-10to50:
+    DYto2Mu-4Jets_Bin-MLL-10to50_13p6TeV:
       path: ''
       year: '2024'
       skim_factor: 0.001862718883296078
@@ -1403,7 +1411,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - user/musafdar/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu-4Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/261218_163353/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - user/musafdar/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu-4Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/261218_163353/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /DYto2Mu-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v3/MINIAODSIM, /DYto2Mu-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM, /DYto2Mu-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/MINIAODSIM
-    DYto2Mu-4Jets_Bin-MLL-50:
+    DYto2Mu-4Jets_Bin-MLL-50_13p6TeV:
       path: ''
       year: '2024'
       skim_factor: 0.37185431378835254
@@ -2539,7 +2547,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/261213_225431/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_98.root
       - group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/261213_225431/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_99.root
     # /DYto2Mu_Bin-MLL-1000to1500_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    DYto2Mu_Bin-MLL-1000to1500:
+    DYto2Mu_Bin-MLL-1000to1500_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu_Bin-MLL-1000to1500_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/261213_225447/0000/'
       year: '2024'
       skim_factor: 0.8435486815206896
@@ -2558,8 +2566,9 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /DYto2Mu_Bin-MLL-10to50_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    # WARNING /DYto2Mu_Bin-MLL-10to50_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM: mean genWeight of the events read is 3.7e+09 times that of the events written: events that fail the filter dominate genEventSumw, so skim_factor and any normalization from it do not describe the written events
-    DYto2Mu_Bin-MLL-10to50:
+    # WARNING genEventSumw is carried by a few events: the 175416189 events read have an effective number of 7.15
+    # (genEventSumw^2 / genEventSumw2). The sample cannot be normalised with this skim_factor: leave it out.
+    DYto2Mu_Bin-MLL-10to50_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu_Bin-MLL-10to50_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 4.724782666009586e-13
@@ -2643,7 +2652,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - 261215_162551/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /DYto2Mu_Bin-MLL-130to200_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    DYto2Mu_Bin-MLL-130to200:
+    DYto2Mu_Bin-MLL-130to200_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu_Bin-MLL-130to200_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 0.48572466278691245
@@ -2702,7 +2711,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261215_051652/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - 261215_051652/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /DYto2Mu_Bin-MLL-1500to2000_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    DYto2Mu_Bin-MLL-1500to2000:
+    DYto2Mu_Bin-MLL-1500to2000_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu_Bin-MLL-1500to2000_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 0.8845022119300996
@@ -2722,7 +2731,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261215_052408/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_3.root
       - 261215_052408/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_4.root
     # /DYto2Mu_Bin-MLL-2000to4000_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    DYto2Mu_Bin-MLL-2000to4000:
+    DYto2Mu_Bin-MLL-2000to4000_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu_Bin-MLL-2000to4000_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/261213_225518/0000/'
       year: '2024'
       skim_factor: 0.9079607052816981
@@ -2739,7 +2748,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /DYto2Mu_Bin-MLL-200to400_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    DYto2Mu_Bin-MLL-200to400:
+    DYto2Mu_Bin-MLL-200to400_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu_Bin-MLL-200to400_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/261213_225526/0000/'
       year: '2024'
       skim_factor: 0.5684356830911763
@@ -2761,7 +2770,10 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /DYto2Mu_Bin-MLL-4000to6000_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    DYto2Mu_Bin-MLL-4000to6000:
+    # WARNING genEventSumw is known to 1.81% only: the 996927 events read have an effective number of 3.04e+03
+    # (genEventSumw^2 / genEventSumw2). The normalisation with this skim_factor carries that uncertainty on top of
+    # the statistical errors of the histograms.
+    DYto2Mu_Bin-MLL-4000to6000_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu_Bin-MLL-4000to6000_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/261213_225534/0000/'
       year: '2024'
       skim_factor: 0.927641312255334
@@ -2773,7 +2785,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - sidmnano_mc2024_l2novtx_mu37_production_ws20_5.root
       - sidmnano_mc2024_l2novtx_mu37_production_ws20_6.root
     # /DYto2Mu_Bin-MLL-400to600_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    DYto2Mu_Bin-MLL-400to600:
+    DYto2Mu_Bin-MLL-400to600_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu_Bin-MLL-400to600_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/261213_225542/0000/'
       year: '2024'
       skim_factor: 0.6832573089241166
@@ -2801,7 +2813,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /DYto2Mu_Bin-MLL-50to130_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    DYto2Mu_Bin-MLL-50to130:
+    DYto2Mu_Bin-MLL-50to130_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu_Bin-MLL-50to130_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 0.3658109418278306
@@ -3179,7 +3191,10 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261215_081655/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - 261215_081655/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /DYto2Mu_Bin-MLL-6000to13600_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    DYto2Mu_Bin-MLL-6000to13600:
+    # WARNING the generator weights of the events read sum to a negative number, -0.04882 (known to 1.62%). The
+    # weight the sample is normalised with, luminosity x cross section / genEventSumw, is then negative: leave it
+    # out.
+    DYto2Mu_Bin-MLL-6000to13600_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu_Bin-MLL-6000to13600_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/261213_225559/0000/'
       year: '2024'
       skim_factor: 0.919698645417598
@@ -3194,7 +3209,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /DYto2Mu_Bin-MLL-600to800_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    DYto2Mu_Bin-MLL-600to800:
+    DYto2Mu_Bin-MLL-600to800_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu_Bin-MLL-600to800_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/261213_225607/0000/'
       year: '2024'
       skim_factor: 0.7550990285686641
@@ -3212,7 +3227,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /DYto2Mu_Bin-MLL-800to1000_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    DYto2Mu_Bin-MLL-800to1000:
+    DYto2Mu_Bin-MLL-800to1000_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Mu_Bin-MLL-800to1000_TuneCP5_13p6TeV_powhegMINNLO-pythia8-photos/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/261213_225614/0000/'
       year: '2024'
       skim_factor: 0.8025118280382428
@@ -3236,7 +3251,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /DYto2Tau-4Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
     # 54 output file(s) without written events left out (their Runs sums are in skim_factor)
-    DYto2Tau-4Jets_Bin-MLL-10to50:
+    DYto2Tau-4Jets_Bin-MLL-10to50_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Tau-4Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 5.351622445802723e-06
@@ -3581,7 +3596,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261216_105403/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_98.root
     # /DYto2Tau-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v5/MINIAODSIM, /DYto2Tau-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM, /DYto2Tau-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/MINIAODSIM
     # 3 output file(s) without written events left out (their Runs sums are in skim_factor)
-    DYto2Tau-4Jets_Bin-MLL-50:
+    DYto2Tau-4Jets_Bin-MLL-50_13p6TeV:
       path: ''
       year: '2024'
       skim_factor: 0.0008732884736698198
@@ -4667,7 +4682,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - user/musafdar/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Tau-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/261217_144516/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - user/musafdar/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/DYto2Tau-4Jets_Bin-MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/261217_144516/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /QCD_Bin-PT-1000_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    QCD_Bin-PT-1000_Fil-MuEnriched:
+    QCD_Bin-PT-1000_Fil-MuEnriched_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/QCD_Bin-PT-1000_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 0.074363975425889
@@ -5163,7 +5178,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261216_130245/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - 261216_130245/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /QCD_Bin-PT-120to170_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    QCD_Bin-PT-120to170_Fil-MuEnriched:
+    QCD_Bin-PT-120to170_Fil-MuEnriched_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/QCD_Bin-PT-120to170_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 0.0037708766517747377
@@ -5382,7 +5397,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261216_115233/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_98.root
       - 261216_115233/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_99.root
     # /QCD_Bin-PT-15to20_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    QCD_Bin-PT-15to20_Fil-MuEnriched:
+    QCD_Bin-PT-15to20_Fil-MuEnriched_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/QCD_Bin-PT-15to20_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 1.8762852872819146e-05
@@ -5445,7 +5460,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261215_182748/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_4.root
       - 261215_182748/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_5.root
     # /QCD_Bin-PT-170to300_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    QCD_Bin-PT-170to300_Fil-MuEnriched:
+    QCD_Bin-PT-170to300_Fil-MuEnriched_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/QCD_Bin-PT-170to300_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 0.009366033444449907
@@ -5507,7 +5522,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261215_213100/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_4.root
       - 261215_213100/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_5.root
     # /QCD_Bin-PT-20to30_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    QCD_Bin-PT-20to30_Fil-MuEnriched:
+    QCD_Bin-PT-20to30_Fil-MuEnriched_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/QCD_Bin-PT-20to30_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 3.1520038785144424e-05
@@ -5588,7 +5603,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261215_041452/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - 261215_041452/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /QCD_Bin-PT-300to470_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    QCD_Bin-PT-300to470_Fil-MuEnriched:
+    QCD_Bin-PT-300to470_Fil-MuEnriched_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/QCD_Bin-PT-300to470_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 0.0230591494457585
@@ -5717,7 +5732,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261215_213616/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - 261215_213616/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /QCD_Bin-PT-30to50_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    QCD_Bin-PT-30to50_Fil-MuEnriched:
+    QCD_Bin-PT-30to50_Fil-MuEnriched_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/QCD_Bin-PT-30to50_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 9.14738559787262e-05
@@ -5833,7 +5848,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261215_172049/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - 261215_172049/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /QCD_Bin-PT-470to600_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    QCD_Bin-PT-470to600_Fil-MuEnriched:
+    QCD_Bin-PT-470to600_Fil-MuEnriched_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/QCD_Bin-PT-470to600_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 0.03756797445423824
@@ -5893,7 +5908,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261216_072712/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - 261216_072712/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /QCD_Bin-PT-50to80_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    QCD_Bin-PT-50to80_Fil-MuEnriched:
+    QCD_Bin-PT-50to80_Fil-MuEnriched_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/QCD_Bin-PT-50to80_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 0.000388424253654886
@@ -5935,7 +5950,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261215_183610/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - 261215_183610/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /QCD_Bin-PT-600to800_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    QCD_Bin-PT-600to800_Fil-MuEnriched:
+    QCD_Bin-PT-600to800_Fil-MuEnriched_13p6TeV:
       path: ''
       year: '2024'
       skim_factor: 0.04823865614410335
@@ -6061,7 +6076,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - user/musafdar/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/QCD_Bin-PT-600to800_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/261217_143211/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - user/musafdar/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/QCD_Bin-PT-600to800_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/261217_143211/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /QCD_Bin-PT-800to1000_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    QCD_Bin-PT-800to1000_Fil-MuEnriched:
+    QCD_Bin-PT-800to1000_Fil-MuEnriched_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/QCD_Bin-PT-800to1000_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 0.060261796336145076
@@ -6351,7 +6366,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261216_130755/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_98.root
       - 261216_130755/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_99.root
     # /QCD_Bin-PT-80to120_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM
-    QCD_Bin-PT-80to120_Fil-MuEnriched:
+    QCD_Bin-PT-80to120_Fil-MuEnriched_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/QCD_Bin-PT-80to120_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/'
       year: '2024'
       skim_factor: 0.001379376865120941
@@ -6417,7 +6432,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - 261215_223933/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - 261215_223933/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v3/MINIAODSIM, /TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM
-    TTto2L2Nu:
+    TTto2L2Nu_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/'
       year: '2024'
       skim_factor: 0.09543767380534075
@@ -7050,7 +7065,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/261216_131205/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_98.root
       - RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/261216_131205/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_99.root
     # /TTto4Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM, /TTto4Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM, /TTto4Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/MINIAODSIM
-    TTto4Q:
+    TTto4Q_13p6TeV:
       path: ''
       year: '2024'
       skim_factor: 0.002821829019730398
@@ -8011,7 +8026,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - user/musafdar/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/TTto4Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/261218_123153/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
       - user/musafdar/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/TTto4Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/261218_214550/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_1.root
     # /TTtoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM, /TTtoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM, /TTtoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/MINIAODSIM
-    TTtoLNu2Q:
+    TTtoLNu2Q_13p6TeV:
       path: ''
       year: '2024'
       skim_factor: 0.02050884252909874
@@ -8599,7 +8614,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/TTtoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/261215_193857/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/TTtoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext2-v2/261215_193857/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /WW_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM, /WW_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM
-    WW:
+    WW_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/WW_TuneCP5_13p6TeV_pythia8/'
       year: '2024'
       skim_factor: 0.005950567997332244
@@ -8681,7 +8696,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/261215_235017/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/261215_235017/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /WZ_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM, /WZ_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM
-    WZ:
+    WZ_13p6TeV:
       path: 'group/lpcmetx/SIDM/run3_ntuples/65e6969a_ws20/l2novtx_mu37/mc/2024/WZ_TuneCP5_13p6TeV_pythia8/'
       year: '2024'
       skim_factor: 0.017739138348194062
@@ -8729,7 +8744,7 @@ sidmnano_65e6969a_ws20_l2novtx_mu37:
       - RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/261213_225945/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_8.root
       - RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/261213_225945/0000/sidmnano_mc2024_l2novtx_mu37_production_ws20_9.root
     # /ZZ_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM, /ZZ_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2_ext1-v2/MINIAODSIM
-    ZZ:
+    ZZ_13p6TeV:
       path: ''
       year: '2024'
       skim_factor: 0.03293095894856401

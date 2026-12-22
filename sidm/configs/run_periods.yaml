@@ -6,7 +6,8 @@
   golden_json: "Cert_314472-325175_13TeV_Legacy2018_Collisions18_JSON.txt"
 
 # 2024: the golden lumi sections processed in both Muon0 and Muon1 by the 2024 ntuple production
-# (brilcalc, normtag_PHYSICS, recorded); see sidm/studies/run3_miniaod_ntuples/s5/crab/README.md.
+# (brilcalc, normtag_PHYSICS, recorded; 75 lumi sections of the mask, about 0.03 /fb, have no brilcalc
+# luminosity and are not in the number); see sidm/studies/run3_miniaod_ntuples/s5/crab/README.md.
 '2024':
   lumi: 109380
   golden_json: "Cert_Collisions2024_378981_386951_Golden_processed_Muon0_Muon1.json"

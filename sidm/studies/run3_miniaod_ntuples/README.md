@@ -95,12 +95,14 @@ What is missing or not yet shown:
   decay length of 0.3 cm. The custom photon identification reads the Run 3 bitmap at
   the 2018 bit positions. `Jet_jetId`, the jet identification of the two top-pair control regions, is
   absent, and the beam spot has no x and y (no cut of the current selections reads it).
-- Not shown yet for any Run 3 ntuple, EXONanoAOD included: the search selection on Run 3 data (the processor on main has no
-  Run 3 golden JSON or luminosities), a replacement for the electron identification `MVANonIsoWPL` (Run 3 NanoAOD
+- Not shown yet for any Run 3 ntuple, EXONanoAOD included: the search selection on Run 3 data (`sidm/configs/run_periods.yaml`
+  has the lumi mask and luminosity of the 2024 ntuples, `s5/crab/README.md`, and none for 2022 and 2023), a
+  replacement for the electron identification `MVANonIsoWPL` (Run 3 NanoAOD
   has WP80 and WP90 only), whether the trigger paths of the 2018 analysis suit 2022 to 2024 (their L1 seeds are not
   those of 2018, section 8), a Run 3 working point
   for the b-jet cut of the two ttbar control regions (0.7100 is the tight DeepJet point of 2018), the Run 3 list of
-  MET filters (JME does not require the two HBHE noise filters in Run 3), and a production at scale (section 8). Since
+  MET filters (JME does not require the two HBHE noise filters in Run 3), and a production at scale of 2022 and
+  2023 (section 8; the 2024 data and background were produced in December 2026, `s5/crab/README.md`). Since
   2026-12-07 the ntuples made from MiniAOD carry the 2018 identification itself under its 2018 name,
   `Electron_mvaFall17V2noIso_WPL`, which is a Run 2 training without Run 3 support from EGM (section 4).
 
@@ -422,7 +424,7 @@ columns and, on simulation, the generator vertex columns. CPU per event on one t
   1 GB/s and 23 days at 0.5 GB/s, so the read rate, which was not measured, can bound the production where the
   CPU does not. About 29% of the 2024 muon data (file-level placement) and about 41% of the background
   simulation (dataset-level placement, DAS queries not kept) are not on FNAL disk, so roughly 385 of the 997 TB
-  would be read from other sites. CRAB was not tried.
+  would be read from other sites. CRAB was not tried in this test (it ran the 2024 production, `s5/crab/`).
 - A trigger filter on simulation is valid only with the generator weights summed before the filter, and
   only for uses that apply the trigger anyway. It removes the denominator of a trigger efficiency measured in
   simulation. Three pieces are missing for it. The filter is not an option of the job script: the cost jobs used a
@@ -445,7 +447,9 @@ columns and, on simulation, the generator vertex columns. CPU per event on one t
 - One output file per input file does not fit the group area: `/eos/uscms/store/user/lpcmetx` had about 71,000
   of its 1.5 million files free on 2026-11-24 (quota printout, not kept), and the 2024 data and background are
   320,000 input files. The job script takes several input files per job (`--inputs`), which lowers the count; a
-  stage-out, merge and bookkeeping step does not exist yet.
+  stage-out, merge and bookkeeping step did not exist at the time of this test. In the 2024 production CRAB did
+  the stage-out with up to 400 input files per job, and `s5/crab/scan_outputs.py` and `make_locations.py` the
+  bookkeeping; nothing is merged.
 
 ### Columns added after the test (2026-12-07)
 
@@ -686,8 +690,9 @@ The other changes the processor needs before it runs on Run 3 ntuples are in sec
   particles). The runs also had the corrections switched off (`corrections=None`; `sidm/configs/corrections.yaml` has a 2018 block
   only). Both sets of columns were
   treated alike, so the comparison of section 3 stands. The processor was not run on Run 3 data. There it would
-  stop first where it loads the golden JSON (`sidm/tools/sidm_processor.py`): `sidm/configs/run_periods.yaml`
-  names one for 2018 only and `sidm/data/` holds only that file. On ntuples without `MET` it would stop next
+  stop first where it loads the golden JSON (`sidm/tools/sidm_processor.py`): when these runs were made,
+  `sidm/configs/run_periods.yaml` named one for 2018 only (it now also has the lumi mask and luminosity of the 2024
+  ntuples, `s5/crab/README.md`, and none for 2022 and 2023). On ntuples without `MET` it would stop next
   where it takes the event weights from `met`. The processor logs are not kept here. The electron
   identification, `rho_PFIso`, the photon mass, the golden JSON and the corrections concern every Run 3 ntuple.
   `met` is a matter of names: the NanoAODv15-based ntuples (ours and EXONanoAOD) call the table `PFMET`, the
@@ -743,7 +748,8 @@ The other changes the processor needs before it runs on Run 3 ntuples are in sec
   muons in the reference (65 rebuilt), below the 100 the requirement asks for. Together with the 2024D sample on
   which the windows were chosen the two give 166 against 158. A test that needs no reference, the removal of the
   DSA muon of Z -> μμ probes in data against simulation, was made on 2022F only (`link_comparison/`).
-- Sustained read rates, CRAB, and a production at scale.
+- Sustained read rates, and a production at scale of 2022 and 2023 (the 2024 data and background were produced
+  through CRAB in December 2026, `s5/crab/README.md`).
 - The trigger efficiency in Run 3. The four trigger paths of the 2018 analysis ran unprescaled: per lumisection of
   the golden JSONs they were live at a total prescale of 1 for 99.97% of the 2022, 99.91% of the 2023 and more than
   99.99% of the 2024 luminosity (the luminosity database, and for three 2024 runs that have no trigger table in
