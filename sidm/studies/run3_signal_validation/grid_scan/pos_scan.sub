@@ -1,0 +1,19 @@
+# position scan: the jobs of gen_scan.sub, running pos_scan_job.py. From a work directory holding
+# grid_scan_code.tar.gz (make_tarball.sh) and logs/:
+#   grep -v '^2018' <this dir>/job_args.txt > pos_args.txt
+#   condor_submit CODEDIR=<this dir> ARGS=pos_args.txt COMMIT=<hash printed by make_tarball.sh> <this dir>/pos_scan.sub
+universe = vanilla
+executable = $(CODEDIR)/run_grid_scan.sh
+arguments = $(production) $(era) $(names) pos_$(production)_$(era)_$(part).json $(COMMIT) pos_scan_job.py
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files = grid_scan_code.tar.gz, $(CODEDIR)/../../../../condor/requirements.txt
+transfer_output_files = pos_$(production)_$(era)_$(part).json
+output = logs/pos_$(production)_$(era)_$(part)_$(Cluster).out
+error  = logs/pos_$(production)_$(era)_$(part)_$(Cluster).err
+log    = logs/pos_scan_$(Cluster).log
+request_cpus = 1
+request_memory = 2000MB
+request_disk = 2GB
+x509userproxy = $ENV(X509_USER_PROXY)
+queue production, era, part, names from $(ARGS)
