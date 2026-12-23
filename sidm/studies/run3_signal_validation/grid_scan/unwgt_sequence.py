@@ -138,29 +138,46 @@ class Stretch:
         return np.interp(at, R, got / (R * self.f)) / (np.trapezoid(got, R) / np.trapezoid(R * self.f, R))
 
 
-def predict(d, y, ratio, shift=0):
+def predict(d, y, ratio, shift=0, detail=True):
     """the predictions for weights of distribution d: pass 1 serves the chunks of 500 events, pass 3 the chunks of three passes"""
     p1 = Stretch(d, y[:4000])
     start = 12000 + 2 * sum(FOUND) + shift
     p3 = Stretch(d, y[start:start + 16000], ratio)
     out = dict(written1=p1.cq[-1], var1=(p1.q * (1 - p1.q)).sum(), written3=p3.cq[-1], start3=start, above=4000 * d.sf(1.0))
     out["parts"] = {m: (p1.mean(*PART_A, SHARE * m), p1.mean(*PART_B, SHARE * m), p1.mean(1, 500, SHARE * m)) for m in LARGEST}
-    out["bins500"] = {m: [p1.mean(a, a + 19, SHARE * m) for a in range(1, 500, 20)] for m in LARGEST}
-    out["values500"] = {m: (p1.values(*PART_A, SHARE * m), p1.values(*PART_B, SHARE * m), p1.values(1, 500, SHARE * m)) for m in LARGEST}
     out["three"] = p3.mean(1, 1000, SHARE)
-    out["bins1000"] = [p3.mean(a, a + 49, SHARE) for a in range(1, 1000, 50)]
     n = p3.values(1, 1000, SHARE)
     a, b = p3.values(*DIP, SHARE)
     rest = (p3.s[n[0]:a].sum() + p3.s[b:n[1]].sum()) / (p3.n[n[0]:a].sum() + p3.n[b:n[1]].sum()) / p3.exact - 1
     out["dip"] = (p3.mean(*DIP, SHARE), rest)
-    out["one"] = [p1.mean(a, a + 249, p1.cq[-1] / 1000) for a in range(1, 1000, 250)]       # a chunk of 1,000 of one pass: all of pass 1
+    out["exact"] = p1.exact
+    if not detail:
+        return out
+    out["bins500"] = {m: [p1.mean(a, a + 19, SHARE * m) for a in range(1, 500, 20)] for m in LARGEST}
+    out["values500"] = {m: (p1.values(*PART_A, SHARE * m), p1.values(*PART_B, SHARE * m), p1.values(1, 500, SHARE * m)) for m in LARGEST}
+    out["bins1000"] = [p3.mean(a, a + 99, SHARE) for a in range(1, 1000, 100)]
+    out["one"] = [p1.mean(a, a + 99, p1.cq[-1] / 1000) for a in range(1, 1000, 100)]        # a chunk of 1,000 of one pass: all of pass 1
     at = MULTIPLES * p1.exact
     out["at"] = at
     out["spectra"] = dict(A=p1.spectrum(*PART_A, SHARE * LARGEST[1], at), B=p1.spectrum(*PART_B, SHARE * LARGEST[1], at),
                           r500=p1.spectrum(1, 500, SHARE * LARGEST[1], at), three=p3.spectrum(1, 1000, SHARE, at),
                           dip=p3.spectrum(*DIP, SHARE, at))
-    out["exact"] = p1.exact
     return out
+
+
+def summary(largest=LARGEST[1]):
+    """what results/pos_scan.md quotes: the inputs; per shape the predictions for the gridpack run by hand; and per gridpack and shape,
+    with the spread of the gridpack and the given largest weight, the differences in mean weight (positions PART_A - PART_B of a
+    chunk of 500 events, positions DIP - the others of a chunk of three passes, a chunk of 500 events - a chunk of three passes)"""
+    y, I = sequence(40000), inputs()
+    hand = {name: predict(d, y, I["ratio"]) for name, d in shapes(I["mean1"], I["cv"]).items()}
+    grid = {}
+    for k, (cv, err, _) in sorted(spreads(I["nz"]).items()):
+        for name, d in shapes(I["mean1"], cv).items():
+            p = predict(d, y, I["ratio"], detail=False)
+            a, b, all5 = p["parts"][largest]
+            grid[k, name] = (a - b, p["dip"][0] - p["dip"][1], all5 - p["three"], cv, err)
+    return I, hand, grid
 
 
 def main():
@@ -187,8 +204,8 @@ def main():
             for shift in (-150, 0, 150):
                 q = predict(d, y, I["ratio"], shift)
                 print(f"   chunk of three passes, pass 3 from value {q['start3']}: positions {DIP[0]}-{DIP[1]} {P(q['dip'][0])}%, rest {P(q['dip'][1])}%, "
-                      f"difference {P(q['dip'][0] - q['dip'][1])}%; all {P(q['three'])}% | by 50 positions [%]: " + " ".join(P(v) for v in q["bins1000"]))
-            print("   chunk of 1,000 of one pass, by 250 positions [%]: " + " ".join(P(v) for v in p["one"]))
+                      f"difference {P(q['dip'][0] - q['dip'][1])}%; all {P(q['three'])}% | by 100 positions [%]: " + " ".join(P(v) for v in q["bins1000"]))
+            print("   chunk of 1,000 of one pass, by 100 positions [%]: " + " ".join(P(v) for v in p["one"]))
             print("   events per exact event, minus 1 [%], at weight / (mean weight of exact events) " + " ".join(f"{v:6.2f}" for v in MULTIPLES))
             for k, lab in (("A", "positions 1-200"), ("B", "positions 241-440"), ("r500", "chunk of 500"), ("three", "three passes"), ("dip", "801-900 of three")):
                 print(f"      {lab:<18}" + " ".join(f"{100 * (v - 1):+6.1f}" for v in p["spectra"][k]))
@@ -196,15 +213,11 @@ def main():
             print(f"      {'500 - three':<18}" + " ".join(f"{100 * v:+6.1f}" for v in p["spectra"]["r500"] - p["spectra"]["three"]))
     print("\n== every gridpack, with its own spread and the mean and non-zero share of the gridpack run by hand; largest weight "
           f"{LARGEST[1]}: A - B, (801-900) - rest, (500) - (three passes) [% of the mean weight], gamma / log-normal")
-    rows = []
-    for k, (cv, err, runs) in sorted(spreads(I["nz"]).items()):
-        v = []
-        for d in shapes(I["mean1"], cv).values():
-            p = predict(d, y, I["ratio"])
-            a, b, all5 = p["parts"][LARGEST[1]]
-            v += [a - b, p["dip"][0] - p["dip"][1], all5 - p["three"]]
+    rows, grid = [], summary()[2]
+    for k in sorted({k for k, _ in grid}):
+        v = list(grid[k, "gamma"][:3]) + list(grid[k, "log-normal"][:3])
         rows.append(v)
-        print(f"   {k[0]:<6}{k[1]:>5} {k[2]:>5}: spread {cv:.3f} +- {err:.3f} | {P(v[0])} / {P(v[3])} | {P(v[1])} / {P(v[4])} | {P(v[2])} / {P(v[5])}")
+        print(f"   {k[0]:<6}{k[1]:>5} {k[2]:>5}: spread {grid[k, 'gamma'][3]:.3f} +- {grid[k, 'gamma'][4]:.3f} | {P(v[0])} / {P(v[3])} | {P(v[1])} / {P(v[4])} | {P(v[2])} / {P(v[5])}")
     m, lo, hi = np.mean(rows, axis=0), np.min(rows, axis=0), np.max(rows, axis=0)
     print(f"   mean of the 24: A - B {P(m[0])} / {P(m[3])} (from {P(min(lo[0], lo[3]))} to {P(max(hi[0], hi[3]))}) | (801-900) - rest {P(m[1])} / {P(m[4])} "
           f"(from {P(min(lo[1], lo[4]))} to {P(max(hi[1], hi[4]))}) | (500) - (three passes) {P(m[2])} / {P(m[5])} (from {P(min(lo[2], lo[5]))} to {P(max(hi[2], hi[5]))})")

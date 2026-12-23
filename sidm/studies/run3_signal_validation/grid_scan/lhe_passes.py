@@ -54,6 +54,15 @@ def need(ok, *what):
         raise SystemExit("lhe_passes: " + " ".join(map(str, what)))
 
 
+def classes(files):
+    """index into CLASSES of each chunk of a 40 cm sample, from the rows (columns LCOL) of its run records: chunks 0 to 39 are
+    requests of 500 events; of the others, two runs merged if the header counts another number than 1,000 events, one pass if
+    the relative error of the cross section is at least EDGE of the median of the sample's chunks of 500 events"""
+    a = np.array(files, float)
+    small, rel = a[:, 0] < 40, a[:, 4] / a[:, 3]
+    return np.where(small, 0, np.where(a[:, 1] != 1000, 3, np.where(rel / np.median(rel[small]) >= EDGE, 1, 2)))
+
+
 def record(raw, what):
     """(events, seed, cross section, error, largest weight) from the bytes of a LHERunInfoProduct: the text of the header,
     and the three numbers of the one process that follow the beam energies"""
@@ -208,6 +217,7 @@ def report():
     big = T["req"] == 1000
     merged = big & (T["count"] != 1000)
     cls = np.where(~big, 0, np.where(merged, 3, np.where(T["ratio"] >= EDGE, 1, 2)))
+    need(np.array_equal(cls, np.concatenate([classes(s["files"]) for s in D["samples"]])), "classes() and the table disagree")
     N = len(cls)
 
     out = []
@@ -224,7 +234,8 @@ def report():
       "points in pass 1, and, if the events that pass 1 leaves are fewer than the request needs, 8,000 and 16,000 points in passes 2 and 3; the "
       "events of the last pass are the ones kept. This was read from the gridpack's `gen_ximprove.py` and from the channel logs of 12 runs of "
       "one gridpack made by hand (2Mu2E, MBs-500, MDp-1p2; six seeds, requests of 500 and of 1,000 events). Pass 1 keeps a point with the "
-      "probability of its weight over a target weight stored in the gridpack; 0 to 4 of its events per run had a weight above the target (at "
+      "probability of its weight over a target weight, ten times the `twgt` stored in the gridpack; 0 to 4 of its events per run had a weight "
+      "above the target (at "
       "most 0.08% of the cross section). After a failed pass 1 the target was 2.4 times higher, and no event of passes 2 and 3 lay above it. "
       "The number needed is the request times the cross section that the job has estimated for the channel so far, over the total cross "
       "section stored in the gridpack. Pass 1 does not depend on the request: with one seed it left the same number of events for both "
@@ -245,8 +256,14 @@ def report():
       "gridpack that prints the summary of this step. No weight was cut in any of them: 737 to 974 events were kept of 1,191 to 1,498 for the "
       "requests of 500 events, and 1,646 to 1,699 of 1,943 to 3,068 for the requests of 1,000. The events that pass 1 leaves above its target "
       "weight reach this step with their full weight (the largest weight was up to 1.34 times the target), so a request of 500 events loses "
-      "nothing of them. A run of 500 events, and a run of 1,000 events whose channel ran once and took several passes, therefore deliver an "
-      "unweighted sample of the whole phase space. In the run whose channel ran twice, the channel's file held the 1,629 events of the second "
+      "nothing of them. In a run of 500 events, and in a run of 1,000 events whose channel ran once and took several passes, this step "
+      "therefore takes an unweighted sample of the events that the passes left. Those events are themselves not an exact unweighted sample "
+      "of the phase space. A MadEvent job keeps a point of a pass if its weight exceeds the target weight times a number between 0 and 1, "
+      "and it takes these numbers from a generator of their own (`xran1`, called by `unwgt` in the gridpack's `unwgt.f`) that starts from "
+      "the same state in every run, while the seed of the run moves only the points. By the code, every run of a gridpack therefore tests "
+      "its points against the same sequence of numbers, and the events kept against one stretch of the sequence have another spectrum of "
+      "weights than an exact sample has (`unwgt_sequence.py` reproduces the sequence; `pos_scan.md` tests it on the stored events). In the "
+      "run whose channel ran twice, the channel's file held the 1,629 events of the second "
       "job's last pass and behind them the 973 of the first job, each set with about half of the cross section, and 167 of the 1,000 events "
       "delivered are events of the first job, a job that the stopping rule had selected. In a run that delivers 1,000 events from pass 1 "
       "alone, the events of pass 1 barely cover the request, so where one of them lies above the target weight the largest weight is "
@@ -392,7 +409,14 @@ def report():
     k1, k0 = (strat(cells(cls == k, cls == 2, "kin", np.ones(N, bool))) for k in (1, 0))
     y1, y0 = (rapidity(cls == k, cls == 2, T["chan"] == "2Mu2E") for k in (1, 0))
     w("The rule that stops a job selects on neither class, and the step that draws the delivered events cut no weight in the 12 runs made by "
-      "hand, so both classes are unweighted samples of the same cross section and are expected to agree. The exception are the chunks of "
+      "hand. The two classes are still not expected to agree exactly, because their events were kept against different stretches of the "
+      "fixed sequence of numbers (above): those of a chunk of 500 events against about the first 2,000 to 2,500 of the 4,000 values of pass "
+      "1, those of a chunk of several passes against the values of its last pass, which start about 15,600 values into the sequence in a job "
+      "of three passes. With the weights of the gridpack run by hand, `unwgt_sequence.py` gives the events of the two classes mean weights "
+      "that differ by a few tenths of a percent at most (first table of `pos_scan.md`); what that does to kin and \\|y\\| the code does "
+      "not say. `pos_scan.md` tests it between stretches whose mean weights differ by 8 to 24 times as much: the events depend on the "
+      "stretch that accepted them, and the part of the dependence that is linear in the weight makes 5 to 28% of the difference between the "
+      "two classes in kin, with the opposite sign. A further exception are the chunks of "
       "several passes that also hold events of a first job that stopped after pass 1: one of the six runs of 1,000 events made by hand, with "
       "167 of its 1,000 events. How many of the chunks are of this kind is not known. For scale: if every chunk of several passes held that "
       "share of events of a first job, and those events were like the events of the one-pass chunks, the difference (chunks of 500 events - "
@@ -650,9 +674,10 @@ def report():
 
     w("\n## The difference between the chunk sizes in two parts\n")
     w("In each sample, (chunks of 500 events - all chunks of 1,000 events) = (several passes - all chunks of 1,000 events) + (chunks of 500 "
-      "events - several passes). The first part is what the stopping rule does to the chunks of 1,000 events: it vanishes if the one-pass chunks "
-      "are like the others. It belongs to the gridpack, so any production that requests 1,000 events has it. The second part is expected to "
-      "vanish. The three differences have one weight per sample, n1 n0 / (n1 + n0) of the first, so that the parts add up; their values differ "
+      "events - several passes). The first part is what the one-pass chunks do to the chunks of 1,000 events: it vanishes if they are like the "
+      "others. It belongs to the gridpack, so any production that requests 1,000 events has it. The second part vanishes for exact unweighted "
+      "samples; the two classes were accepted against different stretches of the generator's sequence (above), so it need not vanish here. "
+      "The three differences have one weight per sample, n1 n0 / (n1 + n0) of the first, so that the parts add up; their values differ "
       "slightly from the tables above, where each pair of classes has its own weights. Last columns: the first difference in v2, after the "
       "shower from the generator scan and on the LHE record from the weight scan (v2's chunks cannot be split into the parts); the first "
       "difference of this production minus that of v2, which vanishes on average if the two productions differ in their seeds only; and the "
